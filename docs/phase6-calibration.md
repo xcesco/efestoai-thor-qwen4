@@ -47,8 +47,25 @@ Metriche di confronto (da `metrics.csv`/`summary.json`, stesso runner): decode t
 4. Ogni config adottata deve passare: `--test-parity` (top1), suite API, e nessun regressione di salute servizio.
 5. Nessun risultato inventato: solo output reali nelle directories di run.
 
+## Prima esecuzione (2026-12-20 23:27–23:40) — invalidata dalla contesa vLLM
+
+Matrix A–D eseguita (`benchmarks/results/calib-20261220/`, v1 script senza gating). La timeline dei log vLLM (`qwen4`, :8000) mostra:
+
+- vLLM **busy** 23:00–23:30 → copre la campagna Fase 5 (23:15–23:21) e la config **A-default** (23:28–23:31);
+- vLLM **idle** 23:31–23:38 → copre **B, C, D** (23:32–23:40);
+- vLLM busy di nuovo da 23:39.
+
+Conseguenze:
+
+1. Il "guadagno" apparente B/C/D vs A (~2.2× su code-edit/text-prose) è in larga parte **artefatto di contesa**, non effetto dei knob: A e la Fase 5 sono state misurate sotto load vLLM.
+2. Confronto pulito B vs C vs D (stessa finestra idle): differenze nell'noise tranne **longctx-8k decode: C (VER_SPLITS=14) 50.5 vs B/D 39.9 tok/s (+27%)** — candidato reale da confermare con ripetizioni in finestra quiet.
+3. La Fase 5 baseline è stata misurata sotto contesa: annotato in `docs/test-report-phase5.md`.
+
+**Azione**: `scripts/calib-ab.sh` v2 con (a) gating finestra quiet (vLLM idle ≥ 240 s prima di ogni config, wait max 90 min), (b) tagging contesa start/end (`vllm-contention.txt`), (c) ri-esecuzione completa A–D.
+
 ## Esito (da compilare)
 
-- [ ] 6a: matrice A–D eseguita, tabella comparativa in `docs/test-report-phase6.md`
+- [ ] 6a v2: matrice A–D in finestra quiet, tabella comparativa in `docs/test-report-phase6.md`
+- [ ] Conferma ripetuta (≥2 run) dell'effetto VER_SPLITS=14 su longctx-8k
 - [ ] 6b: decisione patch costanti (10/20) — motivata dai dati 6a
 - [ ] Config finale documentata in `.env.example` e CHANGELOG
