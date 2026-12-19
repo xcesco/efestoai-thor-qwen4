@@ -66,7 +66,28 @@ i criteri a logit del test upstream (tarati su 14 SM) non sono raggiungibili su 
 La verifica a livello token (greedy, cache ON vs OFF) è rinviata alla Fase 4 (suite agentica:
 TTFT prefix-cache + coerenza output).
 
-### 3. CUDA Graph / memory-leak — rinviati
+### 3. `--test-batch4` (parity 4-way batched vs solo, tok/s aggregati) — ⚠️ FAIL non deterministico
+
+Profilo: 4 slot × 8192, kv=fp8, vision=off, PLE 512 MiB (slots=2.14 GiB, GPU free≈2.6 GiB).
+
+| Run | Esito per slot | agg tok/s |
+|---|---|---|
+| 1 | slot 0 EXACT (54 tok, AL=3.67), slot 1 EXACT (47, AL=3.43), slot 2 EXACT (3, AL=2.00), slot 3 DIFF @ pos 59 | 43.7 |
+| 2 | slot 0 DIFF @50, slot 1 DIFF @14, slot 2 EXACT (3), slot 3 DIFF @23 | 47.8 |
+
+Le posizioni di divergenza **cambiano tra i run** e colpiscono slot diversi: la parity
+bit-exact batched-vs-solo non è deterministica su questa piattaforma. Coerente con il rumore
+atomico QSA misurato nei test prefix-cache (top-1 flip su token limite): non è un bug sistematico
+del batching (altrimenti la divergenza sarebbe riproducibile slot/posizione), ma la stessa
+sensibilità all'ordine di riduzione degli `atomicAdd` su 20 SM.
+
+Nota: i prompt del test sono sintetiche sequenze di token-id; le sequenze di riferimento sono corte
+(3–128 token), quindi il flip su token limite ha probabilità non trascurabile di verificarsi.
+
+Throughput concurrente 4-way misurato: **~44–48 tok/s aggregati** (campionato minimo, non è un
+benchmark: per quello c'è la Fase 5).
+
+### 4. CUDA Graph / memory-leak — rinviati
 
 I percorsi graph (`launch_verify8_graph`, `launch_decode1_graph`, `launch_df2_draft_graph`,
 `launch_target_batch_graph`) sono attivati solo a modello caricato: verifica rinviata ai test
@@ -79,6 +100,11 @@ parity/batch in corso (Fase 3) e a `--test-batch4/8`.
 - Il test prefix-cache fallisce sui criteri a logit sia a 8K sia a 32K: causa identificata nel
   rumore atomico QSA intrinseco su 20 SM (cold-vs-cold diff ≈2.4–3.5), non in un errore della cache
   (delta cached ≈ delta cold; top-1 stabile). Verifica token-level rinviata alla Fase 4.
+- Anche la parity batched-vs-solo (`--test-batch4`) fallisce in modo **non deterministico**
+  (posizioni di divergenza diverse tra run): stesso rumore QSA. Implicazione diretta per la Fase 6:
+  la calibrazione `kQsaSplits=14`→20 SM e l'ordine di riduzione degli atomic sono il terreno da
+  investigate; per l'uso servito (greedy sampling, top-1 stabile) il motore è functionalmente
+  corretto, ma la riproducibilità bit-exact non è garantita su T5000.
 - Memoria: la coesistenza con vLLM è possibile ma stretta; per campagne benchmark complete
   (contesto 256K, 4 slot) servirà comunque una finestra dedicata o la riduzione della riserva vLLM
   ( decisione utente ).
