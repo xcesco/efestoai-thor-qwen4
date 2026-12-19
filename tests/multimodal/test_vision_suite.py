@@ -105,7 +105,8 @@ class Suite:
                 ]}],
                 "max_tokens": 64, "temperature": 0}, timeout=120)
             # graceful: 4xx error OR a normal reply; server must stay alive
-            s2, b2 = self._post("/health", {}, timeout=30)
+            with urllib.request.urlopen(self.base + "/health", timeout=30) as r:
+                s2 = r.status
             alive = s2 == 200
             ok = alive and (s >= 400 or s == 200)
             self.record("image_bad_input", ok, f"bad_status={s} health_after={s2}")
