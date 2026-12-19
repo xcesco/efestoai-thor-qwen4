@@ -18,13 +18,17 @@ Tutte le modifiche significative a questo progetto sono documentate in questo fi
 - Build Docker multi-stage completata: immagine runtime **1.34 GB** senza Python/PyTorch (obiettivo <1–2 GB); platform test in container **9/9 PASS** (2026-12-19, evidenze in `benchmarks/results/20261219-phase1-container/`).
 - Generatore long-context deterministico (`benchmarks/runner/gen_long_context.py`) e workload versionati 8K/32K/128K/256K con needle (2026-12-19).
 - `scripts/test-model.sh`: soglia memoria configurabile (`PICO_MIN_AVAIL_GIB`) per esecuzione autorizzata in memoria condivisa.
+- Fase 3 (parziale, 2026-12-19/20): `--test-parity` PASS 100% bit-exact (DFlash2 AL=2.00, 27.5 vs 17.5 tok/s su campione minimo); `--test-prefix-cache` e `--test-batch4` FAIL sui criteri bit-exact per rumore atomico QSA non deterministico su 20 SM (analisi in `docs/test-report-phase3.md`).
+- Fase 4 (2026-12-20): servizio HTTP validato su 127.0.0.1:8030 — suite API 7/7, agentiche 4/4, multimodali 3/3, cancellazione SSE e concorrenza 2-slot OK (`docs/test-report-phase4.md`).
+- Suite multimodale (`tests/multimodal/test_vision_suite.py` + `scripts/test-multimodal.sh` + `make test-multimodal`): immagini di test generate con PIL, QA forma/colore, persistenza multi-turno, gestione input malformato.
+- `benchmarks/runner/bench_runner.py` completo: workload versionati, warmup+repliche, percentili, TTFT da streaming (solo timing), cold/warm da `usage.cached_tokens`, acceptance length e cache-hit da `/metrics` Prometheus, matrice di concorrenza con skip motivati.
 
 ### Fixed
 - Dockerfile: stage delle librerie CUDA runtime con `cp -L` nel builder (BuildKit risolveva symlink obsoleti `libcudart.so.13.2.86` nei layer in cache).
 - `tests/platform/test_platform.sh`: espansione `$$` (PID) al posto dell'ancora regex nel test `kernel_selftests`.
+- Suite API/agentiche: budget `max_tokens` alzati (il modello reasoning esauriva il budget in `reasoning_content` lasciando il content vuoto).
+- Suite multimodale: `GET /v1/models` e `GET /health` (era POST → 404).
 
 ### Changed
-- —
-
-### Fixed
-- —
+- `.env.example`: dense-dtype default `bf16` (configurazione validata), knob memoria condivisa `PICO_PLE_CACHE_MB`/`PICO_EXTRA_ARGS`.
+- `docker-compose.yml`: pass-through `PICO_PLE_CACHE_MB` e `PICO_EXTRA_ARGS`; curl aggiunto all'immagine runtime per l'healthcheck.
