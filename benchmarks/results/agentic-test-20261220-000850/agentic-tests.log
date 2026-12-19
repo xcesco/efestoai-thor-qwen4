@@ -1,0 +1,4 @@
+[PASS] multi_turn_tool_loop turn1_tools=2 final_len=597 w1=2.30s w2=4.83s
+[PASS] session_isolation A='BANANA' B='ORANGE'
+[PASS] history_retention reply='ZERCONI'
+[PASS] prefix_cache_ttft w1=0.55s w2=0.54s w3=0.54s

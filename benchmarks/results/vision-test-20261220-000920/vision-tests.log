@@ -1,0 +1,5 @@
+[PASS] image_qa status=200 reply='The object in the center is a red circle.'
+[PASS] image_two_turn status=200 reply='blue'
+[FAIL] image_bad_input bad_status=400 health_after=404
+
+=== 2/3 passed in 3.8s ===

@@ -1,0 +1,43 @@
+{
+  "base_url": "http://127.0.0.1:8030",
+  "timestamp": "2026-12-19T23:07:27Z",
+  "n_pass": 6,
+  "n_fail": 1,
+  "results": [
+    {
+      "test": "health",
+      "status": "PASS",
+      "detail": "status=200"
+    },
+    {
+      "test": "models_list",
+      "status": "PASS",
+      "detail": "models=['qwen4-35b-a3b']"
+    },
+    {
+      "test": "chat_completions",
+      "status": "FAIL",
+      "detail": "reply='' usage={'prompt_tokens': 28, 'completion_tokens': 16, 'total_tokens': 44, 'prompt_tokens_details': {'cached_tokens': 0}, 'completion_tokens_details': {'reasoning_tokens': 16}}"
+    },
+    {
+      "test": "sse_streaming",
+      "status": "PASS",
+      "detail": "chunks=31 finish=stop"
+    },
+    {
+      "test": "anthropic_messages",
+      "status": "PASS",
+      "detail": "text='PONG'"
+    },
+    {
+      "test": "tool_calling",
+      "status": "PASS",
+      "detail": "tool_calls=[{\"id\": \"call_03aa0f0d\", \"type\": \"function\", \"function\": {\"name\": \"get_weather\", \"arguments\": \"{\\\"city\\\":\\\"Paris\\\"}\"}}]"
+    },
+    {
+      "test": "structured_output_json",
+      "status": "PASS",
+      "detail": "content='{\"name\": \"Mario Rossi\", \"age\": 42}'"
+    }
+  ]
+}
