@@ -22,6 +22,7 @@ import csv
 import json
 import re
 import statistics
+import subprocess
 import sys
 import threading
 import time
@@ -32,6 +33,86 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 METRICS_LOCK = threading.Lock()
+
+
+class PowerSampler:
+    """Samples tegrastats (Jetson) at 1 Hz into power.csv: VDD_GPU, VIN, temps, RAM.
+
+    Runs without root on L4T. If tegrastats is unavailable, sampling is skipped
+    and the summary records power as unavailable (never invented).
+    """
+
+    def __init__(self, path: Path, interval_ms: int = 1000):
+        self.path = path
+        self.interval_ms = interval_ms
+        self.proc = None
+        self.thread = None
+        self.stop_flag = threading.Event()
+        self.samples = []
+
+    def start(self):
+        try:
+            self.proc = subprocess.Popen(
+                ["tegrastats", "--interval", str(self.interval_ms)],
+                stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, text=True)
+        except (OSError, FileNotFoundError):
+            self.proc = None
+            return False
+        self.thread = threading.Thread(target=self._loop, daemon=True)
+        self.thread.start()
+        return True
+
+    def _loop(self):
+        assert self.proc and self.proc.stdout
+        for line in self.proc.stdout:
+            if self.stop_flag.is_set():
+                break
+            ts = datetime.now(timezone.utc).isoformat()
+            gpu = re.search(r"VDD_GPU\s+(\d+)mW", line)
+            vin = re.search(r"VIN\s+(\d+)mW", line)
+            gput = re.search(r"gpu@([\d.]+)C", line)
+            cput = re.search(r"cpu@([\d.]+)C", line)
+            ram = re.search(r"RAM\s+(\d+)/", line)
+            if not (gpu or vin):
+                continue
+            rec = {
+                "ts": ts,
+                "vdd_gpu_mw": int(gpu.group(1)) if gpu else "",
+                "vin_mw": int(vin.group(1)) if vin else "",
+                "gpu_c": float(gput.group(1)) if gput else "",
+                "cpu_c": float(cput.group(1)) if cput else "",
+                "ram_used_mb": int(ram.group(1)) if ram else "",
+            }
+            self.samples.append(rec)
+            with open(self.path, "a") as f:
+                f.write(json.dumps(rec) + "\n")
+
+    def stop(self):
+        self.stop_flag.set()
+        if self.proc:
+            try:
+                self.proc.terminate()
+                self.proc.wait(timeout=5)
+            except Exception:
+                pass
+
+    def stats(self) -> dict:
+        if not self.samples:
+            return {"available": False}
+        g = [s["vdd_gpu_mw"] for s in self.samples if s["vdd_gpu_mw"] != ""]
+        v = [s["vin_mw"] for s in self.samples if s["vin_mw"] != ""]
+        t = [s["gpu_c"] for s in self.samples if s["gpu_c"] != ""]
+        out = {"available": True, "n_samples": len(self.samples)}
+        if g:
+            out["vdd_gpu_mw_avg"] = round(statistics.mean(g), 1)
+            out["vdd_gpu_mw_max"] = max(g)
+        if v:
+            out["vin_mw_avg"] = round(statistics.mean(v), 1)
+            out["vin_mw_max"] = max(v)
+        if t:
+            out["gpu_c_avg"] = round(statistics.mean(t), 2)
+            out["gpu_c_max"] = max(t)
+        return out
 
 
 # ---------------------------------------------------------------- HTTP helpers
@@ -241,6 +322,12 @@ def main():
 
     rows, raw, skips, failures = [], [], [], []
 
+    power = PowerSampler(out / "power.jsonl")
+    power_available = power.start()
+    if not power_available:
+        print("[warn] tegrastats non disponibile: power non misurato (non inventato)",
+              file=sys.stderr)
+
     def add_row(wl, phase, replicate, rec, status="ok", note="", conc=1):
         row = {
             "workload": wl.get("id", wl.get("_file", "?")),
@@ -401,6 +488,9 @@ def main():
                                             "richiede finestra dedicata (R-03)"})
 
     # ---------------- outputs
+    power.stop()
+    power_stats = power.stats()
+
     fields = ["workload", "category", "phase", "replicate", "concurrency", "wall_s",
               "ttft_s", "tpot_s", "decode_tps", "prompt_tokens", "completion_tokens",
               "cached_tokens", "reasoning_tokens", "al", "status", "note"]
@@ -424,6 +514,7 @@ def main():
         "n_failures": len(failures),
         "aggregate_decode_tps_median": statistics.median(
             [r["decode_tps"] for r in measured if r.get("decode_tps") != ""]) if measured else None,
+        "power": power_stats,
         "skips": skips,
         "failures": failures,
     }
