@@ -30,7 +30,7 @@ Regole:
 | `json_structured.json` | JSON structured output | ✅ pronto |
 | `tool_calling.json` | tool calling | ✅ pronto |
 | `agentic_multiturn.json` | conversazioni agentiche multi-turno | ✅ pronto |
-| `long_context_*.json` | contesti 8K–256K | ⏳ da generare (richiedono generatore deterministico di prompt lunghi + needle) |
+| `long_context_*.json` | contesti 8K–256K | ✅ generati con `benchmarks/runner/gen_long_context.py` (seed fisso, needle in posizione relativa; il conteggio token autorevole è registrato dal runner dai campi `usage` del servizio) |
 | `screenshot_*.json`, `diagram_*.json`, `document_*.json` | multimodali | ⏳ da generare con immagini reali e hash calcolati |
 
 I workload del progetto *Agentic LLM on Thor* (task esistenti) saranno recuperati e integrati quando le fonti saranno identificate (vedi ROADMAP).
