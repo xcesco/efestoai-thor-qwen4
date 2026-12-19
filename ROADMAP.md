@@ -12,7 +12,7 @@ Porting di [pico-thor-qwen4](https://github.com/tu95/pico-thor-qwen4) v0.10.0 (c
 | 3 | Validazione inferenza Qwen4-35B-A3B-NVFP4 + DFlash2 | 🔄 Quasi completa (2026-12-20) — `--test-parity` PASS 100% bit-exact; prefix-cache e batch4 FAIL sui criteri bit-exact upstream per rumore atomico QSA su 20 SM (root-causato, top1 stabile, non un bug di cache/batching); residuo: CUDA graph/leak e DFlash2-Agent in finestra dedicata. Vedi `docs/test-report-phase3.md` |
 | 4 | Validazione servizio HTTP (porta 8030, API OpenAI/Anthropic, multimodale, agentico) | ✅ Completata (2026-12-20) — API 7/7, agentiche 4/4, multimodali 3/3, cancellazione e concorrenza OK. Limiti finestra condivisa: 2 slot × 32K (vedi `docs/test-report-phase4.md`) |
 | 5 | Benchmark prestazionali (contesto 8K–256K, 1–4 agenti, profili eterogenei) | 🔄 Runner completo e baseline misurata (2026-12-20): run `20261220-phase5-campaign` — 15 misurazioni, 0 fallimenti, decode 17–78 tok/s per profilo, AL ~4, TTFT <0.2 s, concorrenza 2 → 42.1 tok/s agg. (1.69×), energia da tegrastats. Restano 32K–256K, concorrenza 3–4 e profili multi-turno per finestra dedicata (R-03). Vedi `docs/test-report-phase5.md` |
-| 6 | Ottimizzazione specifica T5000 (calibrazione 20 SM, L2 24 MiB, grid persistenti) | ⏳ Dopo baseline riproducibile |
+| 6 | Ottimizzazione specifica T5000 (calibrazione 20 SM, L2 24 MiB, grid persistenti) | 🔄 In corso (2026-12-20) — piano in `docs/phase6-calibration.md`; matrice A/B knob runtime `PICO_DF_SPLITS`/`PICO_QSA_VER_SPLITS` in esecuzione (`benchmarks/results/calib-20261220/`); fase 6b (patch costanti 10/20) solo se i dati lo motivano |
 | 7 | Confronto con vLLM (baseline KD03/R20 del progetto Agentic LLM on Thor) | ⏳ Richiede finestra dedicata |
 
 ## Prossimi passi concreti
