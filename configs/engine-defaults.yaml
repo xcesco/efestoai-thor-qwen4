@@ -1,0 +1,38 @@
+# pico-qwen4-jetson-thor — engine configuration defaults
+# These values are consumed by docker-compose.yml / scripts via environment
+# variables (see .env.example). Kept as documentation of the validated profile.
+
+profile: jetson-thor-t5000-default
+upstream_ref: v0.10.0 (8368e682fce932d7fea9ef4052ffd176e54fd3f8)
+
+model:
+  dir: models/Qwen4-35B-A3B-NVFP4
+  repo: RadixArk/Qwen4-35B-A3B-NVFP4
+  revision: b5e5f103d0413640b83981af5b9cb932fd0e6d53
+  shards: 11
+  tensors: 124267
+
+drafter:
+  dir: models/Qwen4-35B-A3B-DFlash2-Agent
+  repo: dari-ai/Qwen4-35B-A3B-DFlash2-Agent
+  revision: 3c4b6387b3e90fd0bf0cf4b1fbb0a6ae4d26d8f9
+  tensors: 81
+  # Alternative (original): RadixArk/Qwen4-35B-A3B-Dflash2 rev 162f0a55c9d0649a91eaf7d4514df15f6c5c95c8
+
+engine:
+  dense_dtype: fp8        # lossless-on-NVFP4 defaults upstream; do NOT change without parity tests
+  kv_dtype: fp8
+  max_slots: 4            # 4 concurrent agents (project requirement); max supported 8
+  max_context: 262144      # 256K tokens per sequence
+  kv_ram_cache_gb: 0      # L2 RAM prefix cache: off by default (enable per DEPLOY_AGENT guidance after baseline)
+
+service:
+  host: 127.0.0.1         # localhost-only initially (project constraint)
+  port: 8030              # dedicated project port (8000 is used by existing vLLM services)
+  alias: qwen4-35b-a3b
+
+platform_notes:
+  sm_count: 20             # Jetson AGX Thor T5000 (upstream kernels tuned for 14-SM DRIVE Thor)
+  unified_memory_gb: 122.7
+  hugepages: not-configured   # constraint: no host modifications without authorization
+  driver_lib: L4T OpenRM 595.113 (via nvidia-container-toolkit; NO DRIVE compat libcuda)

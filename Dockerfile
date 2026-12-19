@@ -13,8 +13,8 @@
 #   - Upstream sources are expected at ./upstream/pico-thor-qwen4 (git submodule @ v0.10.0).
 
 ARG CUDA_VERSION=13.2.0
-ARG UBUNTU_VERSION=ubuntu24.04
-ARG BASE_IMAGE=nvcr.io/nvidia/cuda:${CUDA_VERSION}-devel-${UBUNTU_VERSION}
+ARG UBUNTU_TAG=24.04
+ARG BASE_IMAGE=nvcr.io/nvidia/cuda:${CUDA_VERSION}-devel-ubuntu${UBUNTU_TAG}
 
 # ---------------------------------------------------------------- builder
 FROM ${BASE_IMAGE} AS builder
@@ -48,7 +48,7 @@ RUN cd upstream/pico-thor-qwen4 \
     && ldd build/pico-qwen4 > /tmp/ldd.txt || true
 
 # ---------------------------------------------------------------- runtime
-FROM ubuntu:${UBUNTU_VERSION} AS runtime
+FROM ubuntu:${UBUNTU_TAG} AS runtime
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
         ca-certificates libgomp1 libstdc++6 \
