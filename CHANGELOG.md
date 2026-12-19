@@ -14,6 +14,14 @@ Tutte le modifiche significative a questo progetto sono documentate in questo fi
 - Clone upstream in `upstream/pico-thor-qwen4` (tag v0.10.0).
 - Download checkpoint in corso: RadixArk/Qwen4-35B-A3B-NVFP4 (rev `b5e5f10`), RadixArk/Qwen4-35B-A3B-Dflash2 (rev `162f0a5`), dari-ai/Qwen4-35B-A3B-DFlash2-Agent (rev `3c4b638`).
 - Build host del motore con CUDA 13.2: binario `build/pico-qwen4` prodotto con esito positivo (2026-12-19).
+- Test engine su host: 79/79 kernel selftest PASS, antiloop 38/38, spec-tree PASS, loader con checkpoint reali (11 shard / 124267 tensor) (2026-12-19).
+- Build Docker multi-stage completata: immagine runtime **1.34 GB** senza Python/PyTorch (obiettivo <1–2 GB); platform test in container **9/9 PASS** (2026-12-19, evidenze in `benchmarks/results/20261219-phase1-container/`).
+- Generatore long-context deterministico (`benchmarks/runner/gen_long_context.py`) e workload versionati 8K/32K/128K/256K con needle (2026-12-19).
+- `scripts/test-model.sh`: soglia memoria configurabile (`PICO_MIN_AVAIL_GIB`) per esecuzione autorizzata in memoria condivisa.
+
+### Fixed
+- Dockerfile: stage delle librerie CUDA runtime con `cp -L` nel builder (BuildKit risolveva symlink obsoleti `libcudart.so.13.2.86` nei layer in cache).
+- `tests/platform/test_platform.sh`: espansione `$$` (PID) al posto dell'ancora regex nel test `kernel_selftests`.
 
 ### Changed
 - —

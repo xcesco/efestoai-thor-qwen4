@@ -7,9 +7,9 @@ Porting di [pico-thor-qwen4](https://github.com/tu95/pico-thor-qwen4) v0.10.0 (c
 | Fase | Descrizione | Stato |
 |------|-------------|-------|
 | 0 | Analisi preliminare, inventario piattaforma, piano di porting | ✅ Completata (2026-12-19) — `docs/` |
-| 1 | Containerizzazione multi-stage (builder/runtime/benchmark) | 🔄 Build Docker in corso (Dockerfile corretto, rebuild avviato) |
-| 2 | Validazione motore senza modello | ✅ Parziale: build host OK, **79/79 test kernel PASS**, antiloop 38/38, spec-tree PASS, loader PASS con checkpoint reali. Resta: test in container, CUDA graph, memory leak |
-| 3 | Validazione inferenza Qwen4-35B-A3B-NVFP4 + DFlash2 | 🔒 Bloccata da R-03 (pesi ✅ downloadati e verificati: 11 shard, 124267 tensor, header OK; serve finestra memoria dedicata) |
+| 1 | Containerizzazione multi-stage (builder/runtime/benchmark) | ✅ Completata (2026-12-19) — build OK, **runtime 1.34 GB** (obiettivo <1–2 GB), platform test **9/9 PASS** in container (GPU, driver 595.113, ldd senza compat DRIVE, 79/79 kernel selftest, web UI) |
+| 2 | Validazione motore senza modello | ✅ Completa tranne CUDA graph/leak (verificabili solo con modello → Fase 3): build host OK, **79/79 kernel PASS** su host e in container, antiloop 38/38, spec-tree PASS, loader PASS con checkpoint reali |
+| 3 | Validazione inferenza Qwen4-35B-A3B-NVFP4 + DFlash2 | 🔄 In corso (2026-12-19) — autorizzazione utente: esecuzione in memoria condivisa con vLLM :8000 (59–60 GiB disp.), contesto limitato 8K, slot 1; test parity + prefix-cache in esecuzione |
 | 4 | Validazione servizio HTTP (porta 8030, API OpenAI/Anthropic, multimodale, agentico) | ⏳ Dipende da Fase 3 |
 | 5 | Benchmark prestazionali (contesto 8K–256K, 1–4 agenti, profili eterogenei) | ⏳ Dipende da Fase 3/4 |
 | 6 | Ottimizzazione specifica T5000 (calibrazione 20 SM, L2 24 MiB, grid persistenti) | ⏳ Dopo baseline riproducibile |
@@ -22,9 +22,11 @@ Porting di [pico-thor-qwen4](https://github.com/tu95/pico-thor-qwen4) v0.10.0 (c
 3. [x] Piano di porting + registro rischi → `docs/porting-plan.md`, `docs/risk-register.md`
 4. [x] Build engine con CUDA 13.2 host — binario `build/pico-qwen4` + `--test-kernels` 79/79 PASS (2026-12-19)
 5. [x] Download checkpoint RadixArk NVFP4 (46.9 GB, 11 shard verificati) + DFlash2/DFlash2-Agent (2026-12-19)
-6. [x] Dockerfile multi-stage + docker-compose (porta 8030, localhost) — build in corso
-7. [ ] Fase 2: test kernel/loader/spec-tree/antiloop in container + CUDA graph + leak check
-8. [ ] Richiesta finestra memoria per Fase 3 (R-03)
+6. [x] Dockerfile multi-stage + docker-compose (porta 8030, localhost) — build OK, runtime 1.34 GB
+7. [x] Fase 2: test kernel/loader/spec-tree/antiloop su host e in container (9/9 platform test)
+8. [x] R-03: autorizzazione utente a procedere in memoria condivisa (ctx 8K, slot 1)
+9. [ ] Fase 3: parity + prefix-cache in esecuzione; poi CUDA graph, DFlash2-Agent, batch, contesto crescente
+10. [ ] Workload long-context 8K–256K generati (seed fisso + needle) — `benchmarks/workloads/longctx_*.json`
 
 ## Criteri di completamento v1
 
