@@ -24,9 +24,10 @@ services:
       PICO_KV_DTYPE: ${PICO_KV_DTYPE:-fp8}
       PICO_KV_RAM_CACHE_GB: ${PICO_KV_RAM_CACHE_GB:-0}
       PICO_API_KEY: ${PICO_API_KEY:-}
-      # Memory-tight shared mode knobs (risk R-03): pass extra CLI args
-      # (e.g. --no-vision) when GPU memory is scarce. Upstream has no
-      # runtime PLE-cache knob (fixed 960 MiB shared workspace).
+      # Memory-tight shared mode knobs (risk R-03): PLE userspace cache is
+      # host RAM (safetensors.cpp, 0..8192 MiB, default 2048) — it does NOT
+      # consume GPU VRAM; use PICO_EXTRA_ARGS (e.g. --no-vision) for VRAM.
+      PICO_PLE_CACHE_MB: ${PICO_PLE_CACHE_MB:-2048}
       PICO_EXTRA_ARGS: ${PICO_EXTRA_ARGS:-}
       # Phase 6 SM-calibration knobs (defaults = upstream values tuned for
       # 14-SM DRIVE Thor; allowed values: 1,2,3,4,7,14 — see pick_df_batch_splits

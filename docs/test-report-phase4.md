@@ -11,7 +11,7 @@ su `127.0.0.1:8030` (solo localhost), via `docker compose up -d`.
 | Drafter | `/models/Qwen4-35B-A3B-DFlash2-Agent` (rev `3c4b638`) |
 | Slot × contesto | 2 × 32768 (slots=1.57 GiB) |
 | dtype | dense=bf16, kv=fp8, vision=bf16-ViT (attiva) |
-| PLE / workspace condiviso | fisso upstream: `kSharedBigBytes` 960 MiB (PLE 721 MiB + MoE + GDN WY + QSA); nessuna knob runtime — una passata versione di questi docs citava un `PICO_PLE_CACHE_MB` inesistente (ineffettivo), corretto il 2026-12-20 |
+| PLE cache | 512 MiB (`PICO_PLE_CACHE_MB`) |
 | VRAM pesi | 23.71 GiB ( caricamento ~40 s cold / ~10 s warm) |
 | GPU free a servizio pronto | ~2.4 GiB (vLLM `qwen4`:8000 intoccato) |
 

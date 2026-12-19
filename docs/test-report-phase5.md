@@ -5,7 +5,7 @@
 - **Run-id**: `20261220-phase5-campaign` → `benchmarks/results/20261220-phase5-campaign/`
 - **Artefatti**: `manifest.json`, `environment.json`, `configuration.json`, `metrics.csv`, `raw-results.jsonl`, `power.jsonl`, `runner.log`, `report.html`, `summary.json`
 - **Commit motore**: `e8f5409` (upstream `8368e68`, v0.10.0)
-- **Servizio**: container `pico-qwen4` su `127.0.0.1:8030`, 2 slot × 32768, dense bf16 / KV fp8, workspace PLE/MoE/GDN/QSA fisso upstream (960 MiB, nessuna knob), memoria condivisa con vLLM :8000 (autorizzazione R-03)
+- **Servizio**: container `pico-qwen4` su `127.0.0.1:8030`, 2 slot × 32768, dense bf16 / KV fp8, PLE cache 512 MiB, memoria condivisa con vLLM :8000 (autorizzazione R-03)
 - **Esito**: 10 workload caricati → **15 misurazioni ok, 7 skip motivati, 0 fallimenti**; decode aggregato mediano **40.2 tok/s**
 
 Nota metodologica: tutti i conteggi token derivano dai campi `usage` delle risposte non-streaming (mai dal numero di eventi SSE); il TTFT è misurato in una passata streaming dedicata e i delta streaming sono usati solo per il timing. Warmup + 3 repliche per workload; cold/warm distinto da `usage.cached_tokens`.
