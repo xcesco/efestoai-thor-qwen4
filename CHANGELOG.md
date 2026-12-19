@@ -32,5 +32,8 @@ Tutte le modifiche significative a questo progetto sono documentate in questo fi
 - Suite multimodale: `GET /v1/models` e `GET /health` (era POST → 404).
 
 ### Changed
-- `.env.example`: dense-dtype default `bf16` (configurazione validata), knob memoria condivisa `PICO_PLE_CACHE_MB`/`PICO_EXTRA_ARGS`.
-- `docker-compose.yml`: pass-through `PICO_PLE_CACHE_MB` e `PICO_EXTRA_ARGS`; curl aggiunto all'immagine runtime per l'healthcheck.
+- `.env.example`: dense-dtype default `bf16` (configurazione validata), knob memoria condivisa `PICO_EXTRA_ARGS`.
+- `docker-compose.yml`: pass-through `PICO_EXTRA_ARGS`; curl aggiunto all'immagine runtime per l'healthcheck.
+
+### Removed
+- `PICO_PLE_CACHE_MB` (compose/.env/.env.example): knob **inesistente upstream** — il workspace PLE è fisso (`kSharedBigBytes` 960 MiB condiviso). Le configurazioni che lo impostavano erano ineffettive; correzioni di integrità nei report Fase 4/5 (2026-12-20).

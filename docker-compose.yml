@@ -24,9 +24,9 @@ services:
       PICO_KV_DTYPE: ${PICO_KV_DTYPE:-fp8}
       PICO_KV_RAM_CACHE_GB: ${PICO_KV_RAM_CACHE_GB:-0}
       PICO_API_KEY: ${PICO_API_KEY:-}
-      # Memory-tight shared mode knobs (risk R-03): reduce PLE cache and/or
-      # pass extra CLI args (e.g. --no-vision) when GPU memory is scarce.
-      PICO_PLE_CACHE_MB: ${PICO_PLE_CACHE_MB:-2048}
+      # Memory-tight shared mode knobs (risk R-03): pass extra CLI args
+      # (e.g. --no-vision) when GPU memory is scarce. Upstream has no
+      # runtime PLE-cache knob (fixed 960 MiB shared workspace).
       PICO_EXTRA_ARGS: ${PICO_EXTRA_ARGS:-}
       PICO_HOST: 0.0.0.0   # inside container; host binding is 127.0.0.1 via ports:
       PICO_PORT: ${PICO_PORT:-8030}
