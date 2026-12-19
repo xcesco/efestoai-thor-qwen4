@@ -14,7 +14,10 @@
 | R-10 | Download HF interrotto/corrotto | Bassa | Basso | `hf download` è riprendibile; verifica size/sha dopo il download (manifest nel report). |
 | R-11 | Build kernel molto lenta (file .cu da 20k+ righe, 14 core) | Alta (certa) | Basso | Build in background con log persistito; ccache opzionale nel builder. |
 | R-12 | Spostamento di risultati/servizi esistenti durante i test | Bassa | Alto | Nessun arresto di container estranei; test confinati in container del progetto e porta 8030 su localhost. |
+| R-13 | **Contesa GPU con vLLM :8000 durante i benchmark**: il servizio `qwen4` serve richieste reali (sistema agentico esterno) e concorre per la banda di memoria, deformando le misurazioni pico fino a ~2.2× (misurato 2026-12-19/20: stessa workload, finestra busy vs idle) | Alta | Alto (validità dei benchmark) | Misurazioni solo in **finestra quiet** (vLLM idle ≥ 240 s, gating in `scripts/calib-ab.sh` v2); ogni run marcato con `vllm-contention.txt` (stato start/end); timeline vLLM da `docker logs --timestamps` come evidenze. Nessuna modifica/arresto di vLLM. |
 
 ## Esperimenti falliti / risultati negativi
 
 (verranno aggiunti man mano — policy: nessuna cancellazione di risultati precedenti.)
+
+- **2026-12-19/20 — prima matrice calibrazione `calib-20261220` (v1, senza gating)**: i confronti B/C/D vs A-default invalidati parzialmente dalla contesa vLLM (config A e campagna Fase 5 misurate in finestra busy 23:00–23:30; B/C/D in finestra idle 23:31–23:38). Risultati conservati in `benchmarks/results/calib-20261220/` e analizzati in `docs/phase6-calibration.md`; ri-esecuzione v2 in `calib-20261220-v2/`. Unico segnale plausibile pulito: `PICO_QSA_VER_SPLITS=14` +27% decode su longctx-8k (da confermare).
