@@ -10,7 +10,7 @@ Porting di [pico-thor-qwen4](https://github.com/tu95/pico-thor-qwen4) v0.10.0 (c
 | 1 | Containerizzazione multi-stage (builder/runtime/benchmark) | ✅ Completata (2026-12-19) — build OK, **runtime 1.34 GB** (obiettivo <1–2 GB), platform test **9/9 PASS** in container (GPU, driver 595.113, ldd senza compat DRIVE, 79/79 kernel selftest, web UI) |
 | 2 | Validazione motore senza modello | ✅ Completa tranne CUDA graph/leak (verificabili solo con modello → Fase 3): build host OK, **79/79 kernel PASS** su host e in container, antiloop 38/38, spec-tree PASS, loader PASS con checkpoint reali |
 | 3 | Validazione inferenza Qwen4-35B-A3B-NVFP4 + DFlash2 | 🔄 In corso (2026-12-19) — autorizzazione utente: esecuzione in memoria condivisa con vLLM :8000 (59–60 GiB disp.), contesto limitato 8K, slot 1; test parity + prefix-cache in esecuzione |
-| 4 | Validazione servizio HTTP (porta 8030, API OpenAI/Anthropic, multimodale, agentico) | ⏳ Dipende da Fase 3 |
+| 4 | Validazione servizio HTTP (porta 8030, API OpenAI/Anthropic, multimodale, agentico) | ✅ Completata (2026-12-20) — API 7/7, agentiche 4/4, multimodali 3/3, cancellazione e concorrenza OK. Limiti finestra condivisa: 2 slot × 32K (vedi `docs/test-report-phase4.md`) |
 | 5 | Benchmark prestazionali (contesto 8K–256K, 1–4 agenti, profili eterogenei) | ⏳ Dipende da Fase 3/4 |
 | 6 | Ottimizzazione specifica T5000 (calibrazione 20 SM, L2 24 MiB, grid persistenti) | ⏳ Dopo baseline riproducibile |
 | 7 | Confronto con vLLM (baseline KD03/R20 del progetto Agentic LLM on Thor) | ⏳ Richiede finestra dedicata |
