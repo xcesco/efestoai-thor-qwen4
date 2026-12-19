@@ -9,9 +9,9 @@ Porting di [pico-thor-qwen4](https://github.com/tu95/pico-thor-qwen4) v0.10.0 (c
 | 0 | Analisi preliminare, inventario piattaforma, piano di porting | ✅ Completata (2026-12-19) — `docs/` |
 | 1 | Containerizzazione multi-stage (builder/runtime/benchmark) | ✅ Completata (2026-12-19) — build OK, **runtime 1.34 GB** (obiettivo <1–2 GB), platform test **9/9 PASS** in container (GPU, driver 595.113, ldd senza compat DRIVE, 79/79 kernel selftest, web UI) |
 | 2 | Validazione motore senza modello | ✅ Completa tranne CUDA graph/leak (verificabili solo con modello → Fase 3): build host OK, **79/79 kernel PASS** su host e in container, antiloop 38/38, spec-tree PASS, loader PASS con checkpoint reali |
-| 3 | Validazione inferenza Qwen4-35B-A3B-NVFP4 + DFlash2 | 🔄 In corso (2026-12-19) — autorizzazione utente: esecuzione in memoria condivisa con vLLM :8000 (59–60 GiB disp.), contesto limitato 8K, slot 1; test parity + prefix-cache in esecuzione |
+| 3 | Validazione inferenza Qwen4-35B-A3B-NVFP4 + DFlash2 | 🔄 Quasi completa (2026-12-20) — `--test-parity` PASS 100% bit-exact; prefix-cache e batch4 FAIL sui criteri bit-exact upstream per rumore atomico QSA su 20 SM (root-causato, top1 stabile, non un bug di cache/batching); residuo: CUDA graph/leak e DFlash2-Agent in finestra dedicata. Vedi `docs/test-report-phase3.md` |
 | 4 | Validazione servizio HTTP (porta 8030, API OpenAI/Anthropic, multimodale, agentico) | ✅ Completata (2026-12-20) — API 7/7, agentiche 4/4, multimodali 3/3, cancellazione e concorrenza OK. Limiti finestra condivisa: 2 slot × 32K (vedi `docs/test-report-phase4.md`) |
-| 5 | Benchmark prestazionali (contesto 8K–256K, 1–4 agenti, profili eterogenei) | ⏳ Dipende da Fase 3/4 |
+| 5 | Benchmark prestazionali (contesto 8K–256K, 1–4 agenti, profili eterogenei) | 🔄 Runner completo e baseline misurata (2026-12-20): run `20261220-phase5-campaign` — 15 misurazioni, 0 fallimenti, decode 17–78 tok/s per profilo, AL ~4, TTFT <0.2 s, concorrenza 2 → 42.1 tok/s agg. (1.69×), energia da tegrastats. Restano 32K–256K, concorrenza 3–4 e profili multi-turno per finestra dedicata (R-03). Vedi `docs/test-report-phase5.md` |
 | 6 | Ottimizzazione specifica T5000 (calibrazione 20 SM, L2 24 MiB, grid persistenti) | ⏳ Dopo baseline riproducibile |
 | 7 | Confronto con vLLM (baseline KD03/R20 del progetto Agentic LLM on Thor) | ⏳ Richiede finestra dedicata |
 
@@ -25,8 +25,11 @@ Porting di [pico-thor-qwen4](https://github.com/tu95/pico-thor-qwen4) v0.10.0 (c
 6. [x] Dockerfile multi-stage + docker-compose (porta 8030, localhost) — build OK, runtime 1.34 GB
 7. [x] Fase 2: test kernel/loader/spec-tree/antiloop su host e in container (9/9 platform test)
 8. [x] R-03: autorizzazione utente a procedere in memoria condivisa (ctx 8K, slot 1)
-9. [ ] Fase 3: parity + prefix-cache in esecuzione; poi CUDA graph, DFlash2-Agent, batch, contesto crescente
-10. [ ] Workload long-context 8K–256K generati (seed fisso + needle) — `benchmarks/workloads/longctx_*.json`
+9. [x] Fase 3: parity PASS; prefix-cache/batch4 FAIL sui criteri bit-exact (rumore QSA 20 SM, analizzato) — `docs/test-report-phase3.md`
+10. [x] Workload long-context 8K–256K generati (seed fisso + needle) — `benchmarks/workloads/longctx_*.json`
+11. [x] Fase 5 baseline: campagna completa `20261220-phase5-campaign` — runner, report HTML, telemetria energetica — `docs/test-report-phase5.md`
+12. [ ] Fase 5 residuo (finestra dedicata): long-context 32K–256K, concorrenza 3–4, profili multi-turno/eterogenei
+13. [ ] Fase 6: calibrazione 20 SM (kQsaSplits, PICO_QSA_*, PICO_DF_SPLITS) e investigazione determinismo QSA
 
 ## Criteri di completamento v1
 

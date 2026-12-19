@@ -1,0 +1,8 @@
+{
+  "run_id": "20261220-phase5-campaign",
+  "started_utc": "2026-12-19T23:15:45Z",
+  "base_url": "http://127.0.0.1:8030",
+  "full_matrix": 1,
+  "git_commit": "e8f5409567654d7123a8b800ee0ad67533bae4c5",
+  "upstream_ref": "8368e682fce932d7fea9ef4052ffd176e54fd3f8"
+}

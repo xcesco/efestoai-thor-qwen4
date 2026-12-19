@@ -22,6 +22,8 @@ Tutte le modifiche significative a questo progetto sono documentate in questo fi
 - Fase 4 (2026-12-20): servizio HTTP validato su 127.0.0.1:8030 — suite API 7/7, agentiche 4/4, multimodali 3/3, cancellazione SSE e concorrenza 2-slot OK (`docs/test-report-phase4.md`).
 - Suite multimodale (`tests/multimodal/test_vision_suite.py` + `scripts/test-multimodal.sh` + `make test-multimodal`): immagini di test generate con PIL, QA forma/colore, persistenza multi-turno, gestione input malformato.
 - `benchmarks/runner/bench_runner.py` completo: workload versionati, warmup+repliche, percentili, TTFT da streaming (solo timing), cold/warm da `usage.cached_tokens`, acceptance length e cache-hit da `/metrics` Prometheus, matrice di concorrenza con skip motivati.
+- PowerSampler in `bench_runner.py`: telemetria energetica via `tegrastats` (VDD_GPU, VIN, temperature, RAM) a 1 Hz senza root; `power.jsonl` + statistiche in `summary.json`; mai valori inventati se non disponibile.
+- Fase 5 baseline (2026-12-20): campagna `benchmarks/results/20261220-phase5-campaign/` — 15 misurazioni su 10 workload, 0 fallimenti, 7 skip motivati (contesto 32K–256K e concorrenza 3–4 rinviati a finestra dedicata R-03); decode 17–78 tok/s per profilo, AL ~4, TTFT <0.2 s, concorrenza 2 = 42.1 tok/s aggregati (1.69×); report `docs/test-report-phase5.md` + `report.html`.
 
 ### Fixed
 - Dockerfile: stage delle librerie CUDA runtime con `cp -L` nel builder (BuildKit risolveva symlink obsoleti `libcudart.so.13.2.86` nei layer in cache).
