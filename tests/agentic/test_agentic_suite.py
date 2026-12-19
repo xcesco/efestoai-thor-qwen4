@@ -43,7 +43,7 @@ class Agentic:
         self.results.append({"test": name, "status": "PASS" if ok else "FAIL", "detail": str(detail)[:500]})
         print(f"[{'PASS' if ok else 'FAIL'}] {name} {str(detail)[:120]}")
 
-    def _turn(self, model, messages, max_tokens=256):
+    def _turn(self, model, messages, max_tokens=512):
         t0 = time.perf_counter()
         d = self._post("/v1/chat/completions", {
             "model": model, "messages": messages, "tools": TOOLS,
@@ -76,15 +76,15 @@ class Agentic:
         try:
             sA = [{"role": "user", "content": "Remember the secret word is BANANA. Reply OK."}]
             sB = [{"role": "user", "content": "Remember the secret word is ORANGE. Reply OK."}]
-            dA, _ = self._turn(model, sA, 32)
-            dB, _ = self._turn(model, sB, 32)
+            dA, _ = self._turn(model, sA, 512)
+            dB, _ = self._turn(model, sB, 512)
             # now ask A about its word and B about its word in the same conversations
             sA2 = sA + [dA["choices"][0]["message"],
                        {"role": "user", "content": "What is my secret word? One word only."}]
             sB2 = sB + [dB["choices"][0]["message"],
                         {"role": "user", "content": "What is my secret word? One word only."}]
-            rA, _ = self._turn(model, sA2, 16)
-            rB, _ = self._turn(model, sB2, 16)
+            rA, _ = self._turn(model, sA2, 512)
+            rB, _ = self._turn(model, sB2, 512)
             a = (rA["choices"][0]["message"]["content"] or "").upper()
             b = (rB["choices"][0]["message"]["content"] or "").upper()
             ok = "BANANA" in a and "ORANGE" in b and "ORANGE" not in a and "BANANA" not in b
@@ -95,10 +95,10 @@ class Agentic:
     def t_history_retention(self, model):
         try:
             msgs = [{"role": "user", "content": "My name is ZERCONI. Reply with OK."}]
-            d1, _ = self._turn(model, msgs, 16)
+            d1, _ = self._turn(model, msgs, 512)
             msgs.append(d1["choices"][0]["message"])
             msgs.append({"role": "user", "content": "What is my name? One word."})
-            d2, _ = self._turn(model, msgs, 16)
+            d2, _ = self._turn(model, msgs, 512)
             t2 = (d2["choices"][0]["message"]["content"] or "").upper()
             ok = "ZERCONI" in t2
             self.record("history_retention", ok, f"reply={t2[:40]!r}")

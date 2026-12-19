@@ -10,7 +10,7 @@ RUN_ID ?= $(shell date +%Y%m%d-%H%M%S)
 RESULTS := benchmarks/results/$(RUN_ID)
 
 .PHONY: help doctor build test-engine models test-model up down logs \
-        test-api test-agentic benchmark benchmark-full benchmark-status report validate update
+        test-api test-agentic test-multimodal benchmark benchmark-full benchmark-status report validate update
 
 help: ## Show this help
 	@grep -E '^[a-zA-Z_-]+:.*?## .*$$' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "  \033[36m%-18s\033[0m %s\n", $$1, $$2}'
@@ -45,6 +45,9 @@ test-api: ## Run API tests (OpenAI/Anthropic/streaming/tools/structured)
 
 test-agentic: ## Run agentic multi-turn tests
 	@./scripts/test-agentic.sh $(PORT)
+
+test-multimodal: ## Run multimodal vision tests (generated test images)
+	@./scripts/test-multimodal.sh $(PORT)
 
 benchmark: ## Launch benchmark campaign in background (detached, resumable)
 	@mkdir -p $(RESULTS)

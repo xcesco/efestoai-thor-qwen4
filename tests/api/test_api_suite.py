@@ -60,7 +60,9 @@ class Suite:
             s, b = self._post("/v1/chat/completions", {
                 "model": model,
                 "messages": [{"role": "user", "content": "Reply with exactly: PONG"}],
-                "max_tokens": 16, "temperature": 0})
+                # Reasoning model: budget must cover reasoning tokens too, else
+                # content comes back empty with finish_reason=length.
+                "max_tokens": 512, "temperature": 0})
             d = json.loads(b)
             text = d["choices"][0]["message"]["content"]
             usage = d.get("usage", {})
@@ -74,7 +76,7 @@ class Suite:
             req = urllib.request.Request(self.base + "/v1/chat/completions", json.dumps({
                 "model": model,
                 "messages": [{"role": "user", "content": "Count from 1 to 5."}],
-                "max_tokens": 64, "temperature": 0, "stream": True}).encode(),
+                "max_tokens": 256, "temperature": 0, "stream": True}).encode(),
                 {"Content-Type": "application/json"})
             n_chunks = 0
             finish = None
@@ -101,7 +103,7 @@ class Suite:
         try:
             s, b = self._post("/v1/messages", {
                 "model": model,
-                "max_tokens": 32,
+                "max_tokens": 256,
                 "messages": [{"role": "user", "content": "Reply with exactly: PONG"}]})
             d = json.loads(b)
             blocks = d.get("content", [])
@@ -124,7 +126,7 @@ class Suite:
             s, b = self._post("/v1/chat/completions", {
                 "model": model,
                 "messages": [{"role": "user", "content": "What is the weather in Paris? Use the tool."}],
-                "tools": tools, "max_tokens": 256, "temperature": 0})
+                "tools": tools, "max_tokens": 512, "temperature": 0})
             d = json.loads(b)
             msg = d["choices"][0]["message"]
             tc = msg.get("tool_calls")
@@ -139,7 +141,7 @@ class Suite:
                 "model": model,
                 "messages": [{"role": "user", "content":
                     "Return a JSON object with keys name (string) and age (number) for Mario Rossi, 42 years old. JSON only."}],
-                "max_tokens": 128, "temperature": 0,
+                "max_tokens": 256, "temperature": 0,
                 "response_format": {"type": "json_object"}})
             d = json.loads(b)
             text = d["choices"][0]["message"]["content"]
