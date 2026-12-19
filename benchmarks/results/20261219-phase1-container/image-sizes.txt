@@ -1,0 +1,2 @@
+pico-qwen4-jetson-thor:runtime 1.34GB
+runtime image: 1.34GB (obiettivo <1-2 GB: OK)

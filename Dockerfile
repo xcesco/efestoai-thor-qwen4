@@ -47,6 +47,14 @@ RUN cd upstream/pico-thor-qwen4 \
 RUN cd upstream/pico-thor-qwen4 \
     && ldd build/pico-qwen4 > /tmp/ldd.txt || true
 
+# Stage runtime libraries with symlinks dereferenced (cp -L): BuildKit COPY of
+# a symlink can resolve stale targets across cached layers; staging avoids that.
+RUN mkdir -p /stage \
+    && cp -L /usr/local/cuda/lib64/libcudart.so.13 /stage/ \
+    && cp -L /usr/local/cuda/lib64/libcublas.so.13 /stage/ \
+    && cp -L /usr/local/cuda/lib64/libcublasLt.so.13 /stage/ \
+    && ls -la /stage/
+
 # ---------------------------------------------------------------- runtime
 FROM ubuntu:${UBUNTU_TAG} AS runtime
 
@@ -56,10 +64,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 
 # CUDA runtime libraries from the builder toolkit (cudart + cublas + cublasLt).
 # Driver (libcuda.so.1) is injected by nvidia-container-toolkit from the Jetson L4T host.
-COPY --from=builder /usr/local/cuda/lib64/libcudart.so.13 \
-                    /usr/local/cuda/lib64/libcublas.so.13 \
-                    /usr/local/cuda/lib64/libcublasLt.so.13 \
-                    /usr/local/cuda/lib64/
+COPY --from=builder /stage/ /usr/local/cuda/lib64/
 COPY --from=builder /src/upstream/pico-thor-qwen4/build/pico-qwen4 /opt/pico/bin/pico-qwen4
 COPY --from=builder /src/upstream/pico-thor-qwen4/web /opt/pico/web
 COPY --from=builder /src/upstream/pico-thor-qwen4/LICENSE /opt/pico/LICENSE

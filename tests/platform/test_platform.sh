@@ -28,7 +28,7 @@ t "binary_present"     "test -x /opt/pico/bin/pico-qwen4"
 t "ldd_resolves"       "ldd /opt/pico/bin/pico-qwen4 | grep -q 'libcuda.so.1 =>'"
 t "no_drive_compat"    "! ldd /opt/pico/bin/pico-qwen4 | grep -qE 'cuda13/compat|620.81'"
 t "web_ui_present"     "test -f /opt/pico/web/index.html"
-t "kernel_selftests"   "/opt/pico/bin/pico-qwen4 --test-kernels 2>&1 | grep -c '\[PASS\]' | grep -qE '^[1-9][0-9]$$'"
+t "kernel_selftests"   "/opt/pico/bin/pico-qwen4 --test-kernels 2>&1 | grep -c '\[PASS\]' | awk '\$1<79{exit 1}'"
 
 echo
 echo "=== compute capability check (host) ==="

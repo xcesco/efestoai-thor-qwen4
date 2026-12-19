@@ -1,0 +1,14 @@
+=== Platform tests in pico-qwen4-jetson-thor:runtime ===
+[PASS] gpu_visible: 
+[PASS] driver_version: 595.113
+[PASS] cuda_runtime_libs: /usr/local/cuda/lib64/libcublas.so.13
+[PASS] binary_present: 
+[PASS] ldd_resolves: 
+[PASS] no_drive_compat: 
+[PASS] web_ui_present: 
+[PASS] kernel_selftests: 
+
+=== compute capability check (host) ===
+[PASS] compute capability 11.0 (sm_110a)
+
+=== Summary: 9 passed, 0 failed ===
