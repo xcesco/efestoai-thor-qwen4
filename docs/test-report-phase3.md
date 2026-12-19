@@ -74,9 +74,10 @@ Profilo: 4 slot × 8192, kv=fp8, vision=off, PLE 512 MiB (slots=2.14 GiB, GPU fr
 |---|---|---|
 | 1 | slot 0 EXACT (54 tok, AL=3.67), slot 1 EXACT (47, AL=3.43), slot 2 EXACT (3, AL=2.00), slot 3 DIFF @ pos 59 | 43.7 |
 | 2 | slot 0 DIFF @50, slot 1 DIFF @14, slot 2 EXACT (3), slot 3 DIFF @23 | 47.8 |
+| 3 (kv=bf16) | slot 0 DIFF @40, slot 1 DIFF @8, slot 2 EXACT (3), slot 3 DIFF @55 | 60.5 |
 
-Le posizioni di divergenza **cambiano tra i run** e colpiscono slot diversi: la parity
-bit-exact batched-vs-solo non è deterministica su questa piattaforma. Coerente con il rumore
+Le posizioni di divergenza **cambiano tra i run** e colpiscono slot diversi (anche con kv=bf16):
+la parity bit-exact batched-vs-solo non è deterministica su questa piattaforma. Coerente con il rumore
 atomico QSA misurato nei test prefix-cache (top-1 flip su token limite): non è un bug sistematico
 del batching (altrimenti la divergenza sarebbe riproducibile slot/posizione), ma la stessa
 sensibilità all'ordine di riduzione degli `atomicAdd` su 20 SM.
