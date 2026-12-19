@@ -59,7 +59,7 @@ RUN mkdir -p /stage \
 FROM ubuntu:${UBUNTU_TAG} AS runtime
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
-        ca-certificates libgomp1 libstdc++6 \
+        ca-certificates curl libgomp1 libstdc++6 \
     && rm -rf /var/lib/apt/lists/*
 
 # CUDA runtime libraries from the builder toolkit (cudart + cublas + cublasLt).

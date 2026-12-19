@@ -16,8 +16,14 @@ MAX_CONTEXT="${PICO_MAX_CONTEXT:-32768}"   # start with limited context (Phase 3
 
 AVAIL_GB=$(free -g | awk '/Mem:/{print $7}')
 echo ">>> Available memory: ${AVAIL_GB} GiB"
-if [ "$AVAIL_GB" -lt 60 ]; then
-    echo ">>> ERROR: insufficient free memory (<60 GiB). Existing services (e.g. vLLM on :8000)"
+# Threshold is configurable: the default (60 GiB) assumes a dedicated window.
+# Running alongside existing services (e.g. vLLM on :8000) requires EXPLICIT
+# user authorization and a reduced context (risk R-03); lower the threshold
+# only with that authorization recorded, e.g.:
+#   PICO_MIN_AVAIL_GIB=50 PICO_MAX_CONTEXT=8192 ./scripts/test-model.sh
+MIN_AVAIL="${PICO_MIN_AVAIL_GIB:-60}"
+if [ "$AVAIL_GB" -lt "$MIN_AVAIL" ]; then
+    echo ">>> ERROR: insufficient free memory (<${MIN_AVAIL} GiB). Existing services (e.g. vLLM on :8000)"
     echo ">>> are using the unified memory pool. A dedicated test window is required (risk R-03)."
     echo ">>> Refusing to start; no existing service will be touched."
     exit 2
