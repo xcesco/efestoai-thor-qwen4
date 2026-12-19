@@ -1,0 +1,92 @@
+# pico-qwen4-jetson-thor — multi-stage Dockerfile (arm64 / Jetson AGX Thor)
+#
+# Targets:
+#   builder   — CUDA 13.2 toolkit + g++ C++20, compiles pico-qwen4 for sm_110a
+#   runtime   — minimal runtime: binary + CUDA runtime libs (cudart/cublas/cublasLt) + web UI
+#               (NO Python, NO PyTorch; driver libs come from the host via nvidia-container-toolkit)
+#   benchmark — Python + HTTP/bench tooling (Python allowed HERE ONLY, never in engine runtime)
+#
+# Build:  docker build --target runtime -t pico-qwen4:runtime .
+# Notes:
+#   - We deliberately do NOT bundle the DRIVE-OS compat libcuda (upstream cuda13/compat):
+#     on Jetson the libcuda comes from L4T via the NVIDIA Container Toolkit.
+#   - Upstream sources are expected at ./upstream/pico-thor-qwen4 (git submodule @ v0.10.0).
+
+ARG CUDA_VERSION=13.2.0
+ARG UBUNTU_VERSION=ubuntu24.04
+ARG BASE_IMAGE=nvcr.io/nvidia/cuda:${CUDA_VERSION}-devel-${UBUNTU_VERSION}
+
+# ---------------------------------------------------------------- builder
+FROM ${BASE_IMAGE} AS builder
+
+ARG PICO_REF=v0.10.0
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+        git ca-certificates patch \
+    && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /src
+COPY upstream/pico-thor-qwen4 upstream/pico-thor-qwen4
+COPY patches/jetson-thor patches/jetson-thor
+
+# Apply Jetson-specific patches (minimal, tracked in patches/jetson-thor/)
+RUN cd upstream/pico-thor-qwen4 \
+    && for p in /src/patches/jetson-thor/*.patch; do \
+         [ -e "$p" ] || continue; \
+         echo "Applying patch: $p"; \
+         git apply --verbose "$p" || patch -p1 < "$p"; \
+       done
+
+# Build for sm_110a (same gencode as upstream). Host driver/libs are NOT used:
+# the binary links against the toolkit's cudart/cublas; libcuda is linked against
+# the toolkit STUB and replaced at runtime by the Jetson L4T driver library
+# (injected by nvidia-container-toolkit).
+RUN cd upstream/pico-thor-qwen4 \
+    && make -j"$(nproc)" EXTRA_LIB="-L/usr/local/cuda/lib64/stubs"
+
+RUN cd upstream/pico-thor-qwen4 \
+    && ldd build/pico-qwen4 > /tmp/ldd.txt || true
+
+# ---------------------------------------------------------------- runtime
+FROM ubuntu:${UBUNTU_VERSION} AS runtime
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+        ca-certificates libgomp1 libstdc++6 \
+    && rm -rf /var/lib/apt/lists/*
+
+# CUDA runtime libraries from the builder toolkit (cudart + cublas + cublasLt).
+# Driver (libcuda.so.1) is injected by nvidia-container-toolkit from the Jetson L4T host.
+COPY --from=builder /usr/local/cuda/lib64/libcudart.so.13 \
+                    /usr/local/cuda/lib64/libcublas.so.13 \
+                    /usr/local/cuda/lib64/libcublasLt.so.13 \
+                    /usr/local/cuda/lib64/
+COPY --from=builder /src/upstream/pico-thor-qwen4/build/pico-qwen4 /opt/pico/bin/pico-qwen4
+COPY --from=builder /src/upstream/pico-thor-qwen4/web /opt/pico/web
+COPY --from=builder /src/upstream/pico-thor-qwen4/LICENSE /opt/pico/LICENSE
+COPY --from=builder /src/upstream/pico-thor-qwen4/THIRD_PARTY_LICENSES /opt/pico/THIRD_PARTY_LICENSES
+
+ENV LD_LIBRARY_PATH=/usr/local/cuda/lib64 \
+    PICO_WEB_DIR=/opt/pico/web
+
+WORKDIR /opt/pico
+EXPOSE 8030
+
+# Entrypoint reads configuration from environment (see .env.example / docker-compose.yml)
+COPY scripts/container-entrypoint.sh /usr/local/bin/container-entrypoint.sh
+RUN chmod +x /usr/local/bin/container-entrypoint.sh
+
+ENTRYPOINT ["/usr/local/bin/container-entrypoint.sh"]
+
+# ---------------------------------------------------------------- benchmark
+FROM python:3.12-slim AS benchmark
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+        curl jq git \
+    && rm -rf /var/lib/apt/lists/* \
+    && pip install --no-cache-dir requests aiohttp matplotlib
+
+WORKDIR /bench
+COPY benchmarks/ /bench/
+COPY scripts/ /bench/scripts/
+
+ENTRYPOINT ["/bin/bash"]

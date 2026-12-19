@@ -1,0 +1,39 @@
+# Models and weights (never commit)
+models/
+*.safetensors
+*.gguf
+*.bin
+*.pt
+
+# Build artifacts
+build/
+dist/
+*.o
+*.so
+
+# Docker
+*.img.tar
+
+# Results are committed selectively; ignore transient caches
+benchmarks/results/*/.cache/
+__pycache__/
+*.pyc
+
+# Environment / secrets
+.env
+*.token
+hf_token*
+
+# Logs (except benchmark/test result logs, which must be committed as evidence)
+*.log
+!benchmarks/results/**/*.log
+!benchmarks/results/**/*.json
+!benchmarks/results/**/*.csv
+nohup.out
+
+# Editor
+.vscode/
+.idea/
+
+# Local symlink to models for upstream loader tests
+upstream/qwen4-weights

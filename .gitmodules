@@ -1,0 +1,3 @@
+[submodule "upstream/pico-thor-qwen4"]
+	path = upstream/pico-thor-qwen4
+	url = https://github.com/tu95/pico-thor-qwen4.git

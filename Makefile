@@ -1,0 +1,70 @@
+# pico-qwen4-jetson-thor — operational Makefile
+# Run `make help` for the list of targets.
+
+SHELL := /bin/bash
+.DEFAULT_GOAL := help
+
+PORT ?= 8030
+HOST ?= 127.0.0.1
+RUN_ID ?= $(shell date +%Y%m%d-%H%M%S)
+RESULTS := benchmarks/results/$(RUN_ID)
+
+.PHONY: help doctor build test-engine models test-model up down logs \
+        test-api test-agentic benchmark benchmark-full benchmark-status report validate update
+
+help: ## Show this help
+	@grep -E '^[a-zA-Z_-]+:.*?## .*$$' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "  \033[36m%-18s\033[0m %s\n", $$1, $$2}'
+
+doctor: ## Inventory platform and check prerequisites (read-only)
+	@./scripts/doctor.sh
+
+build: ## Build Docker images (builder + runtime + benchmark)
+	@docker compose build
+
+test-engine: ## Run engine self-tests without model (kernel/loader/antiloop/spec-tree)
+	@./scripts/test-engine.sh
+
+models: ## Download HF checkpoints (resumable; RadixArk NVFP4 + drafters)
+	@./scripts/download-models.sh
+
+test-model: ## Validate inference with the real model (requires dedicated memory window, see R-03)
+	@./scripts/test-model.sh
+
+up: ## Start the inference service on $(HOST):$(PORT) in background
+	@PICO_PORT=$(PORT) PICO_HOST=$(HOST) docker compose up -d
+	@echo "Service: http://$(HOST):$(PORT)/  (dashboard + API)"
+
+down: ## Stop the inference service
+	@docker compose down
+
+logs: ## Follow service logs
+	@docker compose logs -f --tail=100
+
+test-api: ## Run API tests (OpenAI/Anthropic/streaming/tools/structured)
+	@./scripts/test-api.sh $(PORT)
+
+test-agentic: ## Run agentic multi-turn tests
+	@./scripts/test-agentic.sh $(PORT)
+
+benchmark: ## Launch benchmark campaign in background (detached, resumable)
+	@mkdir -p $(RESULTS)
+	@./scripts/run-benchmark.sh $(RESULTS) $(RUN_ID) &
+	@echo "Benchmark started in background. Results: $(RESULTS)"
+	@echo "Check status with: make benchmark-status"
+
+benchmark-full: ## Launch full benchmark campaign (contexts 8K..256K, concurrency 1..4)
+	@mkdir -p $(RESULTS)
+	@BENCH_FULL=1 ./scripts/run-benchmark.sh $(RESULTS) $(RUN_ID) &
+	@echo "Full benchmark started in background. Results: $(RESULTS)"
+
+benchmark-status: ## Show status of running/last benchmark campaign
+	@./scripts/benchmark-status.sh
+
+report: ## Generate HTML report from latest benchmark results
+	@./scripts/make-report.sh $(RESULTS)
+
+validate: ## Full validation campaign (engine + model + api + agentic)
+	@./scripts/validate.sh $(PORT)
+
+update: ## Update upstream submodule + rebuild + regression tests (never auto-promotes unvalidated)
+	@./scripts/update.sh

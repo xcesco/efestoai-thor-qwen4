@@ -1,0 +1,31 @@
+# AGENTS.md — Operating rules for pico-qwen4-jetson-thor
+
+Progetto: porting containerizzato e validato di pico-thor-qwen4 v0.10.0 su NVIDIA Jetson AGX Thor T5000 (machine "Odino").
+
+## Regole operative (vincolanti)
+
+1. **Non toccare i servizi vLLM esistenti** (container `qwen4` porta 8000, `neon-*`, ecc.). Nessun arresto, restart o riconfigurazione di container estranei al progetto.
+2. **Porta progetto: 8030**, esposizione iniziale solo su `127.0.0.1`.
+3. **Nessuna modifica globale dell'host** senza autorizzazione esplicita: driver NVIDIA, CUDA di sistema, JetPack/L4T, hugepages, kernel, systemd, configurazioni Docker globali, profilo energetico, reboot, cancellazione modelli.
+4. **Nessun token/credenziale nel repository.** I repo HF target sono pubblici; non copiare `HF_TOKEN` da altri container.
+5. **Nessun push/pubblicazione su remoti** senza autorizzazione.
+6. **Nessun risultato sintetico o inventato**: ogni affermazione di test/benchmark deve derivare da output reali salvati in `benchmarks/results/<run-id>/`.
+7. Modifiche al motore upstream solo tramite **patch minime** in `patches/jetson-thor/`, applicate al submodule; identificatori e commenti del codice in **inglese**.
+8. Documentazione (README, docs, report) in **italiano**.
+9. Commit git piccoli e descrittivi; baseline prima di ogni modifica significativa.
+10. Se una fase è bloccata, procedere con le fasi indipendenti e documentare il blocco (vedi `docs/risk-register.md`).
+
+## Layout
+
+- `upstream/pico-thor-qwen4/` — submodule git pinnato a v0.10.0 (`8368e68`).
+- `patches/jetson-thor/` — patch specifiche Jetson (quilt-style).
+- `configs/` — configurazioni di execution (slot, contesto, dtype).
+- `scripts/` — utility di build/deploy/test/benchmark.
+- `tests/` — test di piattaforma, kernel, inferenza, API, multimodali, agentici, stabilità.
+- `benchmarks/` — workload versionati, runner, risultati (`results/<run-id>/`).
+- `docs/` — analisi, inventario, piano di porting, registro rischi.
+- `models/` — checkpoint (NON committare; vedi `.gitignore`).
+
+## Comandi principali
+
+Vedi `make help`. Flusso tipico: `make doctor` → `make build` → `make test-engine` → `make up` → `make test-api` → `make benchmark`.
