@@ -28,6 +28,12 @@ services:
       # (e.g. --no-vision) when GPU memory is scarce. Upstream has no
       # runtime PLE-cache knob (fixed 960 MiB shared workspace).
       PICO_EXTRA_ARGS: ${PICO_EXTRA_ARGS:-}
+      # Phase 6 SM-calibration knobs (defaults = upstream values tuned for
+      # 14-SM DRIVE Thor; allowed values: 1,2,3,4,7,14 — see pick_df_batch_splits
+      # in kernels/dflash2.cu and PICO_QSA_VER_SPLITS/BSPLITS in kernels/qsa.cu).
+      PICO_DF_SPLITS: ${PICO_DF_SPLITS:-7}
+      PICO_QSA_VER_SPLITS: ${PICO_QSA_VER_SPLITS:-7}
+      PICO_QSA_BSPLITS: ${PICO_QSA_BSPLITS:-7}
       PICO_HOST: 0.0.0.0   # inside container; host binding is 127.0.0.1 via ports:
       PICO_PORT: ${PICO_PORT:-8030}
     deploy:
