@@ -39,15 +39,41 @@ Ispezione diretta dei tensori (header safetensors + numpy, script one-shot in `/
 - ortogonalità colonne rank-2: **|cos| ≤ 3.2e-8** (soglia 1e-2) ✔; norme = 1.500/1.500 (→ α₀=α₁=1.5, coerente con l'intensità 1.5 dell'edit) ✔
 - i 6 layer con `self_attn.o_proj` nell'adapter (11, 15, 19, 23, 27, 31) coincidono con i layer `full_attention` (QSA) del modello (`full_attention_interval=4` su 40 layer) ✔
 
-**Conclusione**: il caricatore nativo upstream accetta l'adapter e la sua proiezione è **matematicamente identica** al delta PEFT per i 52 tensori lineari (il loader usa solo `lora_B`, ma per questo adapter `u_i`, `α_i` ricostruiscono esattamente `1.5·B·Bᵀ`).
+**Conclusione**: il caricatore nativo upstream accetta l'adapter e la sua proiezione è **matematicamente identica** al delta PEFT per i 52 tensori lineari (il loader usa solo `lora_B`, ma per questo adapter `u_i`, `α_i` ricostruiscono esattamente `1.5·B·Bᵀ`). La componente esperti è coperta via equivalenza di linearity (§3): in effetti l'edit completo 78/78 è applicato.
 
-## 3. Limite documentato: componente `mlp.experts` non applicata
+## 3. Componente `mlp.experts`: copertura esatta via output MoE aggregato
 
-Il loader upstream **ignora** i 26 tensori fusi `mlp.experts.lora_A/B` (~130 MB, 94% del file): la proiezione viene applicata solo agli output di attention e shared-expert. L'edit completo rimuove il sottospazio **anche** dai 256 esperti routed per layer.
+Il loader upstream **ignora** i 26 tensori fusi `mlp.experts.lora_A/B` (~136 MB, 99.4% del file) — ma questa omissione è **inoffensiva**: la proiezione viene comunque applicata all'output MoE **aggregato** (esperti routed + shared, somma gated), che per la linearità dell'edit equivale esattamente all'applicazione per-esperto.
 
-Osservazione per la Fase 7E (non applicata in 7A): l'edit è **lineare** nella somma gated degli esperti (stesso B per layer) — `Σₑ gₑ·(Wₑ − 1.5·B·Bᵀ·Wₑ)·h = Σₑ gₑ·Wₑ·h − 1.5·B·Bᵀ·(Σₑ gₑ·Wₑ·h)` — quindi la componente esperti potrebbe essere applicata **una sola volta** sull'output MoE aggregato con la stessa coppia (u₀,u₁), a costo trascurabile. Candidato a **patch minimale** in `patches/jetson-thor/`, da motivare solo con evidenza sperimentale (7B: quanto effetto mancante quantify; 7E: patch + A/B).
+**Dimostrazione di equivalenza.** L'edit per-esperto è `Wₑ' = Wₑ − 1.5·B·Bᵀ·Wₑ` con **stesso B per layer** (verificato numericamente, sotto). Nella somma gated degli esperti:
 
-Il model card dichiara (modello merged, 100 richieste hold-out): rifiuti 97 → 2 (thinking off). Su Pico è attivo **solo** il componente 52-tensori: l'effetto residuo va quantificato in 7B, non presunto.
+```
+Σₑ gₑ·Wₑ'·h = Σₑ gₑ·Wₑ·h − 1.5·B·Bᵀ·(Σₑ gₑ·Wₑ·h)
+```
+
+cioè applicare la proiezione **una sola volta** sull'output aggregato `y_agg = Σₑ gₑ·Wₑ·h` produce lo stesso risultato (in aritmetica esatta; in floating point l'ordine di arrotondamento differisce — v. caveat).
+
+**Percorsi del motore** (tutti applicano `ablate` all'output del writer MoE, dopo il combine):
+
+| Percorso | Kernel | Combine → ablate |
+|---|---|---|
+| Decode T=1 fuso (dtype FP8, `PICO_MOE_FUSE_HC4`) | `k_hc4_inject_add_norm_4x` (`hc4.cu:2906+`) | `moe_part4` (somma chunk top-k) + `sigmoid(sh_gate)·sh_out` → ablate (`hc4.cu:2937-3005`) |
+| Prefill T>64 fuso (FROM_MOE) | `k_hc4_inject_add_norm_and_injw_batched` (`hc4.cu:3242+`) | esperti pesati `topk_w×down_s2` + shared gated → ablate (`hc4.cu:3271-3390`); variante `v8_l2xn` documentata 0-ULP bit-exact col batched (`hc4.cu:4599`) |
+| Non fuso (bf16 o T intermedi) | `moe_forward` → `ws_block_out_` → `hc4_ablate_subspace` + `hc4_inject_add` | `engine.cu:1130-1135, 1421-1427, 1582-1589` |
+
+Il writer di attention riceve la stessa proiezione nel primo `hc4_inject_and_mix` (`engine.cu:1088, 1390, 1575`). Coperti quindi tutti e 3 i tipi di writer dell'adapter: attention (26), `shared_expert.down_proj` (26), esperti routed (26×256, via aggregato).
+
+**Verifica numerica** (2026-12-20, numpy sull'adapter safetensors, ispezione diretta):
+
+- `mlp.experts.lora_B.weight` `[2048, 512]` per layer è di **rango 2** (SVD: `[24, 24, 0, …]`): layout rank-major — colonne 0..255 replicano la stessa direzione (= colonna 0 di B), colonne 256..511 la colonna 1; norme di colonna esattamente **1.5000** (= intensità 1.5 dell'edit) ✔
+- **26/26 layer (8–33)**: B **identico** (cos = 1.000000, stesso segno) fra `shared_expert.lora_B`, `lora_B` del writer di attention (`self_attn.o_proj` o `linear_attn.out_proj` a seconda del layer) e `lora_B` esperti — **0 mismatch** ✔
+- `mlp.experts.lora_A.weight` `[512, 512]` differisce per esperto (blocchi di riga = `Bᵀ·Wₑ`) — atteso, ma **ridondante** per linearità: il motore non ha bisogno di materializzarlo.
+
+**Conclusione**: il profilo `pico-uncensored` applica l'edit pubblicato **completo** (78/78 tensori coperti in effetto). Unico delta rispetto al riferimento HF: ordine di arrotondamento bf16 (il motore combina in fp32 e proietta l'aggregato arrotondato; il model card tollera di per sé deviazioni di arrotondamento ≤1.4% nella propria verifica). Il candidato a patch 7E "applicare la proiezione all'output MoE aggregato" è **ritirato**: upstream lo implementa già, a costo zero (nessun launch kernel extra).
+
+**Caveat di validità**: l'equivalenza vale per adapter con B **uniforme per layer** — vincolo che il loader stesso enforce a runtime ("only uniform subspace abliteration LoRAs are supported", `weights.cu:717-721`: max_diff attn-vs-shared > 1e-3 ⇒ load rifiutato). Un adapter non uniforme (B per-esperto) non sarebbe coperto da questo meccanismo e verrebbe rigettato al caricamento.
+
+Il model card dichiara (modello merged, 100 richieste hold-out): rifiuti 97 → 2 (thinking off). La verifica comportamentale su Pico (suite 15 prompt legittimi dual-use, §5 e Fase 7B) mostra 0% rifiuti su **entrambi** i profili: il base RadixArk è già permissivo su quella categoria di prompt, quindi la suite non discrimina l'effetto dell'adapter — l'evidenza di completezza qui è di natura matematica + codice + tensori, non comportamentale.
 
 ## 4. Integrazione (profili Compose)
 
