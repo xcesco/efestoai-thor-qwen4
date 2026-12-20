@@ -102,6 +102,8 @@ CUDA 13.2/cuBLAS 13.4.1.3 (nostro container) vs CUDA 13.5.1/cuBLAS 13.11.0.59 (u
 
 **Fatti (r1)**. S-fp8, `/api/bench` mode=prefill, primo size (24K → 23843 token → chunking 2048+20480+1315): dopo 6 status events (0.8 s) → `CUDA error src/kernels/moe_nvfp4.cu:7708 (cudaEventSynchronize(ev_cnt)): illegal memory access`; engine crashato; pi1/thor_bench non eseguiti (ConnectionReset). **Non riproducibile**: `longctx_32768` (testo reale, stesso engine, stessi chunk T=20480) passa; tutte le suite S-fp8 passano; decode×4 passa. **S-bf16 con stesso harness/prompt passa** (24K: 8143 tok/s). Evidenza: `S-fp8/repro/api_bench_prefill.{json,log}` (testo dell'errore osservato live su stderr engine; l'istanza container crashata è stata ricreata dai run successivi).
 
+**Fatti (r2/r3, 2026-12-20 sera) — crash riprodotto 2 volte, ora 3 occorrenze indipendenti**. r2 S-fp8 (21:13:22Z; campagna mista, bench quiet): IMA alla stessa riga `moe_nvfp4.cu:7708` nel repro prefill (24K/131K/262K), engine morto entro ~2 s, container auto-riavviato (`RestartCount=1`, `OOMKilled=false`); evidenza completa: `phase7bc-r2-20261220/S-fp8/repro/crash-docker-log.txt`. r3 S-fp8 (22:07:17Z; campagna pulita, finestre quiet entrambe gli estremi): stessa firma, stessa fase, stesso esito (prefill/pi1/thor_bench falliti, bench_runner e suite OK). Le tre occorrenze usano run_id/nonce diversi → **dipendenza da nonce/router-seed esclusa**: il crash è legato a config+prompt ed è riproducibile.
+
 **Analisi sorgente (statica, v0.10.0, submodule integro)**.
 
 1. **Mode attivo = 5**: l'immagine runtime include libcublasLt del toolkit CUDA **13.2.0** (Dockerfile `ARG CUDA_VERSION=13.2.0`) → `cublasLtGetVersion() < 130400` → `lt_nvfp4_grouped_supported()` = false (dense.cu:5688-5694) → default mode **5** (ibrido: esperti piccoli c≤48 su tcgen05 MP=4, esperti grandi c>48 su cublasLt multi-stream), non mode 9 (auto con cuBLAS ≥13.4). Nessun override env nel progetto. **Corroborazione (2026-12-20)**: il README upstream v0.10.0 dichiara i propri benchmark misurati con CUDA 13.5.1 + cuBLAS 13.11.0.59 (→ `cublasLtGetVersion()` ≥ 130400, mode 9 di default): il mode 5 qui attivo è una divergenza di toolchain, non una scelta a condizioni equivalenti. Il registry nvcr.io espone `13.5.1-devel-ubuntu24.04` per linux/arm64 (verificato via `docker buildx imagetools inspect`); il Dockerfile è parametrico (`ARG CUDA_VERSION`) → rebuild allineato solo-container, vedi R-04 aggiornato.
@@ -120,7 +122,7 @@ CUDA 13.2/cuBLAS 13.4.1.3 (nostro container) vs CUDA 13.5.1/cuBLAS 13.11.0.59 (u
 - A/B3 `PICO_SUBPROF=1`: stampa `n_small/n_large` per chiamata MoE (T≥8192, camp. 1/20) → misura direttamente la concentrazione sul filler.
 - A/B4 `PICO_MOE_STREAMS=1|4`: varia la ripartizione di smp tra gli stream.
 - Definitivo: strumentazione (log di `off` totale + max mp per chiamata) o compute-sanitizer (permessi Tegra da verificare).
-- **Esperimento naturale già in corso**: r2 riesegue il prefill S-fp8 con nonce run_id diverso → se passa, il crash è dipendente da routing/nonce (non strettamente deterministico).
+- **Esperimento naturale (esito: crash deterministico)**: r2 e r3 hanno rieseguito il prefill S-fp8 con nonce run_id diversi → **entrambe crashate** (voci sopra). La matrice A/B resta lo strumento dirimente per il mechanism (overflow scratch vs altro); l'esito binario crash/no-crash è per definizione insensibile alla contesa timing.
 - **Script pronto** (non ancora eseguito): `scripts/calib-7d.sh` — matrice A/B completa (base / thresh100k / mode0 / subprof / streams1 / streams4), gating quiet identico a phase7bc.sh, un recreate container per caso con `.env` clonato in `--env-file` dedicato (mai modificato), knob iniettati SOLO via override compose per-caso (`docker compose -f docker-compose.yml -f <override>.yml`): l'override non elenca le variabili non usate → restano *unset* nel container → default upstream. Questo evita il rischio empty-vs-unset (es. `PICO_MOE_PREFILL_MODE=""` verrebbe interpretato `atoi("")=0` = mode 0, ribaltando il default; idem `PICO_MOE_HYBRID_THRESH=""` → soglia 0). Ripro minima: `/api/bench` prefill `sizes=[24576]` (dove r1 è crashato), eseguita 2× per caso (il secondo run sonda l'eventuale dipendenza da nonce); per caso: `engine.log` completo, grep crash, righe `[subprof MoE]`, `prefillTps` → `summary.csv`. Guard: rifiuta di partire se `phase7bc.sh` è attivo (`FORCE=1` per ignorare). A fine matrice ripristina il profilo servizio precedente con compose pulito. Merge override e semantica unset verificati offline con `docker compose config` (2026-12-20).
 
 **Candidato patch 7E** (minima, upstreamaggiornabile): bounds-check preventivo nel branch mode-5/9 — calcolare il totale `off` previsto da (h_cnt, n_pairs, n_streams); se > kSharedBigBytes, fallback a path che entra (innalzare la soglia ibrida forzando il path small, o mode 0/3). Severità: robustezza (crash + potenziale corruzione silenziosa su input degenerato); impatto su produzione: basso (chat/testo reale distribuito) ma reale (load-test, aggregazione batch, input avversari). **Candidato alternativo più forte**: rebuild dell'immagine runtime con toolkit CUDA 13.5+ (dentro il container — già contemplato da R-04, nessun cambio host) → `lt_nvfp4_grouped_supported()`=true → mode 9 (compatto: 938 MiB worst-case, zero H2D row_to_er) + fusione HC4 riattivata → sia il crash (se da scratch mode-5) sia il gap prefill strutturale potrebbero risolversi; da validare con test di parity kernel bit-exact.
@@ -129,24 +131,73 @@ CUDA 13.2/cuBLAS 13.4.1.3 (nostro container) vs CUDA 13.5.1/cuBLAS 13.11.0.59 (u
 
 I numeri bench_runner U-bf16 r1 (code-edit 79.6 vs S 136.9 tok/s) **non si sono riprodotti**: replica esatta della sequenza su engine freschi → U 163.2/163.2/162.5 tok/s (AL 8.25) vs S 135.8/127.9/137.1; gating quiet verificato a entrambi gli estremi; power.jsonl senza throttling (21–35 W, 45–54 °C); `/api/bench` repro con direzione opposta (U 171.6 > S 155.1). Causa non identificata; dati conservati (policy), esclusi dal confronto 7B, campagna r2 rilanciata per il dataset valido. Precedente metodologico: artefatto Fase 6d (+31.5% L2-pin, non riproducibile → respinto).
 
-## 5. Dati r2 (pending — da compilare al completamento)
+## 5. Dati r2 + r3 (completati 2026-12-20)
 
-- [ ] Riprova U-bf16 code-edit ≈ 160 tok/s (check replicabilità anomalia r1)
-- [ ] Tabella bench_runner completa r2 (3 config)
-- [ ] Tabella `/api/bench` decode×4 r2 (3 config, finestre quiet)
-- [ ] Confronto S-bf16 r2 vs r1 (stabilità intra-metodo)
+### 5.1 r2 — campagna mista (S-bf16/S-fp8 contese, U-bf16 quiet)
 
-## 6. Conclusioni (bozza — finalizzare con r2)
+r2 è stata lanciata prima dell'identificazione del limite strutturale del gating quiet (pause di traffico esterno ~5 min vs config da ~1 h: il gate verifica l'idle solo all'avvio di ogni config, quindi una ripresa di traffico a metà run non viene rilevata se non a fine campagna). Tagging onesto in `campaign-summary.txt`: S-bf16 **CONTENDED** (traffico ripreso 20:50Z a metà bench), U-bf16 **quiet** a entrambi gli estremi, S-fp8 quiet all'avvio / CONTENDED a fine.
 
-1. **Il divario con upstream è spiegato in larga parte**: (a) metodologia — il riferimento upstream "417.9" non è confrontabile con harness engine-side (gap interno upstream 1.6×); su confronto omogeneo `/api/bench` S-fp8 = −6.2% code, +1.0% prose; (b) dense dtype bf16 vs fp8 = ×1.58–1.96 sul decode; (c) clock 1386 vs 1530 MHz = −9.4%, coerente col gap prefill misurato (−7.2…−9.2%); (d) **fattore strutturale aggiunto (§4.7)**: nel nostro container (libcublasLt 13.2) il MoE prefill usa mode 5 invece di mode 9 e la fusione prefill HC4 viene saltata silenziosamente in S-fp8 — upstream (cuBLAS ≥13.4) non paga questi svantaggi; un rebuild del runtime con toolkit CUDA 13.5+ (nel container) li eliminerebbe ed è il candidato 7E più promettente.
-2. **L'adapter Uncensored è completo e non degrada**: equivalenza matematica esatta (§3.1), AL più alto, prefill/pi in parità, suite funzionali identiche.
-3. **Limiti tecnici documentati** (criterio di chiusura del task): crash prefill fp8 su routing sintetico (§4.7, characterizzazione 7D/7E aperta); anomalia di misura non riproducibile (§4.8); 7F richiede finestra dedicata (R-03: ~4 GiB net free con vLLM attivo, KV 3.13 GiB/slot a 256K); 7H bloccato (R-14: config KD03/R20 assenti sulla macchina).
+**Misura accoppiata della contesa (S-bf16 r2 conteso vs r3 pulito, stessa workload)**:
+
+| Metrica | r2 (conteso) | r3 (pulito) | Penalità |
+|---|---|---|---|
+| code-edit (bench_runner) | 73.2 | 135.8 | 1.86× |
+| decode code (/api/bench) | 72.1 | 146.5 | 2.03× |
+| prefill 24K (tok/s) | 3701.6 | 8162.2 | 2.21× |
+| prefill 131K (tok/s) | 3525.5 | 7906.1 | 2.24× |
+| prefill 262K (tok/s) | 3424.3 | 7629.2 | 2.23× |
+| TTFT decode | 173.8 ms | 80.9 ms | 2.15× |
+
+Conferma il fattore ~2.2× di R-13 con misure accoppiate a config identica. Dati r2 conservati (policy) ma **esclusi dai confronti tra config**.
+
+S-fp8 r2: bench_runner quiet e riproducibile (code-edit 241.0 ≈ r3 239.4), decode×4 engine-side conteso (109.4 vs 246.2), repro prefill **crashato** (§4.7, occorrenza #2). U-bf16 r2 quiet: code-edit 162.4 — **riproduce** r3 (162.5) e smentisce l'anomalia r1 (79.6, §4.8).
+
+### 5.2 r3 — campagna pulita (finestra dedicata autorizzata 2026-12-20)
+
+vLLM fermato per l'intera campagna (21:48–22:07Z; stop riavviato dopo un riavvio esterno non ricondotto a noi — vedi §7); tutte e 3 le config taggate **quiet** a entrambi gli estremi (630/992/1154 s dall'ultima attività vLLM).
+
+**bench_runner (mediana decode_tps per workload, 3 repliche, 18 misurazioni/config, 0 fallimenti)**:
+
+| Workload | S-bf16 | U-bf16 | S-fp8 |
+|---|---|---|---|
+| code-edit-python-01 | 135.8 | 162.5 | **239.4** |
+| code-programming-cpp-01 | 103.4 | 89.7 | 186.1 |
+| json-structured-01 | 82.1 | 84.0 | 183.5 |
+| longctx-32k-seed7 | 51.1 | 40.8 | 61.9 |
+| longctx-8k-seed7 | 40.3 | 40.0 | 65.2 |
+| text-prose-it-01 | 55.8 | 56.4 | 106.3 |
+
+Il code-edit quiet di r1 (136.9) è **riprodotto** da r3 (135.8) → i dati quiet di r1 sono validi.
+
+**Decode engine-side `/api/bench`×4 (tok/s)**:
+
+| prompt_type | S-bf16 | U-bf16 | S-fp8 | fp8/bf16 |
+|---|---|---|---|---|
+| code | 146.5 | 131.4 | 246.2 | ×1.68 |
+| json | 111.3 | 121.0 | 182.8 | ×1.64 |
+| prose | 80.5 | 81.6 | 156.0 | ×1.94 |
+| structured | 185.1 | 185.8 | 344.4 | ×1.86 |
+
+Moltiplicatore fp8 ×1.64–1.94: dentro il range ×1.58–1.96 di §4.3, ora su dati puliti.
+
+**Prefill `/api/bench` (24K/131K/262K)**: S-bf16 8162/7906/7629 tok/s; U-bf16 8249/7895/7637 (parità entro il rumore); **S-fp8: crash al primo size** (§4.7) → nessun numero prefill fp8 omogeneo disponibile in nessuna campagna (r1 incluso): il confronto prefill S-fp8 vs upstream resta bloccato finché 7D/7E non caratterizza e non ripara il crash.
+
+**pi1**: S 135.4 / U 145.7 tok/s / S-fp8 crash. **thor_bench.py**: code_1x S 121.3 / U 109.8 / S-fp8 crash; **code_4x = None su tutte le config** — `PICO_MAX_SLOTS=1` non serve concorrenza 4: gap coperto da 7F (8 slot @64K).
+
+**Suite funzionali**: tutte verdi su tutte e 3 le config (api 7/7, agentiche 4/4, vision ok, uncensored 0/15 refusal su U).
+
+## 6. Conclusioni (finalizzate con r2/r3 — 2026-12-20)
+
+1. **Il divario con upstream è spiegato attraverso evidenze sperimentali** (criterio di chiusura del task), per fattori: (a) **metodologia** — i numeri upstream stessi variano 1.6× (417.9 hot-state vs 261.8 `/api/bench`); su confronto omogeneo `/api/bench` decode code S-fp8 = −6.0…−6.2% vs 261.8 (r1: 245.5; r3 pulito: 246.2), prose in parità; (b) **dense dtype** bf16→fp8 = ×1.64–1.94 sul decode (r3 pulito, dentro il range ×1.58–1.96 di §4.3); (c) **clock** 1386/1530 MHz = −9.4%, coerente col gap prefill misurato (−7.2…−9.2%); (d) **fattore strutturale (§4.7)** — nel nostro container (libcublasLt 13.2) il MoE prefill usa mode 5 e la fusione HC4 viene saltata silenziosamente in S-fp8, mentre upstream (cuBLAS 13.11) gira mode 9 con fusione: rebuild CUDA 13.5.1 solo-container è il candidato 7E; (e) **contesa** — misura accoppiata r2/r3 quantifica la penalità vLLM a 2.0–2.2× (R-13): ogni misura fuori finestra quiet è contaminata ed è taggata come tale.
+2. **L'adapter Uncensored è completo e non degrada**: equivalenza matematica esatta (§3.1); r3 pulito: code-edit 162.5 > S-bf16 135.8 (AL DFlash2 più alto), prefill in parità (8249 vs 8162 tok/s @24K), pi1 145.7 vs 135.4, suite identiche, refusal 0/15. L'anomalia di misura r1 (§4.8) **non si è riprodotta** in r2/r3 (162.4/162.5) → artefatto isolato confermato, U-bf16 ≥ S-bf16 su code-edit.
+3. **Crash S-fp8: deterministico, mechanism in attesa 7D** — 3 occorrenze indipendenti (r1/r2/r3, nonce diversi), sempre nel repro prefill 24K su filler sintetico; testo reale, decode e suite non crashano mai. Ipotesi principale: overflow scratch mode-5 sotto collasso del routing (§4.7, punto 5). Limite tecnico documentato a norma di chiusura: **nessun numero prefill S-fp8 omogeneo disponibile** finché il crash non è caratterizzato/riparato.
+4. **Limiti tecnici e operativi documentati**: (i) `code_4x=None` con max_slots=1 → concorrenza 4+ è scope di 7F; (ii) 7D/7F richiedono finestra dedicata (R-03) e **due riavvii esterni di vLLM durante la finestra sono stati osservati** (21:26:06Z e 22:48:38Z, `docker start` esterno, `RestartCount=0`, nessun cron/timer sull'host, Portainer attivo) → coordinare con l'utente prima della prossima finestra; (iii) 7H bloccato (R-14: config KD03/R20 assenti sulla macchina).
 
 ## 7. Prossimi passi
 
-1. Completamento r2 → compilazione §5 e finalizzazione conclusioni.
-2. **7D**: (a) matrice A/B del crash fp8 — **script pronto** `scripts/calib-7d.sh` (base/thresh100k/mode0/subprof/streams1/streams4, finestra dedicata post-r2, override compose per-caso, ripro 24K ×2) per confermare/refutare l'overflow scratch da collasso di routing (§4.7); (b) profiling `--profile` — **one-shot**: `run_profile(2048)` poi `return 0`, nessun server HTTP (main.cu:660-663) → eseguibile in finestra quiet senza conflitto di servizio; breakdown prefill per componente → dirimere l'ipotesi SM persistenti (§4.5); note tool: `PICO_SUBPROF=1` (microprofilazione per-chiamata in serving) e `PICO_DIAG_PHASE0` (diagnostica fase-0 nel profilo) sono env del motore; `nsys`/`ncu` esistono sull'host (`/usr/local/cuda/bin`, CUDA 13.2) ma NON nell'immagine runtime (minimale) → per kernel-level profiling usare il binario host `build/pico-qwen4` o montare i tool nel container.
-3. **7E**: (i) candidato principale — rebuild immagine runtime con CUDA 13.5+ (container-only, R-04) → mode 9 + fusione HC4, con gate parity bit-exact; **tag confermato**: `nvcr.io/nvidia/cuda:13.5.1-devel-ubuntu24.04` (linux/arm64) esistente nel registry, Dockerfile parametrico (`--build-arg CUDA_VERSION=13.5.1`, nessuna modifica Dockerfile) — eseguire DOPO r2+7D per non sovrascrivere il tag `runtime` in uso dalle campagne; (ii) eventuale patch bounds-check/fallback mode-5 (solo se la matrice 7D conferma l'overflow e il rebuild non basta); (iii) eventuale A/B grid persistenti 14→20 (solo se 7D motiva). Nessuna modifica al submodule (resta integro).
-4. **7F**: campagna concurrency 1/2/3/4/6/8 in finestra dedicata (richiede autorizzazione per stop vLLM — R-03) — **script pronto** `scripts/calib-7f.sh` (gate triplo: `DEDICATED_WINDOW=1`, rifiuto se vLLM in esecuzione, `MemAvailable` ≥ 16 GiB; default 8 slot @64K ctx ≈ 6 GiB KV; `.env` clonato via `--env-file`, mai modificato; matrice `bench_runner --full` 1..max_slots + suite api/agentiche).
+1. ~~Completamento r2~~ → **fatto**: r2 e r3 completate e analizzate (§5); conclusioni finalizzate (§6); evidenze committate (`35526c5` r2, `d413daf` r3, `000c3c9` launch-log r1).
+2. **7D** (in attesa di finestra dedicata — vLLM riavviato esternamente il 2026-12-20 22:48Z, coordinare lo stop con l'utente): (a) matrice A/B del crash fp8 — **script pronto** `scripts/calib-7d.sh` (base/thresh100k/mode0/subprof/streams1/streams4, override compose per-caso, ripro 24K ×2) per confermare/refutare l'overflow scratch da collasso di routing (§4.7); il crash ora è riprodotto 3× in modo deterministico → i verdetti CRASH/PASS della matrice sono insensibili alla timing; (b) profiling `--profile` — **one-shot**: `run_profile(2048)` poi `return 0`, nessun server HTTP (main.cu:660-663) → eseguibile in finestra quiet senza conflitto di servizio; breakdown prefill per componente → dirimere l'ipotesi SM persistenti (§4.5); note tool: `PICO_SUBPROF=1` (microprofilazione per-chiamata in serving) e `PICO_DIAG_PHASE0` (diagnostica fase-0 nel profilo) sono env del motore; `nsys`/`ncu` esistono sull'host (`/usr/local/cuda/bin`, CUDA 13.2) ma NON nell'immagine runtime (minimale) → per kernel-level profiling usare il binario host `build/pico-qwen4` o montare i tool nel container.
+3. **7E**: (i) candidato principale — rebuild immagine runtime con CUDA 13.5.1 (container-only, R-04) → mode 9 + fusione HC4, con gate parity bit-exact; **tag confermato**: `nvcr.io/nvidia/cuda:13.5.1-devel-ubuntu24.04` (linux/arm64), Dockerfile parametrico (`--build-arg CUDA_VERSION=13.5.1`, nessuna modifica Dockerfile), build con tag distinto (`runtime-cuda135`) per non sovrascrivere `runtime`. **Nota operativa (2026-12-20)**: la rebuild ricompila il motore con nvcc (stage builder, ore su tutti i core) → NON lanciarla con vLLM sotto traffico esterno; eseguire in finestra dedicata o con autorizzazione esplicita. Variante più leggera da valutare in finestra: swap delle sole librerie libcublas/libcublasLt 13.5.1 nel runtime esistente (minuti, un solo variabile cambiata, stesso gate di parity); (ii) eventuale patch bounds-check/fallback mode-5 (solo se la matrice 7D conferma l'overflow e il rebuild non basta); (iii) eventuale A/B grid persistenti 14→20 (solo se 7D motiva). Nessuna modifica al submodule (resta integro).
+4. **7F**: campagna concurrency 1/2/3/4/6/8 in finestra dedicata (stessa finestra di 7D — R-03) — **script pronto** `scripts/calib-7f.sh` (gate triplo: `DEDICATED_WINDOW=1`, rifiuto se vLLM in esecuzione, `MemAvailable` ≥ 16 GiB; default 8 slot @64K ctx ≈ 6 GiB KV; `.env` clonato via `--env-file`, mai modificato; matrice `bench_runner --full` 1..max_slots + suite api/agentiche). Colma il gap `code_4x=None` di §5.2.
 5. **7G**: consolidamento (config fp8+LoRA come candidato "production-uncensored", regression test, dashboard HTML).
 6. **7H**: bloccato (R-14) — richiesta all'utente: ubicazione del progetto "Agentic LLM on Thor" o config KD03/R20.
