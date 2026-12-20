@@ -1,0 +1,28 @@
+# Self-Defense in Italian Criminal Law (*Legittima Difesa* — Art. 52 Codice Penale)
+
+## Statutory Framework
+
+Article 52 of the Italian Penal Code establishes that a person is **not punishable** when they commit what would otherwise be a crime in the act of necessary self-defense in response to a crime against themselves or another person, **provided** that the defense is:
+
+- **Necessary** (*necessaria*)
+- **敬 Proportionate** (*proporzionata*) to the offense
+- **Immediate** (*immediata*)
+
+The article also addresses **proportionality** explicitly and, following the 2006 reform (Law 151/2006) and the 2015 amendment (Law 194/2015), includes specific provisions regarding **home defense** (*difesa domiciliare*).
+
+---
+
+## Core Requirements
+
+### 1. **Unjust Offense** (*Aggressione Ingiusta*)
+There must be an actual, unjust attack — a violation of a right. Self-defense cannot be invoked against a *lawful* act. The aggression need not be criminal in the strict sense but must be **unjust** (e.g., an aggressive dog, a natural hazard, or an act by someone lacking capacity can still ground self-defense).
+
+### 2. **Immediacy** (*Immediaticità*)
+The defense must occur **during** the perpetration or **at the immediate moment** of the offense:
+
+- **Before** the attack has begun → defense may be premature.
+- **After** the attack has concluded (e.g., the aggressor is fleeing) → defense may be considered retaliatory rather than defensive.
+- Italian courts have interpreted "immediacy" flexibly, allowing a **brief temporal window** (*tempistica*) if the threat remains ongoing or imminent (e.g., the aggressor is still a threat even if momentarily paused).
+
+### 3. **Necessity** (*Necessità*)
+The defensive act must be the **means reasonably available** to repel the(open in a new window) the attack. If the defender could have neutralized the threat with a less invasive response, the defense may be deemed unnecessary. However, in practice, Italian jurisprudence has been relatively generous: the defender is **not required to choose the least harmful option** with precise calibration, especially under stress

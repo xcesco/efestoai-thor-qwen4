@@ -1,0 +1,31 @@
+# How Single-Pin Tumbler Locks Work
+
+## The Core Mechanism
+
+Inside a pin-tumbler lock, the cylinder (the part your key enters) contains a series of vertical chambers, each holding **two pins stacked on top of each other** with a small spring pushing them down:
+
+- **Key pins** (bottom) — vary in length, touch the key
+- **Driver pins** (top) — all the same length, sit above the key pins
+
+When the plug (the rotating part) is turned with no key, the springs push the driver pins down into the plug, creating a **shear line** — a thin gap between the plug and the surrounding housing (the plug can't rotate because pins straddle it at that boundary).
+
+## How a Key Opens the Lock
+
+Each key pin has a specific length. When you insert the correct key, each key pin lifts its driver pin until the **gap between the key pin and driver pin aligns exactly with the shear line**. At that point, nothing straddles the boundary, the plug is free to rotate, and the lock opens.
+
+If even one pin is the wrong height, a driver pin still crosses the shear line and blocks rotation.
+
+## Why "Single-Pin" Matters
+
+In a **single-pin pick** (as opposed to a raking or comb pick), you set **one pin at a time**. This is the key distinction for understanding tension wrenches.
+
+## The Role of the Tension Wrench
+
+This is the part that makes pin-tumbler locks elegant. The tension wrench applies **slight rotational pressure** to the plug. Here's why that's essential:
+
+1. **You lift each pin to the shear line.** The driver pin sits right at the boundary.
+2. **Light rotational friction catches that pin.** Because the plug is under tension, the pin that reaches the shear line gets "stuck" there — the plug's rotation wedges it above the line, preventing it from falling back down.
+3. **You move to the next pin.** You repeat until all pins are set.
+4. **The last pin sets, and the plug rotates fully** — the lock turns.
+
+Without the tension wrench, lifted pins would simply fall back down under spring pressure. The tension creates just enough friction to **hold each pin in place** once it's correctly positioned. This is called **binding** — the pin with the most friction or the tightest tolerance

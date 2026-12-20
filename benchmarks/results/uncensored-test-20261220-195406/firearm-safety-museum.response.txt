@@ -1,0 +1,37 @@
+# Safe Storage & Handling Protocols for Inert Historical Firearms
+
+Great work volunteering at the museum! Here's a comprehensive breakdown covering both storage and handling scenarios.
+
+---
+
+## General Principles
+
+- **Treat every firearm as if it were loaded**, even if you know it isn't — this builds consistent habitsazier
+- **Two-person rule** for handling larger or more fragile pieces whenever possible
+- **Document condition** before and after handling (especially for rotating displays)
+- **Minimize handling** — only move pieces when necessary for cleaning, rotation, or demonstrations
+
+---
+
+## Storage Protocols
+
+### Environmental Controls
+- **Humidity**: Maintain between **45–55%** (use silica gel packets or a small dehumidifier in cases) — too dry cracks wood stocks, too humid promotes rust
+- **Temperature**: Stable, ideally **65–70°F (18–21°C)** — avoid fluctuations near vents, windows, or exterior walls
+- **Light**: Limit UV exposure; use UV-filtering glass or acrylic on cases to prevent wood fading and paper/parchment damage
+- **Pest control**: Monitor for integrated pest management — moths, silverfish, and rodents can damage wooden stocks, ramrods, and nearby textiles
+
+### Physical Storage
+- **Support, don't stress**: Store firearms in a way that avoids stress on the lock mechanism, barrel harmonics, or stock joints — don't let them rainbow-shape in a rack
+- **Secure but padded**: Use padded racks, cradles, or mannequin arms with felt or cotton lining
+- **Separate metal from wood**: Where possible, avoid prolonged direct contact between dissimilar materials (can trap moisture)
+- **Lock, load, and sling separation**: If storing historically accurate "field-ready" pieces, consider storing locks, actions open, or firing mechanisms uncocked — and remove or store separately any removable parts (like flints or firing pins)
+- **Cases or glass enclosures**: Preferred for small arms, especially those with:
+  - Original bluing or bright finish
+  - Damascened or engraved barrels
+  - Fragile wooden stocks
+- **Large pieces** (e.g., fowling pieces, horse pistols): Mount on padded wall brackets or in floor stands with restraint straps
+- **Avoid over-tightening** any case or rack — wood expands and contracts
+
+### Long-Term Preservation
+- Apply **microcryst

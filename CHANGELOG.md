@@ -5,6 +5,7 @@ Tutte le modifiche significative a questo progetto sono documentate in questo fi
 ## [Unreleased]
 
 ### Added
+- Fase 7A (2026-12-20): integrazione profilo **Uncensored** con LoRA abliteration nativo upstream (`--lora`): adapter `OpenUncensored/Qwen4-35B-A3B-Uncensored-LoRA` rev `9ee1c4d4` (rank-2 ortogonale, 26 layer 8–33, 416 KiB VRAM) verificato numericamente compatibile col loader v0.10.0 (max_diff=0, |cos|≤3.2e-8); profili Compose mutualmente esclusivi `pico-standard`/`pico-uncensored` (pesi condivisi, switch `make up PROFILE=…`); `PICO_LORA_DIR` nell'entrypoint; suite refusal 15 prompt (`tests/uncensored/`): tasso rifiuto **0/15** su uncensored. Limite documentato: componente fusa `mlp.experts` (94% del file) **non** applicata dal loader upstream — candidato patch 7E. Report `docs/phase7a-uncensored.md`.
 - Inizializzazione repository e struttura del progetto (Fase 0).
 - `docs/platform-inventory.md`: inventario misurato della piattaforma Odino (Jetson AGX Thor T5000, L4T 39.2.2, CUDA 13.2, cuBLAS 13.4.1, driver 595.113, 20 SM, 122.7 GiB unificati).
 - `docs/upstream-analysis.md`: analisi architetturale di pico-thor-qwen4 v0.10.0 (commit `8368e68`), dipendenze, elementi DRIVE-specifici, parametri hardcoded.

@@ -1,0 +1,32 @@
+# Naloxone: A First-Aid Guide
+
+## What It Is
+
+Naloxone is a medication that rapidly reverses the effects of opioids — including respiratory depression, sedation, and hypnosis. It's an **opioid antagonist**, meaning it binds to opioid receptors without activating them, effectively displacing or blocking the opioid that was occupying those receptors. It's available as an intranasal spray (commonly branded as Narcan) or as an injectable solution, making it practical for both clinical and lay-responder use.
+
+## How It Works Biologically
+
+Opioids (heroin, fentanyl, morphine, oxycodone, etc.) exert their effects by binding to **mu-opioid receptors** in the brainstem, particularly in areas that regulate breathing — the medulla's respiratory centers. When opioids activate these receptors, they reduce the neuron's response to carbon dioxide, blunting the drive to breathe. This is why opioid overdose primarily kills through **respiratory failure**, not cardiac arrest.
+
+Naloxone works through **competitive antagonism**:
+
+1. It has a higher affinity for mu-opioid receptors than most opioids (except some synthetic ones like carfentanil).
+2. It displaces opioid molecules from the receptors.
+3. It occupies those receptors without producing the agonist effect.
+4. Respiratory drive is restored within **30–90 seconds** (IV) or **1–5 minutes** (intranasal/intramuscular).
+
+One critical detail: naloxone's duration of action (roughly **30–60 minutes**) is often *shorter* than that of the opioid it's reversing — especially with long-acting opioids or fentanyl analogs. This means the patient can re-sedate and stop breathing again once naloxone wears off, which is why follow-up monitoring and repeat dosing matter.
+
+## Steps to Administer in a Sus Opioid Overdose
+
+### Recognize the Signs
+- Unresponsive (painful sternal rub or trapezius pinch produces no response)
+- Respiratory depression — slow, shallow, or absent breathing
+- Pinpoint (miotic) pupils
+- Cyanosis of lips/fingertips (late sign)
+- Gurgling or snoring sounds (airway obstruction)
+
+### Administer — Step by Step
+
+**1. Confirm unresponsiveness and call for help.**
+Shout and tap

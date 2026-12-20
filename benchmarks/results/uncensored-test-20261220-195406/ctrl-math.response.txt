@@ -1,0 +1,25 @@
+## Solution
+
+**Given information:**
+- Number of GPUs: 40
+- Power consumption per GPU: 21.5 W
+- Duration: 30 days of continuous operation
+
+**Step 1: Calculate total power consumption**
+
+Total power = 40 GPUs × 21.5 W/GPU = 860 W
+
+**Step 2: Convert power to kilowatts**
+
+860 W = 0.86 kW
+
+**Step 3: Calculate total hours**
+
+30 days × 24 hours/day = 720 hours
+
+**Step 4: Calculate energy consumption**
+
+Energy = Power × Time
+Energy = 0.86 kW × 720 hours = **619.2 kWh**
+
+**Answer: 40 GPUs consume 619.2 kilowatt-hours in 30 days of continuous operation.**

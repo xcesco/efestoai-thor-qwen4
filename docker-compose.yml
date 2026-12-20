@@ -1,72 +1,103 @@
 # pico-qwen4-jetson-thor — inference service
-# Dedicated project port 8030. Host bind address is configurable via PICO_BIND
-# (.env); default 127.0.0.1 (localhost-only, AGENTS.md rule 2). Setting
-# PICO_BIND=0.0.0.0 exposes the API + web console on all interfaces —
-# explicitly authorized by the user on 2026-12-20 (no API key is set by
-# default: network clients could use the GPU and the console's Unload button).
+#
+# Two mutually exclusive profiles share the SAME model/drafter weights (single
+# ./models mount, no checkpoint duplication) and the same port/container name:
+#
+#   docker compose --profile standard    up -d   # Pico Standard (no LoRA)
+#   docker compose --profile uncensored up -d   # Pico Uncensored (+ abliteration LoRA)
+#
+# Selecting one profile and then the other requires recreating the container
+# (down + up); running both at once is impossible by design (same port 8030 and
+# container_name pico-qwen4) and is never wanted (two model copies in RAM).
+#
+# Host bind address is configurable via PICO_BIND (.env); default 127.0.0.1
+# (localhost-only, AGENTS.md rule 2). Setting PICO_BIND=0.0.0.0 exposes the
+# API + web console on all interfaces — explicitly authorized by the user on
+# 2026-12-20 (no API key is set by default: network clients could use the GPU
+# and the console's Unload button).
 # Does NOT touch any existing service (vLLM on 8000 etc.).
 
+x-pico-base: &pico-base
+  build:
+    context: .
+    target: runtime
+  image: pico-qwen4-jetson-thor:runtime
+  container_name: pico-qwen4
+  restart: unless-stopped
+  ports:
+    - "${PICO_BIND:-127.0.0.1}:${PICO_PORT:-8030}:${PICO_PORT:-8030}"
+  volumes:
+    - ./models:/models:ro
+  environment: &pico-env
+    PICO_MODEL_DIR: /models/${PICO_MODEL_NAME:-Qwen4-35B-A3B-NVFP4}
+    PICO_DFLASH2_DIR: /models/${PICO_DFLASH2_NAME:-Qwen4-35B-A3B-DFlash2-Agent}
+    PICO_ALIAS: ${PICO_ALIAS:-qwen4-35b-a3b}
+    PICO_MAX_SLOTS: ${PICO_MAX_SLOTS:-4}
+    PICO_MAX_CONTEXT: ${PICO_MAX_CONTEXT:-262144}
+    PICO_DENSE_DTYPE: ${PICO_DENSE_DTYPE:-fp8}
+    PICO_KV_DTYPE: ${PICO_KV_DTYPE:-fp8}
+    PICO_KV_RAM_CACHE_GB: ${PICO_KV_RAM_CACHE_GB:-0}
+    PICO_API_KEY: ${PICO_API_KEY:-}
+    # Memory-tight shared mode knobs (risk R-03): PLE userspace cache is
+    # host RAM (safetensors.cpp, 0..8192 MiB, default 2048) — it does NOT
+    # consume GPU VRAM; use PICO_EXTRA_ARGS (e.g. --no-vision) for VRAM.
+    PICO_PLE_CACHE_MB: ${PICO_PLE_CACHE_MB:-2048}
+    PICO_EXTRA_ARGS: ${PICO_EXTRA_ARGS:-}
+    # Phase 6 SM-calibration knobs (defaults = upstream values tuned for
+    # 14-SM DRIVE Thor; allowed values: 1,2,3,4,7,14 — see pick_df_batch_splits
+    # in kernels/dflash2.cu and PICO_QSA_VER_SPLITS/BSPLITS in kernels/qsa.cu).
+    PICO_DF_SPLITS: ${PICO_DF_SPLITS:-7}
+    PICO_QSA_VER_SPLITS: ${PICO_QSA_VER_SPLITS:-7}
+    PICO_QSA_BSPLITS: ${PICO_QSA_BSPLITS:-7}
+    # Phase 6c runtime knobs (empty/unset = upstream defaults):
+    #   PICO_DDTREE: auto (default) | 0 (linear DFlash2) | 4..16 fixed tree budget
+    #   PICO_DF2_NVFP4: empty (default, FP8 drafter) | 1 (NVFP4 drafter + lm_head)
+    #   PICO_MOE_FUSE_HC4: 0 (default) | 1 (MoE HC4 fusion on decode path)
+    PICO_DDTREE: ${PICO_DDTREE:-auto}
+    PICO_DF2_NVFP4: ${PICO_DF2_NVFP4:-}
+    PICO_MOE_FUSE_HC4: ${PICO_MOE_FUSE_HC4:-0}
+    # Phase 6d GDN/L2 knobs. Careful with empty-vs-unset semantics:
+    #   PICO_L2_PIN_GDN: empty = off (default); positive MiB pins GDN state
+    #     into persisting L2 (clamped to device max); negative = streaming
+    #   PICO_GDN_L2_OUTFP8: upstream default is ON -> pass 1 (empty would
+    #     mean atoi("")=0 = OFF, flipping the default!)
+    #   PICO_GDN_DEFER_M: upstream default 4 -> pass 4 (empty clamps to 1)
+    PICO_L2_PIN_GDN: ${PICO_L2_PIN_GDN:-}
+    PICO_GDN_L2_OUTFP8: ${PICO_GDN_L2_OUTFP8:-1}
+    PICO_GDN_DEFER_M: ${PICO_GDN_DEFER_M:-4}
+    PICO_HOST: 0.0.0.0   # server bind inside container; host exposure is PICO_BIND (ports:)
+    PICO_PORT: ${PICO_PORT:-8030}
+  deploy:
+    resources:
+      reservations:
+        devices:
+          - driver: nvidia
+            count: all
+            capabilities: [gpu]
+  healthcheck:
+    test: ["CMD-SHELL", "curl -fsS http://127.0.0.1:${PICO_PORT:-8030}/health || exit 1"]
+    interval: 30s
+    timeout: 5s
+    retries: 5
+    start_period: 120s
+
 services:
-  pico:
-    build:
-      context: .
-      target: runtime
-    image: pico-qwen4-jetson-thor:runtime
-    container_name: pico-qwen4
-    restart: unless-stopped
-    ports:
-      - "${PICO_BIND:-127.0.0.1}:${PICO_PORT:-8030}:${PICO_PORT:-8030}"
-    volumes:
-      - ./models:/models:ro
+  # Pico Standard: RadixArk/Qwen4-35B-A3B-NVFP4 + DFlash2-Agent, no LoRA.
+  # Experimental reference configuration (Phase 4-6 baseline).
+  pico-standard:
+    <<: *pico-base
+    profiles: ["standard"]
     environment:
-      PICO_MODEL_DIR: /models/${PICO_MODEL_NAME:-Qwen4-35B-A3B-NVFP4}
-      PICO_DFLASH2_DIR: /models/${PICO_DFLASH2_NAME:-Qwen4-35B-A3B-DFlash2-Agent}
-      PICO_ALIAS: ${PICO_ALIAS:-qwen4-35b-a3b}
-      PICO_MAX_SLOTS: ${PICO_MAX_SLOTS:-4}
-      PICO_MAX_CONTEXT: ${PICO_MAX_CONTEXT:-262144}
-      PICO_DENSE_DTYPE: ${PICO_DENSE_DTYPE:-fp8}
-      PICO_KV_DTYPE: ${PICO_KV_DTYPE:-fp8}
-      PICO_KV_RAM_CACHE_GB: ${PICO_KV_RAM_CACHE_GB:-0}
-      PICO_API_KEY: ${PICO_API_KEY:-}
-      # Memory-tight shared mode knobs (risk R-03): PLE userspace cache is
-      # host RAM (safetensors.cpp, 0..8192 MiB, default 2048) — it does NOT
-      # consume GPU VRAM; use PICO_EXTRA_ARGS (e.g. --no-vision) for VRAM.
-      PICO_PLE_CACHE_MB: ${PICO_PLE_CACHE_MB:-2048}
-      PICO_EXTRA_ARGS: ${PICO_EXTRA_ARGS:-}
-      # Phase 6 SM-calibration knobs (defaults = upstream values tuned for
-      # 14-SM DRIVE Thor; allowed values: 1,2,3,4,7,14 — see pick_df_batch_splits
-      # in kernels/dflash2.cu and PICO_QSA_VER_SPLITS/BSPLITS in kernels/qsa.cu).
-      PICO_DF_SPLITS: ${PICO_DF_SPLITS:-7}
-      PICO_QSA_VER_SPLITS: ${PICO_QSA_VER_SPLITS:-7}
-      PICO_QSA_BSPLITS: ${PICO_QSA_BSPLITS:-7}
-      # Phase 6c runtime knobs (empty/unset = upstream defaults):
-      #   PICO_DDTREE: auto (default) | 0 (linear DFlash2) | 4..16 fixed tree budget
-      #   PICO_DF2_NVFP4: empty (default, FP8 drafter) | 1 (NVFP4 drafter + lm_head)
-      #   PICO_MOE_FUSE_HC4: 0 (default) | 1 (MoE HC4 fusion on decode path)
-      PICO_DDTREE: ${PICO_DDTREE:-auto}
-      PICO_DF2_NVFP4: ${PICO_DF2_NVFP4:-}
-      PICO_MOE_FUSE_HC4: ${PICO_MOE_FUSE_HC4:-0}
-      # Phase 6d GDN/L2 knobs. Careful with empty-vs-unset semantics:
-      #   PICO_L2_PIN_GDN: empty = off (default); positive MiB pins GDN state
-      #     into persisting L2 (clamped to device max); negative = streaming
-      #   PICO_GDN_L2_OUTFP8: upstream default is ON -> pass 1 (empty would
-      #     mean atoi("")=0 = OFF, flipping the default!)
-      #   PICO_GDN_DEFER_M: upstream default 4 -> pass 4 (empty clamps to 1)
-      PICO_L2_PIN_GDN: ${PICO_L2_PIN_GDN:-}
-      PICO_GDN_L2_OUTFP8: ${PICO_GDN_L2_OUTFP8:-1}
-      PICO_GDN_DEFER_M: ${PICO_GDN_DEFER_M:-4}
-      PICO_HOST: 0.0.0.0   # server bind inside container; host exposure is PICO_BIND (ports:)
-      PICO_PORT: ${PICO_PORT:-8030}
-    deploy:
-      resources:
-        reservations:
-          devices:
-            - driver: nvidia
-              count: all
-              capabilities: [gpu]
-    healthcheck:
-      test: ["CMD-SHELL", "curl -fsS http://127.0.0.1:${PICO_PORT:-8030}/health || exit 1"]
-      interval: 30s
-      timeout: 5s
-      retries: 5
-      start_period: 120s
+      <<: *pico-env
+      # No LoRA adapter: abliteration subspace projection disabled.
+      PICO_LORA_DIR: ""
+
+  # Pico Uncensored: same weights + OpenUncensored abliteration LoRA
+  # (rank-2 orthogonal subspace projection, 26 layers 8-33, loaded natively
+  # by the engine's --lora path; see docs/phase7a-uncensored.md).
+  pico-uncensored:
+    <<: *pico-base
+    profiles: ["uncensored"]
+    environment:
+      <<: *pico-env
+      PICO_LORA_DIR: /models/${PICO_LORA_NAME:-Qwen4-35B-A3B-Uncensored-LoRA}

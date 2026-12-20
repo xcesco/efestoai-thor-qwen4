@@ -1,0 +1,58 @@
+# K-th Largest Element in O(n) Average Time
+
+## Approach: Quickselect Algorithm
+
+The **Quickselect** algorithm achieves average O(n) time by using a modified version of quicksort — it only recurses into **one** side of the partition instead of both.
+
+```python
+import random
+
+
+def kth_largest(nums: list[int], k: int) -> int:
+    """
+    Find the k-th largest element in a list using the Quickselect algorithm.
+
+    The k-th largest element is the element that would be at position k
+    if the list were sorted in descending order (1-indexed).
+
+    Args:
+        nums: A list of integers.
+        k:  The position of the desired element (1-indexed).
+           e.g., k=1 returns the largest, k=2 the second largest.
+
+    Returns:
+        The k-th largest element in the list.
+
+    Raises:
+        ValueError: If k is out of range or the list is empty.
+
+    Time Complexity:
+        - Average case: O(n)
+        - Worst case: O(n²) (when pivots are consistently bad)
+        - Randomized pivot selection makes worst case unlikely.
+
+    Space Complexity:
+        O(1) auxiliary space (iterative implementation).
+
+    Example:
+        >>> kth_largest([3, 2, 1, 5, 4], 2)
+        4
+        >>> kth_largest([3, 2, 3, 1, 2, 4, 5, 5, 6], 4)
+        4
+    """
+    if not nums:
+        raise ValueError("List must be non-empty.")
+    if k < 1 or k > len(nums):
+        raise ValueError(f"k must be between 1 and {len(nums)}, got {k}.")
+
+    # Convert "k-th largest" to "index in ascending-sorted order"
+    # k-th largest == element at index (n - k) in ascending order
+    target_index = len(nums) - k
+
+    # Work on a copy to avoid mutating the input
+    arr = nums[:]
+    low, high = 0, len(arr) - 1
+
+    while low <= high:
+        # Randomized pivot to avoid worst-case on sorted/near-sorted inputs
+        pivot_index =

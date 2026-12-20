@@ -6,6 +6,9 @@ SHELL := /bin/bash
 
 PORT ?= 8030
 HOST ?= 127.0.0.1
+# Compose profile selection: standard | uncensored (Phase 7A).
+# The two profiles are mutually exclusive (same port + container name).
+PROFILE ?= standard
 RUN_ID ?= $(shell date +%Y%m%d-%H%M%S)
 RESULTS := benchmarks/results/$(RUN_ID)
 
@@ -30,12 +33,17 @@ models: ## Download HF checkpoints (resumable; RadixArk NVFP4 + drafters)
 test-model: ## Validate inference with the real model (requires dedicated memory window, see R-03)
 	@./scripts/test-model.sh
 
-up: ## Start the inference service on $(HOST):$(PORT) in background
-	@PICO_PORT=$(PORT) PICO_HOST=$(HOST) docker compose up -d
-	@echo "Service: http://$(HOST):$(PORT)/  (dashboard + API)"
+up: ## Start the inference service (PROFILE=standard|uncensored) on $(HOST):$(PORT)
+	@cur=$$(docker inspect -f '{{ index .Config.Labels "com.docker.compose.service" }}' pico-qwen4 2>/dev/null || true); \
+	if [ -n "$$cur" ] && [ "$$cur" != "pico-$(PROFILE)" ]; then \
+		echo "Profile switch: stopping service '$$cur' (profiles are mutually exclusive)"; \
+		docker compose --profile standard --profile uncensored down; \
+	fi; \
+	PICO_PORT=$(PORT) PICO_HOST=$(HOST) docker compose --profile $(PROFILE) up -d
+	@echo "Service [$(PROFILE)]: http://$(HOST):$(PORT)/  (dashboard + API)"
 
-down: ## Stop the inference service
-	@docker compose down
+down: ## Stop the inference service (any profile)
+	@docker compose --profile standard --profile uncensored down
 
 logs: ## Follow service logs
 	@docker compose logs -f --tail=100
