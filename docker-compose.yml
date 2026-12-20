@@ -42,6 +42,15 @@ services:
       PICO_DDTREE: ${PICO_DDTREE:-auto}
       PICO_DF2_NVFP4: ${PICO_DF2_NVFP4:-}
       PICO_MOE_FUSE_HC4: ${PICO_MOE_FUSE_HC4:-0}
+      # Phase 6d GDN/L2 knobs. Careful with empty-vs-unset semantics:
+      #   PICO_L2_PIN_GDN: empty = off (default); positive MiB pins GDN state
+      #     into persisting L2 (clamped to device max); negative = streaming
+      #   PICO_GDN_L2_OUTFP8: upstream default is ON -> pass 1 (empty would
+      #     mean atoi("")=0 = OFF, flipping the default!)
+      #   PICO_GDN_DEFER_M: upstream default 4 -> pass 4 (empty clamps to 1)
+      PICO_L2_PIN_GDN: ${PICO_L2_PIN_GDN:-}
+      PICO_GDN_L2_OUTFP8: ${PICO_GDN_L2_OUTFP8:-1}
+      PICO_GDN_DEFER_M: ${PICO_GDN_DEFER_M:-4}
       PICO_HOST: 0.0.0.0   # inside container; host binding is 127.0.0.1 via ports:
       PICO_PORT: ${PICO_PORT:-8030}
     deploy:
