@@ -1,0 +1,3 @@
+config: C-ver14
+overrides: PICO_QSA_VER_SPLITS=14
+date_utc: 2026-12-19T23:34:34Z

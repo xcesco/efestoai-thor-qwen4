@@ -1,0 +1,8 @@
+{
+  "run_id": "calib-A-default",
+  "started_utc": "2026-12-19T23:28:06Z",
+  "base_url": "http://127.0.0.1:8030",
+  "full_matrix": 1,
+  "git_commit": "1c163dd59fd25b77a34d2fdfe25820084108fb4f",
+  "upstream_ref": "8368e682fce932d7fea9ef4052ffd176e54fd3f8"
+}

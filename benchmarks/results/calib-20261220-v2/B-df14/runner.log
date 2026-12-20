@@ -1,0 +1,35 @@
+[skip] agentic-multiturn-01: workload multi-turno (turns/tools): copertura funzionale in tests/agentic; profiling multi-turno rinviato (profili eterogenei Fase 5)
+[run ] code-edit-python-01 (est ~93 tok, max_tokens=512, replicates=3, warmup=1)
+        rep0: 150 tok in 1.11s (135.2 tok/s, cached=0, AL=6.522)
+        rep1: 150 tok in 1.12s (134.4 tok/s, cached=0, AL=6.522)
+        rep2: 152 tok in 1.15s (131.9 tok/s, cached=0, AL=6.473)
+[run ] code-programming-cpp-01 (est ~44 tok, max_tokens=1024, replicates=3, warmup=1)
+        rep0: 1024 tok in 13.17s (77.8 tok/s, cached=0, AL=4.076)
+        rep1: 1024 tok in 10.08s (101.6 tok/s, cached=0, AL=4.157)
+        rep2: 1024 tok in 13.00s (78.8 tok/s, cached=0, AL=3.954)
+[run ] json-structured-01 (est ~56 tok, max_tokens=256, replicates=3, warmup=1)
+        rep0: 256 tok in 3.00s (85.4 tok/s, cached=0, AL=3.878)
+        rep1: 256 tok in 2.59s (98.8 tok/s, cached=0, AL=3.894)
+        rep2: 256 tok in 2.88s (89.0 tok/s, cached=0, AL=3.894)
+[skip] longctx-128k-seed7: prompt stimato ~131667 token + max_tokens 64 > contesto servizio 32768; workload rinviato a finestra dedicata
+[skip] longctx-256k-seed7: prompt stimato ~262266 token + max_tokens 64 > contesto servizio 32768; workload rinviato a finestra dedicata
+[skip] longctx-32k-seed7: prompt stimato ~33129 token + max_tokens 64 > contesto servizio 32768; workload rinviato a finestra dedicata
+[run ] longctx-8k-seed7 (est ~8295 tok, max_tokens=64, replicates=3, warmup=1)
+        rep0: 36 tok in 0.90s (39.9 tok/s, cached=2048, AL=3.918)
+        rep1: 36 tok in 0.90s (40.0 tok/s, cached=2048, AL=3.923)
+        rep2: 36 tok in 0.92s (39.2 tok/s, cached=2048, AL=3.927)
+[run ] text-prose-it-01 (est ~41 tok, max_tokens=512, replicates=3, warmup=1)
+        rep0: 512 tok in 10.01s (51.2 tok/s, cached=0, AL=3.603)
+        rep1: 512 tok in 8.71s (58.8 tok/s, cached=0, AL=3.516)
+        rep2: 512 tok in 8.92s (57.4 tok/s, cached=0, AL=3.435)
+[skip] tool-calling-single-01: workload multi-turno (turns/tools): copertura funzionale in tests/agentic; profiling multi-turno rinviato (profili eterogenei Fase 5)
+[conc] text-prose-it-01 @ concurrency=1
+[conc] text-prose-it-01 @ concurrency=2
+{
+  "run_id": "calib-B-df14",
+  "n_workloads": 10,
+  "n_measured": 15,
+  "n_skips": 7,
+  "n_failures": 0,
+  "aggregate_decode_tps_median": 78.775
+}

@@ -1,0 +1,8 @@
+{
+  "run_id": "calib-B-df14",
+  "started_utc": "2026-12-19T23:50:54Z",
+  "base_url": "http://127.0.0.1:8030",
+  "full_matrix": 1,
+  "git_commit": "b720ca72773bc63164dee7e1a0a7130b0eb2b7c0",
+  "upstream_ref": "8368e682fce932d7fea9ef4052ffd176e54fd3f8"
+}
