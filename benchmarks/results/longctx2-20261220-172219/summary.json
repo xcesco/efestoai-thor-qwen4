@@ -1,0 +1,21 @@
+{
+  "run_id": "longctx2-20261220-172219",
+  "finished_utc": "2026-12-20T16:28:08.521702+00:00",
+  "n_workloads": 2,
+  "n_measured": 6,
+  "n_skips": 0,
+  "n_failures": 0,
+  "aggregate_decode_tps_median": 30.381999999999998,
+  "power": {
+    "available": true,
+    "n_samples": 74,
+    "vdd_gpu_mw_avg": 48637.5,
+    "vdd_gpu_mw_max": 53813,
+    "vin_mw_avg": 97490.6,
+    "vin_mw_max": 169220,
+    "gpu_c_avg": 54.04,
+    "gpu_c_max": 59.906
+  },
+  "skips": [],
+  "failures": []
+}

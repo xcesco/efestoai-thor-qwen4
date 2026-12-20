@@ -1,0 +1,11 @@
+workload,category,phase,replicate,concurrency,wall_s,ttft_s,tpot_s,decode_tps,prompt_tokens,completion_tokens,cached_tokens,reasoning_tokens,al,status,note
+longctx-249k-seed7,long_context,warmup,0,1,35.3333,,,1.5,256025,53,0,37,3.786,ok,warmup escluso dalle statistiche
+longctx-249k-seed7,long_context,measure,0,1,1.8802,,,28.188,256025,53,247808,37,3.926,ok,
+longctx-249k-seed7,long_context,measure,1,1,1.9153,,,27.672,256025,53,247808,37,3.878,ok,
+longctx-249k-seed7,long_context,measure,2,1,1.9223,,,27.57,256025,53,247808,37,3.855,ok,
+longctx-249k-seed7,long_context,ttft,0,1,1.9016,1.2701,,,,,,,,ok,"deltas=52 (solo timing, nessun conteggio token)"
+longctx-256k-seed7,long_context,warmup,0,1,25.6752,,,2.064,212945,53,22528,37,3.831,ok,warmup escluso dalle statistiche
+longctx-256k-seed7,long_context,measure,0,1,1.694,,,37.781,212945,64,206848,64,3.859,ok,
+longctx-256k-seed7,long_context,measure,1,1,1.627,,,32.576,212945,53,206848,37,3.816,ok,
+longctx-256k-seed7,long_context,measure,2,1,1.5972,,,33.183,212945,53,206848,37,3.812,ok,
+longctx-256k-seed7,long_context,ttft,0,1,1.6084,0.9405,,,,,,,,ok,"deltas=52 (solo timing, nessun conteggio token)"

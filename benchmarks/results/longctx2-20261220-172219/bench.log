@@ -1,0 +1,16 @@
+[run ] longctx-249k-seed7 (est ~256025 tok, max_tokens=64, replicates=3, warmup=1)
+        rep0: 53 tok in 1.88s (28.2 tok/s, cached=247808, AL=3.926)
+        rep1: 53 tok in 1.92s (27.7 tok/s, cached=247808, AL=3.878)
+        rep2: 53 tok in 1.92s (27.6 tok/s, cached=247808, AL=3.855)
+[run ] longctx-256k-seed7 (est ~212945 tok, max_tokens=64, replicates=3, warmup=1)
+        rep0: 64 tok in 1.69s (37.8 tok/s, cached=206848, AL=3.859)
+        rep1: 53 tok in 1.63s (32.6 tok/s, cached=206848, AL=3.816)
+        rep2: 53 tok in 1.60s (33.2 tok/s, cached=206848, AL=3.812)
+{
+  "run_id": "longctx2-20261220-172219",
+  "n_workloads": 2,
+  "n_measured": 6,
+  "n_skips": 0,
+  "n_failures": 0,
+  "aggregate_decode_tps_median": 30.381999999999998
+}
