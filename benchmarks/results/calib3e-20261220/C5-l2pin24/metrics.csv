@@ -1,0 +1,64 @@
+workload,category,phase,replicate,concurrency,wall_s,ttft_s,tpot_s,decode_tps,prompt_tokens,completion_tokens,cached_tokens,reasoning_tokens,al,status,note
+agentic-multiturn-01,agentic,skip,0,1,0,,,,,,,,,skip,workload multi-turno (turns/tools): copertura funzionale in tests/agentic; profiling multi-turno rinviato (profili eterogenei Fase 5)
+code-edit-python-01,code_edit,warmup,0,1,9.7626,,,39.846,130,389,0,266,3.851,ok,warmup escluso dalle statistiche
+code-edit-python-01,code_edit,measure,0,1,2.8998,,,103.11,130,299,0,20,4.845,ok,
+code-edit-python-01,code_edit,measure,1,1,1.1381,,,131.797,130,150,0,20,5.079,ok,
+code-edit-python-01,code_edit,measure,2,1,1.109,,,135.257,130,150,0,20,5.255,ok,
+code-edit-python-01,code_edit,measure,3,1,1.1431,,,131.224,130,150,0,20,5.393,ok,
+code-edit-python-01,code_edit,measure,4,1,1.1143,,,134.618,130,150,0,20,5.504,ok,
+code-edit-python-01,code_edit,measure,5,1,1.1405,,,131.516,130,150,0,20,5.595,ok,
+code-edit-python-01,code_edit,measure,6,1,2.4828,,,121.636,130,302,0,68,5.613,ok,
+code-edit-python-01,code_edit,measure,7,1,1.5249,,,169.845,130,259,0,140,5.897,ok,
+code-edit-python-01,code_edit,measure,8,1,0.8857,,,65.481,130,58,0,42,5.746,ok,
+code-edit-python-01,code_edit,ttft,0,1,1.1402,0.0848,,,,,,,,ok,"deltas=149 (solo timing, nessun conteggio token)"
+code-programming-cpp-01,code,warmup,0,1,11.8954,,,86.084,61,1024,0,1024,4.948,ok,warmup escluso dalle statistiche
+code-programming-cpp-01,code,measure,0,1,12.941,,,79.129,61,1024,0,1024,4.493,ok,
+code-programming-cpp-01,code,measure,1,1,11.5785,,,88.44,61,1024,0,910,4.348,ok,
+code-programming-cpp-01,code,measure,2,1,11.8007,,,86.774,61,1024,0,1024,4.253,ok,
+code-programming-cpp-01,code,measure,3,1,12.875,,,79.534,61,1024,0,1024,4.119,ok,
+code-programming-cpp-01,code,measure,4,1,12.2605,,,83.52,61,1024,0,1024,4.058,ok,
+code-programming-cpp-01,code,measure,5,1,12.5341,,,81.697,61,1024,0,1024,3.989,ok,
+code-programming-cpp-01,code,measure,6,1,11.2021,,,91.411,61,1024,0,1024,3.995,ok,
+code-programming-cpp-01,code,measure,7,1,11.4097,,,89.748,61,1024,0,1024,3.984,ok,
+code-programming-cpp-01,code,measure,8,1,10.9619,,,93.414,61,1024,0,1024,3.995,ok,
+code-programming-cpp-01,code,ttft,0,1,13.0727,0.0761,,,,,,,,ok,"deltas=1025 (solo timing, nessun conteggio token)"
+json-structured-01,json,warmup,0,1,3.2278,,,79.311,97,256,0,256,3.932,ok,warmup escluso dalle statistiche
+json-structured-01,json,measure,0,1,2.9512,,,86.744,97,256,0,255,3.931,ok,
+json-structured-01,json,measure,1,1,3.1427,,,81.46,97,256,0,254,3.927,ok,
+json-structured-01,json,measure,2,1,2.7628,,,92.661,97,256,0,256,3.93,ok,
+json-structured-01,json,measure,3,1,2.9182,,,87.726,97,256,0,247,3.932,ok,
+json-structured-01,json,measure,4,1,3.07,,,83.388,97,256,0,256,3.928,ok,
+json-structured-01,json,measure,5,1,2.9453,,,86.918,97,256,0,256,3.928,ok,
+json-structured-01,json,measure,6,1,2.8933,,,88.481,97,256,0,256,3.928,ok,
+json-structured-01,json,measure,7,1,3.249,,,78.793,97,256,0,256,3.921,ok,
+json-structured-01,json,measure,8,1,2.9522,,,86.716,97,256,0,256,3.921,ok,
+json-structured-01,json,ttft,0,1,3.0785,0.0777,,,,,,,,ok,"deltas=257 (solo timing, nessun conteggio token)"
+longctx-128k-seed7,long_context,skip,0,1,0,,,,,,,,,skip,prompt stimato ~131667 token + max_tokens 64 > contesto servizio 32768; workload rinviato a finestra dedicata
+longctx-256k-seed7,long_context,skip,0,1,0,,,,,,,,,skip,prompt stimato ~262266 token + max_tokens 64 > contesto servizio 32768; workload rinviato a finestra dedicata
+longctx-32k-seed7,long_context,skip,0,1,0,,,,,,,,,skip,prompt stimato ~33129 token + max_tokens 64 > contesto servizio 32768; workload rinviato a finestra dedicata
+longctx-8k-seed7,long_context,warmup,0,1,1.2829,,,28.062,6766,36,0,20,3.92,ok,warmup escluso dalle statistiche
+longctx-8k-seed7,long_context,measure,0,1,0.9035,,,39.847,6766,36,2048,20,3.922,ok,
+longctx-8k-seed7,long_context,measure,1,1,0.9056,,,39.754,6766,36,2048,20,3.924,ok,
+longctx-8k-seed7,long_context,measure,2,1,0.9057,,,39.749,6766,36,2048,20,3.926,ok,
+longctx-8k-seed7,long_context,measure,3,1,0.9091,,,39.6,6766,36,2048,20,3.928,ok,
+longctx-8k-seed7,long_context,measure,4,1,0.9044,,,39.805,6766,36,2048,20,3.93,ok,
+longctx-8k-seed7,long_context,measure,5,1,0.8611,,,41.807,6766,36,2048,20,3.933,ok,
+longctx-8k-seed7,long_context,measure,6,1,0.9048,,,39.79,6766,36,2048,20,3.935,ok,
+longctx-8k-seed7,long_context,measure,7,1,0.9055,,,39.757,6766,36,2048,20,3.937,ok,
+longctx-8k-seed7,long_context,measure,8,1,0.9055,,,39.757,6766,36,2048,20,3.939,ok,
+longctx-8k-seed7,long_context,ttft,0,1,0.9073,0.6212,,,,,,,,ok,"deltas=35 (solo timing, nessun conteggio token)"
+text-prose-it-01,text,warmup,0,1,9.2395,,,55.414,76,512,0,410,3.872,ok,warmup escluso dalle statistiche
+text-prose-it-01,text,measure,0,1,8.206,,,62.393,76,512,0,410,3.828,ok,
+text-prose-it-01,text,measure,1,1,9.3221,,,54.923,76,512,0,353,3.766,ok,
+text-prose-it-01,text,measure,2,1,8.9213,,,57.391,76,512,0,410,3.716,ok,
+text-prose-it-01,text,measure,3,1,8.4493,,,60.597,76,512,0,409,3.676,ok,
+text-prose-it-01,text,measure,4,1,8.5831,,,59.652,76,512,0,410,3.638,ok,
+text-prose-it-01,text,measure,5,1,9.2764,,,55.194,76,512,0,409,3.59,ok,
+text-prose-it-01,text,measure,6,1,9.45,,,54.18,76,512,0,409,3.545,ok,
+text-prose-it-01,text,measure,7,1,9.3723,,,54.629,76,512,0,409,3.503,ok,
+text-prose-it-01,text,measure,8,1,9.5804,,,53.443,76,512,0,410,3.462,ok,
+text-prose-it-01,text,ttft,0,1,8.5222,0.0713,,,,,,,,ok,"deltas=512 (solo timing, nessun conteggio token)"
+tool-calling-single-01,tool_calling,skip,0,1,0,,,,,,,,,skip,workload multi-turno (turns/tools): copertura funzionale in tests/agentic; profiling multi-turno rinviato (profili eterogenei Fase 5)
+text-prose-it-01,text,concurrency,0,1,9.4337,,,54.273,76,512,0,222,,ok,agg=54.3 tok/s su 1 richieste
+text-prose-it-01,text,concurrency,0,2,11.0656,,,46.27,76,512,0,389,,ok,agg=92.5 tok/s su 2 richieste
+text-prose-it-01,text,concurrency,1,2,10.5871,,,48.361,76,512,0,409,,ok,agg=92.5 tok/s su 2 richieste

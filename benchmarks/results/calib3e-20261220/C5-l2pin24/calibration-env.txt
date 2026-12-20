@@ -1,0 +1,4 @@
+config: C5-l2pin24
+overrides: PICO_PLE_CACHE_MB=512 PICO_L2_PIN_GDN=24
+replicates: 9
+date_utc: 2026-12-20T11:27:42Z

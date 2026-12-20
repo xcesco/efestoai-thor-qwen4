@@ -1,0 +1,4 @@
+config: E5-defer-m8
+overrides: PICO_PLE_CACHE_MB=512 PICO_GDN_DEFER_M=8
+replicates: 9
+date_utc: 2026-12-20T11:33:14Z

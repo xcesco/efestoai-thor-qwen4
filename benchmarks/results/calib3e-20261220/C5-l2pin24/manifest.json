@@ -1,0 +1,8 @@
+{
+  "run_id": "calib3e-C5-l2pin24",
+  "started_utc": "2026-12-20T11:27:54Z",
+  "base_url": "http://127.0.0.1:8030",
+  "full_matrix": 1,
+  "git_commit": "5742faea45f9ff5f8a67de0cf3c99cc17129cf0c",
+  "upstream_ref": "8368e682fce932d7fea9ef4052ffd176e54fd3f8"
+}

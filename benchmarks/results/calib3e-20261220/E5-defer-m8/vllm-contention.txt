@@ -1,0 +1,4 @@
+contention_at_campaign_start: quiet (last vLLM activity 331s ago)
+vllm_container: qwen4
+quiet_threshold_s: 240
+contention_at_campaign_end: quiet (last vLLM activity 246s ago)
