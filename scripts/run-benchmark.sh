@@ -53,12 +53,14 @@ done
 
 # --- benchmark execution ---
 # Token counts come from API usage fields (model-reported), never from SSE event counts.
+# BENCH_WORKLOADS_DIR: optional directory with a workload subset (Phase 7B+).
 python3 -I benchmarks/runner/bench_runner.py \
     --base-url "$BASE" \
     --results-dir "$RESULTS" \
     --run-id "$RUN_ID" \
     ${BENCH_FULL:+--full} \
     ${BENCH_REPLICATES:+--replicates "$BENCH_REPLICATES"} \
+    ${BENCH_WORKLOADS_DIR:+--workloads-dir "$BENCH_WORKLOADS_DIR"} \
     2>&1 | tee "$RESULTS/runner.log"
 
 echo ">>> Benchmark campaign finished. Results in $RESULTS"
