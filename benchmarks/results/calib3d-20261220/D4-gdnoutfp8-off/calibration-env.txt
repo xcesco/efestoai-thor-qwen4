@@ -1,0 +1,4 @@
+config: D4-gdnoutfp8-off
+overrides: PICO_PLE_CACHE_MB=512 PICO_GDN_L2_OUTFP8=0
+replicates: 9
+date_utc: 2026-12-20T11:01:06Z

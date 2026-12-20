@@ -1,0 +1,8 @@
+{
+  "run_id": "calib3d-E4-defer-m8",
+  "started_utc": "2026-12-20T11:06:28Z",
+  "base_url": "http://127.0.0.1:8030",
+  "full_matrix": 1,
+  "git_commit": "41329740998c184aac9f409cc5cbe53be35d1c2b",
+  "upstream_ref": "8368e682fce932d7fea9ef4052ffd176e54fd3f8"
+}

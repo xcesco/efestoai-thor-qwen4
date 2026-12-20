@@ -1,0 +1,68 @@
+>>> Waiting for service at http://127.0.0.1:8030/health ...
+>>> Service ready.
+[skip] agentic-multiturn-01: workload multi-turno (turns/tools): copertura funzionale in tests/agentic; profiling multi-turno rinviato (profili eterogenei Fase 5)
+[run ] code-edit-python-01 (est ~93 tok, max_tokens=512, replicates=9, warmup=1)
+        rep0: 150 tok in 1.09s (137.1 tok/s, cached=0, AL=6.522)
+        rep1: 148 tok in 1.09s (136.0 tok/s, cached=0, AL=6.588)
+        rep2: 150 tok in 1.09s (137.0 tok/s, cached=0, AL=6.571)
+        rep3: 150 tok in 1.12s (134.3 tok/s, cached=0, AL=6.561)
+        rep4: 150 tok in 1.10s (136.8 tok/s, cached=0, AL=6.555)
+        rep5: 289 tok in 1.96s (147.3 tok/s, cached=0, AL=6.744)
+        rep6: 150 tok in 1.10s (136.0 tok/s, cached=0, AL=6.719)
+        rep7: 138 tok in 0.96s (143.0 tok/s, cached=0, AL=6.766)
+        rep8: 150 tok in 1.10s (136.7 tok/s, cached=0, AL=6.743)
+[run ] code-programming-cpp-01 (est ~44 tok, max_tokens=1024, replicates=9, warmup=1)
+        rep0: 1024 tok in 9.80s (104.5 tok/s, cached=0, AL=4.939)
+        rep1: 1024 tok in 10.40s (98.5 tok/s, cached=0, AL=4.771)
+        rep2: 1024 tok in 11.96s (85.6 tok/s, cached=0, AL=4.537)
+        rep3: 1024 tok in 12.05s (85.0 tok/s, cached=0, AL=4.369)
+        rep4: 1024 tok in 11.08s (92.4 tok/s, cached=0, AL=4.318)
+        rep5: 1024 tok in 11.15s (91.8 tok/s, cached=0, AL=4.267)
+        rep6: 1024 tok in 11.64s (88.0 tok/s, cached=0, AL=4.213)
+        rep7: 1024 tok in 11.99s (85.4 tok/s, cached=0, AL=4.149)
+        rep8: 1024 tok in 11.21s (91.3 tok/s, cached=0, AL=4.129)
+[run ] json-structured-01 (est ~56 tok, max_tokens=256, replicates=9, warmup=1)
+        rep0: 256 tok in 2.97s (86.3 tok/s, cached=0, AL=4.143)
+        rep1: 256 tok in 3.00s (85.4 tok/s, cached=0, AL=4.136)
+        rep2: 256 tok in 2.85s (89.9 tok/s, cached=0, AL=4.133)
+        rep3: 256 tok in 3.25s (78.8 tok/s, cached=0, AL=4.119)
+        rep4: 256 tok in 2.69s (95.0 tok/s, cached=0, AL=4.121)
+        rep5: 256 tok in 3.22s (79.4 tok/s, cached=0, AL=4.108)
+        rep6: 256 tok in 2.87s (89.3 tok/s, cached=0, AL=4.104)
+        rep7: 256 tok in 3.02s (84.8 tok/s, cached=0, AL=4.098)
+        rep8: 256 tok in 2.78s (92.0 tok/s, cached=0, AL=4.097)
+[skip] longctx-128k-seed7: prompt stimato ~131667 token + max_tokens 64 > contesto servizio 32768; workload rinviato a finestra dedicata
+[skip] longctx-256k-seed7: prompt stimato ~262266 token + max_tokens 64 > contesto servizio 32768; workload rinviato a finestra dedicata
+[skip] longctx-32k-seed7: prompt stimato ~33129 token + max_tokens 64 > contesto servizio 32768; workload rinviato a finestra dedicata
+[run ] longctx-8k-seed7 (est ~8295 tok, max_tokens=64, replicates=9, warmup=1)
+        rep0: 36 tok in 0.90s (39.9 tok/s, cached=2048, AL=4.09)
+        rep1: 36 tok in 0.90s (40.1 tok/s, cached=2048, AL=4.092)
+        rep2: 36 tok in 0.90s (39.9 tok/s, cached=2048, AL=4.094)
+        rep3: 36 tok in 0.90s (39.9 tok/s, cached=2048, AL=4.096)
+        rep4: 36 tok in 0.90s (40.0 tok/s, cached=2048, AL=4.098)
+        rep5: 36 tok in 0.90s (39.8 tok/s, cached=2048, AL=4.1)
+        rep6: 36 tok in 0.90s (40.0 tok/s, cached=2048, AL=4.101)
+        rep7: 36 tok in 0.90s (39.9 tok/s, cached=2048, AL=4.103)
+        rep8: 36 tok in 0.90s (40.0 tok/s, cached=2048, AL=4.105)
+[run ] text-prose-it-01 (est ~41 tok, max_tokens=512, replicates=9, warmup=1)
+        rep0: 512 tok in 8.51s (60.1 tok/s, cached=0, AL=3.947)
+        rep1: 512 tok in 9.92s (51.6 tok/s, cached=0, AL=3.859)
+        rep2: 512 tok in 9.44s (54.3 tok/s, cached=0, AL=3.789)
+        rep3: 512 tok in 8.66s (59.1 tok/s, cached=0, AL=3.738)
+        rep4: 512 tok in 9.00s (56.9 tok/s, cached=0, AL=3.686)
+        rep5: 512 tok in 8.86s (57.8 tok/s, cached=0, AL=3.639)
+        rep6: 512 tok in 9.02s (56.8 tok/s, cached=0, AL=3.594)
+        rep7: 512 tok in 9.15s (55.9 tok/s, cached=0, AL=3.549)
+        rep8: 512 tok in 9.16s (55.9 tok/s, cached=0, AL=3.508)
+[skip] tool-calling-single-01: workload multi-turno (turns/tools): copertura funzionale in tests/agentic; profiling multi-turno rinviato (profili eterogenei Fase 5)
+[conc] text-prose-it-01 @ concurrency=1
+[conc] text-prose-it-01 @ concurrency=2
+{
+  "run_id": "calib3d-B4-l2pin18",
+  "n_workloads": 10,
+  "n_measured": 45,
+  "n_skips": 7,
+  "n_failures": 0,
+  "aggregate_decode_tps_median": 85.373
+}
+>>> Benchmark campaign finished. Results in /home/odino/git/pico-qwen4/benchmarks/results/calib3d-20261220/B4-l2pin18
