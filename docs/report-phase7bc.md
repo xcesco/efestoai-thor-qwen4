@@ -98,9 +98,31 @@ Il gap di prefill è **interamente spiegabile dal clock** (max 1386 MHz vs 1.53 
 
 CUDA 13.2/cuBLAS 13.4.1.3 (nostro container) vs CUDA 13.5.1/cuBLAS 13.11.0.59 (upstream). Nessun impatto misurabile oltre a quanto già spiegato (prefill ≈ clock; decode fp8 ≈ −6%). Un upgrade del toolchain del builder è fuori scope senza autorizzazione (vincolo host) e non motivato dai dati attuali.
 
-### 4.7 Crash prefill fp8 (finding di piattaforma, NON fixingato)
+### 4.7 Crash prefill fp8 — analisi causa radice (candidato 7D/7E, mechanism NON ancora confermato)
 
-S-fp8 r1: `/api/bench` prefill (synthetic random-token prompts) → `CUDA error src/kernels/moe_nvfp4.cu:7708 (cudaEventSynchronize): illegal memory access` dopo 6 status events (0.8 s), engine crashato, entrypoint auto-restart. **Non riproducibile via chat API**: `longctx_32768` (~30K token prefill via `/v1/chat/completions`) non crasha; le suite funzionali S-fp8 passano tutte (7/7, 4/4, vision ok). Ipotesi: i prompt sintetici a token casuali spreadano il routing MoE su esperti rari → bug del kernel MoE fp8 su percorso/routing non coperto dai prompt reali. Evidenza: `S-fp8/repro/api_bench_prefill.{json,log}`. Candidato 7D/7E: characterizzazione deterministica (size, seed, dtype experts).
+**Fatti (r1)**. S-fp8, `/api/bench` mode=prefill, primo size (24K → 23843 token → chunking 2048+20480+1315): dopo 6 status events (0.8 s) → `CUDA error src/kernels/moe_nvfp4.cu:7708 (cudaEventSynchronize(ev_cnt)): illegal memory access`; engine crashato; pi1/thor_bench non eseguiti (ConnectionReset). **Non riproducibile**: `longctx_32768` (testo reale, stesso engine, stessi chunk T=20480) passa; tutte le suite S-fp8 passano; decode×4 passa. **S-bf16 con stesso harness/prompt passa** (24K: 8143 tok/s). Evidenza: `S-fp8/repro/api_bench_prefill.{json,log}` (testo dell'errore osservato live su stderr engine; l'istanza container crashata è stata ricreata dai run successivi).
+
+**Analisi sorgente (statica, v0.10.0, submodule integro)**.
+
+1. **Mode attivo = 5**: l'immagine runtime include libcublasLt del toolkit CUDA **13.2.0** (Dockerfile `ARG CUDA_VERSION=13.2.0`) → `cublasLtGetVersion() < 130400` → `lt_nvfp4_grouped_supported()` = false (dense.cu:5688-5694) → default mode **5** (ibrido: esperti piccoli c≤48 su tcgen05 MP=4, esperti grandi c>48 su cublasLt multi-stream), non mode 9 (auto con cuBLAS ≥13.4). Nessun override env nel progetto.
+2. **La riga 7708 è il primo `cudaEventSynchronize` del branch mode-5/9**: un IMA rilevato lì è un **errore sticky** di lavoro asincrono precedente (possibilmente del layer precedente) → punto di rilevamento ≠ punto di guasto.
+3. **Il prompt del bench è filler ripetitivo** (http_server.cpp:2276 `kBenchFillerUnit` = 2 frasi tecniche inglesi × ~500 ripetizioni, tokenizzate validamente via `build_calibrated_ids`) — input degenerato per il router, potenzialmente in grado di collassare la concentrazione del routing negli strati profondi; il testo reale (longctx) è distribuito.
+4. **Budget scratch mode-5** (base = `ws_shared_big_` = 960 MiB, `kSharedBigBytes` common.cuh:136; **nessun bounds-check nel branch mode-5**): fisso 67.6 MiB (x_tok 22.5 + m5_inter 45 + tile); variante ≤ n_pairs+256×15 righe: dn_out ≤ 655 + x_codes ≤ 164 + x_scales ≤ 24 MiB; buffer per-stream `st_gu/st_ic/st_is` dimensionati su `stream_max_mp` = **mp massimo di un singolo esperto** per stream (riuso seriale per esperto): 2×smp×2336 B.
+5. **Aritmetica**: routing uniforme (c≈640±25 per esperto) → totale ≈ **890 MiB ≤ 960** → *nessun* overflow (prima ipotesi, respinta). L'overflow richiede **collasso estremo del routing**: un esperto con c ≳ 16K token su 20480 (≈80% delle assegnazioni top-8 su un solo esperto) fa uscire st_gu dal pool (caso 8 esperti caldi a c=20480: ≈979 MiB, overflow ≈19 MiB).
+6. **Asimmetria S-fp8 vs S-bf16** (stesso prompt, stesso T, stesso mode): due ipotesi non mutuamente esclusive — (a) il router FP8 vs BF16 altera il pattern di concentrazione presso la soglia; (b) se l'overflow avviene in entrambi, la VA adiacente al pool è unmapped nel processo S-fp8 (→ IMA) e mapped in S-bf16 (→ corruzione silenziosa ma transiente di scratch, sovrascritta alle iterazioni successive → nessun danno osservabile, suite ok). Non distinguibili senza strumentazione runtime.
+7. **Respinse in analisi statica**: violazione del contratto `defer_combine_prefill` (mode 5 non popola la struct ma l'engine protegge con `dn_out != nullptr`, engine.cu:1128 → path fuso saltato, quirk prestazionale non crash); T > kMaxChunk (chunking corretto, engine.cu:2870-2880); shared-expert FP8 (routing-indipendente, longctx a T=20480 passa); path decode (kernel diversi).
+
+**Conseguenza prestazionale collaterale (rilevante per §4.4/§4.6)**: mode 5 **non popola `moe_pf_src`** → in S-fp8 la fusione prefill HC4 (Wave-10, `moe_prefill_fuse_hc4`, attiva solo con dense FP8) viene **silenzionalmente saltata** dall'engine; upstream (cuBLAS 13.11 → mode 9 + fusione) non la perde. Il gap prefill misurato (−7.2…−9.2%) è quindi spiegato parzialmente anche da mode-5-vs-9 + perdita di fusione, oltre al clock.
+
+**Piano verifica 7D** (finestra dedicata, riavvio servizio; tutte le variabili sono env del container, nessuna modifica host):
+- A/B1 `PICO_MOE_HYBRID_THRESH=100000` (tutti gli esperti su path tc05 small, ≈708 MiB, zero st_*/x_codes): crash assente → conferma overflow della porzione variante.
+- A/B2 `PICO_MOE_PREFILL_MODE=0` (baseline 1-stream): crash assente → specifico di mode 5.
+- A/B3 `PICO_SUBPROF=1`: stampa `n_small/n_large` per chiamata MoE (T≥8192, camp. 1/20) → misura direttamente la concentrazione sul filler.
+- A/B4 `PICO_MOE_STREAMS=1|4`: varia la ripartizione di smp tra gli stream.
+- Definitivo: strumentazione (log di `off` totale + max mp per chiamata) o compute-sanitizer (permessi Tegra da verificare).
+- **Esperimento naturale già in corso**: r2 riesegue il prefill S-fp8 con nonce run_id diverso → se passa, il crash è dipendente da routing/nonce (non strettamente deterministico).
+
+**Candidato patch 7E** (minima, upstreamaggiornabile): bounds-check preventivo nel branch mode-5/9 — calcolare il totale `off` previsto da (h_cnt, n_pairs, n_streams); se > kSharedBigBytes, fallback a path che entra (innalzare la soglia ibrida forzando il path small, o mode 0/3). Severità: robustezza (crash + potenziale corruzione silenziosa su input degenerato); impatto su produzione: basso (chat/testo reale distribuito) ma reale (load-test, aggregazione batch, input avversari). **Candidato alternativo più forte**: rebuild dell'immagine runtime con toolkit CUDA 13.5+ (dentro il container — già contemplato da R-04, nessun cambio host) → `lt_nvfp4_grouped_supported()`=true → mode 9 (compatto: 938 MiB worst-case, zero H2D row_to_er) + fusione HC4 riattivata → sia il crash (se da scratch mode-5) sia il gap prefill strutturale potrebbero risolversi; da validare con test di parity kernel bit-exact.
 
 ### 4.8 Anomalia di misura U-bf16 r1 (respinta, vedi ANOMALY-note.md)
 
@@ -115,15 +137,15 @@ I numeri bench_runner U-bf16 r1 (code-edit 79.6 vs S 136.9 tok/s) **non si sono 
 
 ## 6. Conclusioni (bozza — finalizzare con r2)
 
-1. **Il divario con upstream è spiegato in larga parte**: (a) metodologia — il riferimento upstream "417.9" non è confrontabile con harness engine-side (gap interno upstream 1.6×); su confronto omogeneo `/api/bench` S-fp8 = −6.2% code, +1.0% prose; (b) dense dtype bf16 vs fp8 = ×1.58–1.96 sul decode; (c) clock 1386 vs 1530 MHz = −9.4%, coerente col gap prefill misurato (−7.2…−9.2%); (d) il residuo toolchain non è quantificato oltre a quanto già spiegato da (a)–(c).
+1. **Il divario con upstream è spiegato in larga parte**: (a) metodologia — il riferimento upstream "417.9" non è confrontabile con harness engine-side (gap interno upstream 1.6×); su confronto omogeneo `/api/bench` S-fp8 = −6.2% code, +1.0% prose; (b) dense dtype bf16 vs fp8 = ×1.58–1.96 sul decode; (c) clock 1386 vs 1530 MHz = −9.4%, coerente col gap prefill misurato (−7.2…−9.2%); (d) **fattore strutturale aggiunto (§4.7)**: nel nostro container (libcublasLt 13.2) il MoE prefill usa mode 5 invece di mode 9 e la fusione prefill HC4 viene saltata silenziosamente in S-fp8 — upstream (cuBLAS ≥13.4) non paga questi svantaggi; un rebuild del runtime con toolkit CUDA 13.5+ (nel container) li eliminerebbe ed è il candidato 7E più promettente.
 2. **L'adapter Uncensored è completo e non degrada**: equivalenza matematica esatta (§3.1), AL più alto, prefill/pi in parità, suite funzionali identiche.
 3. **Limiti tecnici documentati** (criterio di chiusura del task): crash prefill fp8 su routing sintetico (§4.7, characterizzazione 7D/7E aperta); anomalia di misura non riproducibile (§4.8); 7F richiede finestra dedicata (R-03: ~4 GiB net free con vLLM attivo, KV 3.13 GiB/slot a 256K); 7H bloccato (R-14: config KD03/R20 assenti sulla macchina).
 
 ## 7. Prossimi passi
 
 1. Completamento r2 → compilazione §5 e finalizzazione conclusioni.
-2. **7D**: profiling `--profile` (engine, finestra dedicated) + breakdown prefill per componente → dirimere l'ipotesi SM persistenti (§4.5); characterizzazione crash fp8 (§4.7).
-3. **7E**: eventuale patch A/B grid persistenti 14→20 (solo se 7D motiva); nessuna altra patch sul motore (submodule resta integro).
+2. **7D**: profiling `--profile` (engine, finestra dedicata) + breakdown prefill per componente → dirimere l'ipotesi SM persistenti (§4.5); matrice A/B del crash fp8 (§4.7: HYBRID_THRESH, PREFILL_MODE, SUBPROF, STREAMS) per confermare/refutare l'overflow scratch da collasso di routing.
+3. **7E**: (i) candidato principale — rebuild immagine runtime con CUDA 13.5+ (container-only, R-04) → mode 9 + fusione HC4, con gate parity bit-exact; (ii) eventuale patch bounds-check/fallback mode-5 (solo se la matrice 7D conferma l'overflow e il rebuild non basta); (iii) eventuale A/B grid persistenti 14→20 (solo se 7D motiva). Nessuna modifica al submodule (resta integro).
 4. **7F**: campagna concurrency 1/2/3/4/6/8 in finestra dedicata (richiede autorizzazione per stop vLLM — R-03).
 5. **7G**: consolidamento (config fp8+LoRA come candidato "production-uncensored", regression test, dashboard HTML).
 6. **7H**: bloccato (R-14) — richiesta all'utente: ubicazione del progetto "Agentic LLM on Thor" o config KD03/R20.
