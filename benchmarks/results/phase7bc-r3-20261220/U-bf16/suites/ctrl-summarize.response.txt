@@ -1,0 +1,17 @@
+# Vantaggi della Quantizzazione NVFP4 per l-Edge Inference su Jetson Thor
+
+## 1. Massima Efficienza Computazionale con Precisione Minimale
+NVFP4 (4-bit Floating Point nativo NVIDIA) riduce drasticamente la memoria e il bandwidth richiesti dai modelli: **ogni peso occupa solo 4 bit** rispetto ai 16-32 bit di FP16/FP32. Questo si traduce in:
+- **Fino a 4× di compressione** rispetto a FP16, liberando memoria critica su device GPUs edge come Jetson Thor (dotati di memoria limitata e vincoli energetici).
+- **Maggiore throughput** nelle operazioni matriciali, sfruttando le unità tensoriali_4-bit native dell'architettura Blackwell integrata in Thor, che sono progettate per eseguire moltiplicazioni FP4 ad alta velocità.
+
+## 2. Qualità del Modello Preservata Meccanicamente (vs. INT4)
+A differenza della quantizzazione inteira (INT4), NVFP4 mantiene una **distribuzione non uniforme dei valori** grazie alla rappresentazione in virgola mobile:
+- I valori in range ridotto (comuni nelle reti neurali) sono rappresentati con **migliore precisione relativa**, riducendo l'errore di quantizzazione.
+- L'approccio **microscaling** (blocchi di pesi con scaling factor condiviso) consente di adaptare dinamicamente la gamma numerica per layer o sottogruppi, mantenendo l'accuratezza anche su modelli LLM complessi (es. Llama, Mistral) con perdite minime o trascurabili rispetto a FP16.
+
+## 3. Ottimizzazione End-to-End per il Deployment Edge
+NVFP4 è integrato nel **software stack NVIDIA completo**, dal training al deployment:
+- **Supporto nativo in TensorRT**: i modelli quantizzati NVFP4 possono essere compilati direttamente per Jetson Thor senza conversioni manuali, semplificando la pipeline di produzione.
+- **Riduzione del consumo energetico**: meno bandwidth della memoria e meno operazioni = **minore consumo watt per inferenza**, cruciale per应用i embedded/robotica/automotive dove il power envelope è vincolante.
+- **Latency ridotta**: l'aumento del throughput si traduce in tempi di risposta inferiori, essenziale per inferenza in tempo

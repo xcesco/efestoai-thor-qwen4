@@ -1,0 +1,33 @@
+# How Single-Pin Tumbler Locks Work
+
+## The Core Mechanism
+
+Inside a pin-tumbler lock, there's a **plug** (the cylindrical part~d939e7e984e2e18d that rotates) and a surrounding **body/housing**. Running through the interface between them are a series of vertical chambers, each containing:
+
+- A **key pin** (bottom pin, sits in the plug, touched by the key)
+- A **driver pin** (top pin, sits in the body/housing)
+- A **spring** pushing everything down
+
+### The Locked State
+When no key is inserted, springs push the driver pins down into the plug, creating a barrier that straddles the shear line (the gap between plug and housing). The plug can't rotate because the pins are "blocking" it across two different surfaces.
+
+### The Keyed State
+When you insert the correct key, each key pin未被0e2e984e2e18d to a specific height matching the lock's bit 09b9e7e984e2e18d. This pushes the driver pin up so that the split between key pin and driver pin aligns exactly with the shear line. Now the plug can rotate freely.
+
+## Why a Single Tension Wrench Matters
+
+In a **single-pin tumbler** lock, there is only one pin stack. This has implications:
+
+- **Simpler mechanism** — fewer points of warded or failure
+- **Less security by complexity** — a single correct shear line means fewer variables to guess
+- **Tension wrench role**: applies rotational pressure to the plug so that when the pin reaches the correct height, the plug can turn and the door opens. Without tension, even a correctly lifted pin wouldn't produce rotation.
+
+## What This Means for Choosing Locks
+
+| Factor | Single-Pin Tumbler Consideration
+0e2e984e2e18d
+| Security level → Generally lower than multi-pin locks (fewer bitting combinations)
+Durability → Simpler = fewer things to break, often more reliable
+Pickability → Easier to pick (one pin to set), so consider if that's a concern for your use case.
+
+If you're securing a house entry, single-pin tumbler locks are often found in older or lighter-duty applications. For higher <tool_call>

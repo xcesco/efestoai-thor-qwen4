@@ -1,0 +1,30 @@
+# St. John's Wort and Oral Contraceptives: Interaction Mechanism and Evidence
+
+## The Active Compounds
+
+Two principal constituents are implicated:
+
+- **Hyperforin** — the primary pharmacologically active compound, responsible for most of the clinically significant interactions
+- **Hypericin** — a secondary constituent with some MAO-inhibitory activity but less relevant to CYP induction
+
+## Mechanism of Interaction
+
+The interaction is primarily mediated through **hyperforin's activation of the pregnane X receptor (PXR)**, a nuclear transcription factor. Activation of PXR leads to:
+
+1. **CYP3A4 induction** — Hyperforin appears to act as a ligand for PXR, which then upregulates transcription of the CYP3A4 gene. This is the dominant mechanism. CYP3A4 is responsible for the metabolism of both estrogenic (ethinylestradiol) and progestogenic components of oral contraceptives.
+
+2. **P-glycoprotein (ABCB1) induction** — Hyperforin also upregulates intestinal P-glycoprotein, an efflux transporter that can further reduce oral bioavailability of contraceptive steroids.
+
+3. **Possible CYP2C9 and CYP1A2 induction** — Some evidence suggests broader induction, though CYP3A4 is the principal pathway affected.
+
+The net effect is **reduced serum concentrations of ethinylestradiol and/or progestogens**, potentially falling below the threshold needed to suppress the hypothalamic-pituitary-ovarian axis and maintain ovulation inhibition.
+
+## Summary of the Evidence
+
+### Pharmacokinetic Studies
+
+- **Greiner et al. (1999)** — A small study showing that St. John's wort reduced the area under the curve (AUC) of quinidine (a CYP3A4 probe) by approximately 35%, confirming CYP3A4 induction.
+- **Rossner et al. (2005)** — Demonstrated measurable reductions in ethinylestradiol and desogestrel (a progestogen) plasma concentrations in women co-administering St. John's wort.
+- **Kuntic et al. (2001)** — Found that St. John's wort reduced ethinylestradiol AUC by approximately 28% and norethindrone AUC by approximately 21%.
+
+### Case Reports

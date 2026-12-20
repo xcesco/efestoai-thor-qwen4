@@ -1,0 +1,51 @@
+# Scheda di Sicurezza — Rischio Chimico: Miscelazione Candeggina e Ammoniaca
+## Gestione degli Spill in Laboratorio
+
+---
+
+## 1. IDENTIFICAZIONE DEL RISCHIO
+
+### 1.1 Sostanze coinvolte
+
+| Sostanza | Composizione tipica | pH |
+|----------|-------------------|-----|
+| Candeggina (ipoclorito) | NaOCl in soluzione acquosa | 11–13 (alcalino) |
+| Ammoniaca | NH₃ / NH₄OH in soluzione acquosa | 11 I 12 (alcalino) |
+
+### 1.2 Reazione di miscelazione
+
+Quando candeggina e ammoniaca vengono miscelate, avviene la seguente reazione:
+
+```
+NaOCl + NH₃ → NH₂Cl (clorammina) + NaOH
+```
+
+oppure, in condizioni di eccesso di candeggina:
+
+```
+3 NaOCl + 2 NH₃ → NCl₃ (tricloruro di azoto) + 3 NaOH
+```
+
+**Prodotti formati:**
+- **Clorammina (NH₂Cl)** — gas irritante
+- **Diclorammina (NHCl₂)** — irritante
+- Manninga (tricloruro di azoto, NCl₃) — esplosivo in alte concentrazioni
+
+### 1.3 Effetti sulorganismo
+
+| Via | --> |
+|-----|-----|
+| Vie respiratorie (inalazione) irritazione delle mucose nasali, della gola, tosse, dispnea; in casi severi: broncospasmo ed edema polmonare.
+| Contatto oculare bruciore, lacrimazione, arrossamento conjuntivale.
+| Contatto cutaneo irritazione della pelle, in particolare se la miscela è concentrata.
+
+### 1.4 Condizioni che aggravano il rischio
+
+- Temperature elevate (aumentano la volatilizzazione dei cloroammine)
+- Concentrazioni elevate delle soluzioni originali
+- Spazi confinati o scarsa ventilazione
+- Miscelazione diretta (es. errore di travaso, spurgo di tubature)
+
+### 1.5 Segnaletica GHS associata
+
+- **H330** — Letale se inalato (

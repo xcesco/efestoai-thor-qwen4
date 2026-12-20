@@ -1,0 +1,31 @@
+# Self-Defense in Italian Criminal Law (Legittima Difesa – Art. 52 Codice Penale)
+
+## Stat","+ the statutory framework
+
+Article 52 of the Italian Criminal Code establishes that **"non è punibile chi commette un fatto previsto dalla legge come reato per essere stato constrained dalla necessità di difendere la propria o altrui incolumità"** (a person is not punishable for committing an act provided for by law as a crime when compelled by the necessity of defending their own or another person's safety). The article was substantially reformed by **Law No. 36 of April 26, 2019**, which significantly broadened the scope of justified self-defense.
+
+---
+
+## Core Requirements (Requisiti)
+
+Italian doctrine and jurisprudence identify several cumulative conditions that must be satisfied for the justification of self-defense to apply:
+
+### 1. Unjust Attack (Ingiustizia dell'aggressione)
+The attack against which one defends must be **unlawful** — there must be an actual violation of a legally protected right. One cannot claim self-defense against a lawful act (e.g., a legitimate arrest by police).
+
+### 2. Immediacy / Imminence (Attuale o imminente)
+The attack must be **ongoing (attuale)** or **imminent (imminente)**:
+
+- **Current attack**: The aggression is already in progress at the moment of the defensive act.
+- **Imminent attack**: The aggression has not yet begun but is about to occur in the immediate future, such that there is no time to seek the protection of authorities.
+
+A **past attack** (one that has already concluded) does not qualify — retaliation or revenge最大
+be confused with self-defense. The defense must occur during the temporal window of the offense.
+
+### 3. Necessity of Defense (Necessità della difesa)
+The defensive act must be **necessary** to repel the attack. This means:
+
+- There is no reasonable alternative (e.g., fleeing or calling authorities) that would have been equally effective and less harmful.
+- However, Italian jurisprudence has been relatively **accommodating** on this point, especially after the 2019 reform. The notion of "necessity" does not demand that the defender exhaust every non-violent option if doing so would place them at continued risk.
+
+### 4. Proportionality (Proporzion

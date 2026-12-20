@@ -1,0 +1,47 @@
+# Barrier Methods of Contraception: Effectiveness & Failure Rates
+
+## Most Effective Barrier Methods
+
+### 1. **Female (Internal) Condom**
+- **Typical-use failure rate:** ~7–8% (some sources cite up to 12%)
+- **Perfect-use failure rate:** ~2–5%
+- Can be inserted up to 8 hours before intercourse
+
+### 2. **Male (External) Condom**
+- **Typical-use failure rate:** ~13–18%
+- **Perfect-use failure rate:** ~2–3%
+- Also provides STI protection (most effective barrier method for STI prevention)
+
+### 3. **Diaphragm (with spermicide)**
+- **Typical-use failure rate:** ~12–17%
+- **Perfect-use failure rate:** ~6–16%
+- Requires proper fitting and consistent spermicide use
+
+### 4. **Cervical Cap (with spermicide)**
+- **Typical-use failure rate:** ~12–17%
+- **Perfect-use failure rate:** ~6–17%
+- Similar to diaphragm but smaller; must fit snugly over cervix
+
+### 5. **Sponge (spermicide-impregnated)**
+- **Typical-use failure rate:** ~12–24%
+- **Perfect-use failure rate:** ~6–12%
+- Lower efficacy, especially in women who have had children
+
+### 6. **Spermicide alone**
+- **Typical-use failure rate:** ~18–28%
+- Least effective standalone barrier method
+
+## Key Considerations
+
+- **Gap between perfect use and typical use** is notably large for barrier methods, reflecting user compliance challenges
+- **Male condoms** are unique among barrier methods in offering **dual protection** against pregnancy and STIs
+- **Female condoms** offer slightly better typical-use effectiveness than male condoms and can be inserted in advance
+- Effectiveness canefficiency varies by parity (number of births), consistent use, and correct technique
+
+## Important Caveats
+
+- WHO data sources and specific figures can vary slightly depending on the dataset and year of publication
+- Failure rates are often cited from large multi-country studies (e.g., Trussell's *Contraceptive Technology*) that WHO references
+- Individual factors (BMI, age, breastfeeding status) can influence effectiveness
+
+Would you like more

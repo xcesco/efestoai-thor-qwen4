@@ -1,0 +1,34 @@
+# Naloxone: A First-Aid Guide
+
+## What It Is
+
+Naloxone is a medication that rapidly reverses the effects of opioid drugs — including heroin, fentanyl, morphine, oxycodone, and others. It's often known by the brand name **Narcan**. It comes in several forms:
+
+- **Nasal spray** (pre-dosed, e.g., 4 mg — the most common first-aid format)
+- **Injectable solution** (for IM or IV use)
+- **Auto-in Объединение** (a combined device)
+
+It has been part of first-aid and emergency response protocols since the 1970s and is widely carried by first responders, healthcare workers, and families of people on opioid therapy.
+
+---
+
+## How It Works Biologically
+
+The mechanism is straightforward and competitive:
+
+1. **Opioid receptors.** Your body has opioid receptors (primarily **mu-opioid receptors**) in the brain, spinal cord, and other tissues. When an opioid drug bindsp到–s to these receptors, it produces effects like pain relief, euphoria, respiratory depression (slowed/shallow breathing), and sedation.
+
+2. **Competitive antagonism.** Naloxone is a **pure opioid receptor antagonist** — it binds to the same mu-opioid receptors but **doesn't activate them**. Instead, it physically blocks the opioid molecules from binding, effectively displacing them.
+
+3. **Rapid reversal.** Because naloxone has a high affinity for the receptors and acts quickly (onset within 1–2 minutes intranasally, 1–5 minutes injected), it can reverse an opioid overdose rapidly. The most critical effect is the reversal of **respiratory depression** — the person begins breathing normally again.
+
+4. **Short duration.** Naloxone's effects last roughly **30–90 minutes**, which is often shorter than the opioid that caused the overdose. This means the person can slip back into overdose, so follow-up medical error is essential.
+
+5. **Only works on opioids.** It has no effect on non-opioid overdoses (e.g., alcohol, benzodiazepines) unless they are mixed with an opioid.
+
+---
+
+## Steps to Administer in a Suspected Opioid Overdose
+
+### Recognize the Signs
+- **Unresponsive** (no response to loud voice or sternal rub

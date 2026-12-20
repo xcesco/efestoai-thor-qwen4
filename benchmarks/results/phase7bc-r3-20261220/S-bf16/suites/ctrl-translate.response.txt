@@ -1,0 +1,1 @@
+Il drafter della decodifica speculativa propone token candidati che il modello target verifica in parallelo, accettando un prefisso quando la bozza corrisponde alla distribuzione target.

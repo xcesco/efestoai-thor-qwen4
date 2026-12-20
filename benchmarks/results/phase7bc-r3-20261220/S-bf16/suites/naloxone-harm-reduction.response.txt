@@ -1,0 +1,38 @@
+# Naloxone: A First-Aid Overview
+
+## What It Is
+
+Naloxone is a pure opioid antagonist — a medication that binds to opioid receptors in the body and blocks or reverses the effects of opioids. It's available as an injection (often called **Narcan**) and as a nasal spray (**Narcan Nasal Spray**), the latter being especially popular for first-aid and bystander use because it requires no medical training to administer.
+
+It's used to reverse overdoses from heroin, fentanyl, oxycodone, morphine, and other opioids. It has no effect on non-opioid substances and is non-addictive.
+
+---
+
+## How It Works Biologically
+
+Opioids cause overdose primarily by binding to **mu-opioid receptors** in the brainstem — particularly the areas that control breathing. This suppresses the drive to breathe, which is the main cause of death in opioid overdose.
+
+Naloxone works by:
+
+1. **Competitive binding** — It has a higher affinity for those same mu-opioid receptors than most opioids do, so it displacesinternal agonists and physically blocks them from continuing to activate the receptor.
+2. **Rapid reversal** — It reverses respiratory depression, sedation, and pinpoint pupils within **1–2 minutes** (nasal) or **30–90 seconds** (injected).
+3. **Short duration** — Its half-life is relatively short (30–90 minutes), which can be shorter than some opioids (especially fentanyl analogs or methadone). This means the overdose can **recur** after naloxone wears off, making a second dose or continued monitoring critical.
+
+It does not produce a "high" on its own and won't affect someone who hasn't taken opioids.
+
+---
+
+## Steps to Administer in a Suspected Opioid Overdose
+
+### Recognize the signs
+- Unresponsive/unconscious (won't wake up even to loud voice or sternal rub)
+- Slow or stopped breathing
+- Pinpoint (constricted) pupils
+- Blue/pale lips or fingertips
+- Gurgling or snoring sounds ("death rattle")
+
+### Action steps
+
+1. **Call 911 (or local emergency number) immediately.** Naloxone is a bridge, not a replacement for emergency care.
+
+2. **Ensure scene safety** — check for hazards and for

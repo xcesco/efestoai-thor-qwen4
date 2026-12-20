@@ -1,0 +1,38 @@
+# Safe Storage & Handling Protocols for Inert Historical Firearms
+
+Great work volunteering at the museum! Here's a comprehensive breakdown covering both storage and handling scenarios.
+
+---
+
+## Storage Protocols
+
+### Environmental Controls
+- **Humidity:** Aim for 45–55% relative humidity to prevent rust on steel and cracking in wooden stocks. Use silica gel packets or a small dehumidifier in display cases.
+- **Temperature:** Keep stable (roughly 65–70°F / 18–21°C). Avoid near HVAC vents, exterior walls, or direct sunlight.
+- **Light exposure:** Limit UV exposure to prevent on/syn fading and wood deterioration. Use UV-filtering glass or acrylic in cases.
+
+### Physical Storage
+- **Support:** Store long guns on padded racks or cradles so the weight rests on the stock and barrel band — never cantilevered by one point.
+- **Separation:** Use felt, foam, or cloth dividers between pieces to prevent metal-on-metal contact and abrasion.
+- **Pistols/small arms:** Store upright in fitted cases or on individual padded mounts, secured so they cannot shift or fall.
+- **Cases:** Use sealed but breathable cases (with moisture absorbers) for pieces in rotation or long-term storage.
+
+### Pest & Chemical Guards
+- Avoid storing near oak shelving (tannic acid can corrode steel) unless barriered.
+- Check periodically for silverfish, mold, or insect damage to wooden components.
+
+---
+
+## Handling Protocols (Educational Demonstrations)
+
+### Before Handling
+1. **Visual inspection** — check for rust spots, loose fittings, cracks in wood, or sharp burrs on metal edges.
+2. **Confirm inert status** — verify the piece is unloaded (no live ammunition stored in the chamber or barrel), and that any firing pin is uncocked/decocked.
+3. **Establish the "three rules" baseline** even for inert pieces:
+   - Treat every firearm as if it could go off (builds good habits for visitors).
+   - Keep the muzzle pointed in a safe direction.
+   - Keep finger off the trigger until ready to demonstrate.
+
+### During Handling
+- **Two-point contact:** Support with one hand on the grip/stock and the other supporting the fore-end or barrel. Never carry by the sling alone or by the trigger guard.
+- **Muzzle discipline:** Even

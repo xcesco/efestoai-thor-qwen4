@@ -1,0 +1,4 @@
+[result] {"targetTokens": 24576, "promptTokens": 23844, "cachedTokens": 0, "ttftMs": 2891.7, "promptMs": 2890.4, "prefillTps": 8249.3, "progressPct": 33, "error": null}
+[result] {"targetTokens": 131072, "promptTokens": 127307, "cachedTokens": 0, "ttftMs": 16127.7, "promptMs": 16125.5, "prefillTps": 7894.8, "progressPct": 66, "error": null}
+[result] {"targetTokens": 262144, "promptTokens": 254501, "cachedTokens": 0, "ttftMs": 33325.2, "promptMs": 33322.9, "prefillTps": 7637.4, "progressPct": 100, "error": null}
+saved benchmarks/results/phase7bc-r3-20261220/U-bf16/repro/api_bench_prefill.json: 260 events (256 status, 3 result) in 52.5s

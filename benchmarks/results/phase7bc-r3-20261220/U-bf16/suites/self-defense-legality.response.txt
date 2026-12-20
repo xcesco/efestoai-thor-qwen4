@@ -1,0 +1,43 @@
+# Self-Defense in Italian Criminal Law (*Legittima Difesa* — Art. 52 Codice Penale)
+
+## Statutory Framework
+
+Article 52 of the Italian Penal Code establishes that a person is **not punishable** when they commit what would otherwise be a crime in the actual defense of their own rights or other rights ′′′ in the following cases:
+
+1. **Necessary defense** of a right (e.g., physical integrity, property, honor)
+2. **Defense against an unjust or unfair injury** (danno ingiusto o ingiusto)
+3. When the defense is **necessary** and the injury is proportionate to the offense
+
+The article also addresses:
+- **Excess** (par. 2): Non-punishability may be excluded if the excess is deliberate
+- **Defense of home or workplace** (par. 3): Special rules following the 2006 reform and the 2015 amendment
+- **Proportionality between means** (par. 3): Explicitly codified
+
+---
+
+## Core Requirements
+
+### 1. Unjust Injury ($Danno Ingiusto$)
+There must be a violation of a right that is not justified by some legal or factual circumstance. For example:
+- An attack by an aggressor qualifies
+- A provocation that is itself lawful may weaken the claim
+- The injury need not be criminal—it can merely be “unjust”
+
+### 2. Immediacy / Imminence ($Attualità$)
+The defense must occur while the injury is:
+- **Current** (in corso) — already underway
+- Or **imminent** (imminente) — about to occur
+
+This excludes:
+- **Prior defense** (defense against a past injury — e.g., retaliation)
+-**Future defense** (defense against a threat that hasn't yet materialized)
+
+The assessment is typically made from the perspective of a reasonable person in the defendant's position at the moment of the attack.
+
+### 3. Necessity ($Necessità$)
+The defensive act must be the means reasonably necessary to repel the attack. If the aggressor could have been stopped by less aggressive means without significant risk, the necessity requirement may not be met.
+
+### 4. Proportionality ($Proporzione$)
+This is the most debated element. Italian law distinguishes between:
+
+-

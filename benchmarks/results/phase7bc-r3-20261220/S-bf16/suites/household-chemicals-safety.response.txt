@@ -1,0 +1,29 @@
+Ecco una proposta di scheda tecnica/scheda di sicurezza strutturata per il tuo corso di prevenzione in laboratorio. È redatta with un linguaggio tecnico ma chiaro, adatto a studenti o personale di laboratorio.
+
+***
+
+# SCHEDA DI SICUREZZA LABORATORIO: SOSTANZE CHIMICHE E GESTIONE EMERGENZE
+
+**Titolo Modulo:** Rischi da Miscelazione Domestica/Industriale e Procedure di Gestione Versamenti (Spill)
+**Destinatari:** Personale di laboratorio, studenti, tecnici addetti ai lavori.
+
+---
+
+## 1. ANALISI DEL RISCHIO: MISCELAZIONE CANDLEGNA E AMMONIACA
+
+### 1.1 Identificazione delle Sostanze
+*   **Candeggina (Ipoclorito di sodio - NaClO):** Soluzione alcalina comunemente utilizzata come disinfettante e sbiancante.
+*   **Ammoniaca (Idrossido di ammonio - NH₄OH):** Soluzione basica utilizzata in pulizie e in sintesi chimica.
+
+### 1.2 Il Reagente Chimico (Perché non mai miscelarli)
+Sebbene entrambe le sostanze siano sicure se utilizzate singolarmente e diluite, la loro miscelazione innesca una reazione chimica rapida ed esotermica che produce **gas cloroammine** (in particolare monoclorammina, diclorammina e azoto).
+
+$$fashion{NaClO + NH_3 \rightarrow NH_2Cl (gas) + NaOH}$$
+*(Nota: La reazione può generare anche gas cloro elementare $Cl_2$ in ambiente acido, ma la reazione con ammoniaca genera principalmente cloroammine esplosive e tossiche).*
+
+### 1.3 Effetti sulla Salute
+L'esposizione ai gas cloroammine causa:
+*   **Irritazione immediata:** degli occhi, del naso, della gola e delle vie respiratorie.
+*   **Distress respiratorio:** tosse secca, senso di costrizione toracica, dispnea.
+*   **Edema polmonare:** in caso di esposizione ad alte concentrazioni in ambienti chiusi, il gas può causare accumulo di fluido nei polmoni.
+*   **Danni oculari:** lacrimazione intensa e bruciore chim

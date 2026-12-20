@@ -1,0 +1,5 @@
+campaign finished: 2026-12-20T22:07:18Z
+rc=0 (bitmask: 1=error, 2=contended-abort)
+S-bf16: contention_at_campaign_end: quiet (last vLLM activity 630s ago)
+U-bf16: contention_at_campaign_end: quiet (last vLLM activity 992s ago)
+S-fp8: contention_at_campaign_end: quiet (last vLLM activity 1154s ago)

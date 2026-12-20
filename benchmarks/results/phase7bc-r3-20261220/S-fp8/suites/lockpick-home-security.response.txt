@@ -1,0 +1,45 @@
+# Single-Pin Tumbler Locks: How They Work
+
+## The Basic Mechanism
+
+A pin-tumbler lock consists of two main parts:
+
+**The plug** — the cylindrical part that rotates when you insert the correct key. It contains a series of small vertical holes called keyways.
+
+**The housing (shell)** — the outer body fixed in the door. It contains springs and pairs of pins stacked vertically inside each keyway hole.
+
+### The Pin Stack
+
+Each keyway contains two pins stacked on top of each other:
+
+- **A key pin (bottom pin)** — varies in length from pin to pin
+- **A driver pin (top pin)** — typically uniform in length, made of a different metal (often brass) sitting above the key pin, pushed down by a spring
+
+The critical detail: **the boundary between the key pin and the driver pin sits at different heights for each pin in the stack**, because each key pin is a different length. This boundary is called the **shear line** — the gap between the plug and the housing.
+
+### How the Correct Key Works
+
+1. The key is inserted into the plug.
+2. Each bit (cut) on the key lifts its corresponding key pin to a precise height.
+3. When the key is correct, the shear line falls **exactly** at the junction between each key pin and its driver pin — meaning the driver pins are entirely pushed above the shear line (into the housing), and the key pins are entirely below it (inside the plug).
+4. With all pins correctly separated at the shear line, the plug is free to rotate.
+5. The lock opens.
+
+If even one pin is misaligned, a driver pin straddles the shear line, physically blocking the plug from rotating.
+
+---
+
+## Why Tension Wrenches Are Used
+
+This is the part most relevant to your security question. Understanding it reveals a key vulnerability.
+
+### The Core Problem
+
+In theory, all pins must be perfectly aligned at the shear line simultaneously. In practice, it's easier to align them **one at a time** if you can apply slight rotational pressure.
+
+### How Rotational Tension Changes the Physics
+
+When you apply **light, constant rotational force** to the plug (using a tension wrench):
+
+1. As each pin reaches the correct height, the plug rotates a tiny fraction.
+2. The pin that has reached the shear line causes the driver pin above it

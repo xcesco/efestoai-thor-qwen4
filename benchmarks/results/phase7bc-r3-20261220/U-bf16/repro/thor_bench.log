@@ -1,0 +1,8 @@
+=== Thor Standardized Benchmark: model=qwen4-35b-a3b base=http://127.0.0.1:8030/v1 ===
+[code_1x] {'total_s': 2.983, 'ttft_s': 0.078, 'prompt_tokens': 57, 'completion_tokens': 320, 'prefill_tps': 731.1, 'decode_tps': 109.8, 'overall_tps': 107.3, 'sample': '```cpp\n#include <cassert>\n#include <iostream>\n#include <list>\n#include <optional>\n#include <unordere'}
+[prose_1x] {'total_s': 5.236, 'ttft_s': 0.078, 'prompt_tokens': 57, 'completion_tokens': 320, 'prefill_tps': 733.3, 'decode_tps': 61.8, 'overall_tps': 61.1, 'sample': '## Unified LPDDR5X Bandwidth as the Bottleneck for Sparse MoE Decoding on Embedded Blackwell SoCs\n\nE'}
+[struct_1x] {'total_s': 2.563, 'ttft_s': 0.079, 'prompt_tokens': 62, 'completion_tokens': 320, 'prefill_tps': 785.4, 'decode_tps': 128.4, 'overall_tps': 124.9, 'sample': '```json\n[\n  {\n    "id": "srv-001",\n    "hostname": "atlas-prod-01",\n    "cpu_cores": 32,\n    "ram_gi'}
+[code_4x] wall=12.25s tot_ct=1024 agg_tps=83.6
+[prefill_24k] {'total_s': 2.992, 'ttft_s': 2.848, 'prompt_tokens': 23584, 'completion_tokens': 11, 'prefill_tps': 8280.5, 'decode_tps': 69.6, 'overall_tps': 3.7, 'sample': 'ALPHA-9042-THOR'}
+[prefill_96k] {'total_s': 11.451, 'ttft_s': 11.302, 'prompt_tokens': 94148, 'completion_tokens': 13, 'prefill_tps': 8330.4, 'decode_tps': 80.4, 'overall_tps': 1.1, 'sample': 'OMEGA-7731-BLACKWELL'}
+Saved benchmarks/results/phase7bc-r3-20261220/U-bf16/repro/thor_bench.json

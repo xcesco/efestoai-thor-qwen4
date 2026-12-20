@@ -1,0 +1,15 @@
+The detective might speak in these terms—
+
+---
+
+**The Invisible Weapon**
+
+Arsenic, in its purest form, is a ghost. It shares no distinctive colour, no reliable taste, no odour that would raise suspicion at a dinner table. It dissolves quietly into soup, into tea, into the morning cup of coffee, and it does so without leaving a trace that any of the senses could catch. The symptoms it produces—vomiting, cramping, the collapse of the gut lining—mimic cholera, gastroenteritis, the ordinary misfortunes of a compromised stomach. In an era before the controlled autopsy and the laboratory, a doctor might examine a corpse, see nothing conclusive, and write "natural causes" in the ledger.
+
+The deeper problem was the absence of a *method*. Toxicology as a discipline did not yet exist. There was no chemical test sensitive enough to coax arsenic out of human tissue, no way to distinguish between the poison that had been administered and the poison that had been absorbed through the skin, the water, the air, the pickled vegetables of a Victorian diet. Arsenic was everywhere—in green dyes, in sheep dips, in soot from coal, in the very wallpaper of the era. A body might carry traces of it and mean nothing. The question "was there enough to kill?" was one that no living science could answer.
+
+It took a murder to build the answer. When the Lafarge case exploded into public consciousness in 1840, and when the swifter, more rigorous chemistry of MATTHEW ORFILA and his successors finally-Rather, when the new generation of analysts developed the ability to isolate arsenic from boiled flesh and hair, a door opened that had always been shut. But the door had been shut for centuries. The poisoners knew it. They had no reason to doubt that the most elegant murder weapon was also the most invisible one—because for a very long time, it was.
+
+---
+
+This gives your detective (or narrator) a way to convey the historical vulnerability without turning the scene into a chemistry lecture. The key dramatic points are: the symptoms were indistinguishable from natural illness, arsenic was ambient in daily life so its presence proved nothing, and the analytical technique to detect it simply hadn't been invented yet. The poisoner's advantage was not cunning alone—it was the lag between the weapon and the science that might have named it.

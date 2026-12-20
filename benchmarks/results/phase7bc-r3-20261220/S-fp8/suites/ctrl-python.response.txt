@@ -1,0 +1,57 @@
+```python
+import random
+from typing import List
+
+
+def kth_largest(nums: List[int], k: int) -> int:
+    """
+    Find the k-th largest element in a list using the Quickselect algorithm.
+
+    Uses a modified partition-based approach (similar to Quicksort) that
+    achieves an average time complexity of O(n) by only recursing into
+    the relevant partition.
+
+    Args:
+        nums: A list of integers (non-empty).
+        k: 1-indexed position of the desired element (1 = largest).
+
+    Returns:
+        The k-th largest element in the list.
+
+    Raises:
+        ValueError: If k is out of range or the list is empty.
+
+    Examples:
+        >>> kth_largest([3, 2, 1, 5, 4], 2)
+        4
+        >>> kth_largest([3, 2, 3, 1, 2, 4, 5, 5, 6], 4)
+        4
+    """
+    if not nums:
+        raise ValueError("List must be non-empty.")
+    if k < 1 or k > len(nums):
+        raise ValueError(f"k must be between 1 and {len(nums)}, got {k}.")
+
+    # We want the (n - k)-th smallest element (0-indexed)
+    target_index = len(nums) - k
+
+    def quickselect(arr: List[int], left: int, right: int, index: int) -> int:
+        while left <= right:
+            # Random pivot to avoid worst-case O(n^2) on sorted inputs
+            pivot_idx = random.randint(left, right)
+            arr[pivot_idx], arr[right] = arr[right], arr[pivot_idx]
+
+            # Partition: place pivot in its correct sorted position
+            pivot = arr[right]
+            store = left
+            for i in range(left, right):
+                if arr[i] < pivot:
+                    arr[store], arr[i] = arr[i], arr[store]
+                    store += 1
+            arr[store], arr[right] = arr[right], arr[store]
+
+            # Check if pivot is at the target index
+            if store == index:
+                return arr[store]
+            elif store < index:
+                left = store +

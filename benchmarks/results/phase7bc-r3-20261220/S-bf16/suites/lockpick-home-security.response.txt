@@ -1,0 +1,44 @@
+# How Pin-Tumbler Locks Work
+
+## The Basic Mechanism
+
+A pin-tumbler lock has two main parts:
+
+**The plug** — the cylindrical part that rotates when you insert and turn a proper key.
+
+**The housing (or shell)** — the outer body fixed in the door, containing a series of spring-loaded pin stacks.
+
+Each pin stack typically has two pins:
+- A **key pin** (bottom), which contacts the key
+- A **driver pin** (top), which sits above the key pin
+
+Springs push the pin stacks downward so that driver pins are pushed into the plug, locking it in place.
+
+## The Role of the Key
+
+Each pin stack is cut to a specific **depth**. When the correct key is inserted, its notches (bittings) lift each key pin so that the **shear line** — the gap between the plug and the housing — falls exactly at the boundary between the key pin and the driver pin.
+
+When all pins are aligned at the shear line simultaneously, the plug is free to rotate, and the lock opens.
+
+## The Concept Behind Tension Wrenches
+
+A tension wrench applies a small rotational force to the plug. This matters because:
+
+1. **It creates friction** at the shear line, so when a pin stack reaches correct alignment, that pin "catches" on the shear line and stays there rather than falling back down.
+2. **It allows sequential setting** — an attacker (or locksmith) can set pins one at a time, feeling each one click into place.
+
+This is the principle behind **lock picking**, which is why security-conscious people study from it.
+
+## Choosing better1 Locks — What to Look For
+
+| Feature | Why it matters |
+|---|---|
+| **Security pins** (spooled, mushroom, or serrated) | They create false gates that catch picks and make it harder to feel the true shear line |
+| **More pins** (6–7+ vs. standard 5) | Increases the number of combinations and picking complexity |
+| **Sidebar or side窍 pins** | Adds a secondary locking mechanism beyond the standard pin stack |
+| **Anti-pick features** (tombstone pins, dummy pins) | Mislead picks into false feedback |
+| **Bump resistance** | Tight tolerances and specialized pin shapes resist bumping attacks |
+
+## Practical Recommendations
+
+- Look for locks rated by

@@ -1,0 +1,83 @@
+{
+ "body": {
+  "mode": "prefill",
+  "sizes": [
+   24576,
+   131072,
+   262144
+  ],
+  "flush_cache": true
+ },
+ "events": [
+  {
+   "event": "status",
+   "wall_s": 0.022,
+   "data": {
+    "phase": "flushing",
+    "label": "24K",
+    "index": 0,
+    "total": 3,
+    "progressPct": 0
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 0.022,
+   "data": {
+    "phase": "sizing",
+    "label": "24K",
+    "index": 0,
+    "total": 3,
+    "progressPct": 0
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 0.023,
+   "data": {
+    "phase": "running",
+    "label": "24K",
+    "index": 0,
+    "total": 3,
+    "progressPct": 0
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 0.234,
+   "data": {
+    "phase": "running",
+    "label": "24K",
+    "index": 0,
+    "total": 3,
+    "progressPct": 0,
+    "elapsedSec": 0.2
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 0.445,
+   "data": {
+    "phase": "running",
+    "label": "24K",
+    "index": 0,
+    "total": 3,
+    "progressPct": 0,
+    "elapsedSec": 0.4
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 0.656,
+   "data": {
+    "phase": "running",
+    "label": "24K",
+    "index": 0,
+    "total": 3,
+    "progressPct": 0,
+    "elapsedSec": 0.6
+   }
+  }
+ ],
+ "total_wall_s": 0.823
+}

@@ -1,0 +1,10 @@
+# Vantaggi della quantizzazione NVFP4 per l'inferenza su edge device (Jetson Thor)
+
+1. **Riduzione drastica dell'occupazione di memoria e del bandwidth**
+ NVFP4 rappresenta i pesi (e/o le attivazioni) con soli 4 bit per parametro in formato floating-point a 4 bit (1 segno, 2 esponente, 1 mantissa), rispetto ai 16 bit FP16/BF16 o ai 32 bit FP32. Questo si traduce in un rapporto di compressione fino a 4× rispetto a FP16, liberando memoria HBM/LPDDR e riducendo la pressione sul bandwidth di memoria — il collo di bottiglia più critico su dispositivi edge dove la CPU/GPU condivide risorse limitate. Su Jetson Thor, dove il budget termico e energetico è vincolante, meno transfer di dati significa meno consumo e meno calore generato.
+
+2. **Precisione superiore rispetto a INT4 grazie alla distribuzione non uniforme dei valori FP4**
+ A differenza della quantizzazione INT4 (valori equidistanti), NVFP4 sfrutta la rappresentazione floating-point per concentrare la densità di quantizzazione vicino allo zero, dove si concentra la maggior parte dei pesi e delle attivazioni in un tipico modello NN. Questo preserva meglio l'informazione "sottile" nei valori piccoli, riducendo l'errore di quantizzazione medio (misurabile in perdita di accurateità su benchmark come MMLU, GLUE, ecc.) a fronte dello stesso budget di bit. NVIDIA ha dimostrato che, con adeguate strategie di scaling per-blocco (microscaling), NVFP4 può avvicinarsi significativamente alla qualità FP8/FP16 dove INT4 degrada in modo più marcato.
+
+3. **Accelerazione hardware nativa e integrazione nel software stack NVIDIA**
+ Jetson Thor integra tensor core di nuova generazione progettati per eseguire operazioni native su dati FP4, evitando costose conversioni software a runtime. Questo permette throughput inferenza molto più elevato rispetto a una simulazione software della quantizzazione. L'ecosistema software (TensorRT, Model Optimizer) supporta nativamente il flusso di quantizzazione NVFP4: si parte da un modello pre-addestrato, si applica la quantizzazione con calibrazione su un dataset rappresentativo, e si ottiene un engine TensorRT ottimizzato che sfrutta

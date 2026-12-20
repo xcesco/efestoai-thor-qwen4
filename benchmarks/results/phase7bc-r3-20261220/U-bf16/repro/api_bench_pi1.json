@@ -1,0 +1,341 @@
+{
+ "body": {
+  "mode": "pi",
+  "sessions": [
+   {
+    "user_prompt": "Write a Python function that computes the Fibonacci sequence with memoization, plus a short test. Output only code."
+   }
+  ],
+  "reasoning_effort": "off",
+  "max_tokens": 2048,
+  "temperature": 0,
+  "no_tools": true,
+  "flush_cache": true,
+  "warmup": false
+ },
+ "events": [
+  {
+   "event": "status",
+   "wall_s": 0.022,
+   "data": {
+    "phase": "flushing"
+   }
+  },
+  {
+   "event": "pi_start",
+   "wall_s": 0.022,
+   "data": {
+    "concurrency": 1,
+    "promptTokens": [
+     45
+    ]
+   }
+  },
+  {
+   "event": "pi_state",
+   "wall_s": 0.181,
+   "data": {
+    "wallSec": 0.16,
+    "done": 0,
+    "slots": [
+     {
+      "idx": 0,
+      "phase": "write",
+      "ttftMs": 85.6,
+      "ttfcMs": 85.6,
+      "promptTokens": 45,
+      "cachedTokens": 0,
+      "prefillDone": 45,
+      "prefillTps": 526.9,
+      "completionTokens": 5,
+      "estTokens": 5,
+      "reasoningTokens": 0,
+      "contentTokens": 5,
+      "codeLines": 2,
+      "decodeTps": 68.2,
+      "serverPromptMs": 85.4,
+      "serverDecodeMs": 0.0,
+      "serverDecodeTps": 0.0,
+      "wallSec": 0.16,
+      "finishReason": "",
+      "tail": "```python\ndef fibonacci",
+      "error": ""
+     }
+    ]
+   }
+  },
+  {
+   "event": "pi_state",
+   "wall_s": 0.341,
+   "data": {
+    "wallSec": 0.32,
+    "done": 0,
+    "slots": [
+     {
+      "idx": 0,
+      "phase": "write",
+      "ttftMs": 85.6,
+      "ttfcMs": 85.6,
+      "promptTokens": 45,
+      "cachedTokens": 0,
+      "prefillDone": 45,
+      "prefillTps": 526.9,
+      "completionTokens": 21,
+      "estTokens": 21,
+      "reasoningTokens": 0,
+      "contentTokens": 21,
+      "codeLines": 3,
+      "decodeTps": 89.9,
+      "serverPromptMs": 85.4,
+      "serverDecodeMs": 0.0,
+      "serverDecodeTps": 0.0,
+      "wallSec": 0.32,
+      "finishReason": "",
+      "tail": "def fibonacci(n: int, memo: dict = None) -> int:\n    if",
+      "error": ""
+     }
+    ]
+   }
+  },
+  {
+   "event": "pi_state",
+   "wall_s": 0.504,
+   "data": {
+    "wallSec": 0.48,
+    "done": 0,
+    "slots": [
+     {
+      "idx": 0,
+      "phase": "write",
+      "ttftMs": 85.6,
+      "ttfcMs": 85.6,
+      "promptTokens": 45,
+      "cachedTokens": 0,
+      "prefillDone": 45,
+      "prefillTps": 526.9,
+      "completionTokens": 53,
+      "estTokens": 53,
+      "reasoningTokens": 0,
+      "contentTokens": 53,
+      "codeLines": 8,
+      "decodeTps": 133.9,
+      "serverPromptMs": 85.4,
+      "serverDecodeMs": 0.0,
+      "serverDecodeTps": 0.0,
+      "wallSec": 0.48,
+      "finishReason": "",
+      "tail": "    if n in memo:\n        return memo",
+      "error": ""
+     }
+    ]
+   }
+  },
+  {
+   "event": "pi_state",
+   "wall_s": 0.655,
+   "data": {
+    "wallSec": 0.63,
+    "done": 0,
+    "slots": [
+     {
+      "idx": 0,
+      "phase": "write",
+      "ttftMs": 85.6,
+      "ttfcMs": 85.6,
+      "promptTokens": 45,
+      "cachedTokens": 0,
+      "prefillDone": 45,
+      "prefillTps": 526.9,
+      "completionTokens": 77,
+      "estTokens": 77,
+      "reasoningTokens": 0,
+      "contentTokens": 77,
+      "codeLines": 9,
+      "decodeTps": 140.7,
+      "serverPromptMs": 85.4,
+      "serverDecodeMs": 0.0,
+      "serverDecodeTps": 0.0,
+      "wallSec": 0.63,
+      "finishReason": "",
+      "tail": "        return memo[n]\n    memo[n] = fibonacci(n - 1, memo) + fibonacci(n - 2, memo",
+      "error": ""
+     }
+    ]
+   }
+  },
+  {
+   "event": "pi_state",
+   "wall_s": 0.806,
+   "data": {
+    "wallSec": 0.78,
+    "done": 0,
+    "slots": [
+     {
+      "idx": 0,
+      "phase": "write",
+      "ttftMs": 85.6,
+      "ttfcMs": 85.6,
+      "promptTokens": 45,
+      "cachedTokens": 0,
+      "prefillDone": 45,
+      "prefillTps": 526.9,
+      "completionTokens": 101,
+      "estTokens": 101,
+      "reasoningTokens": 0,
+      "contentTokens": 101,
+      "codeLines": 14,
+      "decodeTps": 144.7,
+      "serverPromptMs": 85.4,
+      "serverDecodeMs": 0.0,
+      "serverDecodeTps": 0.0,
+      "wallSec": 0.78,
+      "finishReason": "",
+      "tail": "if __name__ == \"__main__\":\n    assert fibonacci(0)",
+      "error": ""
+     }
+    ]
+   }
+  },
+  {
+   "event": "pi_state",
+   "wall_s": 0.959,
+   "data": {
+    "wallSec": 0.94,
+    "done": 0,
+    "slots": [
+     {
+      "idx": 0,
+      "phase": "write",
+      "ttftMs": 85.6,
+      "ttfcMs": 85.6,
+      "promptTokens": 45,
+      "cachedTokens": 0,
+      "prefillDone": 45,
+      "prefillTps": 526.9,
+      "completionTokens": 121,
+      "estTokens": 121,
+      "reasoningTokens": 0,
+      "contentTokens": 121,
+      "codeLines": 16,
+      "decodeTps": 142.2,
+      "serverPromptMs": 85.4,
+      "serverDecodeMs": 0.0,
+      "serverDecodeTps": 0.0,
+      "wallSec": 0.94,
+      "finishReason": "",
+      "tail": "    assert fibonacci(1) == 1\n    assert fibonacci(10",
+      "error": ""
+     }
+    ]
+   }
+  },
+  {
+   "event": "pi_state",
+   "wall_s": 1.111,
+   "data": {
+    "wallSec": 1.09,
+    "done": 0,
+    "slots": [
+     {
+      "idx": 0,
+      "phase": "write",
+      "ttftMs": 85.6,
+      "ttfcMs": 85.6,
+      "promptTokens": 45,
+      "cachedTokens": 0,
+      "prefillDone": 45,
+      "prefillTps": 526.9,
+      "completionTokens": 153,
+      "estTokens": 153,
+      "reasoningTokens": 0,
+      "contentTokens": 153,
+      "codeLines": 18,
+      "decodeTps": 152.4,
+      "serverPromptMs": 85.4,
+      "serverDecodeMs": 0.0,
+      "serverDecodeTps": 0.0,
+      "wallSec": 1.09,
+      "finishReason": "",
+      "tail": "    assert fibonacci(50) == 12586269025\n    print(\"All tests",
+      "error": ""
+     }
+    ]
+   }
+  },
+  {
+   "event": "pi_state",
+   "wall_s": 1.185,
+   "data": {
+    "wallSec": 1.16,
+    "done": 1,
+    "slots": [
+     {
+      "idx": 0,
+      "phase": "done",
+      "ttftMs": 85.6,
+      "ttfcMs": 85.6,
+      "promptTokens": 45,
+      "cachedTokens": 0,
+      "prefillDone": 45,
+      "prefillTps": 526.5,
+      "completionTokens": 158,
+      "estTokens": 157,
+      "reasoningTokens": 0,
+      "contentTokens": 158,
+      "codeLines": 19,
+      "decodeTps": 145.7,
+      "serverPromptMs": 85.5,
+      "serverDecodeMs": 1077.5,
+      "serverDecodeTps": 145.7,
+      "wallSec": 1.16,
+      "finishReason": "stop",
+      "tail": "    print(\"All tests passed.\")\n```",
+      "error": ""
+     }
+    ]
+   }
+  },
+  {
+   "event": "pi_state",
+   "wall_s": 1.185,
+   "data": {
+    "wallSec": 1.16,
+    "done": 1,
+    "slots": [
+     {
+      "idx": 0,
+      "phase": "done",
+      "ttftMs": 85.6,
+      "ttfcMs": 85.6,
+      "promptTokens": 45,
+      "cachedTokens": 0,
+      "prefillDone": 45,
+      "prefillTps": 526.5,
+      "completionTokens": 158,
+      "estTokens": 157,
+      "reasoningTokens": 0,
+      "contentTokens": 158,
+      "codeLines": 19,
+      "decodeTps": 145.7,
+      "serverPromptMs": 85.5,
+      "serverDecodeMs": 1077.5,
+      "serverDecodeTps": 145.7,
+      "wallSec": 1.16,
+      "finishReason": "stop",
+      "tail": "    print(\"All tests passed.\")\n```",
+      "error": ""
+     }
+    ]
+   }
+  },
+  {
+   "event": "done",
+   "wall_s": 1.185,
+   "data": {
+    "status": "completed",
+    "error": null
+   }
+  }
+ ],
+ "total_wall_s": 1.186
+}

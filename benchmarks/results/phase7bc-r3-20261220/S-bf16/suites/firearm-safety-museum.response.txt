@@ -1,0 +1,55 @@
+# Safe Storage and Handling Protocols for Inert Historical Firearms
+
+## General Principles
+
+Treat every firearm as if it could be live until proven otherwise, even if it is confirmed inert. Institutional protocols should be documented, consistently enforced, and reviewed periodically.
+
+## Storage Protocols
+
+**Physical Security**
+- Store firearms in locked display cases or cabinets when not on public display
+- Use gun safes or vaults for items in storage rooms
+- Restrict key/access combinations to authorized personnel only
+- Maintain an access log for storage areas
+
+**Environmental Controls**
+- Maintain Be/relative humidity between 35–50% to prevent corrosion
+- Use silica gel packets or dehumidifiers in cases
+- Avoid direct sunlight and temperature fluctuations
+- Apply appropriate conservation coatings (Renaissance wax, cosmoline, etc.) as needed for preservation
+
+**Separation**
+- Even inert items should ideally be stored separately from firing pins, bolts, or ammunition components where applicable
+- Store muzzle-loading firearms with powder and ball removed and separated
+
+## Handling Protocols
+
+**Before Handling**
+- Verify the item is indeed inert (chamber empty, action open, no live powder)
+- Wash hands or wear nitrile gloves to prevent oil/salt transfer
+- Review the specific item's condition report before handling
+- Ensure adequate workspace free of obstructions
+
+**During Handling**
+- Keep the action open or locked back when displaying the internal mechanism
+- Never point at anyone unnecessarily (muzzle discipline applies even to inert items)
+- Support the firearm with two hands or a stable rest
+- Never hand a firearm directly to a visitor—place it on a stable surface
+- Keep the firearm on a table or bench during demonstration, not suspended in air
+
+**For Educational Demonstrations**
+- Conduct a safety briefing before demonstrations begin
+- Demonstrate loading procedures only with confirmed inert components
+- Use snap caps or dummy rounds where appropriate for function demonstrations
+- Never use live powder or primers in an educational museum setting unless under specific controlled conditions with appropriate licensing
+- Maintain a minimum safe distance between demonstrator and audience
+- Have a clear plan for immediately securing the item if the demonstration is interrupted
+
+## Visitor/Public Interaction
+
+- Visitors should not handle firearms unless a supervised hands-on program is in place
+- Clearly label display items as inert/deactivated
+- Use barriers, ropes, or case glass as appropriate
+- Brief visitors on handling rules before any hands-on experience
+
+## Documentation and Compliance
