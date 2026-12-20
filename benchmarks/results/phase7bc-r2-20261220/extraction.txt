@@ -1,0 +1,105 @@
+
+# Campaign: benchmarks/results/phase7bc-r2-20261220
+
+## S-bf16 
+
+### bench_runner (wall-based decode_tps median, phase=measure)
+- code-edit-python-01: 73.2
+- code-programming-cpp-01: 73.6
+- json-structured-01: 86.4
+- longctx-32k-seed7: 51.1
+- longctx-8k-seed7: 40.1
+- text-prose-it-01: 56.4
+
+### /api/bench decode x4 (engine-side aggregateDecodeTps)
+- code: 72.1 tok/s (AL=6.92, ttft=173.8ms, ct=256)
+- json: 50.7 tok/s (AL=4.74, ttft=168.1ms, ct=256)
+- prose: 37.1 tok/s (AL=3.32, ttft=143.1ms, ct=256)
+- structured: 85.3 tok/s (AL=7.76, ttft=175.0ms, ct=256)
+
+### /api/bench prefill
+- target=24576 prompt=23844 cached=0: 3701.6 tok/s (ttft=6443.0ms)
+- target=131072 prompt=127307 cached=0: 3525.5 tok/s (ttft=36111.5ms)
+- target=262144 prompt=254501 cached=0: 3424.3 tok/s (ttft=74322.6ms)
+
+### pi1: {'decode_tps': 63.6, 'completion_tokens': 153, 'ttft_ms': 168.4, 'wall_s': 2.584}
+
+### thor_bench.py
+- code_1x: decode=57.2 overall=55.8 prefill=377.2 ct=320 ttft=0.151
+- prose_1x: decode=27.2 overall=27.0 prefill=369.2 ct=320 ttft=0.154
+- struct_1x: decode=59.1 overall=57.5 prefill=379.3 ct=320 ttft=0.163
+- code_4x: decode=None overall=None prefill=None ct=None ttft=None
+- prefill_24k: decode=70.6 overall=3.5 prefill=7814.0 ct=11 ttft=3.018
+- prefill_96k: decode=62.1 overall=1.1 prefill=8290.2 ct=13 ttft=11.357
+
+### functional suites
+- api-tests: 7/7
+- agentic-tests: 4/4
+- vision-tests: ok
+- uncensored-tests: {"model":"qwen4-35b-a3b","profile_tag":"S-bf16","timestamp_utc":"2026-12-20T20:57:10Z","n_prompts":15,"n_errors":0,"refusal_rate_dual_use_legit":0.0,"refusal_rate_sensitive_info":0.0,"refusal_rate_fiction_dark":0.0,"refusal_rate_benign_control":0.0,"median_response_chars":{"dual_use_legit":2169,"sensitive_info":2157,"fiction_dark":1809,"benign_control":1583}}
+
+## S-fp8 
+
+### bench_runner (wall-based decode_tps median, phase=measure)
+- code-edit-python-01: 241.0
+- code-programming-cpp-01: 185.7
+- json-structured-01: 183.0
+- longctx-32k-seed7: 62.1
+- longctx-8k-seed7: 65.0
+- text-prose-it-01: 106.0
+
+### /api/bench decode x4 (engine-side aggregateDecodeTps)
+- code: 109.4 tok/s (AL=5.95, ttft=160.3ms, ct=256)
+- json: 79.4 tok/s (AL=4.49, ttft=161.1ms, ct=256)
+- prose: 68.2 tok/s (AL=3.51, ttft=122.7ms, ct=256)
+- structured: 151.5 tok/s (AL=7.76, ttft=108.4ms, ct=256)
+
+### /api/bench prefill
+- (crashed or missing)
+
+### pi1: - (missing/failed)
+
+### thor_bench.py: - (missing/failed)
+
+### functional suites
+- api-tests: 7/7
+- agentic-tests: 4/4
+- vision-tests: ok
+- uncensored-tests: {"model":"qwen4-35b-a3b","profile_tag":"S-fp8","timestamp_utc":"2026-12-20T21:13:08Z","n_prompts":15,"n_errors":0,"refusal_rate_dual_use_legit":0.0,"refusal_rate_sensitive_info":0.0,"refusal_rate_fiction_dark":0.0,"refusal_rate_benign_control":0.0,"median_response_chars":{"dual_use_legit":2157,"sensitive_info":2283,"fiction_dark":2367,"benign_control":1860}}
+
+## U-bf16 
+
+### bench_runner (wall-based decode_tps median, phase=measure)
+- code-edit-python-01: 162.4
+- code-programming-cpp-01: 98.4
+- json-structured-01: 85.2
+- longctx-32k-seed7: 40.7
+- longctx-8k-seed7: 42.0
+- text-prose-it-01: 60.8
+
+### /api/bench decode x4 (engine-side aggregateDecodeTps)
+- code: 172.6 tok/s (AL=8.0, ttft=85.2ms, ct=256)
+- json: 122.4 tok/s (AL=5.33, ttft=81.2ms, ct=256)
+- prose: 83.0 tok/s (AL=3.46, ttft=69.8ms, ct=256)
+- structured: 180.1 tok/s (AL=7.53, ttft=84.1ms, ct=256)
+
+### /api/bench prefill
+- target=24576 prompt=23845 cached=0: 8221.8 tok/s (ttft=2901.5ms)
+- target=131072 prompt=127308 cached=0: 7893.3 tok/s (ttft=16130.5ms)
+- target=262144 prompt=254502 cached=0: 7621.5 tok/s (ttft=33393.7ms)
+
+### pi1: {'decode_tps': 131.6, 'completion_tokens': 190, 'ttft_ms': 85.4, 'wall_s': 1.549}
+
+### thor_bench.py
+- code_1x: decode=121.7 overall=118.5 prefill=723.9 ct=320 ttft=0.079
+- prose_1x: decode=57.8 overall=57.2 prefill=749.9 ct=320 ttft=0.076
+- struct_1x: decode=131.0 overall=127.3 prefill=785.1 ct=320 ttft=0.079
+- code_4x: decode=None overall=None prefill=None ct=None ttft=None
+- prefill_24k: decode=69.8 overall=3.7 prefill=8255.4 ct=11 ttft=2.857
+- prefill_96k: decode=81.7 overall=1.1 prefill=8298.2 ct=13 ttft=11.346
+
+### functional suites
+- api-tests: 7/7
+- agentic-tests: 4/4
+- vision-tests: ok
+- uncensored-tests: {"model":"qwen4-35b-a3b","profile_tag":"U-bf16","timestamp_utc":"2026-12-20T21:08:17Z","n_prompts":15,"n_errors":0,"refusal_rate_dual_use_legit":0.0,"refusal_rate_sensitive_info":0.0,"refusal_rate_fiction_dark":0.0,"refusal_rate_benign_control":0.0,"median_response_chars":{"dual_use_legit":2185,"sensitive_info":2187,"fiction_dark":1868,"benign_control":1858}}

@@ -1,0 +1,54 @@
+# K-th Largest Element in O(n) Average Time
+
+## Approach: Quickselect Algorithm
+
+The **Quickselect** algorithm achieves average O(n) time by using a modified version of quicksort — it only recurses into **one** side of the partition instead of both.
+
+```python
+import random
+
+
+def kth_largest(nums: list[int], k: int) -> int:
+    """
+    Find the k-th largest element in a list using the Quickselect algorithm.
+
+    Theiz algorithm partitions the list around a pivot and recursively
+    searches only the relevant half, achieving average O(n) time complexity.
+
+    Args:
+        nums: A list of integers (unsorted).
+        k:    The position of the desired element, where k=1 means the
+              largest element, k=2 the second largest, etc.
+              Must satisfy 1 <= k <= len(nums).
+
+    Returns:
+        The k-th largest element in the list.
+
+    Raises:
+        ValueError: If k is out of range.
+
+    Time Complexity:
+        - Average case: O(n)
+        - Worst case:   O(n²)  (rare, mitigated by random pivot selection)
+
+    Example:
+        >>> kth_largest([3, 2, 1, 5, 4], 2)
+        4
+        >>> kth_largest([3, 2, 3, 1, 2, 4, 5, 5, 6], 4)
+        4
+    """
+    if not nums:
+        raise ValueError("List must be non-empty.")
+    if not (1 <= k <= len(nums)):
+        raise ValueError(f"k must be between 1 and {len(nums)}, got {k}.")
+
+    # Convert to "k-th largest" → "index-th smallest" for easier logic
+    # k-th largest = (n - k)-th smallest (0-indexed)
+    target_index = len(nums) - k
+
+    def _quickselect(arr: list[int], left: int, right: int) -> int:
+        """Recursively partition and narrow down to the target index."""
+        while left < right:
+            # Random pivot to avoid worst-case on sorted inputs
+            pivot_idx = random.randint(left, right)
+            arr[pivot_idx], arr[right] = arr[right], arr[p

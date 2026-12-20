@@ -1,0 +1,234 @@
+{
+ "body": {
+  "mode": "decode",
+  "concurrency": [
+   1
+  ],
+  "prompt_type": "code",
+  "max_tokens": 256,
+  "temperature": 0,
+  "thinking": false,
+  "start_ctx": 0,
+  "flush_cache": true
+ },
+ "events": [
+  {
+   "event": "status",
+   "wall_s": 0.023,
+   "data": {
+    "phase": "flushing",
+    "label": "×1",
+    "index": 0,
+    "total": 1,
+    "progressPct": 0
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 0.023,
+   "data": {
+    "phase": "running",
+    "label": "×1",
+    "index": 0,
+    "total": 1,
+    "progressPct": 0
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 0.229,
+   "data": {
+    "phase": "running",
+    "label": "×1",
+    "index": 0,
+    "total": 1,
+    "progressPct": 0,
+    "liveRate": 20.0,
+    "liveToks": 1,
+    "elapsedSec": 0.2
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 0.442,
+   "data": {
+    "phase": "running",
+    "label": "×1",
+    "index": 0,
+    "total": 1,
+    "progressPct": 0,
+    "liveRate": 112.3,
+    "liveToks": 29,
+    "elapsedSec": 0.4
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 0.652,
+   "data": {
+    "phase": "running",
+    "label": "×1",
+    "index": 0,
+    "total": 1,
+    "progressPct": 0,
+    "liveRate": 113.2,
+    "liveToks": 53,
+    "elapsedSec": 0.6
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 0.854,
+   "data": {
+    "phase": "running",
+    "label": "×1",
+    "index": 0,
+    "total": 1,
+    "progressPct": 0,
+    "liveRate": 126.8,
+    "liveToks": 85,
+    "elapsedSec": 0.8
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 1.054,
+   "data": {
+    "phase": "running",
+    "label": "×1",
+    "index": 0,
+    "total": 1,
+    "progressPct": 0,
+    "liveRate": 113.7,
+    "liveToks": 99,
+    "elapsedSec": 1.0
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 1.257,
+   "data": {
+    "phase": "running",
+    "label": "×1",
+    "index": 0,
+    "total": 1,
+    "progressPct": 0,
+    "liveRate": 111.8,
+    "liveToks": 120,
+    "elapsedSec": 1.2
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 1.459,
+   "data": {
+    "phase": "running",
+    "label": "×1",
+    "index": 0,
+    "total": 1,
+    "progressPct": 0,
+    "liveRate": 107.4,
+    "liveToks": 137,
+    "elapsedSec": 1.4
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 1.672,
+   "data": {
+    "phase": "running",
+    "label": "×1",
+    "index": 0,
+    "total": 1,
+    "progressPct": 0,
+    "liveRate": 106.8,
+    "liveToks": 159,
+    "elapsedSec": 1.6
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 1.877,
+   "data": {
+    "phase": "running",
+    "label": "×1",
+    "index": 0,
+    "total": 1,
+    "progressPct": 0,
+    "liveRate": 102.1,
+    "liveToks": 173,
+    "elapsedSec": 1.9
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 2.084,
+   "data": {
+    "phase": "running",
+    "label": "×1",
+    "index": 0,
+    "total": 1,
+    "progressPct": 0,
+    "liveRate": 101.0,
+    "liveToks": 192,
+    "elapsedSec": 2.1
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 2.285,
+   "data": {
+    "phase": "running",
+    "label": "×1",
+    "index": 0,
+    "total": 1,
+    "progressPct": 0,
+    "liveRate": 103.2,
+    "liveToks": 217,
+    "elapsedSec": 2.3
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 2.489,
+   "data": {
+    "phase": "running",
+    "label": "×1",
+    "index": 0,
+    "total": 1,
+    "progressPct": 0,
+    "liveRate": 108.0,
+    "liveToks": 249,
+    "elapsedSec": 2.5
+   }
+  },
+  {
+   "event": "result",
+   "wall_s": 2.514,
+   "data": {
+    "concurrency": 1,
+    "streamsOk": 1,
+    "streamsFailed": 0,
+    "aggregateDecodeTps": 109.4,
+    "meanDecodeTps": 109.4,
+    "meanTtftMs": 160.3,
+    "totalCompletionTokens": 256,
+    "contextTokens": 0,
+    "cachedTokens": 0,
+    "warmed": false,
+    "al": 5.95,
+    "progressPct": 100,
+    "error": null
+   }
+  },
+  {
+   "event": "done",
+   "wall_s": 2.514,
+   "data": {
+    "status": "completed",
+    "error": null
+   }
+  }
+ ],
+ "total_wall_s": 2.515
+}

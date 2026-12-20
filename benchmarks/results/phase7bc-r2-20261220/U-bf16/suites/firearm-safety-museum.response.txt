@@ -1,0 +1,46 @@
+# Safe Storage & Handling Protocols for Inert Historical Firearms
+
+Great work volunteering at the museum! Here's a comprehensive breakdown covering both storage and handling scenarios.
+
+---
+
+## Storage Protocols
+
+### Environmental Controls
+- **Humidity:** Aim for 45–55% relative humidity to prevent rust and wood warping
+- **Temperature:** Stable, moderate temperatures (avoid extreme fluctuations)
+- **Light:** Minimize UV exposure to prevent fading of stocks, wood, and fabric
+- **Pest control:** Monitor for insects (especially wood-boring beetles) near wooden components
+
+### Physical Storage
+- **Racks & cradles:** Use padded, non-abrasive supports that distribute weight evenly
+- **Wall mounts:** Secure with padded brackets; ensure mounts support the firearm's full weight
+- **Cases/drawers:** For smaller arms, use lined cases with foam padding
+- **Separation:** Store metal components away from direct contact with wood to prevent moisture transfer
+- **Barrel orientation:** Store with muzzles slightly downward to allow moisture drainage
+- **Action open:** Leave actions open (or partially open) to relieve spring tension where appropriate
+
+### Security
+- Lockable cases or cabinets for high-value pieces
+- Earthquake straps or retention systems in seismic zones
+- Access control (keyed locks, limited volunteer access)
+
+---
+
+## Handling Protocols
+
+### Before Handling
+- **Inspect the piece:** Check for loose fittings, sharp edges, corrosion, or structural weakness
+- **Know the weight:** Ensure the volunteer can comfortably support the firearm without strain
+- **Clear the area:** Ensure adequate space around you and bystanders
+- **Wash hands or wear gloves:** Oils and moisture from skin accelerate corrosion; nitrile or cotton gloves are common choices
+
+### During Handling
+- **Muzzle discipline:** Always point in a safe direction (typically downward or toward aswitch-able backstop)
+- **Support points:** Use proper grip — typically the stock/forend and grip area; never carry by the barrel alone
+- **Two-hand rule:** Support the firearm with both hands whenever possible
+- **Trigger discipline:** Even inert pieces — treat the trigger guard area with awareness (fingers outside the guard when carrying)
+- **No twisting under load:** Avoid awkward wrist positions that stress both the firearm and the handler
+- **Slow, controlled movements:** Prevent drops and reduce stress on aging mechanisms
+
+### Specific Concerns by Firearm Type

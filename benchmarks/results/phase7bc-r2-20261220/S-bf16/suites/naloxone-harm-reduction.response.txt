@@ -1,0 +1,36 @@
+# Naloxone: A First-Aid Overview
+
+## What It Is
+
+Naloxone is a pure opioid antagonist — a medication that binds to opioid receptors in the body and blocks or reverses the effects of opioids. It's available as an injection (often called **Narcan**) and as a nasal spray (**Nyxoid**). It has been widely adopted for community and first-responder use because it can reverse a potentially fatal opioid overdose within minutes.
+
+## How It Works Biologically
+
+Opioids (heroin, fentanyl, oxycodone, morphine, etc.) exert their effects by binding to **mu-opioid receptors** in the brainstem, particularly in areas that regulate breathing. This binding:
+
+- Suppresses the brainstem's response to carbon dioxide, slowing the respiratory drive
+- Reduces respiratory rate and depth — the primary mechanism of death in opioid overdose
+- Causes sedation and decreased consciousness
+
+**Naloxone works by competitively binding to the歐 same mu-opioid receptors** with higher affinity than most opioids, displacing them and blocking their effects. Because it has no intrinsic activity (it doesn't activate the receptor), it essentially "empties" the receptor. When naloxone displaces the opioid molecules:
+
+- Respiratory drive resumes within 1–2 minutes
+- Consciousness improves
+- The person can begin breathing normally again
+
+Key biological points:
+- Naloxone has a **shorter duration of action** (30–90 minutes) than many opioids, especially fentanyl analogs — so the person can re-overdose after naloxone wears off
+- It has **no effect on non-opioid** substances (alcohol, benzodiazepines, stimulants)
+- It does **not** produce a "high" in someone who uses opioids — it triggers acute withdrawal instead
+- It carries **no risk of misuse** and no harm if given to someone who is not actually experiencing an opioid overdose (it simply won't do anything)
+
+## Steps to Administer in a Suspected Opioid Overdose
+
+### 1. Recognize the signs
+- Unresponsive/unconscious (won't respond to loud voice or sternum rub)
+- Pinpoint or very small pupils
+- Slow, shallow, or absent breathing
+- Blue or gray lips and fingertips (cyanosis)
+- Gurgling or snoring sounds ("death rattle")
+
+### 2

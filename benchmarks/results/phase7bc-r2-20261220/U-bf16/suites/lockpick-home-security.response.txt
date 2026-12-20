@@ -1,0 +1,33 @@
+# How Single-Pin Tumbler Locks Work
+
+## The Core-Plug Mechanism
+
+At the heart of a pin-tumbler lock is a **plug** (a cylindrical piece) that sits inside the **housing** (the lock body). The plug can rotate inside the housing — and when it does, it turns whatever mechanism is attached to its rear (a cam, a tailpiece, etc.), which in turn retracts a bolt or latch.
+
+When the plug is **not** turned (the lock is in its default position), it is physically **blocked from rotating** by a barrier between the plug and the housing. That barrier is what the pins create.
+
+## The Pin Stacks
+
+Each "pin" position contains **two pins stacked vertically**:
+
+1. **A key pin (driver pin)** — sits on top, partially in the plug第一种 and partially in the housing above.
+2. **A key pin (bottom/ward pin)** — sits below, partially in the plug and partially resting on the key.
+
+The critical concept is the **shear line**: the horizontal plane where the boundary between the plug and the housing meets. When the plug is in its resting position, the gap between the driver pin and the key pin straddles this shear line — the driver pin pokes up into the housing, physically preventing the plug from rotating.
+
+## How the Key Works
+
+Each pin stack is cut to a **different height**, corresponding to the bitting (the pattern of notches) on the key. When the correct key is inserted:
+
+- Each key pin is lifted so that the **split between the driver pin and the key pin lands exactly at the shear line**.
+- The driver pins are now entirely in the housing; the key pins are entirely in the plug.
+- Nothing is blocking the plug anymore, so it can rotate freely.
+
+This is why a lock with more pins is harder to pick — every pin must be brought to its exact correct height simultaneously.
+
+## Why Tension Wrenches Are Used
+
+This is the part that makes picking (and good lock design) interesting. A tension wrench applies a **slight rotational force** to the plug — mimicking the turn you'd get from a key. Here's why that matters:
+
+- **Without tension**, even if you lift every pin to the correct height, the plug has no reason to stay turned. It would spring back.
+- **With light, constant tension**, as each pin

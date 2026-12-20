@@ -1,0 +1,25 @@
+{
+  "Qwen4-35B-A3B-NVFP4": {
+    "repo": "RadixArk/Qwen4-35B-A3B-NVFP4",
+    "revision": "b5e5f103d0413640b83981af5b9cb932fd0e6d53",
+    "size": "44G"
+  },
+  "Qwen4-35B-A3B-Dflash2": {
+    "repo": "RadixArk/Qwen4-35B-A3B-Dflash2",
+    "revision": "162f0a55c9d0649a91eaf7d4514df15f6c5c95c8",
+    "size": "754M"
+  },
+  "Qwen4-35B-A3B-DFlash2-Agent": {
+    "repo": "dari-ai/Qwen4-35B-A3B-DFlash2-Agent",
+    "revision": "3c4b6387b3e90fd0bf0cf4b1fbb0a6ae4d26d8f9",
+    "size": "754M"
+  },
+  "Qwen4-35B-A3B-Uncensored-LoRA": {
+    "repo": "OpenUncensored/Qwen4-35B-A3B-Uncensored-LoRA",
+    "revision": "9ee1c4d4a1857b24a48693361224671d3b54e30c",
+    "size": "132M",
+    "sha256_adapter_model": "06d3def6a8db4cb0024aa90af66f18c88dd719d203d9471ec7ea7a27cf035156",
+    "adapter_rank": 2,
+    "adapter_note": "rank-2 abliteration LoRA; upstream --lora applies the 52 linear-tensor projection (layers 8-33); the 26 fused mlp.experts tensors are NOT applied by upstream v0.10.0 loader"
+  }
+}

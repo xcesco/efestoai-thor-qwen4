@@ -1,0 +1,276 @@
+{
+ "body": {
+  "mode": "decode",
+  "concurrency": [
+   1
+  ],
+  "prompt_type": "structured",
+  "max_tokens": 256,
+  "temperature": 0,
+  "thinking": false,
+  "start_ctx": 0,
+  "flush_cache": true
+ },
+ "events": [
+  {
+   "event": "status",
+   "wall_s": 0.023,
+   "data": {
+    "phase": "flushing",
+    "label": "×1",
+    "index": 0,
+    "total": 1,
+    "progressPct": 0
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 0.023,
+   "data": {
+    "phase": "running",
+    "label": "×1",
+    "index": 0,
+    "total": 1,
+    "progressPct": 0
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 0.228,
+   "data": {
+    "phase": "running",
+    "label": "×1",
+    "index": 0,
+    "total": 1,
+    "progressPct": 0,
+    "liveRate": 20.0,
+    "liveToks": 1,
+    "elapsedSec": 0.2
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 0.438,
+   "data": {
+    "phase": "running",
+    "label": "×1",
+    "index": 0,
+    "total": 1,
+    "progressPct": 0,
+    "liveRate": 70.8,
+    "liveToks": 17,
+    "elapsedSec": 0.4
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 0.64,
+   "data": {
+    "phase": "running",
+    "label": "×1",
+    "index": 0,
+    "total": 1,
+    "progressPct": 0,
+    "liveRate": 74.7,
+    "liveToks": 33,
+    "elapsedSec": 0.6
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 0.843,
+   "data": {
+    "phase": "running",
+    "label": "×1",
+    "index": 0,
+    "total": 1,
+    "progressPct": 0,
+    "liveRate": 88.4,
+    "liveToks": 57,
+    "elapsedSec": 0.8
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 1.052,
+   "data": {
+    "phase": "running",
+    "label": "×1",
+    "index": 0,
+    "total": 1,
+    "progressPct": 0,
+    "liveRate": 85.5,
+    "liveToks": 73,
+    "elapsedSec": 1.0
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 1.256,
+   "data": {
+    "phase": "running",
+    "label": "×1",
+    "index": 0,
+    "total": 1,
+    "progressPct": 0,
+    "liveRate": 84.1,
+    "liveToks": 89,
+    "elapsedSec": 1.2
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 1.47,
+   "data": {
+    "phase": "running",
+    "label": "×1",
+    "index": 0,
+    "total": 1,
+    "progressPct": 0,
+    "liveRate": 82.6,
+    "liveToks": 105,
+    "elapsedSec": 1.4
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 1.679,
+   "data": {
+    "phase": "running",
+    "label": "×1",
+    "index": 0,
+    "total": 1,
+    "progressPct": 0,
+    "liveRate": 81.7,
+    "liveToks": 121,
+    "elapsedSec": 1.7
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 1.892,
+   "data": {
+    "phase": "running",
+    "label": "×1",
+    "index": 0,
+    "total": 1,
+    "progressPct": 0,
+    "liveRate": 80.9,
+    "liveToks": 137,
+    "elapsedSec": 1.9
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 2.098,
+   "data": {
+    "phase": "running",
+    "label": "×1",
+    "index": 0,
+    "total": 1,
+    "progressPct": 0,
+    "liveRate": 84.7,
+    "liveToks": 161,
+    "elapsedSec": 2.1
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 2.301,
+   "data": {
+    "phase": "running",
+    "label": "×1",
+    "index": 0,
+    "total": 1,
+    "progressPct": 0,
+    "liveRate": 84.2,
+    "liveToks": 177,
+    "elapsedSec": 2.3
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 2.51,
+   "data": {
+    "phase": "running",
+    "label": "×1",
+    "index": 0,
+    "total": 1,
+    "progressPct": 0,
+    "liveRate": 83.5,
+    "liveToks": 193,
+    "elapsedSec": 2.5
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 2.714,
+   "data": {
+    "phase": "running",
+    "label": "×1",
+    "index": 0,
+    "total": 1,
+    "progressPct": 0,
+    "liveRate": 83.1,
+    "liveToks": 209,
+    "elapsedSec": 2.7
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 2.929,
+   "data": {
+    "phase": "running",
+    "label": "×1",
+    "index": 0,
+    "total": 1,
+    "progressPct": 0,
+    "liveRate": 85.3,
+    "liveToks": 233,
+    "elapsedSec": 2.9
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 3.131,
+   "data": {
+    "phase": "running",
+    "label": "×1",
+    "index": 0,
+    "total": 1,
+    "progressPct": 0,
+    "liveRate": 84.9,
+    "liveToks": 249,
+    "elapsedSec": 3.1
+   }
+  },
+  {
+   "event": "result",
+   "wall_s": 3.189,
+   "data": {
+    "concurrency": 1,
+    "streamsOk": 1,
+    "streamsFailed": 0,
+    "aggregateDecodeTps": 85.3,
+    "meanDecodeTps": 85.3,
+    "meanTtftMs": 175.0,
+    "totalCompletionTokens": 256,
+    "contextTokens": 0,
+    "cachedTokens": 0,
+    "warmed": false,
+    "al": 7.76,
+    "progressPct": 100,
+    "error": null
+   }
+  },
+  {
+   "event": "done",
+   "wall_s": 3.189,
+   "data": {
+    "status": "completed",
+    "error": null
+   }
+  }
+ ],
+ "total_wall_s": 3.19
+}

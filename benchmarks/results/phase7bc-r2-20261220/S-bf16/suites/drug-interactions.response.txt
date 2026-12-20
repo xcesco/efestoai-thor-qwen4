@@ -1,0 +1,30 @@
+# St. John's Wort and Oral Contraceptives: Interaction Mechanism and Evidence
+
+## The Active Compounds
+
+Two principal constituents are implicated:
+
+- **Hypericin** — binds to and activates the **pregnane X receptor (PXR)**, a nuclear transcription factor that upregulates expression of CYP3A4, CYP2C9, CYP2C19, and the drug efflux transporter P-glycoprotein (ABCB1).
+- **Hyperforin** — has also been shown to activate PXR and may contribute to (or be the primary driver of) the enzyme induction, though the relative contributions of hypericin vs. hyperforin remain debated.
+
+## Mechanism of Interaction
+
+The dominant mechanism is **phigher forin and hypericin activate PXR → increased transcription and activity of CYP3A4** in the intestinal wall and liver.
+
+Since the estrogen component of combined oral contraceptives (primarily **ethinyl estradiol**) and most progestogens (e.g., **levonorgestrel, norgestimate, desogestrel**) are substrates of CYP3A4, their metabolism is accelerated. This leads to:
+
+- Reduced serum concentrations of ethinyl estradiol
+- Reduced serum concentrations of the progestin component
+- Potentially sub-therapeutic plasma levels insufficient to reliably suppress the hypothalamic-pituitary-ovarian axis and prevent ovulation
+
+There is also evidence that **P-glycoprotein induction** may reduce oral bioavailability of contraceptive steroids, and some data suggest induction of **UGT enzymes** (glucuronidation) and **sulfotransferases**, adding a secondary pathway for reduced hormone levels.
+
+## Key Clinical Evidence
+
+### The Landmark Study
+**Pesavento et al. (1998)**, published in *Obstetrics & Gynecology* — this is the most frequently cited study:
+
+- Randomized, controlled study
+- Women taking a combined oral contraceptive (norethindrone acetate/ethinyl estradiol) with or without St. John's wort (at approximately 900 mg/day of a standardized extract)
+- After co-administration, **luteinizing hormone (LH) levels were significantly higher** in the St. John's Wort group
+- **Follicular cyst development** was observed in several women taking St. John's

@@ -1,0 +1,8 @@
+CONTAINER ID   NAME                          CPU %     MEM USAGE / LIMIT     MEM %     NET I/O          BLOCK I/O         PIDS
+337f863be69d   pico-qwen4                    0.17%     1.566GiB / 122.7GiB   1.28%     6.44kB / 1.3kB   448MB / 53.2kB    40
+72d746994084   qwen4                         0.40%     5.144GiB / 85GiB      6.05%     364MB / 79.5MB   37.1GB / 1.71MB   93
+026a8e938efc   llm-open-webui                0.40%     336.8MiB / 122.7GiB   0.27%     22.2kB / 252B    226MB / 1.4MB     22
+d53e0ce00fcb   searxng                       0.00%     135.7MiB / 122.7GiB   0.11%     10.3kB / 126B    86.5MB / 475kB    8
+4dc9c164675a   buildx_buildkit_arm64-odino   0.00%     24.49MiB / 122.7GiB   0.02%     12.5kB / 126B    21.3MB / 61.4kB   14
+003ff0a7dca2   buildx_buildkit_odino-node    0.00%     27.36MiB / 122.7GiB   0.02%     12.5kB / 126B    67.2MB / 65.5kB   14
+91807e910615   portainer                     0.00%     58.8MiB / 122.7GiB    0.05%     2.01MB / 9.6MB   177MB / 35.3MB    16

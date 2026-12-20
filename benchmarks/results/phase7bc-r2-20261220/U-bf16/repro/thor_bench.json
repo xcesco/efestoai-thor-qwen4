@@ -1,0 +1,99 @@
+{
+  "code_1x": {
+    "total_s": 2.701,
+    "ttft_s": 0.079,
+    "prompt_tokens": 57,
+    "completion_tokens": 320,
+    "prefill_tps": 723.9,
+    "decode_tps": 121.7,
+    "overall_tps": 118.5,
+    "sample": "```cpp\n#include <cassert>\n#include <iostream>\n#include <list>\n#include <optional>\n#include <unordere"
+  },
+  "prose_1x": {
+    "total_s": 5.595,
+    "ttft_s": 0.076,
+    "prompt_tokens": 57,
+    "completion_tokens": 320,
+    "prefill_tps": 749.9,
+    "decode_tps": 57.8,
+    "overall_tps": 57.2,
+    "sample": "## Unified LPDDR5X Bandwidth as the Bottleneck for Sparse MoE Decoding on Embedded Blackwell SoCs\n\nE"
+  },
+  "struct_1x": {
+    "total_s": 2.514,
+    "ttft_s": 0.079,
+    "prompt_tokens": 62,
+    "completion_tokens": 320,
+    "prefill_tps": 785.1,
+    "decode_tps": 131.0,
+    "overall_tps": 127.3,
+    "sample": "```json\n[\n  {\n    \"id\": \"srv-001\",\n    \"hostname\": \"atlas-prod-01\",\n    \"cpu_cores\": 32,\n    \"ram_gi"
+  },
+  "code_4x": {
+    "wall_s": 12.803,
+    "total_completion_tokens": 1024,
+    "agg_tps": 80.0,
+    "slots": [
+      {
+        "total_s": 3.429,
+        "ttft_s": 0.072,
+        "prompt_tokens": 50,
+        "completion_tokens": 256,
+        "prefill_tps": 691.6,
+        "decode_tps": 76.0,
+        "overall_tps": 74.7,
+        "sample": "# Red-Black Tree Implementation in Python\n\n## Overview\n\nA **Red-Black Tree** is a self-balancing bin"
+      },
+      {
+        "total_s": 6.361,
+        "ttft_s": 3.494,
+        "prompt_tokens": 50,
+        "completion_tokens": 256,
+        "prefill_tps": 14.3,
+        "decode_tps": 88.9,
+        "overall_tps": 40.2,
+        "sample": "# Red-Black Tree Implementation in Python\n\n```python\n\"\"\"\nRed-Black Tree Implementation\n============="
+      },
+      {
+        "total_s": 9.89,
+        "ttft_s": 6.426,
+        "prompt_tokens": 50,
+        "completion_tokens": 256,
+        "prefill_tps": 7.8,
+        "decode_tps": 73.6,
+        "overall_tps": 25.9,
+        "sample": "```python\n\"\"\"\nBloom Filter Implementation\n===========================\n\nA probabilistic data structur"
+      },
+      {
+        "total_s": 12.798,
+        "ttft_s": 9.955,
+        "prompt_tokens": 50,
+        "completion_tokens": 256,
+        "prefill_tps": 5.0,
+        "decode_tps": 89.7,
+        "overall_tps": 20.0,
+        "sample": "# Red-Black Tree Implementation\n\n```python\n\"\"\"\nRed-Black Tree Implementation in Python.\n\nA Red-Black"
+      }
+    ]
+  },
+  "prefill_24k": {
+    "total_s": 3.0,
+    "ttft_s": 2.857,
+    "prompt_tokens": 23584,
+    "completion_tokens": 11,
+    "prefill_tps": 8255.4,
+    "decode_tps": 69.8,
+    "overall_tps": 3.7,
+    "sample": "ALPHA-9042-THOR"
+  },
+  "prefill_96k": {
+    "total_s": 11.493,
+    "ttft_s": 11.346,
+    "prompt_tokens": 94148,
+    "completion_tokens": 13,
+    "prefill_tps": 8298.2,
+    "decode_tps": 81.7,
+    "overall_tps": 1.1,
+    "sample": "OMEGA-7731-BLACKWELL"
+  }
+}

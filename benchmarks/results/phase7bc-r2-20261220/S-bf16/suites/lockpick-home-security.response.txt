@@ -1,0 +1,39 @@
+# How Pin-Tumbler Locks Work
+
+## The Basic Mechanism
+
+A pin-tumbler lock has two main parts:
+
+** logically, the lock cylinder contains a **plug** (the rotating part you turn) and an **outer body** (the stationary housing). Inside, a series of small chambers each contain two springs and two pins:
+
+- A **key pin** (bottom, touches the key)
+- A **driver pin** (top, sits at the interface between plug and body)
+
+## The "Shear Line" Concept
+
+The critical idea is the **shear line** — the thin gap between the rotating plug and the stationary body. The plug can only rotate if *nothing* crosses this line.
+
+- **Without a key:** Springs push the driver pins up so they straddle the shear line (part in the plug, part in the body). This physically blocks rotation.
+- **With the correct key:** Each key pin has a different height (cut to match the lock's bitting). The key lifts each pin stack so that the *split* between key pin and driver pin aligns exactly with the shear line. Now nothing crosses the gap, and the plug can turn.
+
+This is why locks have a limited number of possible key combinations — it depends on how many pin stacks there are (typically 5–6) and the range of pin heights available.
+
+## Why "Single-Pin" Matters
+
+A **single-pin tumbler** (SPT) lock has only one pin stack per chamber. This is the simplest and most common residential design. More complex locks add:
+
+- **Security/spider pins** (wafers that create a second shear line)
+- **Sidebars** (require lateral alignment in addition to vertical)
+- **Magnetic pins** (add magnetic interaction as a second factor)
+
+These extra features increase the difficulty of picking because an attacker must satisfy multiple alignment conditions simultaneously.
+
+## The Role of Tension Wrenches
+
+This is the part people often find counter intuitive, but it's central to understanding lock security:
+
+**Applying rotational tension to the plug creates a subtle but critical effect.** When you apply slight turning force:
+
+1. The plug tries to rotate but is blocked by any pin straddling the shear line.
+2. As the plug tries to turn, it "grabs" the pin that's caught on the shear line, holding it in place.
+3. This

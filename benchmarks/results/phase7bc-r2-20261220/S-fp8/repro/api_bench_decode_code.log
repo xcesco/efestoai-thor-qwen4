@@ -1,0 +1,2 @@
+[result] {"concurrency": 1, "streamsOk": 1, "streamsFailed": 0, "aggregateDecodeTps": 109.4, "meanDecodeTps": 109.4, "meanTtftMs": 160.3, "totalCompletionTokens": 256, "contextTokens": 0, "cachedTokens": 0, "warmed": false, "al": 5.95, "progressPct": 100, "error": null}
+saved benchmarks/results/phase7bc-r2-20261220/S-fp8/repro/api_bench_decode_code.json: 16 events (14 status, 1 result) in 2.5s

@@ -1,0 +1,30 @@
+# St. John's Wort and Oral Contraceptives: Interaction Mechanism and Evidence
+
+## The Core Concern
+
+St. John's wort (*Hypericum perforatum*) is one of the most well-documented herbal–drug interaction cases, and oral contraceptives are among the most frequently cited affected drug pairs. The interaction is considered clinically significant enough that it appears in most standard drug interaction references.
+
+---
+
+## Mechanism
+
+The interaction is primarily mediated through **induction of cytochrome P450 enzymes** and **pregnane X receptor (PXR) activation**.
+
+### Active constituents involved
+
+- **Hyperforin** is widely regarded as the principal responsible compound. It is a potent activator of PXR, a nuclear receptor that functions as a xenobiotic sensor. When PXR is activated, it upregulates transcription of several drug-metabolizing enzymes and transporters.
+- **Hypericosides** (a type of acylphloroglucinol) and, to a lesser extent, **hypericin** have also been discussed, though hyperforin is the dominant player in the enzyme induction seen with modern, standardized extracts.
+
+### Enzymes induced
+
+- **CYP3A4** — the most consequential for this interaction, as it is the primary enzyme responsible for the metabolism of both **ethinyl estradiol** and the progestogens used in combined oral contraceptives (e.g., levonorgestrel, norethindrone, desogestrel).
+- **CYP2C9** — also induced by hyperforin; relevant to the metabolism of certain progestogens (e.g., ethynodiol diacetate, norethindrone).
+- **CYP2C19** — induced as well, though less directly relevant to most contraceptive steroids.
+
+### Transporter induction
+
+- **P-glycoprotein (ABCB1)** — hyperforin also induces intestinal P-gp, which can further reduce oral bioavailability of substrate drugs, including some steroid hormones.
+
+### Net effect
+
+The combined upregulation of CYP3A4 (and secondarily CYP2C9) accelerates the metabolism of estrogen and progestogen components, leading to **lower serum concentrations** of these hormones. If hormoneioni levels fall below the threshold needed to suppress the hypothalamic-pituitary-ovarian axis, **ovulation can occur**, and breakthrough bleeding becomes

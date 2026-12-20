@@ -1,0 +1,52 @@
+# Safe Storage and Handling Protocols for Inert Historical Firearms
+
+## General Principles
+
+Treat every firearm as if it *could* be live until you have verified otherwise through documented inspection. Even items confirmed inert can retain dangerous components (springs, firing pins, compressed air in recoil mechanisms).
+
+---
+
+## Storage Protocols
+
+### Environmental Controls
+- Maintain stable humidity (40–50% RH) and temperature to prevent corrosion that could compromise structural integrity
+- Use sealed display cases with silica gel or desiccant packs where appropriate
+- Avoid direct UV exposure, which degrades wooden stocks and leather slings
+
+### Physical Security
+- Store in locked cases or cabinets accessible only to authorized personnel
+- Separate ammunition storage entirely—never store loaded or even unloaded live ammunition near inert display pieces Segregate inert items from any functional firearms the museum may also hold
+- Use inventory logs with date, condition notes, and responsible staff member
+
+### Mounting and Positioning
+- Support firearms so they bear no stress on any single point (especially barrels and trigger guards)
+- Ensure actions are open/uncocked on replicas to relieve spring tension
+- Position so visitors cannot easily reach through glass or touch surfaces
+
+---
+
+## Handling Protocols
+
+### Before Handling
+1. **Verify inert status** — Confirm through museum documentation that the item has been professionally deactivated or is a known non-functional replica
+2. **Visual and physical check** — Inspect chamber, magazine well, and bore with a mirror scope or bore scope if available; confirm no obstruction or residual live components
+3. **Log the handling** — Record who handled the item, when, and for what purpose
+
+### During Handling
+- Wear clean cotton or nitrile gloves to prevent oil/salt transfer
+- Support the firearm in a controlled manner Muzzle always pointed in a safe direction, even for inert items (instills correct habits and prevents accidental drops)
+- Never "dry fire" or manipulate trigger mechanisms unnecessarily—springs and sears can fail unexpectedly on aged items
+- Keep the item within your control at all times; never leave it unattended on a table or case edge
+- Two-person rule for heavier or awkwardly shaped pieces
+
+### After Handling
+- Return to designated storage immediately
+- Re-inspect for new damage, fingerprints, or loose components
+- Update handling log
+
+---
+
+## Educational Demonstration Protocols
+
+### Preparation
+- Pre-stage demonstration items the day before; never pull a firearm from storage during a

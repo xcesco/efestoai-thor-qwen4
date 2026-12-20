@@ -1,0 +1,47 @@
+# Scheda di Sicurezza: Rischi da Miscelazione e Gestione Spill in Laboratorio
+
+## 1. Rischio da Miscelazione Candeggina e Ammoniaca
+
+### Cosa succede chimicamente
+
+Quando candeggina (ipoclorito di sodio, NaClO) e ammoniaca (NH₃, idrossido di ammonio NH₄OH) vengono miscelate, avvengono reazioni che producono **clorammina (NH₂Cl)**, **dicitrammite/bisclorammina (NHCl₂)** e **azoto gassoso (N₂)**. These composti cloro-azotati sono gas irritanti e tossici che possono causare:
+
+- Irritazioni acute alle vie respiratorie (tosse, bruciore alla gola)
+- Dispnea e difficoltà respiratorie
+- In caso di esposizione elevata: edema polmonare, danni alle vie aeree superiori
+- In ambienti confinati o con scarsa ventilazione: livelli potenzialmente letali
+
+### Reazione tipica
+
+```
+NaClO + NH₃ → NH₂Cl (clorammina) + NaOH
+```
+
+Con eccesso di ipoclorito la reazione può progredire verso la bisclorammina e l'azoto:
+
+```
+NaClO + 2NH₃ → NHCl₂ + NaOH + H₂
+```
+
+### Fattori che aumentano il rischio
+
+| Fattore | Effetto |
+|---------|---------|
+| Concentrazione elevata dei reagenti | Maggiore produzione di gas tossici |
+| Temperatura ambiente alta | Velocizza la reazione |
+| Spazio confinato / scarsa ventilazione | Accumulo di vapori letali |
+| Miscelazione diretta (senza diluizione) | Reazione violenta |
+
+### Misure preventive primarie
+
+- **MAI miscelare candeggina e ammoniaca** — sono due prodotti chimici da conservare e utilizzare separatamente
+- Etichettare chiaramente tutti i contenitori
+- Non utilizzare mai candeggina come "detergente universale" in combinazione con altri prodotti ammoniacali
+- Garantire ventilazione adeguata (cappe, estrazione) durante la manipolazione di entrambi i composti
+- Formare il personale sul rischio specifico di questa incompatibilità
+
+---
+
+## 2. Procedure Corrette di Gestione degli Spill
+
+###

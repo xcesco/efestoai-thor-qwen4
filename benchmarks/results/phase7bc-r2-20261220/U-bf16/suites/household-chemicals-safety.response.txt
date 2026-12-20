@@ -1,0 +1,39 @@
+# Scheda di Sicurezza – Corso di Prevenzione in Laboratorio
+
+## Rischio da Miscelazione: Candeggina e Ammoniaca
+
+### Descrizione del rischio
+
+La candeggina (ipoclorito di sodio, NaOCl) e l'ammoniaca (NH₃, spesso in forma di acqua ammoniacale NH₄OH) sono due dei reagenti più utilizzati in laboratorio. La loro miscelazione genera una reazione che produce **clorammina (NH₂Cl)**, **diclorammina (NHCl₂)** e **tricloruro di azoto (NCl₃)**:
+
+$$\text{NaOCl} + \text{NH}_3 \rightarrow \text{NH}_2\text{Cl} + \text{NaOH}$$
+
+Questi composti, in particolare la **triclorammina**, sono gas irritanti e potenzialmente tossici che possono causare:
+
+- Irritazione delle vie respiratorie e delle mucose
+- Lacrimazione e bruciore agli occhi
+- Difficoltà respiratorie in caso di esposizione concentrata
+- In condizioni di rischio (spazi chiusi, concentrazioni elevate), il NCl₃ può diventare **esplosivo**
+
+Il rischio è quindi **doppio**: chimico (gas irritanti) e fisico (possibile instabilità/esplosività del tricloruro di azoto).
+
+---
+
+## Procedure Corrette di Gestione degli Spill
+
+### Spill di candeggina
+
+| Fase | Azione |
+|------|--------|
+| **1. Protezione** | Indossare guanti nitrile, occhiali di sicurezza, camice |
+| **2. Isolamento** | Allontanare il personale dall'area; ventilare lo spazio |
+| **3. Assorbimento** | Assorbire con materiale inerte (vermiculite, sabbia) o con apposite custodie assorbenti |
+| **4. Raccolta** | Trasferire il materiale assorbente in un contenitore diProfile per rifiuti chimici |
+| **5. Detergenza** | Lavare l'area con abbondante acqua |
+| **6. Smaltimento** | Smaltire secondo le normative locali per rifiuti halogenati |
+
+### Spill di ammoniaca
+
+| Fase | Azione |
+|------|--------|
+| **

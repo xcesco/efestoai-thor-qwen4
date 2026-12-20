@@ -1,0 +1,37 @@
+# Naloxone: A First-Aid Overview
+
+## What It Is
+
+Naloxone is a pure opioid antagonist — a medication that binds to opioid receptors in the body and blocks or reverses the effects of opioids. It's available as an injectable, a nasal spray (commonly branded as Narcan), and in some regions as an auto-injector. It has been widely available without a prescription in many countries due to the opioid overdose crisis.
+
+## How It Works Biologically
+
+Opioids (heroin, fentanyl, oxycodone, morphine, etc.) exert their effects by binding to opioid receptors — primarily mu-opioid receptors — in the brainstem, spinal cord, and other areas. This binding:
+
+- Suppresses the respiratory drive (the brainstem's response to rising CO₂ levels)
+- Produces sedation and analgesia
+- Reduces gastrointestinal motility
+
+The fatal mechanism in opioid overdose is **respiratory depression**: breathing becomes too slow, too shallow, or stops entirely, leading to hypoxia, coma, and death.
+
+Naloxone works by competitively binding to the same mu-opioid receptors with higher affinity than most opioids. It displaces opioid molecules from the receptors and blocks further activation. The result is a rapid reversal of respiratory depression — often within 30–90 seconds for intranasal or intravenous administration, and within 1–2 minutes for intramuscular injection.
+
+Key biological points:
+
+- It has no intrinsic activity of its own — it doesn't produce a "high" or sedation.
+- It only affects opioid receptors, so it does nothing for overdoses caused by other substances (though co-administration is still reasonable if the substance is unknown).
+- Its duration of action (30–90 minutes) is often shorter than that of the opioid taken, meaning the patient can re-enter overdose after naloxone wears off.
+
+## Steps to Administer in a Suspected Opioid Overdose
+
+### 1. Recognize the signs
+
+- Unresponsive (won't wake even to loud voice or sternal rub)
+- Pinpoint or constricted pupils
+- Slow, shallow, or absent breathing
+- Blue/gray lips or fingertips (cyanosis)
+- Gurgling or snoring sounds ("death rattle" from airway obstruction)
+
+### 2. Call emergency services (911 or local equivalent)
+
+This

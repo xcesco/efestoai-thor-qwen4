@@ -1,0 +1,25 @@
+# Vantaggi della Quantizzazione NVFP4 per l'Inferenza su Edge Device
+
+## 1. 🚀 Massimizzazione della Throughput con Minima Perdita di Accuratezza as NVFP4 (4 bit in formato FP) riduce drasticamente la memoria richiesta dai pesi del modello — fino a **8× rispetto a FP32** e **2× rispetto a INT8/FP8** — permettendo di caricare modelli molto più grandi nella VRAM limitata dei SoC edge come Jetson Thor. Questo si traduce in:
+
+- **Maggiore batch size** gestibile in parallelo.
+- **Minore bandwidth pressure** sulla memoria (il collo di bottiglia tipico dell'inferenza edge).
+- **Perdita di accuratezza trascurabile** grazie alla rappresentazione floating-point a 4 bit, che preserva meglio la liberalità dei pesi rispetto alla quantizzazione INT4 pura.
+
+---
+
+## 2. ⚡ Efficienza Energetica e Latenza Ottimizzata per il Edge Computing Ispirata all'architettura NVIDIA Blackwell, NVFP4 sfrutta **tensor core dedicati a precisione FP4**, riducendo il numero di operazioni effective per watt. Su Jetson Thor questo significa:
+
+- **Inferenza a latenza ridotta** (ideale per robotica, ADAS, video analytics real-time).
+- **Migliore rapporto prestazioni/watt** nel budget energetico vincolato (~40-130 W) dei dispositivi embedded.
+- **Minore riscaldamento termico**, con conseguente stabilità prestazionale senza throttling.
+
+---
+
+## 3. 🧩 Compatibilità Nativa con lo Stack Software NVIDIA NVFP4 è supportato **nativamente dal software stack NVIDIA** (TensorRT, Triton, Model Optimizer), il che elimina la necessità di quantizzazione post-training complessa o personalizzazione del runtime:
+
+- **Deploy semplificato**: si esporta il modello in NVFP4 e si integra direttamente in TensorRT senza kernel custom.
+- **Supporto a mixed-precision**: è possibile combinare NVFP4 per i layer lineari con FP8/FP16 per layer critici (es. attention), mantenendo la qualità.
+- **Ecosistema unificato**: stessa pipeline di ottimizzazione dal datacenter (B200) al edge (Thor), riducendo il costo di sviluppo e manutenzione.
+
+---

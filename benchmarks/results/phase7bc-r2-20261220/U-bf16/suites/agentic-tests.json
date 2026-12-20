@@ -1,0 +1,28 @@
+{
+  "base_url": "http://127.0.0.1:8030",
+  "timestamp": "2026-12-20T21:06:32Z",
+  "n_pass": 4,
+  "n_fail": 0,
+  "results": [
+    {
+      "test": "multi_turn_tool_loop",
+      "status": "PASS",
+      "detail": "turn1_tools=2 final_len=591 w1=0.63s w2=2.56s"
+    },
+    {
+      "test": "session_isolation",
+      "status": "PASS",
+      "detail": "A='BANANA' B='ORANGE'"
+    },
+    {
+      "test": "history_retention",
+      "status": "PASS",
+      "detail": "reply='ZERCONI'"
+    },
+    {
+      "test": "prefix_cache_ttft",
+      "status": "PASS",
+      "detail": "w1=0.30s w2=0.28s w3=0.28s"
+    }
+  ]
+}

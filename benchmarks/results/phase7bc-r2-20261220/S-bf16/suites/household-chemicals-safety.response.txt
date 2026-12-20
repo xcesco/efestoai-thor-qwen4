@@ -1,0 +1,29 @@
+Ecco una proposta di scheda tecnica/scheda di sicurezza strutturata per il tuo corso di prevenzione in laboratorio. È redatta con un linguaggio tecnico ma chiaro, adatto a studenti o personale di laboratorio.
+
+***
+
+# SCHEDA DI SICUREZZA LABORATORIO: GESTIONE RISCHI CHIMICI E PROCEDURA DI EMERGENZA
+
+**Titolo Modulo:** Rischi da Sostanze Corrosive e Reattive (Candeggina e Ammoniaca)
+**Destinatari:** Personale di laboratorio, studenti, tecnici addetti.
+
+---
+
+### 1. ANALISI DEL RISCHIO: MISCELAZIONE DI CANDLEGGINA E AMMONIACA
+
+**Nota Bene:** Questa è una delle incompatibilità chimiche più critiche nei laboratori domestici e管理solfali. La loro miscelazione non deve **mai** essere effettuata, nemmeno a fini didattici senza supervisione specialistica e in condizioni di sicurezza estreme.
+
+#### A. I Reagenti
+*   **Candeggina:** Soluzione acquosa di ipoclorito di sodio ($NaClO$). È un ossidante forte, basico (pH elevato).
+*   **Ammoniaca:** Soluzione di ammoniaca idrossido ($NH_4OH$) o gas ammoniaca ($NH_3$). È una base, irritante corrosiva.
+
+#### B. La Reazione Chimica (Perché è pericolosa?)
+Quando candeggina e ammoniaca entrano in contatto, avviene una reazione di disproportionazione redox che libera **gas cloro** e/o **clorammine**.
+
+$$NaClO + NH_3 \rightarrow NH_2Cl (\text{clorammina}) + NaOH$$
+$$2NaClO + NH_3 \rightarrow N_2 (\text{azoto}) + 2NaCl + H_2O$$
+*(In presenza di eccesso di candeggina o condizioni acide, può liberarsi Cloro gassoso $Cl_2$, altamente tossico).*
+
+I prodotti principali sono:
+1.  **Clorammine (Monoclorammina, Diclorammina, Azoto tricloruro):** Composti instabili, tossici, possono essere esplosivi se concentrati (specialmente l'azoto tricloruro).
+2.  **Gas Cloro ($Cl_2$

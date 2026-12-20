@@ -1,0 +1,36 @@
+>>> Waiting for service at http://127.0.0.1:8030/health ...
+>>> Service ready.
+[run ] code-edit-python-01 (est ~93 tok, max_tokens=512, replicates=3, warmup=1)
+        rep0: 132 tok in 0.85s (154.7 tok/s, cached=0, AL=7.824)
+        rep1: 132 tok in 0.81s (162.4 tok/s, cached=0, AL=7.96)
+        rep2: 132 tok in 0.81s (163.4 tok/s, cached=0, AL=8.03)
+[run ] code-programming-cpp-01 (est ~44 tok, max_tokens=1024, replicates=3, warmup=1)
+        rep0: 1024 tok in 10.83s (94.6 tok/s, cached=0, AL=4.343)
+        rep1: 1024 tok in 10.05s (101.9 tok/s, cached=0, AL=4.347)
+        rep2: 1024 tok in 10.41s (98.4 tok/s, cached=0, AL=4.325)
+[run ] json-structured-01 (est ~56 tok, max_tokens=256, replicates=3, warmup=1)
+        rep0: 256 tok in 3.01s (85.2 tok/s, cached=0, AL=4.199)
+        rep1: 256 tok in 3.12s (82.0 tok/s, cached=0, AL=4.172)
+        rep2: 256 tok in 2.81s (91.0 tok/s, cached=0, AL=4.165)
+[run ] longctx-32k-seed7 (est ~33129 tok, max_tokens=64, replicates=3, warmup=1)
+        rep0: 36 tok in 0.89s (40.6 tok/s, cached=22528, AL=4.155)
+        rep1: 36 tok in 0.89s (40.7 tok/s, cached=22528, AL=4.159)
+        rep2: 36 tok in 0.88s (40.7 tok/s, cached=22528, AL=4.163)
+[run ] longctx-8k-seed7 (est ~8295 tok, max_tokens=64, replicates=3, warmup=1)
+        rep0: 36 tok in 0.86s (42.1 tok/s, cached=2048, AL=4.177)
+        rep1: 36 tok in 0.90s (40.0 tok/s, cached=2048, AL=4.181)
+        rep2: 36 tok in 0.86s (42.0 tok/s, cached=2048, AL=4.187)
+[run ] text-prose-it-01 (est ~41 tok, max_tokens=512, replicates=3, warmup=1)
+        rep0: 512 tok in 8.41s (60.8 tok/s, cached=0, AL=3.889)
+        rep1: 512 tok in 8.90s (57.5 tok/s, cached=0, AL=3.762)
+        rep2: 512 tok in 8.13s (62.9 tok/s, cached=0, AL=3.683)
+[skip] tool-calling-single-01: workload multi-turno (turns/tools): copertura funzionale in tests/agentic; profiling multi-turno rinviato (profili eterogenei Fase 5)
+{
+  "run_id": "phase7bc-U-bf16",
+  "n_workloads": 7,
+  "n_measured": 18,
+  "n_skips": 1,
+  "n_failures": 0,
+  "aggregate_decode_tps_median": 72.467
+}
+>>> Benchmark campaign finished. Results in benchmarks/results/phase7bc-r2-20261220/U-bf16/bench

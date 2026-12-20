@@ -1,0 +1,30 @@
+# Self-Defense in Italian Criminal Law (Legittima Difesa – Art. 52 Codice Penale)
+
+## Statutory Framework
+
+Article 52 of the Italian Criminal Code establishes that a person is **not punishable** for a crime committed in necessary defense of their own rights or others' rights, provided certain conditions are met. The article has been significantly amended over the years—most notably by **Law No. 36 of 9 April 2019** (the so-called "Legge sulla legittima difesa")—which expanded its scope, particularly regarding home defense.
+
+The current text distinguishes between two scenarios:
+
+1. **General self-defense** (paragraph 1): defense of one's own or another's right against an **unjust** attack.
+2. **Enhanced self-defense for home or business premises** (paragraph 2): where a person repels, **even by killing** the attacker, the entrance into their home, dwelling, or professionally operated premises, either by one or more persons, using **one of the weapons mentioned in Article 3, paragraph 7, of the Law of 18 April 1975, No. 110** (i.e., lawfully possessed firearms).
+
+---
+
+## Core Requirements (Requisiti)
+
+Italian legal doctrine and jurisprudence identify several cumulative conditions that must be satisfied for the justification of self-defense to apply. If any of these is missing, the defense may instead be evaluated under the related concept of **putative self-defense** (legittima difesa putativa, art. 59 c.2 c.p.) or as a mitigating circumstance.
+
+### 1. Unjust Attack (Ingiustizia dell'aggressione)
+
+The attack against which one defends must be **unjust** (*ingiusto*). This means:
+
+- There is no legal justification for the aggressor's conduct.
+- One cannot claim self-defense against a lawful act (e.g., a legitimate arrest by police, or a lawful act of a public official).
+- Provocation by the defender may affect the assessment: if the defender deliberately provoked the attack, the justification may be excluded or diminished.
+
+### 2. Immediacy / Imminence (Attuale o imminente)
+
+The attack must be **actual or imminent** (*attuale o imminente*). This is one of the most critical and debated requirements:
+
+- **Actual**: the attack

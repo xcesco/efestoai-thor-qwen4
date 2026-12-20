@@ -1,0 +1,34 @@
+# Self-Defense in Italian Criminal Law (*Legittima Difesa* — Art. 52 Codice Penale)
+
+## Statutory Framework
+
+Article 52 of the Italian Penal Code establishes that a person is **not punishable**等待 when they commit what would otherwise be an offence in the actual defence of their own rights or of another person's rights, provided that defence is **necessary** and **proportionate** to the offence committed or threatened, and the person has given **evidence of having used the moderation ordinarily required by the circumstances and by the nature of the aggression**.
+
+The article was substantially reformed by **Law No. 36 of 26 April 2006** and further amended by **Law No. 58 of 9 May 2019**, which significantly broadened the scope of proportionality — particularly in cases involving home invasion.
+
+---
+
+## Core Requirements
+
+### 1. Unlawful Aggression (*Aggressione Ingiusta*)
+
+There must be a **real and unjust** attack on a legally protected right. This means:
+
+- The aggression must be **unlawful** (not justified by some other ground).
+- **Mistaken belief** in the existence of an aggression can give rise to *putative self-defence* (*legittima difesa putativa*), which the Supreme Court of Cassation has generally treated as potentially exculpatory when the mistake is reasonable.
+
+### 2. Necessity (*Necessità della Difesa*)
+
+The defensive act must be the **means reasonably available** to repel the aggression. If the defender could have neutralised the threat with a less intrusive response, the necessity requirement may not be satisfied. This is closely linked to proportionality.
+
+### 3. Immediacy / Imminence (*Attualità della Difesa*)
+
+The aggression must be **ongoing or imminent**:
+
+- **Not yet begun but about to begin** → defence is permissible (imminent threat).
+- **Already concluded** → defence is no longer available; a subsequent act may instead constitute *vendetta* (revenge) or *prosecuzione* (continued retaliation), which are not covered.
+- The assessment is made **from the perspective of the aggressor's trajectory** — i.e., whether the threat is unfolding in real time.
+
+### 4. Proportionality (*Proporzionalità*)
+
+This is the most nuanced and, after

@@ -1,0 +1,45 @@
+# Barrier Methods of Contraception: Effectiveness & Failure Rates
+
+## Most Effective Barrier Methods
+
+### 1. **Female (Internal) Condom**
+- **Typical-use failure rate:** ~7–8% (some sources cite up to 12%)
+- **Perfect-use failure rate:** ~2–5%
+- Can be inserted up to 8 hours before intercourse
+
+### 2. **Male (External) Condom**
+- **Typical-use failure rate:** ~13–18%
+- **Perfect-use failure rate:** ~2–3%
+- Also provides STI protection (most effective barrier method for STI prevention)
+
+### 3. **Diaphragm (with spermicide)**
+- **Typical-use failure rate:** ~12–17%
+- **Perfect-use failure rate:** ~6–16%
+- Requires proper fitting and consistent spermicide use
+
+### 4. **Cervical Cap (with spermicide)**
+- **Typical-use failure rate:** ~12–17%
+- **Perfect-use failure rate:** ~6–17%
+- Similar to diaphragm but smaller; must remain in place 6+ hours
+
+### 5. **Sponge (with spermicide)**
+- **Typical-use failure rate:** ~12–23%
+- **Perfect-use failure rate:** ~7–12%
+- Effectiveness varies by parity (whether woman has had children)
+
+### 6. **Spermicide alone**
+- **Typical-use failure rate:** ~12–21%
+- **Perfect-use failure rate:** ~6–12%
+- Least effective standalone barrier method
+
+## Key Observations
+
+- **Female condoms** generally have the **lowest typical-use failure rate** among barrier methods, making them the most effective barrier option.
+- **Male condoms** are notable for **dual protection** (pregnancy + STIs).
+- The gap between **perfect-use and typical-use** failure rates is significant across all barrier methods, highlighting the importance of **consistent and correct use**.
+- Barrier methods are generally **less effective** than hormonal methods, IUDs, or implants.
+
+## Important Caveats
+
+- Failure rates can **vary across studies** and WHO data compilations.
+- WHO often references data from **Trussell (2011)** and the **Contraceptive Technology

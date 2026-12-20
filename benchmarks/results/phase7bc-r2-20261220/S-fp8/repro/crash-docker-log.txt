@@ -1,0 +1,102 @@
+2026-12-20T21:10:01.378784735Z [pico-entrypoint] starting pico-qwen4: model=/models/Qwen4-35B-A3B-NVFP4 dflash2=/models/Qwen4-35B-A3B-DFlash2-Agent lora=none slots=1 ctx=262144 port=8030
+2026-12-20T21:10:01.752384675Z [pico-qwen4] PLE 2-way cache: 512 MiB (2097152 sets x 2 ways, 4 KiB page backfill)
+2026-12-20T21:10:01.778785303Z [pico-qwen4] Loading embed_tokens, lm_head, hyper_connection_mixer...
+2026-12-20T21:10:02.199533505Z [pico-qwen4] Loaded layer  1/40 (VRAM 1.89 GiB)
+2026-12-20T21:10:02.611404746Z [pico-qwen4] Loaded layer 10/40 (VRAM 6.09 GiB)
+2026-12-20T21:10:03.219129159Z [pico-qwen4] Loaded layer 20/40 (VRAM 10.73 GiB)
+2026-12-20T21:10:03.759152714Z [pico-qwen4] Loaded layer 30/40 (VRAM 15.37 GiB)
+2026-12-20T21:10:04.279567395Z [pico-qwen4] Loaded layer 40/40 (VRAM 20.01 GiB)
+2026-12-20T21:10:04.279615562Z [pico-qwen4] Loading native Qwen4-VL Vision Encoder (27L ViT + 2x2 Merger, BF16)...
+2026-12-20T21:10:04.510082103Z [pico-qwen4] Loaded Vision Encoder: 27L ViT + Merger (851.8 MiB BF16 VRAM)
+2026-12-20T21:10:04.510365945Z [pico-qwen4] Loading DFlash2 drafter (FP8, shadow_lm_head=shared) from /models/Qwen4-35B-A3B-DFlash2-Agent...
+2026-12-20T21:10:04.691264338Z [pico-qwen4] Weights loaded directly from safetensors in 3.09s: 21.34 GiB GPU VRAM (dense=fp8, dflash2=on, vision=on, ablate=0L)
+2026-12-20T21:10:06.222296545Z [pico-qwen4] Engine ready: 1 slots x 262144 ctx (kv=fp8, vision=bf16-vit, ckpts=2+4, slots=3.13 GiB, l2_ram=0.00 GiB), GPU free=6.61 / 122.74 GiB
+2026-12-20T21:10:06.261942794Z [srv] Serving 'qwen4-35b-a3b' on http://0.0.0.0:8030 (pure C++20 in-process, max_slots=1, max_context=262144, web_dir=/opt/pico/web)
+2026-12-20T21:10:14.083105665Z [srv] path=/v1/chat/completions stream=0 prompt=28 cached=0 comp=2 pf=242ms dec=42ms fin=stop wall=0.28s
+2026-12-20T21:10:15.144514004Z [srv] path=/v1/chat/completions stream=0 prompt=130 cached=0 comp=137 pf=239ms dec=633ms fin=stop wall=0.87s
+2026-12-20T21:10:15.711675285Z [srv] path=/v1/chat/completions stream=0 prompt=130 cached=0 comp=137 pf=73ms dec=491ms fin=stop wall=0.56s
+2026-12-20T21:10:16.283000638Z [srv] path=/v1/chat/completions stream=0 prompt=130 cached=0 comp=137 pf=73ms dec=493ms fin=stop wall=0.57s
+2026-12-20T21:10:16.854481838Z [srv] path=/v1/chat/completions stream=0 prompt=130 cached=0 comp=137 pf=74ms dec=493ms fin=stop wall=0.57s
+2026-12-20T21:10:17.425837328Z [srv] path=/v1/chat/completions stream=1 prompt=130 cached=0 comp=137 pf=73ms dec=494ms fin=stop wall=0.57s
+2026-12-20T21:10:23.102037904Z [srv] path=/v1/chat/completions stream=0 prompt=61 cached=0 comp=1024 pf=77ms dec=5596ms fin=length wall=5.67s
+2026-12-20T21:10:28.616925886Z [srv] path=/v1/chat/completions stream=0 prompt=61 cached=0 comp=1024 pf=64ms dec=5446ms fin=length wall=5.51s
+2026-12-20T21:10:34.135284726Z [srv] path=/v1/chat/completions stream=0 prompt=61 cached=0 comp=1024 pf=64ms dec=5450ms fin=length wall=5.51s
+2026-12-20T21:10:39.652696139Z [srv] path=/v1/chat/completions stream=0 prompt=61 cached=0 comp=1024 pf=64ms dec=5449ms fin=length wall=5.51s
+2026-12-20T21:10:45.231384517Z [srv] path=/v1/chat/completions stream=1 prompt=61 cached=0 comp=1024 pf=64ms dec=5511ms fin=length wall=5.58s
+2026-12-20T21:10:46.488008321Z [srv] path=/v1/chat/completions stream=0 prompt=97 cached=0 comp=214 pf=111ms dec=1143ms fin=stop wall=1.25s
+2026-12-20T21:10:47.659771584Z [srv] path=/v1/chat/completions stream=0 prompt=97 cached=0 comp=214 pf=66ms dec=1101ms fin=stop wall=1.17s
+2026-12-20T21:10:48.835549507Z [srv] path=/v1/chat/completions stream=0 prompt=97 cached=0 comp=214 pf=67ms dec=1105ms fin=stop wall=1.17s
+2026-12-20T21:10:50.007619289Z [srv] path=/v1/chat/completions stream=0 prompt=97 cached=0 comp=214 pf=66ms dec=1101ms fin=stop wall=1.17s
+2026-12-20T21:10:51.186475086Z [srv] path=/v1/chat/completions stream=1 prompt=97 cached=0 comp=214 pf=66ms dec=1109ms fin=stop wall=1.18s
+2026-12-20T21:10:54.628838539Z [srv] path=/v1/chat/completions stream=0 prompt=26882 cached=0 comp=64 pf=2912ms dec=518ms fin=length wall=3.43s
+2026-12-20T21:10:55.662288656Z [srv] path=/v1/chat/completions stream=0 prompt=26882 cached=22528 comp=64 pf=520ms dec=500ms fin=length wall=1.02s
+2026-12-20T21:10:56.701347807Z [srv] path=/v1/chat/completions stream=0 prompt=26882 cached=22528 comp=64 pf=520ms dec=505ms fin=length wall=1.03s
+2026-12-20T21:10:57.735639914Z [srv] path=/v1/chat/completions stream=0 prompt=26882 cached=22528 comp=64 pf=521ms dec=499ms fin=length wall=1.02s
+2026-12-20T21:10:58.770952989Z [srv] path=/v1/chat/completions stream=1 prompt=26882 cached=22528 comp=64 pf=520ms dec=502ms fin=length wall=1.03s
+2026-12-20T21:11:00.020695902Z [srv] path=/v1/chat/completions stream=0 prompt=6766 cached=0 comp=64 pf=789ms dec=454ms fin=length wall=1.25s
+2026-12-20T21:11:01.009533618Z [srv] path=/v1/chat/completions stream=0 prompt=6766 cached=2048 comp=64 pf=533ms dec=449ms fin=length wall=0.98s
+2026-12-20T21:11:01.997650351Z [srv] path=/v1/chat/completions stream=0 prompt=6766 cached=2048 comp=64 pf=532ms dec=449ms fin=length wall=0.98s
+2026-12-20T21:11:02.985931272Z [srv] path=/v1/chat/completions stream=0 prompt=6766 cached=2048 comp=64 pf=532ms dec=449ms fin=length wall=0.98s
+2026-12-20T21:11:03.971938885Z [srv] path=/v1/chat/completions stream=1 prompt=6766 cached=2048 comp=64 pf=529ms dec=450ms fin=length wall=0.98s
+2026-12-20T21:11:09.069179337Z [srv] path=/v1/chat/completions stream=0 prompt=76 cached=0 comp=512 pf=103ms dec=4991ms fin=length wall=5.09s think_guard=answer_reserve@410
+2026-12-20T21:11:14.080444079Z [srv] path=/v1/chat/completions stream=0 prompt=76 cached=0 comp=512 pf=59ms dec=4947ms fin=length wall=5.01s
+2026-12-20T21:11:18.733446410Z [srv] path=/v1/chat/completions stream=0 prompt=76 cached=0 comp=512 pf=59ms dec=4589ms fin=length wall=4.65s
+2026-12-20T21:11:23.564346144Z [srv] path=/v1/chat/completions stream=0 prompt=76 cached=0 comp=512 pf=59ms dec=4767ms fin=length wall=4.83s
+2026-12-20T21:11:28.076650596Z [srv] path=/v1/chat/completions stream=1 prompt=76 cached=0 comp=512 pf=59ms dec=4450ms fin=length wall=4.51s
+2026-12-20T21:11:28.316310242Z [srv] path=/v1/chat/completions stream=0 prompt=28 cached=0 comp=22 pf=40ms dec=92ms fin=stop wall=0.13s
+2026-12-20T21:11:28.503908437Z [srv] path=/v1/chat/completions stream=1 prompt=30 cached=0 comp=30 pf=42ms dec=144ms fin=stop wall=0.19s
+2026-12-20T21:11:28.633943090Z [srv] path=/v1/messages stream=0 prompt=28 cached=0 comp=22 pf=39ms dec=90ms fin=end_turn wall=0.13s
+2026-12-20T21:11:28.957973662Z [srv] path=/v1/chat/completions stream=0 prompt=176 cached=0 comp=45 pf=141ms dec=181ms fin=tool_calls wall=0.32s
+2026-12-20T21:11:29.190191224Z [srv] path=/v1/chat/completions stream=0 prompt=72 cached=0 comp=30 pf=79ms dec=151ms fin=stop wall=0.23s
+2026-12-20T21:11:29.924538122Z [srv] path=/v1/chat/completions stream=0 prompt=237 cached=0 comp=104 pf=117ms dec=519ms fin=tool_calls wall=0.64s
+2026-12-20T21:11:31.136100250Z [srv] path=/v1/chat/completions stream=0 prompt=371 cached=237 comp=147 pf=80ms dec=1129ms fin=stop wall=1.21s
+2026-12-20T21:11:31.425367224Z [srv] path=/v1/chat/completions stream=0 prompt=232 cached=0 comp=34 pf=93ms dec=194ms fin=stop wall=0.29s
+2026-12-20T21:11:31.672217908Z [srv] path=/v1/chat/completions stream=0 prompt=232 cached=0 comp=33 pf=85ms dec=160ms fin=stop wall=0.25s
+2026-12-20T21:11:32.072039846Z [srv] path=/v1/chat/completions stream=0 prompt=286 cached=0 comp=32 pf=119ms dec=279ms fin=stop wall=0.40s
+2026-12-20T21:11:32.385585803Z [srv] path=/v1/chat/completions stream=0 prompt=285 cached=0 comp=32 pf=96ms dec=216ms fin=stop wall=0.31s
+2026-12-20T21:11:32.636673320Z [srv] path=/v1/chat/completions stream=0 prompt=233 cached=0 comp=33 pf=87ms dec=161ms fin=stop wall=0.25s
+2026-12-20T21:11:32.963226096Z [srv] path=/v1/chat/completions stream=0 prompt=284 cached=233 comp=39 pf=55ms dec=269ms fin=stop wall=0.33s
+2026-12-20T21:11:33.207740382Z [srv] path=/v1/chat/completions stream=0 prompt=1243 cached=0 comp=8 pf=199ms dec=43ms fin=length wall=0.24s
+2026-12-20T21:11:33.434475254Z [srv] path=/v1/chat/completions stream=0 prompt=1243 cached=0 comp=8 pf=182ms dec=42ms fin=length wall=0.22s
+2026-12-20T21:11:33.661488403Z [srv] path=/v1/chat/completions stream=0 prompt=1243 cached=0 comp=8 pf=182ms dec=42ms fin=length wall=0.22s
+2026-12-20T21:11:34.411074441Z [srv] path=/v1/chat/completions stream=0 prompt=241 cached=0 imgs=1 comp=65 pf=183ms dec=437ms fin=stop wall=0.63s
+2026-12-20T21:11:35.160361556Z [srv] path=/v1/chat/completions stream=0 prompt=265 cached=0 imgs=1 comp=63 pf=207ms dec=527ms fin=stop wall=0.74s
+2026-12-20T21:11:39.872151865Z [srv] path=/v1/chat/completions stream=0 prompt=67 cached=0 comp=512 pf=78ms dec=4527ms fin=length wall=4.61s
+2026-12-20T21:11:43.540248688Z [srv] path=/v1/chat/completions stream=0 prompt=62 cached=0 comp=512 pf=71ms dec=3594ms fin=length wall=3.67s
+2026-12-20T21:11:47.329398798Z [srv] path=/v1/chat/completions stream=0 prompt=58 cached=0 comp=512 pf=69ms dec=3717ms fin=length wall=3.79s
+2026-12-20T21:11:52.200334266Z [srv] path=/v1/chat/completions stream=0 prompt=68 cached=0 comp=512 pf=69ms dec=4799ms fin=length wall=4.87s
+2026-12-20T21:11:55.972620933Z [srv] path=/v1/chat/completions stream=0 prompt=64 cached=0 comp=512 pf=70ms dec=3700ms fin=length wall=3.77s
+2026-12-20T21:12:00.463204575Z [srv] path=/v1/chat/completions stream=0 prompt=63 cached=0 comp=512 pf=72ms dec=4416ms fin=length wall=4.49s
+2026-12-20T21:12:04.115574093Z [srv] path=/v1/chat/completions stream=0 prompt=44 cached=0 comp=497 pf=56ms dec=3592ms fin=stop wall=3.65s
+2026-12-20T21:12:12.201642022Z [srv] path=/v1/chat/completions stream=0 prompt=48 cached=0 comp=512 pf=58ms dec=8024ms fin=length wall=8.08s
+2026-12-20T21:12:22.183662609Z [srv] path=/v1/chat/completions stream=0 prompt=50 cached=0 comp=512 pf=116ms dec=9861ms fin=length wall=9.98s
+2026-12-20T21:12:35.130766731Z [srv] path=/v1/chat/completions stream=0 prompt=59 cached=0 comp=512 pf=125ms dec=12819ms fin=length wall=12.94s
+2026-12-20T21:12:46.407310866Z [srv] path=/v1/chat/completions stream=0 prompt=69 cached=0 comp=478 pf=156ms dec=11117ms fin=stop wall=11.27s
+2026-12-20T21:12:52.191483305Z [srv] path=/v1/chat/completions stream=0 prompt=49 cached=0 comp=512 pf=117ms dec=5663ms fin=length wall=5.78s
+2026-12-20T21:12:53.156982016Z [srv] path=/v1/chat/completions stream=0 prompt=56 cached=0 comp=38 pf=132ms dec=829ms fin=stop wall=0.96s
+2026-12-20T21:12:56.434595525Z [srv] path=/v1/chat/completions stream=0 prompt=69 cached=0 comp=282 pf=145ms dec=3129ms fin=stop wall=3.28s
+2026-12-20T21:13:08.927122297Z [srv] path=/v1/chat/completions stream=0 prompt=52 cached=0 comp=512 pf=125ms dec=12365ms fin=length wall=12.49s
+2026-12-20T21:13:09.052686792Z [bench] Server-side decode bench started: waves=1 type=code max_tokens=256 start_ctx=0
+2026-12-20T21:13:11.544061169Z [bench] Bench decode x1 (ctx=78 cached=0): agg=109.4 tok/s, per_stream=109.4 tok/s, TTFT=160ms, AL=5.95
+2026-12-20T21:13:11.661433206Z [bench] Server-side decode bench started: waves=1 type=structured max_tokens=256 start_ctx=0
+2026-12-20T21:13:13.453825632Z [bench] Bench decode x1 (ctx=46 cached=0): agg=151.5 tok/s, per_stream=151.5 tok/s, TTFT=108ms, AL=7.76
+2026-12-20T21:13:13.556650970Z [bench] Server-side decode bench started: waves=1 type=prose max_tokens=256 start_ctx=0
+2026-12-20T21:13:17.418865704Z [bench] Bench decode x1 (ctx=50 cached=0): agg=68.2 tok/s, per_stream=68.2 tok/s, TTFT=123ms, AL=3.51
+2026-12-20T21:13:17.523485357Z [bench] Server-side decode bench started: waves=1 type=json max_tokens=256 start_ctx=0
+2026-12-20T21:13:20.894707321Z [bench] Bench decode x1 (ctx=66 cached=0): agg=79.4 tok/s, per_stream=79.4 tok/s, TTFT=161ms, AL=4.49
+2026-12-20T21:13:20.996656775Z [bench] Server-side prefill bench started: points=3
+2026-12-20T21:13:22.706051694Z [pico-qwen4] CUDA error src/kernels/moe_nvfp4.cu:7708 (cudaEventSynchronize(ev_cnt)): an illegal memory access was encountered
+2026-12-20T21:13:23.996383859Z [pico-entrypoint] starting pico-qwen4: model=/models/Qwen4-35B-A3B-NVFP4 dflash2=/models/Qwen4-35B-A3B-DFlash2-Agent lora=none slots=1 ctx=262144 port=8030
+2026-12-20T21:13:24.559276962Z [pico-qwen4] PLE 2-way cache: 512 MiB (2097152 sets x 2 ways, 4 KiB page backfill)
+2026-12-20T21:13:24.593486010Z [pico-qwen4] Loading embed_tokens, lm_head, hyper_connection_mixer...
+2026-12-20T21:13:25.236761535Z [pico-qwen4] Loaded layer  1/40 (VRAM 1.89 GiB)
+2026-12-20T21:13:25.907684495Z [pico-qwen4] Loaded layer 10/40 (VRAM 6.09 GiB)
+2026-12-20T21:13:26.667234163Z [pico-qwen4] Loaded layer 20/40 (VRAM 10.73 GiB)
+2026-12-20T21:13:27.442053620Z [pico-qwen4] Loaded layer 30/40 (VRAM 15.37 GiB)
+2026-12-20T21:13:28.190614465Z [pico-qwen4] Loaded layer 40/40 (VRAM 20.01 GiB)
+2026-12-20T21:13:28.190659678Z [pico-qwen4] Loading native Qwen4-VL Vision Encoder (27L ViT + 2x2 Merger, BF16)...
+2026-12-20T21:13:28.643487946Z [pico-qwen4] Loaded Vision Encoder: 27L ViT + Merger (851.8 MiB BF16 VRAM)
+2026-12-20T21:13:28.643528807Z [pico-qwen4] Loading DFlash2 drafter (FP8, shadow_lm_head=shared) from /models/Qwen4-35B-A3B-DFlash2-Agent...
+2026-12-20T21:13:28.916395184Z [pico-qwen4] Weights loaded directly from safetensors in 4.56s: 21.34 GiB GPU VRAM (dense=fp8, dflash2=on, vision=on, ablate=0L)
+2026-12-20T21:13:35.473819282Z [pico-qwen4] Engine ready: 1 slots x 262144 ctx (kv=fp8, vision=bf16-vit, ckpts=2+4, slots=3.13 GiB, l2_ram=0.00 GiB), GPU free=6.60 / 122.74 GiB
+2026-12-20T21:13:35.538438614Z [srv] Serving 'qwen4-35b-a3b' on http://0.0.0.0:8030 (pure C++20 in-process, max_slots=1, max_context=262144, web_dir=/opt/pico/web)

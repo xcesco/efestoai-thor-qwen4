@@ -1,0 +1,80 @@
+[phase7bc 2026-12-20T19:43:09Z] campaign start — results in benchmarks/results/phase7bc-r2-20261220 (workload subset: code_edit.json code_programming.json json_structured.json longctx_32768.json longctx_8192.json text_prose.json tool_calling.json )
+[phase7bc 2026-12-20T19:43:09Z] config S-bf16 (standard, dense=bf16): waiting for quiet window
+[phase7bc 2026-12-20T19:43:09Z] waiting for quiet window: vLLM idle 3s/240s (waited 0s)
+[phase7bc 2026-12-20T19:48:12Z] waiting for quiet window: vLLM idle 6s/240s (waited 300s)
+[phase7bc 2026-12-20T19:53:15Z] waiting for quiet window: vLLM idle 9s/240s (waited 600s)
+[phase7bc 2026-12-20T19:58:18Z] waiting for quiet window: vLLM idle 2s/240s (waited 900s)
+[phase7bc 2026-12-20T20:03:21Z] waiting for quiet window: vLLM idle 5s/240s (waited 1200s)
+[phase7bc 2026-12-20T20:08:24Z] waiting for quiet window: vLLM idle 7s/240s (waited 1500s)
+[phase7bc 2026-12-20T20:13:27Z] waiting for quiet window: vLLM idle 0s/240s (waited 1800s)
+[phase7bc 2026-12-20T20:18:30Z] waiting for quiet window: vLLM idle 23s/240s (waited 2100s)
+[phase7bc 2026-12-20T20:23:33Z] waiting for quiet window: vLLM idle 6s/240s (waited 2400s)
+[phase7bc 2026-12-20T20:28:36Z] waiting for quiet window: vLLM idle 9s/240s (waited 2700s)
+[phase7bc 2026-12-20T20:33:39Z] waiting for quiet window: vLLM idle 2s/240s (waited 3000s)
+[phase7bc 2026-12-20T20:38:42Z] waiting for quiet window: vLLM idle 5s/240s (waited 3300s)
+[phase7bc 2026-12-20T20:43:45Z] waiting for quiet window: vLLM idle 198s/240s (waited 3600s)
+[phase7bc 2026-12-20T20:48:47Z] waiting for quiet window: vLLM idle 170s/240s (waited 3900s)
+[phase7bc 2026-12-20T20:50:18Z] quiet window: vLLM idle for 261s (>= 240s)
+[phase7bc 2026-12-20T20:50:21Z] config S-bf16: healthy (contention_at_campaign_start: quiet (last vLLM activity 264s ago))
+[phase7bc 2026-12-20T20:50:21Z] smoke OK: OK
+[phase7bc 2026-12-20T20:50:21Z] config S-bf16: bench campaign (replicates=3, subset workloads)
+[phase7bc 2026-12-20T20:53:04Z] config S-bf16: bench exit=0
+[phase7bc 2026-12-20T20:53:04Z] config S-bf16: functional suites
+[phase7bc 2026-12-20T20:53:08Z]   api suite exit=0
+[phase7bc 2026-12-20T20:53:21Z]   agentic suite exit=0
+[phase7bc 2026-12-20T20:53:25Z]   vision suite exit=0
+[phase7bc 2026-12-20T20:57:10Z]   uncensored suite exit=0
+[phase7bc 2026-12-20T20:57:10Z] config S-bf16: 7C reproduction (engine /api/bench + upstream thor_bench.py)
+[phase7bc 2026-12-20T20:57:10Z] repro: /api/bench decode prompt_type=code concurrency=[1]
+[phase7bc 2026-12-20T20:57:14Z] repro: /api/bench decode prompt_type=structured concurrency=[1]
+[phase7bc 2026-12-20T20:57:17Z] repro: /api/bench decode prompt_type=prose concurrency=[1]
+[phase7bc 2026-12-20T20:57:24Z] repro: /api/bench decode prompt_type=json concurrency=[1]
+[phase7bc 2026-12-20T20:57:29Z] repro: /api/bench prefill sizes=[24576,131072,262144]
+[phase7bc 2026-12-20T20:59:27Z] repro: /api/bench pi sessions=[1] effort=off T=0 max_tokens=2048
+[phase7bc 2026-12-20T20:59:29Z] repro: upstream thor_bench.py (standardized HTTP harness)
+[phase7bc 2026-12-20T21:00:25Z] config S-bf16: DONE bench_exit=0 (contention_at_campaign_end: CONTENDED (last vLLM activity 28s ago))
+[phase7bc 2026-12-20T21:00:25Z] config U-bf16 (uncensored, dense=bf16): waiting for quiet window
+[phase7bc 2026-12-20T21:00:25Z] waiting for quiet window: vLLM idle 28s/240s (waited 0s)
+[phase7bc 2026-12-20T21:03:57Z] quiet window: vLLM idle for 240s (>= 240s)
+[phase7bc 2026-12-20T21:04:12Z] config U-bf16: healthy (contention_at_campaign_start: quiet (last vLLM activity 255s ago))
+[phase7bc 2026-12-20T21:04:13Z] smoke OK: OK
+[phase7bc 2026-12-20T21:04:13Z] config U-bf16: bench campaign (replicates=3, subset workloads)
+[phase7bc 2026-12-20T21:06:24Z] config U-bf16: bench exit=0
+[phase7bc 2026-12-20T21:06:24Z] config U-bf16: functional suites
+[phase7bc 2026-12-20T21:06:26Z]   api suite exit=0
+[phase7bc 2026-12-20T21:06:32Z]   agentic suite exit=0
+[phase7bc 2026-12-20T21:06:34Z]   vision suite exit=0
+[phase7bc 2026-12-20T21:08:17Z]   uncensored suite exit=0
+[phase7bc 2026-12-20T21:08:17Z] config U-bf16: 7C reproduction (engine /api/bench + upstream thor_bench.py)
+[phase7bc 2026-12-20T21:08:17Z] repro: /api/bench decode prompt_type=code concurrency=[1]
+[phase7bc 2026-12-20T21:08:18Z] repro: /api/bench decode prompt_type=structured concurrency=[1]
+[phase7bc 2026-12-20T21:08:20Z] repro: /api/bench decode prompt_type=prose concurrency=[1]
+[phase7bc 2026-12-20T21:08:23Z] repro: /api/bench decode prompt_type=json concurrency=[1]
+[phase7bc 2026-12-20T21:08:26Z] repro: /api/bench prefill sizes=[24576,131072,262144]
+[phase7bc 2026-12-20T21:09:18Z] repro: /api/bench pi sessions=[1] effort=off T=0 max_tokens=2048
+[phase7bc 2026-12-20T21:09:20Z] repro: upstream thor_bench.py (standardized HTTP harness)
+[phase7bc 2026-12-20T21:09:59Z] config U-bf16: DONE bench_exit=0 (contention_at_campaign_end: quiet (last vLLM activity 602s ago))
+[phase7bc 2026-12-20T21:09:59Z] config S-fp8 (standard, dense=fp8): waiting for quiet window
+[phase7bc 2026-12-20T21:09:59Z] quiet window: vLLM idle for 602s (>= 240s)
+[phase7bc 2026-12-20T21:10:13Z] config S-fp8: healthy (contention_at_campaign_start: quiet (last vLLM activity 616s ago))
+[phase7bc 2026-12-20T21:10:14Z] smoke OK: OK
+[phase7bc 2026-12-20T21:10:14Z] config S-fp8: bench campaign (replicates=3, subset workloads)
+[phase7bc 2026-12-20T21:11:28Z] config S-fp8: bench exit=0
+[phase7bc 2026-12-20T21:11:28Z] config S-fp8: functional suites
+[phase7bc 2026-12-20T21:11:29Z]   api suite exit=0
+[phase7bc 2026-12-20T21:11:33Z]   agentic suite exit=0
+[phase7bc 2026-12-20T21:11:35Z]   vision suite exit=0
+[phase7bc 2026-12-20T21:13:08Z]   uncensored suite exit=0
+[phase7bc 2026-12-20T21:13:08Z] config S-fp8: 7C reproduction (engine /api/bench + upstream thor_bench.py)
+[phase7bc 2026-12-20T21:13:08Z] repro: /api/bench decode prompt_type=code concurrency=[1]
+[phase7bc 2026-12-20T21:13:11Z] repro: /api/bench decode prompt_type=structured concurrency=[1]
+[phase7bc 2026-12-20T21:13:13Z] repro: /api/bench decode prompt_type=prose concurrency=[1]
+[phase7bc 2026-12-20T21:13:17Z] repro: /api/bench decode prompt_type=json concurrency=[1]
+[phase7bc 2026-12-20T21:13:20Z] repro: /api/bench prefill sizes=[24576,131072,262144]
+[phase7bc 2026-12-20T21:13:22Z] WARN: api_bench prefill failed (see benchmarks/results/phase7bc-r2-20261220/S-fp8/repro/api_bench_prefill.log)
+[phase7bc 2026-12-20T21:13:22Z] repro: /api/bench pi sessions=[1] effort=off T=0 max_tokens=2048
+[phase7bc 2026-12-20T21:13:22Z] WARN: api_bench pi failed (see benchmarks/results/phase7bc-r2-20261220/S-fp8/repro/api_bench_pi1.log)
+[phase7bc 2026-12-20T21:13:22Z] repro: upstream thor_bench.py (standardized HTTP harness)
+[phase7bc 2026-12-20T21:13:23Z] WARN: thor_bench.py failed (see benchmarks/results/phase7bc-r2-20261220/S-fp8/repro/thor_bench.log)
+[phase7bc 2026-12-20T21:13:23Z] config S-fp8: DONE bench_exit=0 (contention_at_campaign_end: CONTENDED (last vLLM activity 6s ago))
+[phase7bc 2026-12-20T21:13:23Z] ALL DONE rc=0 — results in benchmarks/results/phase7bc-r2-20261220

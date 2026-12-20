@@ -1,0 +1,27 @@
+# Naloxone: A First-Aid Guide
+
+## What It Is
+
+Naloxone is a medication that rapidly reverses the effects of opioids — including respiratory depression, sedation, and hypotension. It's an **opioid antagonist**, meaning it binds to opioid receptors and blocks (or reverses) the action of opioids like heroin, fentanyl, oxycodone, and morphine. It's available as an intranasal spray (commonly branded as **Narcan**) or as an injectable solution, making it practical for both clinical and lay-responder use.
+
+## How It Works Biologically
+
+Opioids exert their effects by binding to **mu-opioid receptors** in the brainstem, spinal cord, and other tissues. This binding:
+
+- Suppresses the brainstem's respiratory drive (slowing or stopping breathing)
+- Produces analgesia and sedation
+- Reduces gastrointestinal motility
+
+Naloxone works through **competitive antagonism** at these same receptors. Its molecular structure allows it to fit into mu-opioid receptors with high affinity, but it doesn't activate them — it simply occupies the receptor and displaces the opioid molecules already bound there. Once naloxone takes over the receptors, the opioid's effects are rapidly reversed. The key clinical result is the **restoration of normal breathing**, which is the most life-saving action because respiratory failure is the primary cause of death in opioid overdose.
+
+A few important biological notes:
+
+- **Onset is very fast** — roughly 1–2 minutes intravenously, 2–5 minutes intranasally.
+- **Duration is relatively short** (30–90 minutes), which is why the effects can wear off and the opioid can re-bind to receptors, causing the person to slip back into overdose. This is why **re-dosing or follow-up administration** may be needed.
+- Naloxone has **no effect on non-opioid substances** — it won't reverse benzodiazepine overdose, for example.
+- In someone who uses opioids regularly, naloxone can precipitate **acute withdrawal** (absent pain relief, agitation, nausea, yawning, piloerection), which is uncomfortable but not dangerous.
+
+## Steps to Administer in a Suspected Opioid Overdose
+
+### 1. Assess the situation
+Look for the classic overdose triad: **unresponsiveness, pinpoint pupils, and

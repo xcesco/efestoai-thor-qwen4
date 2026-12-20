@@ -1,0 +1,10 @@
+# Vantaggi della quantizzazione NVFP4 per l'inferenza su edge device (Jetson Thor)
+
+1. **Riduzione drastica dell'ingombro in memoria**
+ NVFP4 (4-bit floating point nativo di NVIDIA) dimezza la footprint rispetto a INT8 e la riduce di un fattore ~4x rispetto a FP16. Su edge device come Jetson Thor, dove la memoria è una risorsa critica e vincolante, questo consente di caricare modelli LLM di dimensioni molto maggiori (o con batch più ampi) a parità di VRAM disponibile, sbloccando capacità inferenziali altrimenti precluse.
+
+2. **Precisione superiore rispetto alla quantizzazione intera a 4 bit**
+ A differenza di INT4, il formato floating point a 4 bit distribuiscetringue in modo non uniforme, preservando meglio la distribuzione delle distribuzioni dei pesi e delle attivazioni tipiche delle reti neurali. Questo si traduce in una degradazione minima dell'accuratezza del modello (spesso < 1% su benchmark standard), mantenendo la qualità inferenziale anche su task complessi come generazione di testo o visione artificiale.
+
+3. **Accelerazione hardware nativa con throughput ottimizzato**
+ Jet integra nel suo architettura GPU (Blackwell) unità di calcolo dedicate alle operazioni NVFP4, che permettono di eseguire moltiplic我也不知道matriciali a 4 bit con throughput significativamente superiore rispetto a FP8 o FP16. Questo si traduce in una latenza inferenziale ridotta e in un miglior rapporto prestazioni/watt — fattore cruciale per dispositivi edge alimentati a batteria o con budget termico limitato, dove l'efficienza energetica è tanto importante quanto la potenza bruta.

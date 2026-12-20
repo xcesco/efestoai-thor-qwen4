@@ -1,0 +1,11 @@
+{
+  "base_url": "http://127.0.0.1:8030",
+  "model": "qwen4-35b-a3b",
+  "quick": false,
+  "full": false,
+  "replicates": 3,
+  "warmup": 1,
+  "max_slots_reported": 1,
+  "max_context_reported": 262144,
+  "n_workloads": 7
+}
