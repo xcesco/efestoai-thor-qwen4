@@ -1,5 +1,9 @@
 # pico-qwen4-jetson-thor — inference service
-# Dedicated project port 8030, localhost-only binding (initial phase).
+# Dedicated project port 8030. Host bind address is configurable via PICO_BIND
+# (.env); default 127.0.0.1 (localhost-only, AGENTS.md rule 2). Setting
+# PICO_BIND=0.0.0.0 exposes the API + web console on all interfaces —
+# explicitly authorized by the user on 2026-12-20 (no API key is set by
+# default: network clients could use the GPU and the console's Unload button).
 # Does NOT touch any existing service (vLLM on 8000 etc.).
 
 services:
@@ -11,7 +15,7 @@ services:
     container_name: pico-qwen4
     restart: unless-stopped
     ports:
-      - "127.0.0.1:${PICO_PORT:-8030}:${PICO_PORT:-8030}"
+      - "${PICO_BIND:-127.0.0.1}:${PICO_PORT:-8030}:${PICO_PORT:-8030}"
     volumes:
       - ./models:/models:ro
     environment:
@@ -51,7 +55,7 @@ services:
       PICO_L2_PIN_GDN: ${PICO_L2_PIN_GDN:-}
       PICO_GDN_L2_OUTFP8: ${PICO_GDN_L2_OUTFP8:-1}
       PICO_GDN_DEFER_M: ${PICO_GDN_DEFER_M:-4}
-      PICO_HOST: 0.0.0.0   # inside container; host binding is 127.0.0.1 via ports:
+      PICO_HOST: 0.0.0.0   # server bind inside container; host exposure is PICO_BIND (ports:)
       PICO_PORT: ${PICO_PORT:-8030}
     deploy:
       resources:
