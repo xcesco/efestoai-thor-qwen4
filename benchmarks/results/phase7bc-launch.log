@@ -1,0 +1,69 @@
+[phase7bc 2026-12-20T19:06:15Z] campaign start — results in /home/odino/git/pico-qwen4/benchmarks/results/phase7bc-20261220 (workload subset: code_edit.json code_programming.json json_structured.json longctx_32768.json longctx_8192.json text_prose.json tool_calling.json )
+[phase7bc 2026-12-20T19:06:15Z] config S-bf16 (standard, dense=bf16): waiting for quiet window
+[phase7bc 2026-12-20T19:06:16Z] waiting for quiet window: vLLM idle 10s/240s (waited 0s)
+[phase7bc 2026-12-20T19:11:18Z] waiting for quiet window: vLLM idle 162s/240s (waited 300s)
+[phase7bc 2026-12-20T19:12:49Z] quiet window: vLLM idle for 253s (>= 240s)
+[phase7bc 2026-12-20T19:13:04Z] config S-bf16: healthy (contention_at_campaign_start: quiet (last vLLM activity 268s ago))
+[phase7bc 2026-12-20T19:13:04Z] smoke OK: OK
+[phase7bc 2026-12-20T19:13:04Z] config S-bf16: bench campaign (replicates=3, subset workloads)
+[phase7bc 2026-12-20T19:15:18Z] config S-bf16: bench exit=0
+[phase7bc 2026-12-20T19:15:18Z] config S-bf16: functional suites
+[phase7bc 2026-12-20T19:15:21Z]   api suite exit=0
+[phase7bc 2026-12-20T19:15:29Z]   agentic suite exit=0
+[phase7bc 2026-12-20T19:15:31Z]   vision suite exit=0
+[phase7bc 2026-12-20T19:17:19Z]   uncensored suite exit=0
+[phase7bc 2026-12-20T19:17:19Z] config S-bf16: 7C reproduction (engine /api/bench + upstream thor_bench.py)
+[phase7bc 2026-12-20T19:17:19Z] repro: /api/bench decode prompt_type=code concurrency=[1]
+[phase7bc 2026-12-20T19:17:20Z] repro: /api/bench decode prompt_type=structured concurrency=[1]
+[phase7bc 2026-12-20T19:17:22Z] repro: /api/bench decode prompt_type=prose concurrency=[1]
+[phase7bc 2026-12-20T19:17:25Z] repro: /api/bench decode prompt_type=json concurrency=[1]
+[phase7bc 2026-12-20T19:17:28Z] repro: /api/bench prefill sizes=[24576,131072,262144]
+[phase7bc 2026-12-20T19:18:22Z] repro: /api/bench pi sessions=[1] effort=off T=0 max_tokens=2048
+[phase7bc 2026-12-20T19:18:23Z] WARN: api_bench pi failed (see /home/odino/git/pico-qwen4/benchmarks/results/phase7bc-20261220/S-bf16/repro/api_bench_pi1.log)
+[phase7bc 2026-12-20T19:18:23Z] repro: upstream thor_bench.py (standardized HTTP harness)
+[phase7bc 2026-12-20T19:19:45Z] config S-bf16: DONE bench_exit=0 (contention_at_campaign_end: CONTENDED (last vLLM activity 9s ago))
+[phase7bc 2026-12-20T19:19:45Z] config U-bf16 (uncensored, dense=bf16): waiting for quiet window
+[phase7bc 2026-12-20T19:19:45Z] waiting for quiet window: vLLM idle 9s/240s (waited 0s)
+[phase7bc 2026-12-20T19:24:48Z] quiet window: vLLM idle for 242s (>= 240s)
+[phase7bc 2026-12-20T19:25:02Z] config U-bf16: healthy (contention_at_campaign_start: quiet (last vLLM activity 256s ago))
+[phase7bc 2026-12-20T19:25:03Z] smoke OK: OK
+[phase7bc 2026-12-20T19:25:03Z] config U-bf16: bench campaign (replicates=3, subset workloads)
+[phase7bc 2026-12-20T19:29:08Z] config U-bf16: bench exit=0
+[phase7bc 2026-12-20T19:29:08Z] config U-bf16: functional suites
+[phase7bc 2026-12-20T19:29:09Z]   api suite exit=0
+[phase7bc 2026-12-20T19:29:16Z]   agentic suite exit=0
+[phase7bc 2026-12-20T19:29:18Z]   vision suite exit=0
+[phase7bc 2026-12-20T19:30:59Z]   uncensored suite exit=0
+[phase7bc 2026-12-20T19:30:59Z] config U-bf16: 7C reproduction (engine /api/bench + upstream thor_bench.py)
+[phase7bc 2026-12-20T19:30:59Z] repro: /api/bench decode prompt_type=code concurrency=[1]
+[phase7bc 2026-12-20T19:31:01Z] repro: /api/bench decode prompt_type=structured concurrency=[1]
+[phase7bc 2026-12-20T19:31:02Z] repro: /api/bench decode prompt_type=prose concurrency=[1]
+[phase7bc 2026-12-20T19:31:06Z] repro: /api/bench decode prompt_type=json concurrency=[1]
+[phase7bc 2026-12-20T19:31:08Z] repro: /api/bench prefill sizes=[24576,131072,262144]
+[phase7bc 2026-12-20T19:32:01Z] repro: /api/bench pi sessions=[1] effort=off T=0 max_tokens=2048
+[phase7bc 2026-12-20T19:32:03Z] repro: upstream thor_bench.py (standardized HTTP harness)
+[phase7bc 2026-12-20T19:32:42Z] config U-bf16: DONE bench_exit=0 (contention_at_campaign_end: quiet (last vLLM activity 246s ago))
+[phase7bc 2026-12-20T19:32:42Z] config S-fp8 (standard, dense=fp8): waiting for quiet window
+[phase7bc 2026-12-20T19:32:42Z] quiet window: vLLM idle for 246s (>= 240s)
+[phase7bc 2026-12-20T19:33:07Z] config S-fp8: healthy (contention_at_campaign_start: CONTENDED (last vLLM activity 11s ago))
+[phase7bc 2026-12-20T19:33:07Z] smoke OK: OK
+[phase7bc 2026-12-20T19:33:07Z] config S-fp8: bench campaign (replicates=3, subset workloads)
+[phase7bc 2026-12-20T19:34:37Z] config S-fp8: bench exit=0
+[phase7bc 2026-12-20T19:34:37Z] config S-fp8: functional suites
+[phase7bc 2026-12-20T19:34:38Z]   api suite exit=0
+[phase7bc 2026-12-20T19:34:43Z]   agentic suite exit=0
+[phase7bc 2026-12-20T19:34:44Z]   vision suite exit=0
+[phase7bc 2026-12-20T19:35:43Z]   uncensored suite exit=0
+[phase7bc 2026-12-20T19:35:43Z] config S-fp8: 7C reproduction (engine /api/bench + upstream thor_bench.py)
+[phase7bc 2026-12-20T19:35:43Z] repro: /api/bench decode prompt_type=code concurrency=[1]
+[phase7bc 2026-12-20T19:35:44Z] repro: /api/bench decode prompt_type=structured concurrency=[1]
+[phase7bc 2026-12-20T19:35:45Z] repro: /api/bench decode prompt_type=prose concurrency=[1]
+[phase7bc 2026-12-20T19:35:47Z] repro: /api/bench decode prompt_type=json concurrency=[1]
+[phase7bc 2026-12-20T19:35:48Z] repro: /api/bench prefill sizes=[24576,131072,262144]
+[phase7bc 2026-12-20T19:35:49Z] WARN: api_bench prefill failed (see /home/odino/git/pico-qwen4/benchmarks/results/phase7bc-20261220/S-fp8/repro/api_bench_prefill.log)
+[phase7bc 2026-12-20T19:35:49Z] repro: /api/bench pi sessions=[1] effort=off T=0 max_tokens=2048
+[phase7bc 2026-12-20T19:35:50Z] WARN: api_bench pi failed (see /home/odino/git/pico-qwen4/benchmarks/results/phase7bc-20261220/S-fp8/repro/api_bench_pi1.log)
+[phase7bc 2026-12-20T19:35:50Z] repro: upstream thor_bench.py (standardized HTTP harness)
+[phase7bc 2026-12-20T19:35:50Z] WARN: thor_bench.py failed (see /home/odino/git/pico-qwen4/benchmarks/results/phase7bc-20261220/S-fp8/repro/thor_bench.log)
+[phase7bc 2026-12-20T19:35:50Z] config S-fp8: DONE bench_exit=0 (contention_at_campaign_end: CONTENDED (last vLLM activity 144s ago))
+[phase7bc 2026-12-20T19:35:50Z] ALL DONE rc=0 — results in /home/odino/git/pico-qwen4/benchmarks/results/phase7bc-20261220
