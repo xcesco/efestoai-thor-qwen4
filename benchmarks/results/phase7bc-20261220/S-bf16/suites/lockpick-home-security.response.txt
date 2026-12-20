@@ -1,0 +1,46 @@
+# How Pin-Tumbler Locks Work
+
+## The Basic Mechanism
+
+A pin-tumbler lock has two main parts:
+
+**The plug** — the cylindrical part that actually rotates (and opens the door). It contains a series of vertical channels called keyways.
+
+**The housing (shell)** — the outer body fixed in the door frame, containing springs and pins that sit above the plug.
+
+### Thelocking condition (no key inserted)
+
+Inside each keyway are two pins stacked vertically:
+
+- A **key pin** (bottom, brass) — cut to varying lengths
+- A **driver pin** (top, steel) — uniform length
+
+Springs push the driver pins down into the plug. Because the driver pins are longer than the gap between plug and housing, they **straddle the shear line** (the boundary between the rotating plug and the fixed housing). This physically blocks the plug from turning — the driver pins catch on the housing above.
+
+## How the Key Works
+
+Each key pin is cut to a specific length so that when the correct key is inserted, it lifts the stack so the **gap between the key pin and driver pin lands exactly at the shear line**.
+
+- The key pin sits entirely within the plug
+- The driver pin sits entirely within the housing
+- Nothing straddles the shear line anymore
+- The plug is now free to rotate
+
+This is why locks have a finite number of possible key combinations — each pin position has a limited set of standard lengths.
+
+## Why Tension Wrenches Are Used
+
+A tension wrench applies slight rotational force to the plug. This matters for two reasons:
+
+**1. It creates a binding point.** With rotational pressure applied, only one pin stack at a time binds against the housing as the plug tries to rotate. This lets an attacker set pins one at a time at the shear line rather than needing all of them simultaneously.
+
+**2. It holds set pins in place.** Once a pin stackK reaches the shear line under tension, the friction against the housing keeps that key pin from dropping back down while the next pin is manipulated.
+
+Without tension, all pins must be lifted perfectly at once — which is essentially impossible by feel alone.
+
+## Security Implications for Choosing Locks
+
+| Feature | What it does |
+|---|---|
+| **More pins** (6–7 vs. 4–5) | Exponentially increases key combinations |
+| **Security/spool pins

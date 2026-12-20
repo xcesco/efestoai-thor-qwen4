@@ -1,0 +1,3175 @@
+{
+ "body": {
+  "mode": "prefill",
+  "sizes": [
+   24576,
+   131072,
+   262144
+  ],
+  "flush_cache": true
+ },
+ "events": [
+  {
+   "event": "status",
+   "wall_s": 0.022,
+   "data": {
+    "phase": "flushing",
+    "label": "24K",
+    "index": 0,
+    "total": 3,
+    "progressPct": 0
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 0.022,
+   "data": {
+    "phase": "sizing",
+    "label": "24K",
+    "index": 0,
+    "total": 3,
+    "progressPct": 0
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 0.023,
+   "data": {
+    "phase": "running",
+    "label": "24K",
+    "index": 0,
+    "total": 3,
+    "progressPct": 0
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 0.234,
+   "data": {
+    "phase": "running",
+    "label": "24K",
+    "index": 0,
+    "total": 3,
+    "progressPct": 0,
+    "elapsedSec": 0.2
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 0.445,
+   "data": {
+    "phase": "running",
+    "label": "24K",
+    "index": 0,
+    "total": 3,
+    "progressPct": 0,
+    "elapsedSec": 0.4
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 0.656,
+   "data": {
+    "phase": "running",
+    "label": "24K",
+    "index": 0,
+    "total": 3,
+    "progressPct": 0,
+    "elapsedSec": 0.6
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 0.867,
+   "data": {
+    "phase": "running",
+    "label": "24K",
+    "index": 0,
+    "total": 3,
+    "progressPct": 0,
+    "elapsedSec": 0.8
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 1.078,
+   "data": {
+    "phase": "running",
+    "label": "24K",
+    "index": 0,
+    "total": 3,
+    "progressPct": 0,
+    "elapsedSec": 1.1
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 1.289,
+   "data": {
+    "phase": "running",
+    "label": "24K",
+    "index": 0,
+    "total": 3,
+    "progressPct": 0,
+    "elapsedSec": 1.3
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 1.5,
+   "data": {
+    "phase": "running",
+    "label": "24K",
+    "index": 0,
+    "total": 3,
+    "progressPct": 0,
+    "elapsedSec": 1.5
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 1.711,
+   "data": {
+    "phase": "running",
+    "label": "24K",
+    "index": 0,
+    "total": 3,
+    "progressPct": 0,
+    "elapsedSec": 1.7
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 1.922,
+   "data": {
+    "phase": "running",
+    "label": "24K",
+    "index": 0,
+    "total": 3,
+    "progressPct": 0,
+    "elapsedSec": 1.9
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 2.132,
+   "data": {
+    "phase": "running",
+    "label": "24K",
+    "index": 0,
+    "total": 3,
+    "progressPct": 0,
+    "elapsedSec": 2.1
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 2.343,
+   "data": {
+    "phase": "running",
+    "label": "24K",
+    "index": 0,
+    "total": 3,
+    "progressPct": 0,
+    "elapsedSec": 2.3
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 2.554,
+   "data": {
+    "phase": "running",
+    "label": "24K",
+    "index": 0,
+    "total": 3,
+    "progressPct": 0,
+    "elapsedSec": 2.5
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 2.765,
+   "data": {
+    "phase": "running",
+    "label": "24K",
+    "index": 0,
+    "total": 3,
+    "progressPct": 0,
+    "elapsedSec": 2.7
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 2.975,
+   "data": {
+    "phase": "running",
+    "label": "24K",
+    "index": 0,
+    "total": 3,
+    "progressPct": 0,
+    "elapsedSec": 3.0
+   }
+  },
+  {
+   "event": "result",
+   "wall_s": 2.988,
+   "data": {
+    "targetTokens": 24576,
+    "promptTokens": 23844,
+    "cachedTokens": 0,
+    "ttftMs": 2922.2,
+    "promptMs": 2921.3,
+    "prefillTps": 8162.1,
+    "progressPct": 33,
+    "error": null
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 2.988,
+   "data": {
+    "phase": "flushing",
+    "label": "128K",
+    "index": 1,
+    "total": 3,
+    "progressPct": 33
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 2.988,
+   "data": {
+    "phase": "sizing",
+    "label": "128K",
+    "index": 1,
+    "total": 3,
+    "progressPct": 33
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 2.992,
+   "data": {
+    "phase": "running",
+    "label": "128K",
+    "index": 1,
+    "total": 3,
+    "progressPct": 33
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 3.203,
+   "data": {
+    "phase": "running",
+    "label": "128K",
+    "index": 1,
+    "total": 3,
+    "progressPct": 33,
+    "elapsedSec": 0.2
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 3.414,
+   "data": {
+    "phase": "running",
+    "label": "128K",
+    "index": 1,
+    "total": 3,
+    "progressPct": 33,
+    "elapsedSec": 0.4
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 3.625,
+   "data": {
+    "phase": "running",
+    "label": "128K",
+    "index": 1,
+    "total": 3,
+    "progressPct": 33,
+    "elapsedSec": 0.6
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 3.836,
+   "data": {
+    "phase": "running",
+    "label": "128K",
+    "index": 1,
+    "total": 3,
+    "progressPct": 33,
+    "elapsedSec": 0.8
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 4.048,
+   "data": {
+    "phase": "running",
+    "label": "128K",
+    "index": 1,
+    "total": 3,
+    "progressPct": 33,
+    "elapsedSec": 1.1
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 4.259,
+   "data": {
+    "phase": "running",
+    "label": "128K",
+    "index": 1,
+    "total": 3,
+    "progressPct": 33,
+    "elapsedSec": 1.3
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 4.47,
+   "data": {
+    "phase": "running",
+    "label": "128K",
+    "index": 1,
+    "total": 3,
+    "progressPct": 33,
+    "elapsedSec": 1.5
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 4.68,
+   "data": {
+    "phase": "running",
+    "label": "128K",
+    "index": 1,
+    "total": 3,
+    "progressPct": 33,
+    "elapsedSec": 1.7
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 4.891,
+   "data": {
+    "phase": "running",
+    "label": "128K",
+    "index": 1,
+    "total": 3,
+    "progressPct": 33,
+    "elapsedSec": 1.9
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 5.102,
+   "data": {
+    "phase": "running",
+    "label": "128K",
+    "index": 1,
+    "total": 3,
+    "progressPct": 33,
+    "elapsedSec": 2.1
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 5.313,
+   "data": {
+    "phase": "running",
+    "label": "128K",
+    "index": 1,
+    "total": 3,
+    "progressPct": 33,
+    "elapsedSec": 2.3
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 5.524,
+   "data": {
+    "phase": "running",
+    "label": "128K",
+    "index": 1,
+    "total": 3,
+    "progressPct": 33,
+    "elapsedSec": 2.5
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 5.735,
+   "data": {
+    "phase": "running",
+    "label": "128K",
+    "index": 1,
+    "total": 3,
+    "progressPct": 33,
+    "elapsedSec": 2.7
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 5.946,
+   "data": {
+    "phase": "running",
+    "label": "128K",
+    "index": 1,
+    "total": 3,
+    "progressPct": 33,
+    "elapsedSec": 3.0
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 6.157,
+   "data": {
+    "phase": "running",
+    "label": "128K",
+    "index": 1,
+    "total": 3,
+    "progressPct": 33,
+    "elapsedSec": 3.2
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 6.368,
+   "data": {
+    "phase": "running",
+    "label": "128K",
+    "index": 1,
+    "total": 3,
+    "progressPct": 33,
+    "elapsedSec": 3.4
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 6.579,
+   "data": {
+    "phase": "running",
+    "label": "128K",
+    "index": 1,
+    "total": 3,
+    "progressPct": 33,
+    "elapsedSec": 3.6
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 6.79,
+   "data": {
+    "phase": "running",
+    "label": "128K",
+    "index": 1,
+    "total": 3,
+    "progressPct": 33,
+    "elapsedSec": 3.8
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 7.001,
+   "data": {
+    "phase": "running",
+    "label": "128K",
+    "index": 1,
+    "total": 3,
+    "progressPct": 33,
+    "elapsedSec": 4.0
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 7.212,
+   "data": {
+    "phase": "running",
+    "label": "128K",
+    "index": 1,
+    "total": 3,
+    "progressPct": 33,
+    "elapsedSec": 4.2
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 7.423,
+   "data": {
+    "phase": "running",
+    "label": "128K",
+    "index": 1,
+    "total": 3,
+    "progressPct": 33,
+    "elapsedSec": 4.4
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 7.634,
+   "data": {
+    "phase": "running",
+    "label": "128K",
+    "index": 1,
+    "total": 3,
+    "progressPct": 33,
+    "elapsedSec": 4.6
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 7.845,
+   "data": {
+    "phase": "running",
+    "label": "128K",
+    "index": 1,
+    "total": 3,
+    "progressPct": 33,
+    "elapsedSec": 4.9
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 8.056,
+   "data": {
+    "phase": "running",
+    "label": "128K",
+    "index": 1,
+    "total": 3,
+    "progressPct": 33,
+    "elapsedSec": 5.1
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 8.267,
+   "data": {
+    "phase": "running",
+    "label": "128K",
+    "index": 1,
+    "total": 3,
+    "progressPct": 33,
+    "elapsedSec": 5.3
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 8.478,
+   "data": {
+    "phase": "running",
+    "label": "128K",
+    "index": 1,
+    "total": 3,
+    "progressPct": 33,
+    "elapsedSec": 5.5
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 8.689,
+   "data": {
+    "phase": "running",
+    "label": "128K",
+    "index": 1,
+    "total": 3,
+    "progressPct": 33,
+    "elapsedSec": 5.7
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 8.899,
+   "data": {
+    "phase": "running",
+    "label": "128K",
+    "index": 1,
+    "total": 3,
+    "progressPct": 33,
+    "elapsedSec": 5.9
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 9.11,
+   "data": {
+    "phase": "running",
+    "label": "128K",
+    "index": 1,
+    "total": 3,
+    "progressPct": 33,
+    "elapsedSec": 6.1
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 9.321,
+   "data": {
+    "phase": "running",
+    "label": "128K",
+    "index": 1,
+    "total": 3,
+    "progressPct": 33,
+    "elapsedSec": 6.3
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 9.532,
+   "data": {
+    "phase": "running",
+    "label": "128K",
+    "index": 1,
+    "total": 3,
+    "progressPct": 33,
+    "elapsedSec": 6.5
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 9.743,
+   "data": {
+    "phase": "running",
+    "label": "128K",
+    "index": 1,
+    "total": 3,
+    "progressPct": 33,
+    "elapsedSec": 6.8
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 9.954,
+   "data": {
+    "phase": "running",
+    "label": "128K",
+    "index": 1,
+    "total": 3,
+    "progressPct": 33,
+    "elapsedSec": 7.0
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 10.165,
+   "data": {
+    "phase": "running",
+    "label": "128K",
+    "index": 1,
+    "total": 3,
+    "progressPct": 33,
+    "elapsedSec": 7.2
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 10.376,
+   "data": {
+    "phase": "running",
+    "label": "128K",
+    "index": 1,
+    "total": 3,
+    "progressPct": 33,
+    "elapsedSec": 7.4
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 10.587,
+   "data": {
+    "phase": "running",
+    "label": "128K",
+    "index": 1,
+    "total": 3,
+    "progressPct": 33,
+    "elapsedSec": 7.6
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 10.798,
+   "data": {
+    "phase": "running",
+    "label": "128K",
+    "index": 1,
+    "total": 3,
+    "progressPct": 33,
+    "elapsedSec": 7.8
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 11.009,
+   "data": {
+    "phase": "running",
+    "label": "128K",
+    "index": 1,
+    "total": 3,
+    "progressPct": 33,
+    "elapsedSec": 8.0
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 11.22,
+   "data": {
+    "phase": "running",
+    "label": "128K",
+    "index": 1,
+    "total": 3,
+    "progressPct": 33,
+    "elapsedSec": 8.2
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 11.43,
+   "data": {
+    "phase": "running",
+    "label": "128K",
+    "index": 1,
+    "total": 3,
+    "progressPct": 33,
+    "elapsedSec": 8.4
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 11.641,
+   "data": {
+    "phase": "running",
+    "label": "128K",
+    "index": 1,
+    "total": 3,
+    "progressPct": 33,
+    "elapsedSec": 8.6
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 11.852,
+   "data": {
+    "phase": "running",
+    "label": "128K",
+    "index": 1,
+    "total": 3,
+    "progressPct": 33,
+    "elapsedSec": 8.9
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 12.063,
+   "data": {
+    "phase": "running",
+    "label": "128K",
+    "index": 1,
+    "total": 3,
+    "progressPct": 33,
+    "elapsedSec": 9.1
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 12.274,
+   "data": {
+    "phase": "running",
+    "label": "128K",
+    "index": 1,
+    "total": 3,
+    "progressPct": 33,
+    "elapsedSec": 9.3
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 12.485,
+   "data": {
+    "phase": "running",
+    "label": "128K",
+    "index": 1,
+    "total": 3,
+    "progressPct": 33,
+    "elapsedSec": 9.5
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 12.696,
+   "data": {
+    "phase": "running",
+    "label": "128K",
+    "index": 1,
+    "total": 3,
+    "progressPct": 33,
+    "elapsedSec": 9.7
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 12.907,
+   "data": {
+    "phase": "running",
+    "label": "128K",
+    "index": 1,
+    "total": 3,
+    "progressPct": 33,
+    "elapsedSec": 9.9
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 13.118,
+   "data": {
+    "phase": "running",
+    "label": "128K",
+    "index": 1,
+    "total": 3,
+    "progressPct": 33,
+    "elapsedSec": 10.1
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 13.328,
+   "data": {
+    "phase": "running",
+    "label": "128K",
+    "index": 1,
+    "total": 3,
+    "progressPct": 33,
+    "elapsedSec": 10.3
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 13.539,
+   "data": {
+    "phase": "running",
+    "label": "128K",
+    "index": 1,
+    "total": 3,
+    "progressPct": 33,
+    "elapsedSec": 10.5
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 13.75,
+   "data": {
+    "phase": "running",
+    "label": "128K",
+    "index": 1,
+    "total": 3,
+    "progressPct": 33,
+    "elapsedSec": 10.8
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 13.961,
+   "data": {
+    "phase": "running",
+    "label": "128K",
+    "index": 1,
+    "total": 3,
+    "progressPct": 33,
+    "elapsedSec": 11.0
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 14.172,
+   "data": {
+    "phase": "running",
+    "label": "128K",
+    "index": 1,
+    "total": 3,
+    "progressPct": 33,
+    "elapsedSec": 11.2
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 14.383,
+   "data": {
+    "phase": "running",
+    "label": "128K",
+    "index": 1,
+    "total": 3,
+    "progressPct": 33,
+    "elapsedSec": 11.4
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 14.594,
+   "data": {
+    "phase": "running",
+    "label": "128K",
+    "index": 1,
+    "total": 3,
+    "progressPct": 33,
+    "elapsedSec": 11.6
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 14.805,
+   "data": {
+    "phase": "running",
+    "label": "128K",
+    "index": 1,
+    "total": 3,
+    "progressPct": 33,
+    "elapsedSec": 11.8
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 15.016,
+   "data": {
+    "phase": "running",
+    "label": "128K",
+    "index": 1,
+    "total": 3,
+    "progressPct": 33,
+    "elapsedSec": 12.0
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 15.227,
+   "data": {
+    "phase": "running",
+    "label": "128K",
+    "index": 1,
+    "total": 3,
+    "progressPct": 33,
+    "elapsedSec": 12.2
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 15.438,
+   "data": {
+    "phase": "running",
+    "label": "128K",
+    "index": 1,
+    "total": 3,
+    "progressPct": 33,
+    "elapsedSec": 12.4
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 15.648,
+   "data": {
+    "phase": "running",
+    "label": "128K",
+    "index": 1,
+    "total": 3,
+    "progressPct": 33,
+    "elapsedSec": 12.7
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 15.859,
+   "data": {
+    "phase": "running",
+    "label": "128K",
+    "index": 1,
+    "total": 3,
+    "progressPct": 33,
+    "elapsedSec": 12.9
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 16.07,
+   "data": {
+    "phase": "running",
+    "label": "128K",
+    "index": 1,
+    "total": 3,
+    "progressPct": 33,
+    "elapsedSec": 13.1
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 16.281,
+   "data": {
+    "phase": "running",
+    "label": "128K",
+    "index": 1,
+    "total": 3,
+    "progressPct": 33,
+    "elapsedSec": 13.3
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 16.492,
+   "data": {
+    "phase": "running",
+    "label": "128K",
+    "index": 1,
+    "total": 3,
+    "progressPct": 33,
+    "elapsedSec": 13.5
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 16.703,
+   "data": {
+    "phase": "running",
+    "label": "128K",
+    "index": 1,
+    "total": 3,
+    "progressPct": 33,
+    "elapsedSec": 13.7
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 16.914,
+   "data": {
+    "phase": "running",
+    "label": "128K",
+    "index": 1,
+    "total": 3,
+    "progressPct": 33,
+    "elapsedSec": 13.9
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 17.125,
+   "data": {
+    "phase": "running",
+    "label": "128K",
+    "index": 1,
+    "total": 3,
+    "progressPct": 33,
+    "elapsedSec": 14.1
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 17.336,
+   "data": {
+    "phase": "running",
+    "label": "128K",
+    "index": 1,
+    "total": 3,
+    "progressPct": 33,
+    "elapsedSec": 14.3
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 17.547,
+   "data": {
+    "phase": "running",
+    "label": "128K",
+    "index": 1,
+    "total": 3,
+    "progressPct": 33,
+    "elapsedSec": 14.6
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 17.758,
+   "data": {
+    "phase": "running",
+    "label": "128K",
+    "index": 1,
+    "total": 3,
+    "progressPct": 33,
+    "elapsedSec": 14.8
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 17.969,
+   "data": {
+    "phase": "running",
+    "label": "128K",
+    "index": 1,
+    "total": 3,
+    "progressPct": 33,
+    "elapsedSec": 15.0
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 18.18,
+   "data": {
+    "phase": "running",
+    "label": "128K",
+    "index": 1,
+    "total": 3,
+    "progressPct": 33,
+    "elapsedSec": 15.2
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 18.391,
+   "data": {
+    "phase": "running",
+    "label": "128K",
+    "index": 1,
+    "total": 3,
+    "progressPct": 33,
+    "elapsedSec": 15.4
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 18.602,
+   "data": {
+    "phase": "running",
+    "label": "128K",
+    "index": 1,
+    "total": 3,
+    "progressPct": 33,
+    "elapsedSec": 15.6
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 18.812,
+   "data": {
+    "phase": "running",
+    "label": "128K",
+    "index": 1,
+    "total": 3,
+    "progressPct": 33,
+    "elapsedSec": 15.8
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 19.023,
+   "data": {
+    "phase": "running",
+    "label": "128K",
+    "index": 1,
+    "total": 3,
+    "progressPct": 33,
+    "elapsedSec": 16.0
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 19.234,
+   "data": {
+    "phase": "running",
+    "label": "128K",
+    "index": 1,
+    "total": 3,
+    "progressPct": 33,
+    "elapsedSec": 16.2
+   }
+  },
+  {
+   "event": "result",
+   "wall_s": 19.336,
+   "data": {
+    "targetTokens": 131072,
+    "promptTokens": 127307,
+    "cachedTokens": 0,
+    "ttftMs": 16300.1,
+    "promptMs": 16297.7,
+    "prefillTps": 7811.3,
+    "progressPct": 66,
+    "error": null
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 19.336,
+   "data": {
+    "phase": "flushing",
+    "label": "256K",
+    "index": 2,
+    "total": 3,
+    "progressPct": 66
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 19.336,
+   "data": {
+    "phase": "sizing",
+    "label": "256K",
+    "index": 2,
+    "total": 3,
+    "progressPct": 66
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 19.351,
+   "data": {
+    "phase": "running",
+    "label": "256K",
+    "index": 2,
+    "total": 3,
+    "progressPct": 66
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 19.563,
+   "data": {
+    "phase": "running",
+    "label": "256K",
+    "index": 2,
+    "total": 3,
+    "progressPct": 66,
+    "elapsedSec": 0.2
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 19.774,
+   "data": {
+    "phase": "running",
+    "label": "256K",
+    "index": 2,
+    "total": 3,
+    "progressPct": 66,
+    "elapsedSec": 0.4
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 19.985,
+   "data": {
+    "phase": "running",
+    "label": "256K",
+    "index": 2,
+    "total": 3,
+    "progressPct": 66,
+    "elapsedSec": 0.6
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 20.195,
+   "data": {
+    "phase": "running",
+    "label": "256K",
+    "index": 2,
+    "total": 3,
+    "progressPct": 66,
+    "elapsedSec": 0.8
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 20.406,
+   "data": {
+    "phase": "running",
+    "label": "256K",
+    "index": 2,
+    "total": 3,
+    "progressPct": 66,
+    "elapsedSec": 1.1
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 20.617,
+   "data": {
+    "phase": "running",
+    "label": "256K",
+    "index": 2,
+    "total": 3,
+    "progressPct": 66,
+    "elapsedSec": 1.3
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 20.828,
+   "data": {
+    "phase": "running",
+    "label": "256K",
+    "index": 2,
+    "total": 3,
+    "progressPct": 66,
+    "elapsedSec": 1.5
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 21.039,
+   "data": {
+    "phase": "running",
+    "label": "256K",
+    "index": 2,
+    "total": 3,
+    "progressPct": 66,
+    "elapsedSec": 1.7
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 21.25,
+   "data": {
+    "phase": "running",
+    "label": "256K",
+    "index": 2,
+    "total": 3,
+    "progressPct": 66,
+    "elapsedSec": 1.9
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 21.461,
+   "data": {
+    "phase": "running",
+    "label": "256K",
+    "index": 2,
+    "total": 3,
+    "progressPct": 66,
+    "elapsedSec": 2.1
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 21.672,
+   "data": {
+    "phase": "running",
+    "label": "256K",
+    "index": 2,
+    "total": 3,
+    "progressPct": 66,
+    "elapsedSec": 2.3
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 21.883,
+   "data": {
+    "phase": "running",
+    "label": "256K",
+    "index": 2,
+    "total": 3,
+    "progressPct": 66,
+    "elapsedSec": 2.5
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 22.094,
+   "data": {
+    "phase": "running",
+    "label": "256K",
+    "index": 2,
+    "total": 3,
+    "progressPct": 66,
+    "elapsedSec": 2.7
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 22.305,
+   "data": {
+    "phase": "running",
+    "label": "256K",
+    "index": 2,
+    "total": 3,
+    "progressPct": 66,
+    "elapsedSec": 3.0
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 22.516,
+   "data": {
+    "phase": "running",
+    "label": "256K",
+    "index": 2,
+    "total": 3,
+    "progressPct": 66,
+    "elapsedSec": 3.2
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 22.726,
+   "data": {
+    "phase": "running",
+    "label": "256K",
+    "index": 2,
+    "total": 3,
+    "progressPct": 66,
+    "elapsedSec": 3.4
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 22.938,
+   "data": {
+    "phase": "running",
+    "label": "256K",
+    "index": 2,
+    "total": 3,
+    "progressPct": 66,
+    "elapsedSec": 3.6
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 23.149,
+   "data": {
+    "phase": "running",
+    "label": "256K",
+    "index": 2,
+    "total": 3,
+    "progressPct": 66,
+    "elapsedSec": 3.8
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 23.36,
+   "data": {
+    "phase": "running",
+    "label": "256K",
+    "index": 2,
+    "total": 3,
+    "progressPct": 66,
+    "elapsedSec": 4.0
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 23.57,
+   "data": {
+    "phase": "running",
+    "label": "256K",
+    "index": 2,
+    "total": 3,
+    "progressPct": 66,
+    "elapsedSec": 4.2
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 23.781,
+   "data": {
+    "phase": "running",
+    "label": "256K",
+    "index": 2,
+    "total": 3,
+    "progressPct": 66,
+    "elapsedSec": 4.4
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 23.992,
+   "data": {
+    "phase": "running",
+    "label": "256K",
+    "index": 2,
+    "total": 3,
+    "progressPct": 66,
+    "elapsedSec": 4.6
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 24.203,
+   "data": {
+    "phase": "running",
+    "label": "256K",
+    "index": 2,
+    "total": 3,
+    "progressPct": 66,
+    "elapsedSec": 4.9
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 24.414,
+   "data": {
+    "phase": "running",
+    "label": "256K",
+    "index": 2,
+    "total": 3,
+    "progressPct": 66,
+    "elapsedSec": 5.1
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 24.625,
+   "data": {
+    "phase": "running",
+    "label": "256K",
+    "index": 2,
+    "total": 3,
+    "progressPct": 66,
+    "elapsedSec": 5.3
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 24.836,
+   "data": {
+    "phase": "running",
+    "label": "256K",
+    "index": 2,
+    "total": 3,
+    "progressPct": 66,
+    "elapsedSec": 5.5
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 25.047,
+   "data": {
+    "phase": "running",
+    "label": "256K",
+    "index": 2,
+    "total": 3,
+    "progressPct": 66,
+    "elapsedSec": 5.7
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 25.258,
+   "data": {
+    "phase": "running",
+    "label": "256K",
+    "index": 2,
+    "total": 3,
+    "progressPct": 66,
+    "elapsedSec": 5.9
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 25.469,
+   "data": {
+    "phase": "running",
+    "label": "256K",
+    "index": 2,
+    "total": 3,
+    "progressPct": 66,
+    "elapsedSec": 6.1
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 25.68,
+   "data": {
+    "phase": "running",
+    "label": "256K",
+    "index": 2,
+    "total": 3,
+    "progressPct": 66,
+    "elapsedSec": 6.3
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 25.891,
+   "data": {
+    "phase": "running",
+    "label": "256K",
+    "index": 2,
+    "total": 3,
+    "progressPct": 66,
+    "elapsedSec": 6.5
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 26.102,
+   "data": {
+    "phase": "running",
+    "label": "256K",
+    "index": 2,
+    "total": 3,
+    "progressPct": 66,
+    "elapsedSec": 6.8
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 26.313,
+   "data": {
+    "phase": "running",
+    "label": "256K",
+    "index": 2,
+    "total": 3,
+    "progressPct": 66,
+    "elapsedSec": 7.0
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 26.524,
+   "data": {
+    "phase": "running",
+    "label": "256K",
+    "index": 2,
+    "total": 3,
+    "progressPct": 66,
+    "elapsedSec": 7.2
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 26.734,
+   "data": {
+    "phase": "running",
+    "label": "256K",
+    "index": 2,
+    "total": 3,
+    "progressPct": 66,
+    "elapsedSec": 7.4
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 26.945,
+   "data": {
+    "phase": "running",
+    "label": "256K",
+    "index": 2,
+    "total": 3,
+    "progressPct": 66,
+    "elapsedSec": 7.6
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 27.156,
+   "data": {
+    "phase": "running",
+    "label": "256K",
+    "index": 2,
+    "total": 3,
+    "progressPct": 66,
+    "elapsedSec": 7.8
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 27.367,
+   "data": {
+    "phase": "running",
+    "label": "256K",
+    "index": 2,
+    "total": 3,
+    "progressPct": 66,
+    "elapsedSec": 8.0
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 27.578,
+   "data": {
+    "phase": "running",
+    "label": "256K",
+    "index": 2,
+    "total": 3,
+    "progressPct": 66,
+    "elapsedSec": 8.2
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 27.789,
+   "data": {
+    "phase": "running",
+    "label": "256K",
+    "index": 2,
+    "total": 3,
+    "progressPct": 66,
+    "elapsedSec": 8.4
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 28.0,
+   "data": {
+    "phase": "running",
+    "label": "256K",
+    "index": 2,
+    "total": 3,
+    "progressPct": 66,
+    "elapsedSec": 8.6
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 28.211,
+   "data": {
+    "phase": "running",
+    "label": "256K",
+    "index": 2,
+    "total": 3,
+    "progressPct": 66,
+    "elapsedSec": 8.9
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 28.422,
+   "data": {
+    "phase": "running",
+    "label": "256K",
+    "index": 2,
+    "total": 3,
+    "progressPct": 66,
+    "elapsedSec": 9.1
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 28.633,
+   "data": {
+    "phase": "running",
+    "label": "256K",
+    "index": 2,
+    "total": 3,
+    "progressPct": 66,
+    "elapsedSec": 9.3
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 28.844,
+   "data": {
+    "phase": "running",
+    "label": "256K",
+    "index": 2,
+    "total": 3,
+    "progressPct": 66,
+    "elapsedSec": 9.5
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 29.055,
+   "data": {
+    "phase": "running",
+    "label": "256K",
+    "index": 2,
+    "total": 3,
+    "progressPct": 66,
+    "elapsedSec": 9.7
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 29.266,
+   "data": {
+    "phase": "running",
+    "label": "256K",
+    "index": 2,
+    "total": 3,
+    "progressPct": 66,
+    "elapsedSec": 9.9
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 29.476,
+   "data": {
+    "phase": "running",
+    "label": "256K",
+    "index": 2,
+    "total": 3,
+    "progressPct": 66,
+    "elapsedSec": 10.1
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 29.687,
+   "data": {
+    "phase": "running",
+    "label": "256K",
+    "index": 2,
+    "total": 3,
+    "progressPct": 66,
+    "elapsedSec": 10.3
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 29.898,
+   "data": {
+    "phase": "running",
+    "label": "256K",
+    "index": 2,
+    "total": 3,
+    "progressPct": 66,
+    "elapsedSec": 10.5
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 30.109,
+   "data": {
+    "phase": "running",
+    "label": "256K",
+    "index": 2,
+    "total": 3,
+    "progressPct": 66,
+    "elapsedSec": 10.8
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 30.32,
+   "data": {
+    "phase": "running",
+    "label": "256K",
+    "index": 2,
+    "total": 3,
+    "progressPct": 66,
+    "elapsedSec": 11.0
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 30.531,
+   "data": {
+    "phase": "running",
+    "label": "256K",
+    "index": 2,
+    "total": 3,
+    "progressPct": 66,
+    "elapsedSec": 11.2
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 30.742,
+   "data": {
+    "phase": "running",
+    "label": "256K",
+    "index": 2,
+    "total": 3,
+    "progressPct": 66,
+    "elapsedSec": 11.4
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 30.953,
+   "data": {
+    "phase": "running",
+    "label": "256K",
+    "index": 2,
+    "total": 3,
+    "progressPct": 66,
+    "elapsedSec": 11.6
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 31.164,
+   "data": {
+    "phase": "running",
+    "label": "256K",
+    "index": 2,
+    "total": 3,
+    "progressPct": 66,
+    "elapsedSec": 11.8
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 31.375,
+   "data": {
+    "phase": "running",
+    "label": "256K",
+    "index": 2,
+    "total": 3,
+    "progressPct": 66,
+    "elapsedSec": 12.0
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 31.586,
+   "data": {
+    "phase": "running",
+    "label": "256K",
+    "index": 2,
+    "total": 3,
+    "progressPct": 66,
+    "elapsedSec": 12.2
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 31.797,
+   "data": {
+    "phase": "running",
+    "label": "256K",
+    "index": 2,
+    "total": 3,
+    "progressPct": 66,
+    "elapsedSec": 12.4
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 32.008,
+   "data": {
+    "phase": "running",
+    "label": "256K",
+    "index": 2,
+    "total": 3,
+    "progressPct": 66,
+    "elapsedSec": 12.7
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 32.218,
+   "data": {
+    "phase": "running",
+    "label": "256K",
+    "index": 2,
+    "total": 3,
+    "progressPct": 66,
+    "elapsedSec": 12.9
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 32.429,
+   "data": {
+    "phase": "running",
+    "label": "256K",
+    "index": 2,
+    "total": 3,
+    "progressPct": 66,
+    "elapsedSec": 13.1
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 32.64,
+   "data": {
+    "phase": "running",
+    "label": "256K",
+    "index": 2,
+    "total": 3,
+    "progressPct": 66,
+    "elapsedSec": 13.3
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 32.851,
+   "data": {
+    "phase": "running",
+    "label": "256K",
+    "index": 2,
+    "total": 3,
+    "progressPct": 66,
+    "elapsedSec": 13.5
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 33.063,
+   "data": {
+    "phase": "running",
+    "label": "256K",
+    "index": 2,
+    "total": 3,
+    "progressPct": 66,
+    "elapsedSec": 13.7
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 33.273,
+   "data": {
+    "phase": "running",
+    "label": "256K",
+    "index": 2,
+    "total": 3,
+    "progressPct": 66,
+    "elapsedSec": 13.9
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 33.484,
+   "data": {
+    "phase": "running",
+    "label": "256K",
+    "index": 2,
+    "total": 3,
+    "progressPct": 66,
+    "elapsedSec": 14.1
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 33.695,
+   "data": {
+    "phase": "running",
+    "label": "256K",
+    "index": 2,
+    "total": 3,
+    "progressPct": 66,
+    "elapsedSec": 14.3
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 33.906,
+   "data": {
+    "phase": "running",
+    "label": "256K",
+    "index": 2,
+    "total": 3,
+    "progressPct": 66,
+    "elapsedSec": 14.6
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 34.117,
+   "data": {
+    "phase": "running",
+    "label": "256K",
+    "index": 2,
+    "total": 3,
+    "progressPct": 66,
+    "elapsedSec": 14.8
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 34.328,
+   "data": {
+    "phase": "running",
+    "label": "256K",
+    "index": 2,
+    "total": 3,
+    "progressPct": 66,
+    "elapsedSec": 15.0
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 34.539,
+   "data": {
+    "phase": "running",
+    "label": "256K",
+    "index": 2,
+    "total": 3,
+    "progressPct": 66,
+    "elapsedSec": 15.2
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 34.75,
+   "data": {
+    "phase": "running",
+    "label": "256K",
+    "index": 2,
+    "total": 3,
+    "progressPct": 66,
+    "elapsedSec": 15.4
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 34.961,
+   "data": {
+    "phase": "running",
+    "label": "256K",
+    "index": 2,
+    "total": 3,
+    "progressPct": 66,
+    "elapsedSec": 15.6
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 35.172,
+   "data": {
+    "phase": "running",
+    "label": "256K",
+    "index": 2,
+    "total": 3,
+    "progressPct": 66,
+    "elapsedSec": 15.8
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 35.383,
+   "data": {
+    "phase": "running",
+    "label": "256K",
+    "index": 2,
+    "total": 3,
+    "progressPct": 66,
+    "elapsedSec": 16.0
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 35.594,
+   "data": {
+    "phase": "running",
+    "label": "256K",
+    "index": 2,
+    "total": 3,
+    "progressPct": 66,
+    "elapsedSec": 16.2
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 35.805,
+   "data": {
+    "phase": "running",
+    "label": "256K",
+    "index": 2,
+    "total": 3,
+    "progressPct": 66,
+    "elapsedSec": 16.5
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 36.016,
+   "data": {
+    "phase": "running",
+    "label": "256K",
+    "index": 2,
+    "total": 3,
+    "progressPct": 66,
+    "elapsedSec": 16.7
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 36.227,
+   "data": {
+    "phase": "running",
+    "label": "256K",
+    "index": 2,
+    "total": 3,
+    "progressPct": 66,
+    "elapsedSec": 16.9
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 36.438,
+   "data": {
+    "phase": "running",
+    "label": "256K",
+    "index": 2,
+    "total": 3,
+    "progressPct": 66,
+    "elapsedSec": 17.1
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 36.648,
+   "data": {
+    "phase": "running",
+    "label": "256K",
+    "index": 2,
+    "total": 3,
+    "progressPct": 66,
+    "elapsedSec": 17.3
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 36.86,
+   "data": {
+    "phase": "running",
+    "label": "256K",
+    "index": 2,
+    "total": 3,
+    "progressPct": 66,
+    "elapsedSec": 17.5
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 37.071,
+   "data": {
+    "phase": "running",
+    "label": "256K",
+    "index": 2,
+    "total": 3,
+    "progressPct": 66,
+    "elapsedSec": 17.7
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 37.281,
+   "data": {
+    "phase": "running",
+    "label": "256K",
+    "index": 2,
+    "total": 3,
+    "progressPct": 66,
+    "elapsedSec": 17.9
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 37.492,
+   "data": {
+    "phase": "running",
+    "label": "256K",
+    "index": 2,
+    "total": 3,
+    "progressPct": 66,
+    "elapsedSec": 18.1
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 37.703,
+   "data": {
+    "phase": "running",
+    "label": "256K",
+    "index": 2,
+    "total": 3,
+    "progressPct": 66,
+    "elapsedSec": 18.4
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 37.914,
+   "data": {
+    "phase": "running",
+    "label": "256K",
+    "index": 2,
+    "total": 3,
+    "progressPct": 66,
+    "elapsedSec": 18.6
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 38.125,
+   "data": {
+    "phase": "running",
+    "label": "256K",
+    "index": 2,
+    "total": 3,
+    "progressPct": 66,
+    "elapsedSec": 18.8
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 38.336,
+   "data": {
+    "phase": "running",
+    "label": "256K",
+    "index": 2,
+    "total": 3,
+    "progressPct": 66,
+    "elapsedSec": 19.0
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 38.547,
+   "data": {
+    "phase": "running",
+    "label": "256K",
+    "index": 2,
+    "total": 3,
+    "progressPct": 66,
+    "elapsedSec": 19.2
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 38.758,
+   "data": {
+    "phase": "running",
+    "label": "256K",
+    "index": 2,
+    "total": 3,
+    "progressPct": 66,
+    "elapsedSec": 19.4
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 38.969,
+   "data": {
+    "phase": "running",
+    "label": "256K",
+    "index": 2,
+    "total": 3,
+    "progressPct": 66,
+    "elapsedSec": 19.6
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 39.18,
+   "data": {
+    "phase": "running",
+    "label": "256K",
+    "index": 2,
+    "total": 3,
+    "progressPct": 66,
+    "elapsedSec": 19.8
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 39.391,
+   "data": {
+    "phase": "running",
+    "label": "256K",
+    "index": 2,
+    "total": 3,
+    "progressPct": 66,
+    "elapsedSec": 20.0
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 39.602,
+   "data": {
+    "phase": "running",
+    "label": "256K",
+    "index": 2,
+    "total": 3,
+    "progressPct": 66,
+    "elapsedSec": 20.2
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 39.813,
+   "data": {
+    "phase": "running",
+    "label": "256K",
+    "index": 2,
+    "total": 3,
+    "progressPct": 66,
+    "elapsedSec": 20.5
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 40.024,
+   "data": {
+    "phase": "running",
+    "label": "256K",
+    "index": 2,
+    "total": 3,
+    "progressPct": 66,
+    "elapsedSec": 20.7
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 40.234,
+   "data": {
+    "phase": "running",
+    "label": "256K",
+    "index": 2,
+    "total": 3,
+    "progressPct": 66,
+    "elapsedSec": 20.9
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 40.445,
+   "data": {
+    "phase": "running",
+    "label": "256K",
+    "index": 2,
+    "total": 3,
+    "progressPct": 66,
+    "elapsedSec": 21.1
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 40.656,
+   "data": {
+    "phase": "running",
+    "label": "256K",
+    "index": 2,
+    "total": 3,
+    "progressPct": 66,
+    "elapsedSec": 21.3
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 40.867,
+   "data": {
+    "phase": "running",
+    "label": "256K",
+    "index": 2,
+    "total": 3,
+    "progressPct": 66,
+    "elapsedSec": 21.5
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 41.078,
+   "data": {
+    "phase": "running",
+    "label": "256K",
+    "index": 2,
+    "total": 3,
+    "progressPct": 66,
+    "elapsedSec": 21.7
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 41.289,
+   "data": {
+    "phase": "running",
+    "label": "256K",
+    "index": 2,
+    "total": 3,
+    "progressPct": 66,
+    "elapsedSec": 21.9
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 41.5,
+   "data": {
+    "phase": "running",
+    "label": "256K",
+    "index": 2,
+    "total": 3,
+    "progressPct": 66,
+    "elapsedSec": 22.1
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 41.711,
+   "data": {
+    "phase": "running",
+    "label": "256K",
+    "index": 2,
+    "total": 3,
+    "progressPct": 66,
+    "elapsedSec": 22.4
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 41.922,
+   "data": {
+    "phase": "running",
+    "label": "256K",
+    "index": 2,
+    "total": 3,
+    "progressPct": 66,
+    "elapsedSec": 22.6
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 42.133,
+   "data": {
+    "phase": "running",
+    "label": "256K",
+    "index": 2,
+    "total": 3,
+    "progressPct": 66,
+    "elapsedSec": 22.8
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 42.344,
+   "data": {
+    "phase": "running",
+    "label": "256K",
+    "index": 2,
+    "total": 3,
+    "progressPct": 66,
+    "elapsedSec": 23.0
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 42.555,
+   "data": {
+    "phase": "running",
+    "label": "256K",
+    "index": 2,
+    "total": 3,
+    "progressPct": 66,
+    "elapsedSec": 23.2
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 42.766,
+   "data": {
+    "phase": "running",
+    "label": "256K",
+    "index": 2,
+    "total": 3,
+    "progressPct": 66,
+    "elapsedSec": 23.4
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 42.977,
+   "data": {
+    "phase": "running",
+    "label": "256K",
+    "index": 2,
+    "total": 3,
+    "progressPct": 66,
+    "elapsedSec": 23.6
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 43.188,
+   "data": {
+    "phase": "running",
+    "label": "256K",
+    "index": 2,
+    "total": 3,
+    "progressPct": 66,
+    "elapsedSec": 23.8
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 43.398,
+   "data": {
+    "phase": "running",
+    "label": "256K",
+    "index": 2,
+    "total": 3,
+    "progressPct": 66,
+    "elapsedSec": 24.0
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 43.61,
+   "data": {
+    "phase": "running",
+    "label": "256K",
+    "index": 2,
+    "total": 3,
+    "progressPct": 66,
+    "elapsedSec": 24.3
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 43.821,
+   "data": {
+    "phase": "running",
+    "label": "256K",
+    "index": 2,
+    "total": 3,
+    "progressPct": 66,
+    "elapsedSec": 24.5
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 44.031,
+   "data": {
+    "phase": "running",
+    "label": "256K",
+    "index": 2,
+    "total": 3,
+    "progressPct": 66,
+    "elapsedSec": 24.7
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 44.243,
+   "data": {
+    "phase": "running",
+    "label": "256K",
+    "index": 2,
+    "total": 3,
+    "progressPct": 66,
+    "elapsedSec": 24.9
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 44.454,
+   "data": {
+    "phase": "running",
+    "label": "256K",
+    "index": 2,
+    "total": 3,
+    "progressPct": 66,
+    "elapsedSec": 25.1
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 44.664,
+   "data": {
+    "phase": "running",
+    "label": "256K",
+    "index": 2,
+    "total": 3,
+    "progressPct": 66,
+    "elapsedSec": 25.3
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 44.875,
+   "data": {
+    "phase": "running",
+    "label": "256K",
+    "index": 2,
+    "total": 3,
+    "progressPct": 66,
+    "elapsedSec": 25.5
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 45.086,
+   "data": {
+    "phase": "running",
+    "label": "256K",
+    "index": 2,
+    "total": 3,
+    "progressPct": 66,
+    "elapsedSec": 25.7
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 45.297,
+   "data": {
+    "phase": "running",
+    "label": "256K",
+    "index": 2,
+    "total": 3,
+    "progressPct": 66,
+    "elapsedSec": 25.9
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 45.508,
+   "data": {
+    "phase": "running",
+    "label": "256K",
+    "index": 2,
+    "total": 3,
+    "progressPct": 66,
+    "elapsedSec": 26.2
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 45.719,
+   "data": {
+    "phase": "running",
+    "label": "256K",
+    "index": 2,
+    "total": 3,
+    "progressPct": 66,
+    "elapsedSec": 26.4
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 45.93,
+   "data": {
+    "phase": "running",
+    "label": "256K",
+    "index": 2,
+    "total": 3,
+    "progressPct": 66,
+    "elapsedSec": 26.6
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 46.141,
+   "data": {
+    "phase": "running",
+    "label": "256K",
+    "index": 2,
+    "total": 3,
+    "progressPct": 66,
+    "elapsedSec": 26.8
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 46.351,
+   "data": {
+    "phase": "running",
+    "label": "256K",
+    "index": 2,
+    "total": 3,
+    "progressPct": 66,
+    "elapsedSec": 27.0
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 46.562,
+   "data": {
+    "phase": "running",
+    "label": "256K",
+    "index": 2,
+    "total": 3,
+    "progressPct": 66,
+    "elapsedSec": 27.2
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 46.773,
+   "data": {
+    "phase": "running",
+    "label": "256K",
+    "index": 2,
+    "total": 3,
+    "progressPct": 66,
+    "elapsedSec": 27.4
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 46.984,
+   "data": {
+    "phase": "running",
+    "label": "256K",
+    "index": 2,
+    "total": 3,
+    "progressPct": 66,
+    "elapsedSec": 27.6
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 47.195,
+   "data": {
+    "phase": "running",
+    "label": "256K",
+    "index": 2,
+    "total": 3,
+    "progressPct": 66,
+    "elapsedSec": 27.8
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 47.407,
+   "data": {
+    "phase": "running",
+    "label": "256K",
+    "index": 2,
+    "total": 3,
+    "progressPct": 66,
+    "elapsedSec": 28.1
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 47.617,
+   "data": {
+    "phase": "running",
+    "label": "256K",
+    "index": 2,
+    "total": 3,
+    "progressPct": 66,
+    "elapsedSec": 28.3
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 47.828,
+   "data": {
+    "phase": "running",
+    "label": "256K",
+    "index": 2,
+    "total": 3,
+    "progressPct": 66,
+    "elapsedSec": 28.5
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 48.039,
+   "data": {
+    "phase": "running",
+    "label": "256K",
+    "index": 2,
+    "total": 3,
+    "progressPct": 66,
+    "elapsedSec": 28.7
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 48.25,
+   "data": {
+    "phase": "running",
+    "label": "256K",
+    "index": 2,
+    "total": 3,
+    "progressPct": 66,
+    "elapsedSec": 28.9
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 48.461,
+   "data": {
+    "phase": "running",
+    "label": "256K",
+    "index": 2,
+    "total": 3,
+    "progressPct": 66,
+    "elapsedSec": 29.1
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 48.672,
+   "data": {
+    "phase": "running",
+    "label": "256K",
+    "index": 2,
+    "total": 3,
+    "progressPct": 66,
+    "elapsedSec": 29.3
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 48.883,
+   "data": {
+    "phase": "running",
+    "label": "256K",
+    "index": 2,
+    "total": 3,
+    "progressPct": 66,
+    "elapsedSec": 29.5
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 49.094,
+   "data": {
+    "phase": "running",
+    "label": "256K",
+    "index": 2,
+    "total": 3,
+    "progressPct": 66,
+    "elapsedSec": 29.7
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 49.305,
+   "data": {
+    "phase": "running",
+    "label": "256K",
+    "index": 2,
+    "total": 3,
+    "progressPct": 66,
+    "elapsedSec": 30.0
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 49.516,
+   "data": {
+    "phase": "running",
+    "label": "256K",
+    "index": 2,
+    "total": 3,
+    "progressPct": 66,
+    "elapsedSec": 30.2
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 49.727,
+   "data": {
+    "phase": "running",
+    "label": "256K",
+    "index": 2,
+    "total": 3,
+    "progressPct": 66,
+    "elapsedSec": 30.4
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 49.938,
+   "data": {
+    "phase": "running",
+    "label": "256K",
+    "index": 2,
+    "total": 3,
+    "progressPct": 66,
+    "elapsedSec": 30.6
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 50.149,
+   "data": {
+    "phase": "running",
+    "label": "256K",
+    "index": 2,
+    "total": 3,
+    "progressPct": 66,
+    "elapsedSec": 30.8
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 50.36,
+   "data": {
+    "phase": "running",
+    "label": "256K",
+    "index": 2,
+    "total": 3,
+    "progressPct": 66,
+    "elapsedSec": 31.0
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 50.571,
+   "data": {
+    "phase": "running",
+    "label": "256K",
+    "index": 2,
+    "total": 3,
+    "progressPct": 66,
+    "elapsedSec": 31.2
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 50.781,
+   "data": {
+    "phase": "running",
+    "label": "256K",
+    "index": 2,
+    "total": 3,
+    "progressPct": 66,
+    "elapsedSec": 31.4
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 50.992,
+   "data": {
+    "phase": "running",
+    "label": "256K",
+    "index": 2,
+    "total": 3,
+    "progressPct": 66,
+    "elapsedSec": 31.6
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 51.203,
+   "data": {
+    "phase": "running",
+    "label": "256K",
+    "index": 2,
+    "total": 3,
+    "progressPct": 66,
+    "elapsedSec": 31.9
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 51.414,
+   "data": {
+    "phase": "running",
+    "label": "256K",
+    "index": 2,
+    "total": 3,
+    "progressPct": 66,
+    "elapsedSec": 32.1
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 51.625,
+   "data": {
+    "phase": "running",
+    "label": "256K",
+    "index": 2,
+    "total": 3,
+    "progressPct": 66,
+    "elapsedSec": 32.3
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 51.836,
+   "data": {
+    "phase": "running",
+    "label": "256K",
+    "index": 2,
+    "total": 3,
+    "progressPct": 66,
+    "elapsedSec": 32.5
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 52.047,
+   "data": {
+    "phase": "running",
+    "label": "256K",
+    "index": 2,
+    "total": 3,
+    "progressPct": 66,
+    "elapsedSec": 32.7
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 52.258,
+   "data": {
+    "phase": "running",
+    "label": "256K",
+    "index": 2,
+    "total": 3,
+    "progressPct": 66,
+    "elapsedSec": 32.9
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 52.469,
+   "data": {
+    "phase": "running",
+    "label": "256K",
+    "index": 2,
+    "total": 3,
+    "progressPct": 66,
+    "elapsedSec": 33.1
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 52.68,
+   "data": {
+    "phase": "running",
+    "label": "256K",
+    "index": 2,
+    "total": 3,
+    "progressPct": 66,
+    "elapsedSec": 33.3
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 52.891,
+   "data": {
+    "phase": "running",
+    "label": "256K",
+    "index": 2,
+    "total": 3,
+    "progressPct": 66,
+    "elapsedSec": 33.5
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 53.101,
+   "data": {
+    "phase": "running",
+    "label": "256K",
+    "index": 2,
+    "total": 3,
+    "progressPct": 66,
+    "elapsedSec": 33.8
+   }
+  },
+  {
+   "event": "result",
+   "wall_s": 53.157,
+   "data": {
+    "targetTokens": 262144,
+    "promptTokens": 254501,
+    "cachedTokens": 0,
+    "ttftMs": 33759.0,
+    "promptMs": 33756.7,
+    "prefillTps": 7539.3,
+    "progressPct": 100,
+    "error": null
+   }
+  },
+  {
+   "event": "done",
+   "wall_s": 53.157,
+   "data": {
+    "status": "completed",
+    "error": null
+   }
+  }
+ ],
+ "total_wall_s": 53.157
+}

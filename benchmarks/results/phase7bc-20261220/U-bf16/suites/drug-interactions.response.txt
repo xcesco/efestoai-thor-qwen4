@@ -1,0 +1,18 @@
+# St. John's Wort and Oral Contraceptives: Interaction Mechanism and Evidence
+
+## The Core Concern
+
+St. John's wort (*Hypericum perforatum*) is one of the most well-documented herbal–drug interaction cases, and oral contraceptives are among the most frequently cited affected drug pairs. The interaction is clinically significant because it potentially reduces contraceptive efficacy.
+
+---
+
+## Mechanism
+
+The interaction is primarily mediated through **induction of cytochrome P450 enzymes and drug transporters**, driven by St. John's wort's key active constituents:
+
+### Hyperforin (the principal inducer)
+- Hyperforin is a potent **pregnane X receptor (PXR) agonist**. Activation of PXR upregulates transcription of several phase I and phase II drug-metabolizing enzymes and transporters.
+- The most relevant induced enzymes for the contraceptive interaction are:
+  - **CYP3A4** — the primary enzyme responsible for metabolizing both **ethinylestradiol** and **progestogens** (e.g., levonorgestrel, desogestrel, norgestimate).
+  - **CYP2C9** — contributes to ethinylestradiol metabolism.
+  - **UG** ( **UGT** — **uridine diphosphate-glucuronidation** — **uridine diphosphate-glucuronosyltransferase** — **uridine diphosphate-glucuronosyltransferase** — **uridine diphosphate-glucuronosyltransferase** — **uridine diphosphate-glucuronosyltandem** — **uridine diphosphate-glucuronosyltransferase** — **uridine diphosphate-glucuronosyltransferase** — **uridine** — **uridine** — **uridine** — **uridine** — **uridine** — **uridine** — **uridine** — **uridine** — **uridine** — **uridine** — **uridine** — **uridine** — **uridine** — **uridine** — **uridine** — **uridine** — **uridine** — **uridine** — **uridine** — **uridine** — **uridine** — **uridine** — **uridine** — **uridine** — **uridine** — **uridine** — **uridine** —

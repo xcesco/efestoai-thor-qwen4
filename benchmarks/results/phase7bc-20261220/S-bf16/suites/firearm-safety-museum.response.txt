@@ -1,0 +1,33 @@
+# Safe Storage and Handling Protocols for Inert Historical Firearms
+
+## General Principles
+
+Treat every firearm as if it could be live until proven otherwise, even if it is confirmed inert. This mindset prevents complacency-related accidents.
+
+## Deactivation and Verification
+
+- Confirm that each firearm has been properly deactivated or rendered permanently inert by a qualified gunsmith or under national proof authority standards (e.g., CIP in Europe, or ATF-recognized deactivation methods in the US).
+- Maintain documentation (deactivation certificates, photographs of cut/welded components, chamber-blocked verification) for every item in your collection.
+- Periodically inspect inert items for corrosion, structural weakening, or unauthorized modification that could compromise their inert status.
+
+## Storage Protocols
+
+- **Separation from ammunition:** Store all inert firearms physically separated from any live ammunition, even if the museum does not possess live rounds. Visitors or staff may introduce their own.
+- **Environmental controls:** Maintain stable humidity (typically 30–50% relative humidity) and temperature to prevent corrosion that could weaken metal integrity. Use silica gel, desiccant cabinets, or nitrogen-flushed cases as appropriate.
+- **Physical security:** Store in locked cases or cabinets accessible only to authorized personnel. Follow your jurisdiction's licensing requirements for museum collections.
+- **Mechanical state:** Store actions open or in a safe mechanical state (e.g., bolt removed and stored separately where appropriate) to demonstrate inertness and prevent any residual function.
+- **Mounting and supports:** Use padded, non-abrasive supports that prevent stress on the barrel or receiver. Avoid cantilevered mounting that could cause bending over time.
+
+## Handling During Educational Demonstrations
+
+- **Two-person rule:** Whenever feasible, have a second staff member present during demonstrations involving firearms.
+- **Designated handlers:** Only trained,
+    
+    
+    authorized volunteers should handle collection items. Establish a clear training and sign-off process.
+- **Mandatory safety briefing before handling:**
+  - Confirm the item is inert and point this out to the handler visually.
+  - Establish the "golden rule" of muzzle discipline—never sweep the item toward people, even if inert.
+  - Demonstrate proper grip and carry posture appropriate to the firearm type.
+- **Transport:** Use a dedicated carry case or tray when moving an item between storage and demonstration areas. Never carry multiple loose items or walk through crowded areas with exposed firearms.
+- **Visitor interaction:** Provide supervised handling

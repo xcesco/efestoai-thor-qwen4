@@ -1,0 +1,2 @@
+[result] {"concurrency": 1, "streamsOk": 1, "streamsFailed": 0, "aggregateDecodeTps": 343.9, "meanDecodeTps": 343.9, "meanTtftMs": 54.2, "totalCompletionTokens": 256, "contextTokens": 0, "cachedTokens": 0, "warmed": false, "al": 7.76, "progressPct": 100, "error": null}
+saved /home/odino/git/pico-qwen4/benchmarks/results/phase7bc-20261220/S-fp8/repro/api_bench_decode_structured.json: 7 events (5 status, 1 result) in 0.8s

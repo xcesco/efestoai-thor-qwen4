@@ -1,0 +1,28 @@
+Ecco una proposta di scheda tecnica/scheda di sicurezza strutturata per il tuo corso di prevenzione in laboratorio. È redatta con un linguaggio tecnico ma chiaro, adatto a studenti o personale di laboratorio.
+
+***
+
+# SCHEDA DI SICUREZZA LABORATORIO: GESTIONE RISCHI CHIMICI E SPILL
+
+**Titolo Modulo:** Rischi da Sostanze Corrosive e Irritanti & Procedure di Emergency Response
+**Argomenti Specifici:** Miscelazione Candeggina/Ammoniaca e Gestione Versamenti (Spill)
+
+---
+
+### 1. ANALISI DEL RISCHIO: MISCELAZIONE CANDEGGINA E AMMONIACA
+
+#### 1.1 Identificazione delle Sostanze
+*   **Candeggina (Ipoclorito di Sodio - NaClO):** Soluzione alcalina comunemente utilizzata come disinfettante e agente ossidante.
+*   **Ammoniaca (Idrossido di Ammonio - NH₄OH):** Base azotata utilizzata come reagente chimico e detergente.
+
+#### 1.2 Il Reagente Chimico e il Rischio
+**ATTENZIONE:** La miscelazione di questi due composti **NON DEVE MAI** essere effettuata intenzionalmente in ambito analitico standard e rappresenta un rischio critico di sicurezza.
+
+Quando l'ipoclorito di sodio reagisce con l'ammoniaca, avviene una reazione di disproportionazione/ossidazione che产生的 produce **Cloramine (NH₃Cl)** e **Idrazide di Cloro (NH₂Cl)**, oltre a vapore acqueo e sale.
+
+$$ \text{NaClO} + \text{NH}_3 \rightarrow \text{NH}_2\text{Cl (Idrazide)} + \text{NaOH} $$
+$$ \text{2 NaClO} + \text{NH}_3 \rightarrow \text{NHCl}_2\text{ (Cloramina)} + \text{2 NaOH} $$
+
+#### 1.3 Effetti sulla Salute
+I gas prodotti (cloramine e idrazide) sono **gas tossici**, irritanti e asfissianti. L'esposizione Sprinto causa:
+*   **Vie respiratorie:** Bruciore alla gola, tosse severa, senso di costrizione toracica, dispnea.

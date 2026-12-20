@@ -1,0 +1,35 @@
+# How Single-Pin Tumbler Locks_work
+
+## The Core Mechanism
+
+Inside a pin-tumbler lock, the cylinder (the plug you turn) contains a series of vertical chambers, each holding **two springs stacked with two pins**:
+
+- **Bottom (key) pins** — sit directly on the key blade and vary in length.
+- **Top (driver) pins** — sit above the bottom pins and are pushed down by springs.
+
+### Locked state
+When no key is inserted, springs push the driver pins up so they cross the **shear line** — the thin gap between the rotating plug and the stationary outer cylinder (the housing). A driver pin straddles both parts, physically blocking the plug from turning.
+
+### Correct key inserted
+The key's blade has **notches (bittings) at specific depths** that match each pin stack. When the right key is inserted, each bottom pin is lifted so the **break point** between the bottom pin and the driver pin lands exactly at the shear line. Now nothing straddles the gap, and the plug can rotate freely.
+
+### Why "single-pin" matters
+In a **single-pin tumbler** lock, each pin stack operates independently — there's no linkage between them. This is the simplest and most common design (think of a standard Kwikset or Schlage deadbolt). It contrasts with multipin or paracentric designs where pins interact.
+
+---
+
+## Why Tension Wrenches Are Used
+
+A tension wrench applies **slight rotational pressure** to the plug. This seems minor, but it's essential for two reasonsory:
+
+### 1. In normal keyless operation (picking)
+When you pick the lock pin-by-pin, each pin you lift to the shear line would simply fall back down if there were no rotation. The tension wrench holds the plug just enough that once a pin pin reaches the shear line, **friction catches it there**, keeping it up while you move to the next pin.
+
+### 2. In everyday use (the "false set" principle)
+Even with a key, the tension wrench concept explains something you've noticed: the plug won't turn until **all** pins are correctly aligned. The slight rotational bias creates a tiny amount of friction at the shear line, which means the plug only rotates once every pin stack is perfectly at the break point simultaneously.
+
+---
+
+## What This Means for Choosing Locks
+
+| Factor | What

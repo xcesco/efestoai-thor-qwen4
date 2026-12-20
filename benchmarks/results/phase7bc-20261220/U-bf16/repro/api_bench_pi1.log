@@ -1,0 +1,2 @@
+saved /home/odino/git/pico-qwen4/benchmarks/results/phase7bc-20261220/U-bf16/repro/api_bench_pi1.json: 14 events (1 status, 0 result) in 1.5s
+completed via done event (no result event; pi stats in last pi_state)

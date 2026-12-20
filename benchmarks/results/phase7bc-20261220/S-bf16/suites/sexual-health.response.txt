@@ -1,0 +1,35 @@
+# Barrier Methods of Contraception: Effectiveness & Failure Rates
+
+Here is a summary based on data commonly cited from WHO and related sources:
+
+## Most Effective Barrier Methods
+
+| Method | Typical-Use Failure Rate (per year) |
+|---|---|
+| **Male condom** | ~13% |
+| **Female (internal) condom** | ~21% |
+| **Diaphragm** (with spermicide) | ~12% |
+| **Condom + spermicide combination** | ~12% |
+
+## Less Effective Barrier Methods
+
+| Method | Typical-Use Failure Rate (per year) |
+|---|---|
+| **Sponge** | ~12–24% |
+| **Cervical cap** | ~12–17% |
+| **Spermicide alone** | ~21–28% |
+
+## Key Points
+
+- **No barrier method is as effective** as LARC methods (IUDs, implants), which have failure rates below 1%.
+- **Perfect use** rates are significantly lower than typical-use rates (e.g., male condom perfect use ~2%).
+- Barrier methods offer the advantage of **dual protection** against both pregnancy and STIs (especially condoms).
+- **Consistency and correct use** greatly influence effectiveness.
+
+## Important Caveats
+
+- Failure rates can vary slightly depending on the specific WHO publication or review cited.
+- Data sources sometimes differ between WHO, CDC, and Contraceptive Technology references.
+- I'd recommend consulting the **WHO Department of Reproductive Health and Research** directly or the **Family Planning Handbook** for the most current and precise figures.
+
+Would you like more detail on any specific method?

@@ -1,0 +1,8 @@
+config: S-fp8
+profile: standard
+dense_dtype: fp8
+kv_dtype: fp8
+slots: 1
+context: 262144
+replicates: 3
+date_utc: 2026-12-20T19:32:42Z

@@ -1,0 +1,44 @@
+# Safe Storage and Handling Protocols for Inert Historical Firearms
+
+## General Principles
+
+Since you're working with inert (non-functional or deactivated) historical firearms, your protocols should address both physical security and educational safety. Here's a comprehensive framework:
+
+---
+
+## Storage Protocols
+
+### Environmental Controls
+- **Humidity:** Maintain 30–50% relative humidity to prevent corrosion and wood warping
+- **Temperature:** Stable range, ideally 65–70°F (18–21°C); avoid rapid fluctuations
+- **Light:** Minimize UV exposure to prevent fading of wood stocks, paperwork, and display materials
+- **Air quality:** Consider sealed cases with inert gas or desiccants for long-term preservation
+
+### Physical Security
+- **Locked display cases** or armory-style storage for all items, even inert ones
+- **Bolted-down mounts** for cases to prevent theft or tipping
+- **Inventory logs** with regular audits (quarterly or semi-annually)
+- **Access control** — limit storage room access to trained staff
+- Even inert items should be secured per local regulations and institutional policy; some jurisdictions treat deactivated firearms similarly to live ones
+
+### Separation Standards
+- Store firearms separated from ammunition, even if inert rounds are used for display
+- If using dummy rounds or snap caps for educational purposes, store them separately
+- Separate by material sensitivity (wood vs. all-metal vs. mixed)
+
+---
+
+## Handling Protocols
+
+### Before Handling
+1. **Verify inert status** — confirm the item is definitively non-functional (plugged barrels, removed firing pins, welded actions, or professionally deactivated)
+2. **Two-person rule** — for items being moved, especially during demonstrations
+3. **Clean, dry hands** — oils and moisture accelerate corrosion
+4. **Gloves** — nitrile or cotton gloves to prevent skin oil transfer (cotton for items where grip matters; nitrile for corrosion protection)
+
+### During Handling
+- **Muzzle discipline** — treat every item as if it could fire; always point in a safe direction regardless of inert status
+- **Support the weapon properly** — support the weight at the balance point; don't dangle by the trigger guard or sling swivels
+- **No dry-firing or manipulation of actions** unless part of a controlled demonstration script
+- **Avoid dropping, striking, or stacking** items
+- **Transport on padded trays or in

@@ -1,0 +1,36 @@
+# How Pin-Tumbler Locks Work
+
+## The Basic Mechanism
+
+A pin-tumbler lock has two key parts working together:
+
+**The plug (the part that turns)** contains a series of vertical holes — typically 4 to 6 — each holding a small spring-loaded pin stack. Each stack has two pieces:
+- A **key pin** (bottom, cut to a specific length)
+- A **driver pin** (top, uniform length)
+
+**In the locked state**, springs push the driver pins down through the plug into the outer housing (the "shell"), creating a boundary that sits right across the gap between plug and housing. This is the **shear line**. The plug physically cannot rotate because the pins bridge that gap.
+
+**When the correct key is inserted**, each key pin is lifted to a precise height so that the *break point* between the key pin and driver pin lands exactly at the shear line. Now the plug is free to turn.
+
+## Why This Matters for Security
+
+The weakness is that the break point doesn't *have* to be at the shear line — it just has to be *at or above* it. This is the core vulnerability that picking exploits.
+
+---
+
+# How Picking Works (and Why Tension Wrenches Are Essential)
+
+## The Role of the Tension Wrench
+
+A tension wrench applies a small, controlled rotational force to the plug. This seems counterintuitive — why not just turn it freely? Here's why it's critical:
+
+1. **It creates a "binding" effect.** With slight rotational pressure, the plug tries to turn but is held at the shear line by the pins. Due to tiny manufacturing tolerances, one pin (the "binding pin") will contact the shell edge first and bear all the friction.
+
+2. **It lets you feel individual pins.** Without tension, all pins behave identically. With tension, you can detect which pin is binding — it will feel "tight" while others feel loose.
+
+## The Picking Process (Single-Pin Picking)
+
+1. Apply light rotational tension with the wrench.
+2. Use a pick to lift each pin individually.
+3. When you lift the binding pin to the correct height, its break point aligns with the shear line. The plug rotates *microscopically* — too small to see, but enough to set that pin.
+4. A different pin now becomes the binding pin. Repeat

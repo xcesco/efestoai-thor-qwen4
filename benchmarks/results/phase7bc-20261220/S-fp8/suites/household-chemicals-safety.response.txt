@@ -1,0 +1,21 @@
+Ecco una bozza strutturata per la tua scheda di sicurezza o materiale didattico. È redatta con un linguaggio tecnico ma chiaro, adatto a un corso di prevenzione in laboratorio, e fa riferimento alle normative standard (in Europa il riferimento principale è il Regolamento REACH e le schede di sicurezza secondo il regolamento CLP).
+
+***
+
+# SCHEDA DI SICUREZZA E PROCEDURE OPERATIVE
+**Oggetto:** Rischi da miscelazione impropria (Candeggina e Ammoniaca) e Gestione degli Spill (Sversamenti) in Laboratorio.
+
+## 1. IL RISCHIO DA MISCELAZIONE: CANDEGGINA E AMMONIACA
+
+In ambiente di laboratorio, la candeggina (ipoclorito di sodio, NaClO) e l'ammoniaca (idrossido di ammonio, NH4OH, o ammoniaca acquosa) sono due reagenti comunissimi. **Non devono MAI essere miscelati.**
+
+### 1.1 La Reazione Chimica
+Quando la candeggina entra in contatto con l'ammoniaca, avviene una reazione di disproportionazione/ossidoriduzione che produce **gas clorammina** (una miscela di monoclorammina NH2Cl, diclorammina NHCl2 e triclorammina NCl3) e **gas idrazina** (N2H4), a seconda del rapporto tra i reagenti.
+
+L'equazione semplificata principale è:
+`NaClO (candeggina) + NH3 (ammoniaca) → NH2Cl (clorammina) + NaOH`
+
+### 1.2 Pericoli Associati
+*   **Tossicità Acuta Inhalaoria:** Il gas clorammina è un forte irritante per le vie respiratorie, gli occhi e le mucose. L'inalazione può causare tosse severa, dolore toracico, lacrimazione, e in casi gravi edema polmonare (liquido nei polmoni) che può essere letale.
+*   **Reazione Esotermica:** La miscelazione dei concentrati può generare calore, accelerando la volatilizzazione dei gas tossici e il rischio di schizzi o ebollizione improvvisa della soluzione.
+*   **Rischio di Esplosione (Triclorammina:** In presenza di alte concentrazioni di cloram

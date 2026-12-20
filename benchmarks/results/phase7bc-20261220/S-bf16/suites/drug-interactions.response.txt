@@ -1,0 +1,29 @@
+# St. John's Wort and Oral Contraceptives: Interaction Mechanism and Evidence
+
+## The Active Compounds
+
+Two principal constituents are implicated:
+
+- **Hyperforin** — the primary pharmacologically active compound, and the main driver of the interaction
+- **Hypericin** — formerly thought to be the key你这 agent, now considered less relevant to the interaction
+
+## Mechanism
+
+The interaction is primarily mediated through **pregnane X receptor (PXR) activation**:
+
+1. Hyperforin acts as a ligand/agonist for PXR, a nuclear transcription receptor expressed in the liver and intestine.
+2. PXR activation **upregulates expression of CYP3A4**, the enzyme responsible for metabolizing the ethinyl estradiol and progestin components of combined oral contraceptives.
+3. PXR activation also **induces UGT enzymes** (glucuronosyltransferases) and possibly **P-glycoprotein**, contributing to increased clearance of contraceptive hormones.
+4. The net effect is **reduced serum concentrations** of estrogen and progestin, potentially falling below the threshold needed to suppress the hypothalamic-pituitary-ov-getting-ovarian axis and maintain ovulation suppression.
+
+There is also some evidence that hyperforin may induce CYP2C9 and CYP2C19, though the CYP3A4 pathway is considered dominant for this interaction.
+
+## Summary of Evidence
+
+### Pharmacokinetic Studies
+
+- **Steinberg et al. (2006)** — Conducted a randomized crossover study in healthy women. Found that St. John's wort (at ~900 mg/day standardized to 0.3% hyperforin) significantly reduced LPS levels (the active metabolite of ethinyl estradiol) by approximately **34%** and FSH levels (a marker of ovarian activity, indicating reduced ovulation suppression) by about **30%**. This is one of the most cited studies.
+- **Brockmöller et al. (2003)** — Demonstrated measurable induction of CYP3A4 activity by St. John's wort extracts, providing pharmacokinetic plausibility.
+- **Giner et al. (2003)** — Showed that St. John's wort reduced ethinyl estradiol AUC and Cmax in a small study.
+
+### Case Reports and Clinical Observ

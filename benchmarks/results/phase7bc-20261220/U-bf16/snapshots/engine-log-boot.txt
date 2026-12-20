@@ -1,0 +1,6 @@
+[pico-entrypoint] starting pico-qwen4: model=/models/Qwen4-35B-A3B-NVFP4 dflash2=/models/Qwen4-35B-A3B-DFlash2-Agent lora=/models/Qwen4-35B-A3B-Uncensored-LoRA slots=1 ctx=262144 port=8030
+[pico-qwen4] Loading DFlash2 drafter (native BF16, shadow_lm_head=shared) from /models/Qwen4-35B-A3B-DFlash2-Agent...
+[pico-qwen4] Loaded abliteration LoRA (exact FP32 rank-2 subspace projection) for 26 layers (416.0 KiB VRAM)
+[pico-qwen4] Weights loaded directly from safetensors in 4.80s: 23.71 GiB GPU VRAM (dense=bf16, dflash2=on, vision=on, ablate=26L)
+[pico-qwen4] Engine ready: 1 slots x 262144 ctx (kv=fp8, vision=bf16-vit, ckpts=2+4, slots=3.13 GiB, l2_ram=0.00 GiB), GPU free=3.83 / 122.74 GiB
+[srv] Serving 'qwen4-35b-a3b' on http://0.0.0.0:8030 (pure C++20 in-process, max_slots=1, max_context=262144, web_dir=/opt/pico/web)

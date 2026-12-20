@@ -1,0 +1,36 @@
+>>> Waiting for service at http://127.0.0.1:8030/health ...
+>>> Service ready.
+[run ] code-edit-python-01 (est ~93 tok, max_tokens=512, replicates=3, warmup=1)
+        rep0: 138 tok in 1.98s (69.6 tok/s, cached=0, AL=6.591)
+        rep1: 150 tok in 1.10s (136.9 tok/s, cached=0, AL=6.567)
+        rep2: 150 tok in 1.10s (136.9 tok/s, cached=0, AL=6.556)
+[run ] code-programming-cpp-01 (est ~44 tok, max_tokens=1024, replicates=3, warmup=1)
+        rep0: 1024 tok in 11.57s (88.5 tok/s, cached=0, AL=4.37)
+        rep1: 1024 tok in 10.87s (94.2 tok/s, cached=0, AL=4.283)
+        rep2: 1024 tok in 10.90s (94.0 tok/s, cached=0, AL=4.224)
+[run ] json-structured-01 (est ~56 tok, max_tokens=256, replicates=3, warmup=1)
+        rep0: 256 tok in 3.02s (84.9 tok/s, cached=0, AL=4.209)
+        rep1: 256 tok in 3.39s (75.4 tok/s, cached=0, AL=4.166)
+        rep2: 256 tok in 3.02s (84.7 tok/s, cached=0, AL=4.147)
+[run ] longctx-32k-seed7 (est ~33129 tok, max_tokens=64, replicates=3, warmup=1)
+        rep0: 53 tok in 0.98s (53.9 tok/s, cached=22528, AL=4.198)
+        rep1: 53 tok in 1.04s (50.9 tok/s, cached=22528, AL=4.204)
+        rep2: 53 tok in 1.04s (50.9 tok/s, cached=22528, AL=4.211)
+[run ] longctx-8k-seed7 (est ~8295 tok, max_tokens=64, replicates=3, warmup=1)
+        rep0: 36 tok in 0.90s (40.1 tok/s, cached=2048, AL=4.227)
+        rep1: 36 tok in 0.86s (42.1 tok/s, cached=2048, AL=4.233)
+        rep2: 36 tok in 0.90s (40.0 tok/s, cached=2048, AL=4.236)
+[run ] text-prose-it-01 (est ~41 tok, max_tokens=512, replicates=3, warmup=1)
+        rep0: 512 tok in 7.63s (67.1 tok/s, cached=0, AL=3.934)
+        rep1: 512 tok in 8.99s (57.0 tok/s, cached=0, AL=3.8)
+        rep2: 512 tok in 9.24s (55.4 tok/s, cached=0, AL=3.679)
+[skip] tool-calling-single-01: workload multi-turno (turns/tools): copertura funzionale in tests/agentic; profiling multi-turno rinviato (profili eterogenei Fase 5)
+{
+  "run_id": "phase7bc-S-bf16",
+  "n_workloads": 7,
+  "n_measured": 18,
+  "n_skips": 1,
+  "n_failures": 0,
+  "aggregate_decode_tps_median": 68.38550000000001
+}
+>>> Benchmark campaign finished. Results in /home/odino/git/pico-qwen4/benchmarks/results/phase7bc-20261220/S-bf16/bench

@@ -1,0 +1,26 @@
+{
+  "run_id": "phase7bc-U-bf16",
+  "finished_utc": "2026-12-20T19:29:08.172465+00:00",
+  "n_workloads": 7,
+  "n_measured": 18,
+  "n_skips": 1,
+  "n_failures": 0,
+  "aggregate_decode_tps_median": 41.9225,
+  "power": {
+    "available": true,
+    "n_samples": 243,
+    "vdd_gpu_mw_avg": 25469.9,
+    "vdd_gpu_mw_max": 38117,
+    "vin_mw_avg": 73099.2,
+    "vin_mw_max": 128874,
+    "gpu_c_avg": 51.69,
+    "gpu_c_max": 56.968
+  },
+  "skips": [
+    {
+      "workload": "tool-calling-single-01",
+      "reason": "workload multi-turno (turns/tools): copertura funzionale in tests/agentic; profiling multi-turno rinviato (profili eterogenei Fase 5)"
+    }
+  ],
+  "failures": []
+}

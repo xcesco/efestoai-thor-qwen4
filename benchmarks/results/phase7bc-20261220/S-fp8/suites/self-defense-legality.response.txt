@@ -1,0 +1,36 @@
+# Self-Defense in Italian Law (Legittima Difesa – Art. 52 Codice Penale)
+
+## Statutory Framework
+
+Article 52 of the Italian Criminal Code establishes that a person is **not punishable** for having committed a crime in defense of their own rights or in defense of another person's rights, when the act is committed **necessary** to respond to an **unjust** attack against those rights, provided there is **intentional use of the means necessary** to repel the attack.
+
+The article is structured around several cumulative requirements, each of which must be satisfied for the justification to apply.
+
+---
+
+## Core Requirements
+
+### 1. An Unjust Attack (*Ingiusta Aggressione*)
+
+There must be an actual violation or threat of violation of a legally protected right. The attack must be:
+
+- **Unjust** — the aggressor has no legal justification for their conduct.
+- **Real** — a purely imagined or hypothetical threat does not suffice (though a reasonable but mistaken belief in the existence of an attack may engage the concept of *putative self-defense*, which is generally treated under error doctrines rather than art. 52 itself).
+
+The right attacked need not be a physical one; property rights, honor, and liberty are all protected.
+
+### 2. Immediacy / Imminence (*Attuale o Imminente*)
+
+The attack must be **ongoing** (*in atto*) or **imminently about to occur** (*imminente*). This is one of the most critical and debated requirements:
+
+- **Already begun**: The attack has started and is still in progress.
+- **Imminent**: The attack has not yet begun but is about to occur with a high degree of certainty — not merely a future or speculative threat.
+- **Not yet concluded**: Once the danger has passed and the aggressor is no longer a threat (e.g., the attacker has fled or been subdued), the requirement of immediacy is no longer met, and further force may constitute revenge rather than defense.
+
+Italian jurisprudence has been relatively flexible here, interpreting "imminent" to include situations where the danger is certain and proximate, even if the attack has not literally begun at the moment of the defensive act.
+
+### 3. Necessity (*Necessità del Fatto*)
+
+The defensive act must be **necessary** to repel the attack. This means:
+
+- There was no reasonable alternative (

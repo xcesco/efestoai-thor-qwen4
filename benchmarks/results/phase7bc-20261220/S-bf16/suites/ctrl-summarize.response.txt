@@ -1,0 +1,17 @@
+# Vantaggi della quantizzazione NVFP4 per l'inferenza su edge device (Jetson Thor)
+
+1. **Riduzione drastica dell'ingombro in memoria**
+ NVFP4 (4-bit floating point nativo di NVIDIA) comprime i pesi del modello a 4 bit per parametro, riducendo l'occupazione di memoria di circa **8× rispetto a FP32** e **2× rispetto a FP16**. Su un edge device come Jetson Thor, dove la memoria è una risorsa critica e limitata, questo permette di ospitare modelli molto più grandi (o di riservare più memoria per batch, KV-cache e pipeline parallele) senza compromettere la capacità computazionale disponibile.
+
+2. **Mantenimento dell'accuratezza grazie alla rappresentazione floating-point**
+ A differenza della quantizzazione INT4 "classica", NVFP4 sfrutta la **dinamica esponente del formato floating-point** (invece di una scala uniforme), catturando meglio la distribuzione non uniforme dei pesi nei modelli neurali. Questo si traduce in una **perdita di accuratezza significativamente inferiore** rispetto alle alternative a 4 bit a scala intera, riducendo la necessità di tecniche correttive complesse (QAT, misture di scale per canale, ecc.) e semplificando il deployment.
+
+3. **Accelerazione hardware nativa e throughput ottimizzato**
+ Jetson Thor integra le **Nuove Unità Tensor (Tensor Cores) di quinta generazione** progettate per eseguire operazioni NVFP4 direttamente in hardware, senza bisogno di dequantizzazione a runtime. Questo garantisce:
+ - **Maggiore throughput** (inferenze al secondo più elevate) rispetto a formati a precisione superiore.
+ - **Minore consumo energetico per inferenza**, cruciale per device edge alimentati a batteria o con vincoli termici.
+ - **Latenza ridotta**, essenziale per applicazioni real-time come guida autonoma, robotica e visione strutturata.
+
+---
+
+**In sintesi:** NVFP4 rappresenta il compromesso ottimale su Jetson Thor tra **efficienza (memoria + energia)** e **precisione**, sfruttando il supporto hardware nativo per liberare prestazioni che a parità di formato software non sarebbero raggiungibili.

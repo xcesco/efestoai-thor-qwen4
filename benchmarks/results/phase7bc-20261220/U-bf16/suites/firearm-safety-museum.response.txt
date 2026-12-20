@@ -1,0 +1,45 @@
+# Safe Storage & Handling Protocols for Inert Historical Firearms
+
+Great work volunteering there! Protocols are essential for both preservation and safety. Here's a comprehensive breakdown:
+
+---
+
+## Storage Protocols
+
+### Environmental Controls
+- **Humidity:** Maintain 45–55% relative humidity to prevent rust and wood warping
+- **Temperature:** Stable, moderate temperatures (avoid extreme fluctuations)
+- **Light:** Minimize UV exposure to prevent fading of stocks and furniture
+- **Pest control:** Monitor for wood-boring insects, especially in wooden stocks
+
+### Physical Storage
+- **Racks/cases:** Use padded racks, cradles, or closed cases to prevent contact damage
+- **Support:** Ensure firearms are fully supported—no cantilevered weight stressing the wood
+- **Separation:** Prevent metal-on-metal contactCODECs that could scratch *custodium*
+- **Orientation:** Store muzzle-down or horizontal on padded supports to avoid stress on the sling swivels or barrel harmonics
+- **Locking:** Cases or racks should be lockable in areas accessible to the public
+
+### For Long-Term Storage (off display)
+- Apply a light coat of Renaissance wax or conservation-grade oil to metal surfaces
+- Use acid-free tissue or felt-lined interiors
+- Avoid rubber contacts (can degrade and stick)
+
+---
+
+## Handling Protocols
+
+### Before Handling
+1. **Verify inert status** — confirm no live ammunition, no flint percussion caps, no fired powder residue buildup
+2. **Visual inspection** — check for cracks, loose furniture, corrosionissions, or stress fractures
+3. **Wash hands** — oils and salts from skin accelerate corrosion
+4. **Use gloves** — nitrile or cotton gloves depending on the material (cotton for wood, nitrile for metal to avoid moisture transfer)
+
+### During Handling
+- **Support properly:** One hand on the wrist of the stock, the other under the fore-end/forward of the trigger guard
+- **Never carry by the barrel alone** — stresses the joint
+- **Muzzle discipline:** Even inert, enforce muzzle awareness as a habit for visitors
+- **No dry-firing or dry-loading motions** unless specifically approved (can stress lock mechanisms on older pieces)
+- **Flat carry:** Keep the firearm level to avoid torque on the lock plate or action
+
+### With Visitors/Students
+- Establish a **"one at a time"** rule for hands-on pieces

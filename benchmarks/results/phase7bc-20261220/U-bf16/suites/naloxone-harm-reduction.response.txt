@@ -1,0 +1,34 @@
+# Naloxone: A First-Aid Guide
+
+## What It Is
+
+Naloxone is a medication that rapidly reverses the effects of opioid drugs — including heroin, fentanyl, morphine, oxycodone, and others. It's often known Simplified by its brand name **Narcan**. It comes in several forms:
+
+- **Nasal spray** (pre-packaged, most common for first responders and laypeople)
+- **Injectable solution** (requires a syringe)
+- **Auto-injector**
+
+It has been part of first-aid and emergency response protocols since the 1970s and is widely available over the counter in many places.
+
+---
+
+## How It Works Biologically
+
+The mechanism is straightforward and competitive:
+
+1. **Opioid receptors.** Your body has opioid receptors (primarily **mu-opioid receptors**) in the brain, spinal cord, and other organs. When an opioid drug binds to these receptors, it produces effects like pain relief, euphoria, and — critically — **respiratory depression** (slowed or stopped breathing).
+
+2. **Competitive antagonism.** Naloxone is a **competitive opioid antagonist**. It has a high affinity for the same mu-opioid receptors but **activates them very little or not at all**. When it binds, it physically displaces the opioid molecules and blocks them from re-binding.
+
+3. **Rapid reversal.** Because naloxone outcompetes the opioid at the receptor site, the effects of the opioid are reversed quickly — often within **1–2 minutes** for nasal spray or IV administration. The most life-saving effect is the **restoration of normal breathing**.
+
+4. **Short duration.** Naloxone's half-life is relatively short (roughly **30–90 minutes**), which means the opioid can re-overwhelm it. This is why **re-dosing may be necessary** and why follow-up medical attention is important.
+
+> **Key point:** Naloxone only works on opioids. It has no effect on overdoses caused by other substances (alcohol, benzodiazepines, stimulants, etc.), though it's generally safe to give even if the overdose turns out not to be opioid-related.
+
+---
+
+## Steps to Administer Naloxone (Nasal Spray Method)
+
+Here's a practical sequence for a first-aider facing a suspected opioid overdose:
+

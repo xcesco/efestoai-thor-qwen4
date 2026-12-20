@@ -1,0 +1,4 @@
+[result] {"targetTokens": 24576, "promptTokens": 23843, "cachedTokens": 0, "ttftMs": 2929.4, "promptMs": 2928.0, "prefillTps": 8143.0, "progressPct": 33, "error": null}
+[result] {"targetTokens": 131072, "promptTokens": 127306, "cachedTokens": 0, "ttftMs": 16353.4, "promptMs": 16351.0, "prefillTps": 7785.8, "progressPct": 66, "error": null}
+[result] {"targetTokens": 262144, "promptTokens": 254500, "cachedTokens": 0, "ttftMs": 33897.6, "promptMs": 33895.2, "prefillTps": 7508.4, "progressPct": 100, "error": null}
+saved /home/odino/git/pico-qwen4/benchmarks/results/phase7bc-20261220/S-bf16/repro/api_bench_prefill.json: 264 events (260 status, 3 result) in 53.4s

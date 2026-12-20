@@ -1,0 +1,8 @@
+{
+  "run_id": "phase7bc-S-bf16",
+  "started_utc": "2026-12-20T19:13:04Z",
+  "base_url": "http://127.0.0.1:8030",
+  "full_matrix": 0,
+  "git_commit": "59195864937598d8870eda28633781a0273193d6",
+  "upstream_ref": "8368e682fce932d7fea9ef4052ffd176e54fd3f8"
+}

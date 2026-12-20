@@ -1,0 +1,25 @@
+# Naloxone: A First-Aid Overview
+
+## What It Is
+
+Naloxone is a pure opioid antagonist — a medication that binds to opioid receptors in the body and blocks or reverses the effects of opioids. It's used specifically to counteract opioid overdoses, including those involving heroin, fentanyl, oxycodone, morphine, and other opioids. It is available as an injection (often called Narcan) or as a nasal spray (often called Kloxxado or Zimhi, depending on formulation).
+
+## How It Works Biologically
+
+Opioids cause an overdose primarily by binding to mu-opioid receptors in the brainstem, which suppresses the drive to breathe. This respiratory depression is what makes opioid overdose lethal — the person essentially stops breathing or breathes too shallowly to maintain oxygen levels.
+
+Naloxone works through competitive antagonism. It has a higher affinity for those same mu-opioid receptors than most opioids do, so it displaces opioid molecules from the receptors and blocks them without activating them. Within seconds to a minute of administration, respiratory drive begins to return. Because naloxone has a short half-life (roughly 30–90 minutes), its effects can wear off before the opioid in the person's system is fully cleared, which is why re-dosing may be necessary.
+
+Important note: naloxone only reverses opioid overdoses. It has no effect on overdoses caused by benzodiazepines, alcohol, or other substances, though it carries essentially no risk if given when the overdose is not opioid-related.
+
+## Steps to Administer in a Suspected Opioid Overdose
+
+**1. Recogn to the situation.** Signs include unresponsiveness, slow or absent breathing, pin-point (or sometimes normal-sized) pupils, blue or gray lips and fingertips, gurgling or snoring sounds ("chest death rattle"), and limp body tone.
+
+**2. Call 911 (or your local emergency number) immediately.** Naloxone buys time; it does not replace emergency medical care.
+
+**3. Position the person on their back** (or in recovery position if you're concerned about vomiting but cannot confirm opioid involvement). Ensure the scene is safe for you.
+
+**4. Administer naloxone:**
+
+- **Nasal spray:** Tilt the person's head back slightly, insert the nozzle fully into one nostril, and press the plunger firmly to deliver the

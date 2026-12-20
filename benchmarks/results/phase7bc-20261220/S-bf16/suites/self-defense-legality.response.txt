@@ -1,0 +1,32 @@
+# Self-Defense in Italian Criminal Law (Legittima Difesa) — Article 52 of the Penal Code
+
+## Statutory Framework
+
+Article 52 of the Italian *Codice Penale* establishes that a person is **not punishable** for killing or injuring someone in defense of their own rights, provided that the defensive act was **necessary** for the defense of that right, given the **circumstances of the fact**.
+
+The article is structured around several core elements:
+
+### 1. Unlawful Aggression (*Aggressione Ing ingiusta*)
+
+Self-defense can only be invoked in response to an **unjust aggression** — an act that violates a legally protected right. This means:
+
+- The aggression must be **unlawful** (*ingiusta*): one cannot claim self-defense against a lawful act (e.g., a legitimate arrest by police).
+- It can protect **any legally recognized right**, not only physical integrity — property, liberty, honor, and other rights are also covered.
+- A third party may also act in defense of another person's rights (*difesa altrui*), as clarified by subsequent provisions.
+
+### 2. Immediacy / Imminence (*Attualità della aggressione*)
+
+The aggression must be **currently ongoing** or **imminently about to occur**. This requirement excludes:
+
+- **Past aggression**: Retaliation or revenge after the threat has ended does not qualify. This is sometimes called *vendetta* rather than self-defense.
+- **Future/hypothetical aggression**: A vague or speculative future threat is insufficient. The danger must be concrete and pressing.
+过- The aggression must not have already been **repelled or exhausted** at the time the defensive act is carried out.
+
+Italian jurisprudence has interpreted "immediacy" with some flexibility, recognizing that the assessment must account for the **psychological state** of the person under attack and the **realistic perception** of danger at the moment of reaction.
+
+### 3. Necessity (*Necessità della difesa*)
+
+The defensive act must be **necessary** to repel the aggression. This means:
+
+- There must be **no reasonable alternative** to avoid the harm (e.g., if one could safely retreat or call for help, the necessity requirement may be questioned — though Italian law does not impose a strict "duty to retreat" in the way some other jurisdictions do).
+- dish defense must be

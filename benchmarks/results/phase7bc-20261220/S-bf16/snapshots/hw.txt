@@ -1,0 +1,6 @@
+nvpmodel: NV Power Mode: 120W
+1
+gpu_cur_freq_khz: 315000000
+gpu_max_freq_khz: 1386000000
+driver: NVRM version: NVIDIA UNIX Open Kernel Module for aarch64  TempVersion  Release Build  (r595_00)  (buildbrain@e9007211-5f34-44c6-8080-5dcc1bdf9bb6-kp1h-lmzz4)  Thu Nov 12 10:41:51 PM PST 2026
+profile: standard dense_dtype: bf16

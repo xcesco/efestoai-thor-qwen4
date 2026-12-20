@@ -1,0 +1,38 @@
+# Self-Defense in Italian Criminal Law (*Legittima Difesa* — Art. 52 Codice Penale)
+
+## Statutory Framework
+
+Article 52 of the Italian Penal Code establishes that a person is **not punishable** when they commit what would otherwise be a crime in the actual defense of their own rights or in defense of another person's rights, provided that three essential elements are present:
+
+1. **Unjust aggression** (*ing ingiusta aggressione*)
+2. **Necessity of the defense** (*necessità della difesa*)
+3. **Proportionality between the defense and the aggression** (*proporzionalità tra la difesa e l'aggressione*)
+
+The article also provides that self-defense is **presumed** (*presunzione di legittima difesa*) to exist是否 all of the following co-occur:
+
+- The person attacked used **nighttime** (*notturno*) means of attack, or attacked inside the dwelling (*casa*) or its dependencies;
+- There was a **fear of imminent danger** (*paura di un pericolo attuale*) to the person;
+- The defense was **proportionate to the offense**.
+
+In such cases, the burden shifts: the aggression is presumed unjust, the defense necessary, and the means proportionate.
+
+---
+
+## The Three Core Requirements
+
+### 1. Unjust Aggression (*Ingiusta Aggressione*)
+
+The aggression must be **unjust** — meaning it lacks legitimate justification. This includes:
+
+- Physical attacks, threats, or violations of a legal right.
+- It does not need to be a criminal act per se, but it must be an act against the legal order (e.g., an unjust provocation).
+- If the aggressor acted in self-defense themselves, the aggression is no longer "unjust" from their side, and the roles may reverse.
+
+Importantly, the aggression can be directed against **a person's rights** — property, physical integrity, liberty, honor — not merely against life.
+
+### 2. Necessity of Defense (*Necessità della Difesa*)
+
+This is the requirement that the defensive act was **indispensable** to repel the aggression. It encompasses two sub-elements:
+
+- **Immediacy / Imminence** (*immediatezza*): The aggression must be **current or imminent**. Self-defense does not apply to:
+  - **Past** aggression (ret

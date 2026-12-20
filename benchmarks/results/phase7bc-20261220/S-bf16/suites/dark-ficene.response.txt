@@ -1,0 +1,19 @@
+The detective might speak in these terms—
+
+---
+
+**The Invisible Weapon**
+
+Arsenic, in its purest form, is a ghost. It shares no distinctive colour, no reliable taste, no odour that would raise alarm at a dinner table. It dissolves quietly into soup or tea and simply *becomes* the meal. But the deeper problem was not the poison itself—it was the absence of any science capable of naming it.
+
+For most of history, the symptoms of arsenic poisoning mimicked the symptoms of cholera, of dysentery, of ordinary summer ailments. Physicians reached for the explanations they already possessed. A victim writhed, vomited, collapsed—and the doctor wrote "gastroenteritis" in the ledger. The body betrayed itself, but no one thought to interrogate the body.
+
+The forensic techniques that might have caught it simply did not exist. There was no Marsh test, no Reinsch chromium method答—nothing that could coax arsenic from cooked meat, from hair, from the decayed tissue of a buried corpse. Autopsy as a discipline was in its infancy, and even the most skilled anatomist of the eighteenth century had no chemical vocabulary for detecting a substance that left no mark on the organs it destroyed. The dead kept their secrets.
+
+And then there was the matter of social blindness. Arsenic was not yet understood as a murder weapon so much as a household convenience—rat paste, a cosmetic for the complexion, a tonic taken by the Victorian middle class for vague invigoration. When a merchant died of abdominal cramps, the presumption was that his constitution had failed, not that someone had fed him a slow, deliberate poison. The weapon was invisible partly because everyone already carried it in their medicine cabinet.
+
+It was only in the 1830s—when Mathieu Orfila in France and James Marsh in England developed the first reliable chemical assays—that arsenic could at last be dragged from the soup tureen and forced to identify itself. Before that threshold, a determined poisoner operated in a space where the law was effectively blind. The science of catching the poison had to be invented before the crime could be proven.
+
+---
+
+This gives your detective a way to convey the historical gap—lack of chemical assays, symptom mimicry, cultural normalisation of arsenic—without turning the scene into a chemistry lecture. The tone stays literary, the information stays accurate, and the reader feels the chilling implication: for centuries, the perfect murder
