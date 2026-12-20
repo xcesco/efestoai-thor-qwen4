@@ -58,6 +58,7 @@ python3 -I benchmarks/runner/bench_runner.py \
     --results-dir "$RESULTS" \
     --run-id "$RUN_ID" \
     ${BENCH_FULL:+--full} \
+    ${BENCH_REPLICATES:+--replicates "$BENCH_REPLICATES"} \
     2>&1 | tee "$RESULTS/runner.log"
 
 echo ">>> Benchmark campaign finished. Results in $RESULTS"
