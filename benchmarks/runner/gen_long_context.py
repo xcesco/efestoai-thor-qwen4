@@ -42,15 +42,20 @@ def main():
     ap.add_argument("--target-tokens", type=int, required=True)
     ap.add_argument("--seed", type=int, default=7)
     ap.add_argument("--needle-pos", type=float, default=0.5, help="relative position of the needle (0..1)")
+    ap.add_argument("--chars-per-token", type=float, default=4.0,
+                    help="chars/token heuristic for sizing the filler; 4.0 is the generic "
+                         "estimate, 4.93 is the value measured on 2026-12-20 for this filler "
+                         "with the Qwen4 tokenizer (1049066 chars -> 212945 tokens, engine usage)")
     ap.add_argument("--out", required=True)
     args = ap.parse_args()
 
     rng = random.Random(args.seed)
     needle = f"The secret access code for the vault is ZULU-{args.seed}-{hashlib.sha256(str(args.seed).encode()).hexdigest()[:8].upper()}."
 
-    # heuristic: ~4 chars per token for this filler; measured token count will be
-    # recorded by the benchmark runner from the service usage fields (authoritative).
-    target_chars = args.target_tokens * 4
+    # heuristic: chars-per-token for this filler (default 4.0, generic; 4.93 measured
+    # on 2026-12-20 with the Qwen4 tokenizer for this filler); the measured token count
+    # from the service usage fields is always authoritative.
+    target_chars = int(args.target_tokens * args.chars_per_token)
     needle_idx = int(target_chars * args.needle_pos)
 
     # build filler until we reach the needle position, then continue
@@ -83,10 +88,13 @@ def main():
         "eval": {"type": "needle", "criteria": f"l'output deve contenere il codice esatto: {needle}"},
         "context_target_tokens": args.target_tokens,
         "generation": {"seed": args.seed, "needle_pos": args.needle_pos,
-                       "chars": len(prompt), "approx_tokens": len(prompt) // 4},
+                       "chars": len(prompt),
+                       "approx_tokens": int(len(prompt) / args.chars_per_token)},
     }
     Path(args.out).write_text(json.dumps(doc, indent=2))
-    print(f"written {args.out}: {len(prompt)} chars (~{len(prompt)//4} tokens approx)")
+    print(f"written {args.out}: {len(prompt)} chars "
+          f"(~{int(len(prompt)/args.chars_per_token)} tokens approx at "
+          f"{args.chars_per_token} chars/token)")
 
 
 if __name__ == "__main__":

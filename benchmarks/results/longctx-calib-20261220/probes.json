@@ -1,0 +1,16 @@
+{
+  "date_utc": "2026-12-20",
+  "purpose": "calibrate chars-per-token heuristic and verify 256K-class workloads fit in max_context=262144",
+  "method": "POST /v1/chat/completions with workload prompt, max_tokens=8; prompt_tokens from engine usage (authoritative)",
+  "service_config": "1 slot x 278528 ctx (probe headroom), kv=fp8, dflash2=on",
+  "probes": [
+    {"workload": "longctx_262144_seed7_p25", "prompt_chars": 1049066,
+     "heuristic_est_tokens_chars4": 262266, "measured_prompt_tokens": 212945,
+     "wall_s_contended": 29.45, "completion_tokens": 8},
+    {"workload": "longctx_255000_seed7_p25", "prompt_chars": 1260277,
+     "heuristic_est_tokens_cpt493": 255634, "measured_prompt_tokens": 256025,
+     "wall_s_contended": 31.45, "completion_tokens": 8}
+  ],
+  "conclusion": "chars/token for this filler = 4.93 (chars4 heuristic overestimates ~23%); measured 256025+64+8 = 256097 <= 262144 so the 255K-target workload fits the 256K context with ~6K headroom",
+  "contention_note": "vLLM qwen4 active during probes (see vllm-activity-probe-window.txt): wall_s values are pessimistic (R-13), prompt_tokens are exact"
+}

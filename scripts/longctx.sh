@@ -74,9 +74,12 @@ wait_health() {
 mkdir -p "$RESULTS"
 WLDIR="$RESULTS/workloads"
 mkdir -p "$WLDIR"
-for f in longctx_32768 longctx_131072 longctx_262144_seed7_p25; do
+# Workload selection: space-separated basenames (without .json)
+read -r -a WORKLOADS <<< "${LONGCTX_WORKLOADS:-longctx_32768 longctx_131072 longctx_262144_seed7_p25}"
+for f in "${WORKLOADS[@]}"; do
     cp "$ROOT/benchmarks/workloads/$f.json" "$WLDIR/" || { log "ERROR: workload $f.json missing"; exit 1; }
 done
+log "workloads: ${WORKLOADS[*]}"
 
 log "longctx campaign start: run_id=$RUN_ID replicates=$BENCH_REPLICATES"
 log "start tag: $(vllm_tag)"
