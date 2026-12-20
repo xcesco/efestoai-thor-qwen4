@@ -1,0 +1,38 @@
+>>> Waiting for service at http://127.0.0.1:8030/health ...
+>>> Service ready.
+[skip] agentic-multiturn-01: workload multi-turno (turns/tools): copertura funzionale in tests/agentic; profiling multi-turno rinviato (profili eterogenei Fase 5)
+[run ] code-edit-python-01 (est ~93 tok, max_tokens=512, replicates=3, warmup=1)
+        rep0: 167 tok in 1.35s (123.8 tok/s, cached=0, AL=6.216)
+        rep1: 150 tok in 1.11s (134.7 tok/s, cached=0, AL=6.311)
+        rep2: 150 tok in 1.12s (134.3 tok/s, cached=0, AL=6.361)
+[run ] code-programming-cpp-01 (est ~44 tok, max_tokens=1024, replicates=3, warmup=1)
+        rep0: 1024 tok in 10.39s (98.6 tok/s, cached=0, AL=4.715)
+        rep1: 1024 tok in 12.63s (81.0 tok/s, cached=0, AL=4.318)
+        rep2: 1024 tok in 12.16s (84.2 tok/s, cached=0, AL=4.149)
+[run ] json-structured-01 (est ~56 tok, max_tokens=256, replicates=3, warmup=1)
+        rep0: 256 tok in 3.21s (79.9 tok/s, cached=0, AL=4.105)
+        rep1: 256 tok in 3.33s (76.9 tok/s, cached=0, AL=4.07)
+        rep2: 256 tok in 2.97s (86.1 tok/s, cached=0, AL=4.061)
+[skip] longctx-128k-seed7: prompt stimato ~131667 token + max_tokens 64 > contesto servizio 32768; workload rinviato a finestra dedicata
+[skip] longctx-256k-seed7: prompt stimato ~262266 token + max_tokens 64 > contesto servizio 32768; workload rinviato a finestra dedicata
+[skip] longctx-32k-seed7: prompt stimato ~33129 token + max_tokens 64 > contesto servizio 32768; workload rinviato a finestra dedicata
+[run ] longctx-8k-seed7 (est ~8295 tok, max_tokens=64, replicates=3, warmup=1)
+        rep0: 36 tok in 0.90s (39.8 tok/s, cached=2048, AL=4.055)
+        rep1: 36 tok in 0.91s (39.7 tok/s, cached=2048, AL=4.06)
+        rep2: 36 tok in 0.91s (39.7 tok/s, cached=2048, AL=4.064)
+[run ] text-prose-it-01 (est ~41 tok, max_tokens=512, replicates=3, warmup=1)
+        rep0: 512 tok in 9.66s (53.0 tok/s, cached=0, AL=3.717)
+        rep1: 512 tok in 9.58s (53.5 tok/s, cached=0, AL=3.589)
+        rep2: 512 tok in 8.94s (57.2 tok/s, cached=0, AL=3.503)
+[skip] tool-calling-single-01: workload multi-turno (turns/tools): copertura funzionale in tests/agentic; profiling multi-turno rinviato (profili eterogenei Fase 5)
+[conc] text-prose-it-01 @ concurrency=1
+[conc] text-prose-it-01 @ concurrency=2
+{
+  "run_id": "calib3b-A2-default",
+  "n_workloads": 10,
+  "n_measured": 15,
+  "n_skips": 7,
+  "n_failures": 0,
+  "aggregate_decode_tps_median": 79.866
+}
+>>> Benchmark campaign finished. Results in /home/odino/git/pico-qwen4/benchmarks/results/calib3-confirm-20261220/A2-default

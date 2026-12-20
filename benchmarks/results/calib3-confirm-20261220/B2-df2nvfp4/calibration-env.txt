@@ -1,0 +1,3 @@
+config: B2-df2nvfp4
+overrides: PICO_PLE_CACHE_MB=512 PICO_DF2_NVFP4=1
+date_utc: 2026-12-20T08:05:53Z

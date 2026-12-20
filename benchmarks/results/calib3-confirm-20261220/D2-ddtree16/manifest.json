@@ -1,0 +1,8 @@
+{
+  "run_id": "calib3b-D2-ddtree16",
+  "started_utc": "2026-12-20T08:10:11Z",
+  "base_url": "http://127.0.0.1:8030",
+  "full_matrix": 1,
+  "git_commit": "bbfc46e16b96e8999a2b065734fd0d6b1232616d",
+  "upstream_ref": "8368e682fce932d7fea9ef4052ffd176e54fd3f8"
+}
