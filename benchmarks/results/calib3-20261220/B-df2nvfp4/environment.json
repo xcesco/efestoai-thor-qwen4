@@ -1,0 +1,9 @@
+{
+  "hostname": "odino",
+  "kernel": "6.8.12-1029-tegra",
+  "l4t": " R39 (release), REVISION: 2.2, GCID: 48648412, BOARD: generic, EABI: aarch64, DATE: Fri Nov 13 07:17:33 AM UTC 2026",
+  "driver": "595.113",
+  "cuda": "",
+  "gpu": "NVIDIA Thor",
+  "memory_total_gb": "122"
+}

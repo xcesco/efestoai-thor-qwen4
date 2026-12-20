@@ -1,0 +1,3 @@
+config: D-ddtree16
+overrides: PICO_PLE_CACHE_MB=512 PICO_DDTREE=16
+date_utc: 2026-12-20T07:47:54Z

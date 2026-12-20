@@ -1,0 +1,3 @@
+config: A-default
+overrides: PICO_PLE_CACHE_MB=512
+date_utc: 2026-12-20T07:33:37Z

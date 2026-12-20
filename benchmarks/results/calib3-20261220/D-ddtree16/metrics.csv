@@ -1,0 +1,34 @@
+workload,category,phase,replicate,concurrency,wall_s,ttft_s,tpot_s,decode_tps,prompt_tokens,completion_tokens,cached_tokens,reasoning_tokens,al,status,note
+agentic-multiturn-01,agentic,skip,0,1,0,,,,,,,,,skip,workload multi-turno (turns/tools): copertura funzionale in tests/agentic; profiling multi-turno rinviato (profili eterogenei Fase 5)
+code-edit-python-01,code_edit,warmup,0,1,1.6816,,,85.04,130,143,0,48,6.5,ok,warmup escluso dalle statistiche
+code-edit-python-01,code_edit,measure,0,1,0.9682,,,142.534,130,138,0,19,7.025,ok,
+code-edit-python-01,code_edit,measure,1,1,1.3009,,,128.374,130,167,0,48,6.892,ok,
+code-edit-python-01,code_edit,measure,2,1,1.8292,,,156.352,130,286,0,20,7.414,ok,
+code-edit-python-01,code_edit,ttft,0,1,1.1343,0.0853,,,,,,,,ok,"deltas=142 (solo timing, nessun conteggio token)"
+code-programming-cpp-01,code,warmup,0,1,11.8772,,,86.216,61,1024,0,1024,5.325,ok,warmup escluso dalle statistiche
+code-programming-cpp-01,code,measure,0,1,10.0365,,,102.027,61,1024,0,1024,5.233,ok,
+code-programming-cpp-01,code,measure,1,1,10.9197,,,90.57,61,989,0,988,5.024,ok,
+code-programming-cpp-01,code,measure,2,1,12.2809,,,83.381,61,1024,0,1024,4.808,ok,
+code-programming-cpp-01,code,ttft,0,1,11.0755,0.0751,,,,,,,,ok,"deltas=1025 (solo timing, nessun conteggio token)"
+json-structured-01,json,warmup,0,1,3.1281,,,81.838,97,256,0,256,4.747,ok,warmup escluso dalle statistiche
+json-structured-01,json,measure,0,1,2.8906,,,88.563,97,256,0,256,4.736,ok,
+json-structured-01,json,measure,1,1,2.2206,,,100.423,97,223,0,172,4.75,ok,
+json-structured-01,json,measure,2,1,2.0717,,,100.882,97,209,0,158,4.763,ok,
+json-structured-01,json,ttft,0,1,2.9989,0.0776,,,,,,,,ok,"deltas=256 (solo timing, nessun conteggio token)"
+longctx-128k-seed7,long_context,skip,0,1,0,,,,,,,,,skip,prompt stimato ~131667 token + max_tokens 64 > contesto servizio 32768; workload rinviato a finestra dedicata
+longctx-256k-seed7,long_context,skip,0,1,0,,,,,,,,,skip,prompt stimato ~262266 token + max_tokens 64 > contesto servizio 32768; workload rinviato a finestra dedicata
+longctx-32k-seed7,long_context,skip,0,1,0,,,,,,,,,skip,prompt stimato ~33129 token + max_tokens 64 > contesto servizio 32768; workload rinviato a finestra dedicata
+longctx-8k-seed7,long_context,warmup,0,1,1.3461,,,26.744,6766,36,0,20,4.751,ok,warmup escluso dalle statistiche
+longctx-8k-seed7,long_context,measure,0,1,0.8916,,,40.376,6766,36,2048,20,4.756,ok,
+longctx-8k-seed7,long_context,measure,1,1,0.8891,,,40.49,6766,36,2048,20,4.761,ok,
+longctx-8k-seed7,long_context,measure,2,1,0.8917,,,40.374,6766,36,2048,20,4.766,ok,
+longctx-8k-seed7,long_context,ttft,0,1,0.8889,0.6206,,,,,,,,ok,"deltas=35 (solo timing, nessun conteggio token)"
+text-prose-it-01,text,warmup,0,1,9.3845,,,52.427,76,492,0,208,4.547,ok,warmup escluso dalle statistiche
+text-prose-it-01,text,measure,0,1,8.5884,,,59.616,76,512,0,409,4.407,ok,
+text-prose-it-01,text,measure,1,1,9.5452,,,53.639,76,512,0,313,4.244,ok,
+text-prose-it-01,text,measure,2,1,9.7981,,,52.255,76,512,0,271,4.102,ok,
+text-prose-it-01,text,ttft,0,1,8.8719,0.0706,,,,,,,,ok,"deltas=513 (solo timing, nessun conteggio token)"
+tool-calling-single-01,tool_calling,skip,0,1,0,,,,,,,,,skip,workload multi-turno (turns/tools): copertura funzionale in tests/agentic; profiling multi-turno rinviato (profili eterogenei Fase 5)
+text-prose-it-01,text,concurrency,0,1,9.6496,,,53.059,76,512,0,410,,ok,agg=53.1 tok/s su 1 richieste
+text-prose-it-01,text,concurrency,0,2,7.7232,,,41.434,76,320,0,319,,ok,agg=73.0 tok/s su 2 richieste
+text-prose-it-01,text,concurrency,1,2,11.3915,,,44.946,76,512,0,409,,ok,agg=73.0 tok/s su 2 richieste

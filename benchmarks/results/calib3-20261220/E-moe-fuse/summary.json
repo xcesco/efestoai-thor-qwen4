@@ -1,0 +1,50 @@
+{
+  "run_id": "calib3-E-moe-fuse",
+  "finished_utc": "2026-12-20T07:53:25.063027+00:00",
+  "n_workloads": 10,
+  "n_measured": 15,
+  "n_skips": 7,
+  "n_failures": 0,
+  "aggregate_decode_tps_median": 79.72,
+  "power": {
+    "available": true,
+    "n_samples": 145,
+    "vdd_gpu_mw_avg": 21698.1,
+    "vdd_gpu_mw_max": 41636,
+    "vin_mw_avg": 69585.8,
+    "vin_mw_max": 100750,
+    "gpu_c_avg": 53.18,
+    "gpu_c_max": 57.187
+  },
+  "skips": [
+    {
+      "workload": "agentic-multiturn-01",
+      "reason": "workload multi-turno (turns/tools): copertura funzionale in tests/agentic; profiling multi-turno rinviato (profili eterogenei Fase 5)"
+    },
+    {
+      "workload": "longctx-128k-seed7",
+      "reason": "prompt stimato ~131667 token + max_tokens 64 > contesto servizio 32768; workload rinviato a finestra dedicata"
+    },
+    {
+      "workload": "longctx-256k-seed7",
+      "reason": "prompt stimato ~262266 token + max_tokens 64 > contesto servizio 32768; workload rinviato a finestra dedicata"
+    },
+    {
+      "workload": "longctx-32k-seed7",
+      "reason": "prompt stimato ~33129 token + max_tokens 64 > contesto servizio 32768; workload rinviato a finestra dedicata"
+    },
+    {
+      "workload": "tool-calling-single-01",
+      "reason": "workload multi-turno (turns/tools): copertura funzionale in tests/agentic; profiling multi-turno rinviato (profili eterogenei Fase 5)"
+    },
+    {
+      "workload": "concurrency",
+      "reason": "concorrenza 3 > slot servizio (2); richiede finestra dedicata (R-03)"
+    },
+    {
+      "workload": "concurrency",
+      "reason": "concorrenza 4 > slot servizio (2); richiede finestra dedicata (R-03)"
+    }
+  ],
+  "failures": []
+}
