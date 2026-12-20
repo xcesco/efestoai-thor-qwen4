@@ -35,6 +35,15 @@ Il run è avvenuto in **finestra di contesa** (R-13): il container vLLM `qwen4` 
 
 Nota: il micro-burst di concorrenza non è stato eseguito in questa run (`--concurrency 1`); la concorrenza 2-slot è già stata validata nelle fasi 4–6.
 
+## Seconda esecuzione — regressione funzionale + soak sotto traffico reale (2026-12-20, 16:46)
+
+Dopo il completamento della Fase 6d (superficie knob esausta), il servizio è stato ricontrollato nello stato di produzione (env container verificato: tutti i knob ai default) in condizioni operative vere — **vLLM con traffico agente attivo durante tutto il run** (9 righe "Running: [1-9]" nella finestra, `vllm-activity.txt`):
+
+- **Regressione funzionale: 14/14 PASS** — API 7/7 (`api-test-20261220-164605`), agentiche 4/4 (`agentic-test-20261220-164610`), multimodali 3/3 (`vision-test-20261220-164622`, incluso input malformato → 400 senza degrade del servizio).
+- **Soak 150 richieste: 6/6 PASS** (`stability-test-20261220-164627`) — 0 fallimenti in 600 s (~4.0 s/richiesta), drift 1.03× (3.94 → 4.06 s), multi-turno 8/8 (3.73 → 4.47 s), MemAvailable 31.9 → 32.0 GiB (nessuna deriva).
+
+Conferma: la robustezza non dipende dalla finestra quiet — il servizio regge sia in quiet sia sotto traffico vLLM concorrente (i valori di latenza assoluti restano quelli della finestra quiet come riferimento prestazionale).
+
 ## Conclusione
 
-Il servizio regge soak di 10 minuti sotto carico sequenziale continuo e con traffico vLLM concorrente: nessuna anomalia, nessuna degradazione misurabile, nessuna deriva di memoria. Criteri di stabilità v1 soddisfatti.
+Il servizio regge soak di 10 minuti sotto carico sequenziale continuo e con traffico vLLM concorrente: nessuna anomalia, nessuna degradazione misurabile, nessuna deriva di memoria. Criteri di stabilità v1 soddisfatti (due esecuzioni indipendenti, 12/12 check complessivi).
