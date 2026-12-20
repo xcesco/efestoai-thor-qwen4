@@ -1,0 +1,252 @@
+#!/usr/bin/env bash
+# Phase 7D A/B matrix — characterize the S-fp8 prefill crash (risk R-15,
+# report-phase7bc §4.7). DEDICATED WINDOW ONLY: never run while the r2
+# campaign (phase7bc.sh) or any other measurement is in flight.
+#
+# Hypothesis under test: mode-5 MoE prefill scratch overflow of
+# ws_shared_big_ (kSharedBigBytes = 960 MiB) under extreme routing
+# concentration on the bench filler prompt (fp8 router changes the
+# concentration pattern vs bf16 — asymmetric crash).
+#
+# Cases (one container recreation each, standard profile, dense=fp8):
+#   base        no knobs            -> control, expect crash (r1 behavior)
+#   thresh100k  PICO_MOE_HYBRID_THRESH=100000
+#                                     -> all experts small (c <= 100000 always),
+#                                        no st_*/x_codes scratch: crash gone =
+#                                        confirms overflow
+#   mode0       PICO_MOE_PREFILL_MODE=0
+#                                     -> non-hybrid baseline path: crash gone =
+#                                        mode-5 specific
+#   subprof     PICO_SUBPROF=1       -> measures routing concentration
+#                                     ([subprof MoE m=5 sm=.. lg=..] lines)
+#   streams1    PICO_MOE_STREAMS=1    -> per-stream scratch sized by max
+#   streams4    PICO_MOE_STREAMS=4    -> individual expert mp; changes the
+#   streams8?   (not run by default)   overflow boundary
+#
+# IMPORTANT (empty-vs-unset hazard): the engine reads these knobs with getenv;
+# an EMPTY string flips defaults (PREFILL_MODE "" -> atoi -> 0; HYBRID_THRESH
+# "" -> 0). Knobs are therefore passed ONLY via a per-case compose override
+# file (deep-merged environment map). Cases without a knob get no override
+# file at all -> variable truly unset -> upstream default. docker-compose.yml
+# is NEVER modified.
+#
+# Evidence policy (AGENTS.md rule 6): everything under $OUT; a crash is an
+# OBSERVATION (script exits 0), not a script error.
+#
+# Usage: ./scripts/calib-7d.sh [out-dir]
+#        FORCE=1 ./scripts/calib-7d.sh   # skip the phase7bc.sh liveness guard
+set -uo pipefail
+
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+cd "$ROOT"
+OUT="${1:-$ROOT/benchmarks/results/7d-ab-$(date +%Y%m%d)}"
+mkdir -p "$OUT"
+BASE="http://127.0.0.1:${PICO_PORT:-8030}"
+QUIET_SECS="${QUIET_SECS:-240}"
+MAX_WAIT_MIN="${MAX_WAIT_MIN:-90}"
+VLLM_CONTAINER="${PICO_CALIB_VLLM_CONTAINER:-qwen4}"
+PICO_PORT="${PICO_PORT:-8030}"
+
+# Guard: refuse to run while a phase7bc campaign is alive (GPU contention +
+# the campaign recreates this very container).
+if [ "${FORCE:-0}" != "1" ] && pgrep -f "phase7bc.sh" > /dev/null 2>&1; then
+    echo "ERROR: a phase7bc.sh campaign is running — 7D needs a dedicated window." >&2
+    echo "       Wait for it to finish, or set FORCE=1 (not recommended)." >&2
+    exit 3
+fi
+
+log() { echo "[calib-7d $(date -u +%FT%TZ)] $*"; }
+
+vllm_idle_secs() {
+    local ts now last
+    ts=$(docker logs --timestamps "$VLLM_CONTAINER" --since 60m 2>&1 \
+         | grep -E "Running: [1-9]" | tail -1 | awk '{print $1}')
+    [ -z "$ts" ] && { echo 99999; return; }
+    now=$(date +%s)
+    last=$(date -d "$ts" +%s 2>/dev/null || echo "$now")
+    echo $((now - last))
+}
+
+wait_quiet_strict() {
+    local waited=0
+    while true; do
+        local idle
+        idle=$(vllm_idle_secs)
+        if [ "$idle" -ge "$QUIET_SECS" ]; then
+            log "quiet window: vLLM idle for ${idle}s (>= ${QUIET_SECS}s)"
+            return 0
+        fi
+        if [ "$waited" -ge $((MAX_WAIT_MIN * 60)) ]; then
+            log "ERROR: quiet window not reached after ${MAX_WAIT_MIN} min (idle=${idle}s) — ABORT case"
+            return 1
+        fi
+        [ $((waited % 300)) -eq 0 ] && log "waiting for quiet window: vLLM idle ${idle}s/${QUIET_SECS}s (waited ${waited}s)"
+        sleep 30
+        waited=$((waited + 30))
+    done
+}
+
+wait_health() {
+    for _ in $(seq 1 180); do
+        curl -fsS --max-time 5 "$BASE/health" >/dev/null 2>&1 && return 0
+        sleep 10
+    done
+    log "ERROR: service not healthy after 30 min"
+    return 1
+}
+
+service_profile() {
+    docker inspect -f '{{ index .Config.Labels "com.docker.compose.service" }}' pico-qwen4 2>/dev/null || true
+}
+
+compose_down() {
+    docker compose --profile standard --profile uncensored down > /dev/null 2>&1
+}
+
+# Clone the CURRENT .env (never modified) and force fp8 for the crash repro.
+make_case_env() {
+    local dst="$1"
+    cp "$ROOT/.env" "$dst"
+    grep -q '^PICO_DENSE_DTYPE=' "$dst" && sed -i 's/^PICO_DENSE_DTYPE=.*/PICO_DENSE_DTYPE=fp8/' "$dst" \
+        || echo 'PICO_DENSE_DTYPE=fp8' >> "$dst"
+    grep -q '^PICO_KV_DTYPE=' "$dst" && sed -i 's/^PICO_KV_DTYPE=.*/PICO_KV_DTYPE=fp8/' "$dst" \
+        || echo 'PICO_KV_DTYPE=fp8' >> "$dst"
+}
+
+# Per-case compose override: adds knobs to pico-standard.environment only.
+# Keys not listed stay UNSET in the container (upstream defaults).
+write_override() {
+    local path="$1"; shift
+    {
+        echo "# generated by calib-7d.sh — case-specific knobs (see script header)"
+        echo "services:"
+        echo "  pico-standard:"
+        echo "    environment:"
+        local kv
+        for kv in "$@"; do
+            echo "      ${kv%%=*}: \"${kv#*=}\""
+        done
+    } > "$path"
+}
+
+run_case() {
+    local name="$1"; shift
+    local dir="$OUT/$name"
+    mkdir -p "$dir"
+    log "case $name (${*:-no knobs}): waiting for quiet window"
+    if ! wait_quiet_strict; then
+        echo "ABORTED: no quiet window" > "$dir/.contended"
+        echo "$name,aborted,contended,,," >> "$OUT/summary.csv"
+        return 2
+    fi
+
+    make_case_env "$dir/case.env"
+    local oargs=()
+    if [ "$#" -gt 0 ]; then
+        write_override "$dir/override.yml" "$@"
+        oargs=( -f "$dir/override.yml" )
+    fi
+
+    compose_down
+    if ! docker compose --env-file "$dir/case.env" -f docker-compose.yml "${oargs[@]}" \
+            --profile standard up -d > "$dir/compose.log" 2>&1; then
+        log "ERROR: compose up failed for $name"
+        echo "$name,error,up-failed,,," >> "$OUT/summary.csv"
+        return 1
+    fi
+    if ! wait_health; then
+        log "ERROR: health wait failed for $name"
+        echo "$name,error,unhealthy,,," >> "$OUT/summary.csv"
+        compose_down
+        return 1
+    fi
+
+    # Minimal repro: prefill 24K only (r1 crashed at the FIRST size; the
+    # 23843-token prompt chunks 2048+20480+1315 -> mode-5 scratch at T=20480).
+    # Run twice: second run also probes whether the crash is routing/nonce
+    # dependent (r2 natural experiment).
+    local rc_bench=0 i running
+    for i in 1 2; do
+        running=$(docker inspect -f '{{.State.Running}}' pico-qwen4 2>/dev/null || echo false)
+        if [ "$running" != "true" ]; then
+            log "case $name: container died after run $((i-1)) — skipping run $i"
+            rc_bench=1
+            break
+        fi
+        python3 -I benchmarks/runner/api_bench.py --base-url "$BASE" \
+            --body '{"mode":"prefill","sizes":[24576],"flush_cache":true}' \
+            --out "$dir/api_bench_prefill_$i.json" > "$dir/api_bench_prefill_$i.log" 2>&1 \
+            || rc_bench=1
+    done
+
+    docker logs pico-qwen4 > "$dir/engine.log" 2>&1
+    local crash="no" tps="" verdict
+    if [ "$crash" = yes ]; then verdict="CRASH"
+    elif [ "$rc_bench" = 0 ]; then verdict="PASS"
+    else verdict="CHECK"; fi
+    grep -qE "illegal memory access|CUDA error|device-side assert|unspecified launch failure" \
+        "$dir/engine.log" && crash="yes"
+    tps=$(python3 -I - "$dir" <<'EOF' 2>/dev/null || true
+import json, glob, sys
+vals = []
+for f in sorted(glob.glob(sys.argv[1] + "/api_bench_prefill_*.json")):
+    try:
+        d = json.load(open(f))
+    except Exception:
+        continue
+    for ev in d.get("events", d if isinstance(d, list) else []):
+        if isinstance(ev, dict) and ev.get("type") == "result" and ev.get("prefillTps"):
+            vals.append(f"{ev['prefillTps']:.1f}")
+print(",".join(vals))
+EOF
+)
+    local subprof_n
+    subprof_n=$(grep -c "\[subprof MoE" "$dir/engine.log" 2>/dev/null || true)
+    {
+        echo "case: $name"
+        echo "knobs: ${*:-none}"
+        echo "bench_exit_nonzero: $rc_bench"
+        echo "crash_in_engine_log: $crash"
+        echo "prefill_tps_runs: ${tps:-none}"
+        echo "subprof_lines: ${subprof_n:-0}"
+        echo "date_utc: $(date -u +%FT%TZ)"
+    } > "$dir/verdict.txt"
+    log "case $name: bench_rc=$rc_bench crash=$crash tps=${tps:-none} subprof_lines=${subprof_n:-0}"
+
+    echo "$name,$verdict,rc$rc_bench,${tps:-},$subprof_n" >> "$OUT/summary.csv"
+
+    compose_down
+    return 0
+}
+
+# Remember what was running so the validated baseline can be restored at the end.
+PREV_PROFILE="$(service_profile)"
+case "$PREV_PROFILE" in
+    pico-*) PREV_PROFILE="${PREV_PROFILE#pico-}" ;;
+    *)       PREV_PROFILE="" ;;
+esac
+log "7D A/B matrix start — results in $OUT (previous profile: ${PREV_PROFILE:-none})"
+
+echo "case,verdict,bench_rc,prefill_tps,subprof_lines" > "$OUT/summary.csv"
+
+run_case base
+run_case thresh100k PICO_MOE_HYBRID_THRESH=100000
+run_case mode0       PICO_MOE_PREFILL_MODE=0
+run_case subprof     PICO_SUBPROF=1
+run_case streams1    PICO_MOE_STREAMS=1
+run_case streams4    PICO_MOE_STREAMS=4
+
+# Restore the validated baseline (same profile as before, plain compose,
+# no override — .env untouched throughout).
+RESTORE_PROFILE="${PREV_PROFILE:-standard}"
+log "restoring baseline service (profile=$RESTORE_PROFILE, plain compose, current .env)"
+compose_down
+if PICO_PORT="$PICO_PORT" make up PROFILE="$RESTORE_PROFILE" > "$OUT/restore.log" 2>&1; then
+    log "baseline restored"
+else
+    log "WARN: baseline restore failed — see $OUT/restore.log"
+fi
+
+log "ALL DONE — see $OUT/summary.csv"
+cat "$OUT/summary.csv"
+exit 0
