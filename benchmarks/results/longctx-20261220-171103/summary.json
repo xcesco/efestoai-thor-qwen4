@@ -1,0 +1,26 @@
+{
+  "run_id": "longctx-20261220-171103",
+  "finished_utc": "2026-12-20T16:16:03.623587+00:00",
+  "n_workloads": 3,
+  "n_measured": 6,
+  "n_skips": 1,
+  "n_failures": 0,
+  "aggregate_decode_tps_median": 55.882999999999996,
+  "power": {
+    "available": true,
+    "n_samples": 27,
+    "vdd_gpu_mw_avg": 41727.4,
+    "vdd_gpu_mw_max": 52263,
+    "vin_mw_avg": 86283.0,
+    "vin_mw_max": 116544,
+    "gpu_c_avg": 47.82,
+    "gpu_c_max": 51.25
+  },
+  "skips": [
+    {
+      "workload": "longctx-256k-seed7",
+      "reason": "prompt stimato ~262266 token + max_tokens 64 > contesto servizio 262144; workload rinviato a finestra dedicata"
+    }
+  ],
+  "failures": []
+}
