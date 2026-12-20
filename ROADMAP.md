@@ -31,6 +31,7 @@ Porting di [pico-thor-qwen4](https://github.com/tu95/pico-thor-qwen4) v0.10.0 (c
 12. [ ] Fase 5 residuo (finestra dedicata): long-context 32K–256K, concorrenza 3–4, profili multi-turno/eterogenei
 13. [x] Fase 6: calibrazione 20 SM — esito negativo documentato, default upstream confermati; R-01 chiuso (`docs/test-report-phase6.md`)
 14. [ ] Investigazione determinismo QSA (rumore atomicAdd su 20 SM) e baseline pulita long-context/concorrenza 3–4 in finestra dedicata
+15. [x] Suite di stabilità/soak (`tests/stability/` + `make test-stability`): 150 richieste sequenziali, 0 fallimenti, drift latenza 1.03×, nessun leak di memoria — `docs/test-report-stability.md` (2026-12-20)
 
 ## Criteri di completamento v1
 

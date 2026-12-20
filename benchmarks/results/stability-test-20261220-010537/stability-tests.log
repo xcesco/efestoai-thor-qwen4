@@ -1,0 +1,8 @@
+[PASS] preflight_health status=200 {'status': 'ok', 'model': 'qwen4-35b-a3b', 'api_key': False}
+[PASS] soak_no_failures 0 failures su 10 richieste in 39s
+[PASS] multiturn_growth turni=8/8 first=4.16s last=5.07s
+[PASS] latency_drift ratio=0.86 (first=3.90s last=3.37s, soglia warn 1.5, fail 2.0)
+[PASS] post_health status=200
+[PASS] memory_no_leak MemAvailable 30.4 -> 30.3 GiB (drop 0.04 GiB, soglia 8.0)
+
+>>> 6/6 check PASS — dettagli in /home/odino/git/pico-qwen4/benchmarks/results/stability-test-20261220-010537/stability-tests.json

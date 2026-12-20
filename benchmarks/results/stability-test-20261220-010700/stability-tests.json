@@ -1,0 +1,73 @@
+{
+  "base_url": "http://127.0.0.1:8030",
+  "started_utc": "2026-12-20T00:07:00Z",
+  "params": {
+    "base_url": "http://127.0.0.1:8030",
+    "output": "/home/odino/git/pico-qwen4/benchmarks/results/stability-test-20261220-010700/stability-tests.json",
+    "requests": 150,
+    "max_tokens": 256,
+    "concurrency": 1,
+    "health_every": 10
+  },
+  "checks": [
+    {
+      "test": "preflight_health",
+      "status": "PASS",
+      "detail": "status=200 {'status': 'ok', 'model': 'qwen4-35b-a3b', 'api_key': False}"
+    },
+    {
+      "test": "soak_no_failures",
+      "status": "PASS",
+      "detail": "0 failures su 150 richieste in 587s"
+    },
+    {
+      "test": "multiturn_growth",
+      "status": "PASS",
+      "detail": "turni=8/8 first=4.02s last=5.06s"
+    },
+    {
+      "test": "latency_drift",
+      "status": "PASS",
+      "detail": "ratio=1.03 (first=3.89s last=3.99s, soglia warn 1.5, fail 2.0)"
+    },
+    {
+      "test": "post_health",
+      "status": "PASS",
+      "detail": "status=200"
+    },
+    {
+      "test": "memory_no_leak",
+      "status": "PASS",
+      "detail": "MemAvailable 30.3 -> 30.3 GiB (drop -0.01 GiB, soglia 8.0)"
+    }
+  ],
+  "failures": [],
+  "mem_available_gib_start": 30.31993865966797,
+  "prefix_cache_hit_ratio_start": 0.258435,
+  "prompt_tokens_cached_start": 9950.0,
+  "soak": {
+    "requests": 150,
+    "failures": 0,
+    "wall_s": 586.8,
+    "req_per_s": 0.256
+  },
+  "multiturn_growth": {
+    "turns": 8,
+    "ok": true,
+    "first_wall_s": 4.02,
+    "last_wall_s": 5.06,
+    "history_chars_end": 1955
+  },
+  "drift": {
+    "first_quartile_median_s": 3.89,
+    "last_quartile_median_s": 3.99,
+    "ratio": 1.025
+  },
+  "mem_available_gib_end": 30.324939727783203,
+  "mem_available_drop_gib": -0.01,
+  "prefix_cache_hit_ratio_end": 0.255978,
+  "prompt_tokens_cached_end": 11755.0,
+  "finished_utc": "2026-12-20T00:17:24Z",
+  "n_checks": 6,
+  "n_failures": 0
+}
