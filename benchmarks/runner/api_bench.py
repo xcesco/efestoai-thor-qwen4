@@ -59,8 +59,16 @@ def main():
     print(f"saved {args.out}: {len(events)} events ({n_status} status, {n_result} result) "
           f"in {round(time.time() - t0, 1)}s")
     if n_result == 0:
-        print("WARNING: no result event received", file=sys.stderr)
-        sys.exit(1)
+        # pi mode ends with done{status:completed} and final per-slot stats
+        # inside the last pi_state event; accept that as success.
+        done_ok = any(e["event"] == "done" and e["data"].get("status") == "completed"
+                      for e in events)
+        if done_ok:
+            print("completed via done event (no result event; pi stats in last pi_state)",
+                  flush=True)
+        else:
+            print("WARNING: no result event received", file=sys.stderr)
+            sys.exit(1)
 
 
 if __name__ == "__main__":
