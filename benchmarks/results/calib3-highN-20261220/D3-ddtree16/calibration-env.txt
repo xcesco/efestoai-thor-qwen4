@@ -1,0 +1,4 @@
+config: D3-ddtree16
+overrides: PICO_PLE_CACHE_MB=512 PICO_DDTREE=16
+replicates: 9
+date_utc: 2026-12-20T08:31:55Z

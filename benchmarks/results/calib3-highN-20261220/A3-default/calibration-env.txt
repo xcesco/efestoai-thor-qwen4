@@ -1,0 +1,4 @@
+config: A3-default
+overrides: PICO_PLE_CACHE_MB=512
+replicates: 9
+date_utc: 2026-12-20T08:17:05Z

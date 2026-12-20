@@ -1,0 +1,8 @@
+{
+  "run_id": "calib3c-G3-nvfp4-ddt16",
+  "started_utc": "2026-12-20T08:37:33Z",
+  "base_url": "http://127.0.0.1:8030",
+  "full_matrix": 1,
+  "git_commit": "aea155ddc58181362762d139b22e4b4a32bb9e04",
+  "upstream_ref": "8368e682fce932d7fea9ef4052ffd176e54fd3f8"
+}
