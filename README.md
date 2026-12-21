@@ -73,7 +73,7 @@ stessi pesi — switch con `make down` + `make up PROFILE=…`):
 |---|---|---|
 | `standard` | `make up PROFILE=standard` | Riferimento sperimentale Phase 4–6, senza LoRA |
 | `uncensored` | `make up PROFILE=uncensored` | + LoRA abliteration OpenUncensored (rank-2, 26 layer) |
-| **`production`** | `make up PROFILE=production` | **Configurazione validata U-fp8** (campagna 7U): fp8 dense + kv-fp8 + LoRA uncensored, **8 slot × 256K contesto**, vision attiva. Record di progetto: 322.0 tok/s aggregati a 8 sessioni, 234.7 tok/s code-edit singola sessione, TTFT migliori. Knob fissati nel compose (riproducibile) |
+| **`production`** | `make up PROFILE=production` | **Versione di riferimento del progetto** — U-fp8 (campagna 7U-B, ripetuta come 7UB-RIF sull'immagine adottata mode 9): fp8 dense + kv-fp8 + LoRA uncensored, **8 slot × 256K contesto**, vision attiva. Record di progetto: **324.5 tok/s aggregati a 8 sessioni** (matrice @64K, campagna 7UB-RIF), 241.6 tok/s code-edit singola sessione, TTFT migliori. Knob fissati nel compose (riproducibile) — dettagli: `docs/config-riferimento-7ub-20261221.md` |
 
 Il profilo `production` supporta: contesto fino a **262144 token**, **immagini**
 (fino a 32 parti/richiesta; base64, data-URL, `http://`, `file://` con
@@ -113,6 +113,8 @@ pico-qwen4-jetson-thor/
 - `docs/upstream-analysis.md` — analisi del motore upstream v0.10.0.
 - `docs/porting-plan.md` — strategia di porting DRIVE→Jetson.
 - `docs/risk-register.md` — rischi e mitigazioni.
+- `docs/config-production-20261221.md` — definizione completa del profilo `production` (U-fp8).
+- `docs/config-riferimento-7ub-20261221.md` — **versione di riferimento del progetto** (matrice, gate, gap noti).
 - `docs/dashboard.html` — dashboard di consolidamento del progetto (numeri estratti dalle evidenze; rigenerabile con `make dashboard`).
 
 ## Licenza e attribuzioni

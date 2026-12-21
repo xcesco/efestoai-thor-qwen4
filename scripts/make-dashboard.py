@@ -195,7 +195,8 @@ def main():
     campaigns = [
         ("7F — S-bf16, 8 slot @64K", RES / "phase7f-20261221" / "bench"),
         ("7U — U-bf16, 8 slot @64K", RES / "7u-20261221" / "u-bf16-8slot" / "bench"),
-        ("7U — U-fp8, 8 slot @64K (record progetto)", RES / "7u-20261221" / "u-fp8-8slot" / "bench"),
+        ("7U — U-fp8, 8 slot @64K (precedente record)", RES / "7u-20261221" / "u-fp8-8slot" / "bench"),
+        ("7UB-RIF — U-fp8, 8 slot @64K, mode 9 (VERSIONE DI RIFERIMENTO)", RES / "7ub-ref-20261221" / "bench"),
     ]
     camp_html = []
     for label, bdir in campaigns:
