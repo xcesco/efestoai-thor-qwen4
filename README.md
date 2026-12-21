@@ -55,7 +55,7 @@ make build           # build immagine Docker (builder + runtime)
 make test-engine     # test kernel/motore senza modello
 make models          # download checkpoint (riprendibile)
 make test-model      # validazione inferenza (richiede finestra memoria)
-make up              # avvio servizio su 127.0.0.1:8030
+make up              # avvio servizio su 0.0.0.0:8000 (porta da .env; PROFILE di default: standard)
 make test-api        # test API/OpenAI/Anthropic
 make benchmark       # benchmark (background, riprendibile)
 make report          # report HTML
@@ -66,8 +66,9 @@ Vedi anche `make help`.
 
 ## Configurazioni (profili)
 
-Tre profili mutualmente esclusivi (stesso container `pico-qwen4`, stessa porta 8030,
-stessi pesi — switch con `make down` + `make up PROFILE=…`):
+Tre profili mutualmente esclusivi (stesso container `pico-qwen4`, stessa porta —
+**8000 dal cut-over del 2026-12-21**, definita in `.env` — stessi pesi — switch con
+`make down` + `make up PROFILE=…`):
 
 | Profilo | Comando | Descrizione |
 |---|---|---|
@@ -87,6 +88,18 @@ e il servizio vLLM `qwen4` non siano mai in esecuzione insieme: `make up` arrest
 `qwen4` prima del bring-up, il watcher arresta pico se qwen4 viene riavviato
 manualmente. Stato: `make mutex-status`; ripristino vLLM: `make vllm-restore`.
 
+**Dal 2026-12-21 Pico ha sostituito `qwen4`** (direttiva utente): lo stesso
+servizio vLLM esterno è stato fermato e Pico lavora al suo posto sulla porta
+**8000**, con stesso nome modello servito (`qwen4`) e stesso token API — quindi
+Claude Code (`ANTHROPIC_BASE_URL=http://127.0.0.1:8000/`) e qualsiasi client
+esistente funzionano **senza modifiche**. Pico espone nativamente l'API
+Anthropic Messages (`/v1/messages` con tool e streaming) oltre agli endpoint
+OpenAI-compatible. `qwen4` resta fermo (restart policy `no`, container e
+immagine intatti) come rollback; il cut-over è riproducibile con
+`scripts/switchover-pico.sh` e documentato in
+`docs/switchover-qwen4-pico-20261221.md`. Il watcher `pico-mutex` rimane attivo
+come rete di sicurezza.
+
 ## Struttura
 
 ```
@@ -96,7 +109,7 @@ pico-qwen4-jetson-thor/
 ├── CHANGELOG.md
 ├── Makefile               # comandi operativi
 ├── Dockerfile             # multi-stage: builder / runtime / benchmark
-├── docker-compose.yml     # servizio su porta 8030 (profili standard/uncensored/production)
+├── docker-compose.yml     # servizio su porta 8000 dal 2026-12-21 (profili standard/uncensored/production)
 ├── .env.example
 ├── upstream/              # submodule pico-thor-qwen4 @ v0.10.0 (8368e68)
 ├── patches/jetson-thor/   # patch minime specifiche Jetson
@@ -115,6 +128,7 @@ pico-qwen4-jetson-thor/
 - `docs/risk-register.md` — rischi e mitigazioni.
 - `docs/config-production-20261221.md` — definizione completa del profilo `production` (U-fp8).
 - `docs/config-riferimento-7ub-20261221.md` — **versione di riferimento del progetto** (matrice, gate, gap noti).
+- `docs/switchover-qwen4-pico-20261221.md` — cut-over del servizio: Pico sostituisce vLLM `qwen4` sulla porta 8000 (analisi, timeline, rollback).
 - `docs/dashboard.html` — dashboard di consolidamento del progetto (numeri estratti dalle evidenze; rigenerabile con `make dashboard`).
 
 ## Licenza e attribuzioni

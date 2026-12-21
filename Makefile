@@ -4,7 +4,11 @@
 SHELL := /bin/bash
 .DEFAULT_GOAL := help
 
-PORT ?= 8030
+# Service port: single source of truth is the local .env (PICO_PORT). Since the
+# 2026-12-21 switchover Pico replaced the vLLM qwen4 service on port 8000.
+# Empty result (no .env) degrades gracefully to 8030 via the :- defaults in
+# compose and the test scripts; CLI/env override still wins (PORT=… make up).
+PORT ?= $(shell sed -n 's/^PICO_PORT=//p' .env 2>/dev/null | head -1)
 HOST ?= 127.0.0.1
 # Compose profile selection: standard | uncensored (Phase 7A).
 # The two profiles are mutually exclusive (same port + container name).

@@ -5,7 +5,7 @@ set -uo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$ROOT"
-PORT="${1:-8030}"
+PORT="${1:-8000}"
 
 echo "=== 1/4 engine tests (no model) ==="
 ./scripts/test-engine.sh || { echo "VALIDATION FAILED at engine tests"; exit 1; }

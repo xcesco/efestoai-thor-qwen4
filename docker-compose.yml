@@ -8,15 +8,22 @@
 #   docker compose --profile production  up -d   # U-fp8 production (uncensored, 8 slots x 256K)
 #
 # Selecting one profile and then the other requires recreating the container
-# (down + up); running both at once is impossible by design (same port 8030 and
+# (down + up); running both at once is impossible by design (same port and
 # container_name pico-qwen4) and is never wanted (two model copies in RAM).
+#
+# Service port: PICO_PORT in the local .env — 8000 since the 2026-12-21
+# switchover, when Pico REPLACED the vLLM qwen4 service (same port, same
+# served-model name 'qwen4', same API token) so Claude Code keeps working
+# unchanged. The qwen4 container is kept stopped (restart=no) as rollback;
+# the gpu-mutex watcher remains as a safety net. See
+# docs/switchover-qwen4-pico-20261221.md.
 #
 # Host bind address is configurable via PICO_BIND (.env); default 127.0.0.1
 # (localhost-only, AGENTS.md rule 2). Setting PICO_BIND=0.0.0.0 exposes the
 # API + web console on all interfaces — explicitly authorized by the user on
-# 2026-12-20 (no API key is set by default: network clients could use the GPU
-# and the console's Unload button).
-# Does NOT touch any existing service (vLLM on 8000 etc.).
+# 2026-12-20. Since the switchover an API key IS set (PICO_API_KEY in .env,
+# never committed): Bearer / x-api-key accepted on every endpoint.
+# The retired qwen4 service used port 8000; neon-* containers are untouched.
 
 x-pico-base: &pico-base
   build:

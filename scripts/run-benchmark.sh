@@ -7,7 +7,7 @@ set -uo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 RESULTS="${1:-$ROOT/benchmarks/results/$(date +%Y%m%d-%H%M%S)}"
 RUN_ID="${2:-$(basename "$RESULTS")}"
-PORT="${PICO_PORT:-8030}"
+PORT="${PICO_PORT:-8000}"
 HOST="${PICO_BENCH_HOST:-127.0.0.1}"
 BASE="http://$HOST:$PORT"
 

@@ -4,7 +4,7 @@
 set -uo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-PORT="${1:-8030}"
+PORT="${1:-8000}"
 BASE="http://127.0.0.1:$PORT"
 TS=$(date +%Y%m%d-%H%M%S)
 OUT="$ROOT/benchmarks/results/api-test-$TS"

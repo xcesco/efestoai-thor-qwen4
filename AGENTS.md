@@ -5,7 +5,7 @@ Progetto: porting containerizzato e validato di pico-thor-qwen4 v0.10.0 su NVIDI
 ## Regole operative (vincolanti)
 
 1. **Non toccare i servizi vLLM esistenti** (container `qwen4` porta 8000, `neon-*`, ecc.). Nessun arresto, restart o riconfigurazione di container estranei al progetto.
-2. **Porta progetto: 8030**, esposizione iniziale solo su `127.0.0.1`.
+2. **Porta progetto: 8030**, esposizione iniziale solo su `127.0.0.1`. *Override 2026-12-21 (direttiva utente): Pico ha sostituito il servizio vLLM `qwen4` e lavora sulla porta **8000** (bind `0.0.0.0` già autorizzato 2026-12-20; token identico a quello di `qwen4`, custodito in `.env` locale — mai nel repository). Cut-over e rollback: `scripts/switchover-pico.sh`, `docs/switchover-qwen4-pico-20261221.md`.*
 3. **Nessuna modifica globale dell'host** senza autorizzazione esplicita: driver NVIDIA, CUDA di sistema, JetPack/L4T, hugepages, kernel, systemd, configurazioni Docker globali, profilo energetico, reboot, cancellazione modelli.
 4. **Nessun token/credenziale nel repository.** I repo HF target sono pubblici; non copiare `HF_TOKEN` da altri container.
 5. **Nessun push/pubblicazione su remoti** senza autorizzazione.
