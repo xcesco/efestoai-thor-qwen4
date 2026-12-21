@@ -18,7 +18,10 @@ QUIET_SECS="${QUIET_SECS:-240}"
 MAX_WAIT_MIN="${MAX_WAIT_MIN:-90}"
 VLLM_CONTAINER="${PICO_CALIB_VLLM_CONTAINER:-qwen4}"
 
-if [ "${FORCE:-0}" != "1" ] && pgrep -f "phase7bc.sh|calib-7" > /dev/null 2>&1; then
+# NB: the pattern must NOT match this script's own name — pgrep -f would
+# self-match "calib-7d-prof.sh" via "calib-7" and always abort (hit in the
+# 2026-12-21 dedicated window). List the sibling campaigns explicitly.
+if [ "${FORCE:-0}" != "1" ] && pgrep -f "phase7bc.sh|calib-7d\.sh|calib-7f\.sh" > /dev/null 2>&1; then
     echo "ERROR: another campaign/calibration script is running." >&2
     exit 3
 fi

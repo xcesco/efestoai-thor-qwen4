@@ -181,25 +181,19 @@ run_case() {
 
     docker logs pico-qwen4 > "$dir/engine.log" 2>&1
     local crash="no" tps="" verdict
+    # Crash detection BEFORE verdict: the first run computed the verdict from
+    # the pre-grep crash value, so summary.csv under-reported CRASH as CHECK.
+    # "cuBLAS error" added: the streams4 case killed the engine with a
+    # cublasLtMatmul failure (code=13) and no "illegal memory access" line.
+    grep -qE "illegal memory access|CUDA error|device-side assert|unspecified launch failure|cuBLAS error" \
+        "$dir/engine.log" && crash="yes"
     if [ "$crash" = yes ]; then verdict="CRASH"
     elif [ "$rc_bench" = 0 ]; then verdict="PASS"
     else verdict="CHECK"; fi
-    grep -qE "illegal memory access|CUDA error|device-side assert|unspecified launch failure" \
-        "$dir/engine.log" && crash="yes"
-    tps=$(python3 -I - "$dir" <<'EOF' 2>/dev/null || true
-import json, glob, sys
-vals = []
-for f in sorted(glob.glob(sys.argv[1] + "/api_bench_prefill_*.json")):
-    try:
-        d = json.load(open(f))
-    except Exception:
-        continue
-    for ev in d.get("events", d if isinstance(d, list) else []):
-        if isinstance(ev, dict) and ev.get("type") == "result" and ev.get("prefillTps"):
-            vals.append(f"{ev['prefillTps']:.1f}")
-print(",".join(vals))
-EOF
-)
+    # prefill tok/s from the runner's [result] log lines (authoritative; the
+    # saved JSON event schema varies across runner versions).
+    tps=$(cat "$dir"/api_bench_prefill_*.log 2>/dev/null \
+          | grep -o '"prefillTps": [0-9.]*' | awk '{printf "%s%s", (NR>1?";":""), $2}')
     local subprof_n
     subprof_n=$(grep -c "\[subprof MoE" "$dir/engine.log" 2>/dev/null || true)
     {
