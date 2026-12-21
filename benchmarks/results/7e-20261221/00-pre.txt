@@ -1,0 +1,22 @@
+== 7E pre-state 2026-12-21T15:00:57Z
+pico-qwen4	Exited (0) 3 hours ago
+pico-mutex	Up 8 hours
+qwen4	Up 3 hours
+
+vLLM    'qwen4': running
+Pico    'pico-qwen4': exited
+Watcher 'pico-mutex': running
+--- mutex log (last 10) ---
+[gpu-mutex 2026-12-21T11:47:46Z] stopped 'pico-qwen4' — viceversa rule: qwen4 launch stops pico (user directive 2026-12-21)
+[gpu-mutex 2026-12-21T11:47:46Z] started vLLM 'qwen4' (state=exited)
+[gpu-mutex 2026-12-21T11:51:25Z] stopped 'qwen4' — launching Pico requires exclusive GPU (user directive 2026-12-21)
+[gpu-mutex 2026-12-21T11:51:25Z] vLLM 'qwen4' is down; restore later with: ./scripts/gpu-mutex.sh restore-qwen4 (or: make vllm-restore)
+
+pico-qwen4-jetson-thor:runtime-cuda135	d88477b065d1	1.4GB
+pico-qwen4-jetson-thor:runtime	6c68290a6c59	1.35GB
+
+== cuBLASLt inside runtime-cuda135 (verified 2026-12-21 via docker cp + ctypes):
+cublasLtGetVersion() = 131100 -> lt_nvfp4_grouped_supported()=true -> MoE prefill mode 9 auto (dense.cu:5688-5691, moe_nvfp4.cu:6830)
+
+MemTotal:       128702712 kB
+MemAvailable:   66009268 kB

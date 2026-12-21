@@ -1,0 +1,17 @@
+[pico-qwen4] PLE 2-way cache: 2048 MiB (8388608 sets x 2 ways, 4 KiB page backfill)
+[pico-qwen4] Loading embed_tokens, lm_head, hyper_connection_mixer...
+[pico-qwen4] Loaded layer  1/40 (VRAM 1.89 GiB)
+[pico-qwen4] Loaded layer 10/40 (VRAM 6.09 GiB)
+[pico-qwen4] Loaded layer 20/40 (VRAM 10.73 GiB)
+[pico-qwen4] Loaded layer 30/40 (VRAM 15.37 GiB)
+[pico-qwen4] Loaded layer 40/40 (VRAM 20.01 GiB)
+[pico-qwen4] Loading native Qwen4-VL Vision Encoder (27L ViT + 2x2 Merger, BF16)...
+[pico-qwen4] Loaded Vision Encoder: 27L ViT + Merger (851.8 MiB BF16 VRAM)
+[pico-qwen4] Loading DFlash2 drafter (FP8, shadow_lm_head=shared) from /models/Qwen4-35B-A3B-DFlash2-Agent...
+[pico-qwen4] Loaded abliteration LoRA (exact FP32 rank-2 subspace projection) for 26 layers (416.0 KiB VRAM)
+[pico-qwen4] Weights loaded directly from safetensors in 2.51s: 21.34 GiB GPU VRAM (dense=fp8, dflash2=on, vision=on, ablate=26L)
+[pico-qwen4] Engine ready: 8 slots x 262144 ctx (kv=fp8, vision=bf16-vit, ckpts=1+1, slots=23.01 GiB, l2_ram=0.00 GiB), GPU free=6.61 / 122.74 GiB
+[parity] DFlash2 OFF: 4 toks in 44.3 ms (67.7 tok/s)
+[parity] DFlash2 ON : 4 toks in 36.6 ms (81.9 tok/s, AL=2.00)
+[parity] PASS 100% BIT-EXACT (3/3 exact greedy tokens matched)
+test-parity rc=0 2026-12-21T15:01:40Z

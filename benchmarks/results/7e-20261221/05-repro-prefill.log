@@ -1,0 +1,5 @@
+[result] {"targetTokens": 24576, "promptTokens": 23844, "cachedTokens": 0, "ttftMs": 3133.5, "promptMs": 3132.4, "prefillTps": 7612.0, "progressPct": 33, "error": null}
+[result] {"targetTokens": 131072, "promptTokens": 127307, "cachedTokens": 0, "ttftMs": 16067.9, "promptMs": 16066.5, "prefillTps": 7923.8, "progressPct": 66, "error": null}
+[result] {"targetTokens": 262144, "promptTokens": 254501, "cachedTokens": 0, "ttftMs": 33114.0, "promptMs": 33112.6, "prefillTps": 7685.9, "progressPct": 100, "error": null}
+saved benchmarks/results/7e-20261221/05-repro-prefill.json: 261 events (257 status, 3 result) in 52.5s
+repro prefill rc=0 2026-12-21T15:02:39Z

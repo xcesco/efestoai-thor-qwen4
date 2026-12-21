@@ -1,0 +1,15 @@
+== /health 2026-12-21T15:02:49Z
+{"status":"ok","model":"qwen4-35b-a3b","api_key":false}
+
+== /v1/models 2026-12-21T15:02:49Z
+{"object":"list","data":[{"id":"qwen4-35b-a3b","display_name":"qwen4-35b-a3b","description":"Qwen4-35B-A3B-NVFP4 on NVIDIA DRIVE Thor (pico-thor-qwen4, 262K ctx, tools, vision, reasoning)","object":"model","created":1740000000,"owned_by":"pico-thor-qwen4","max_model_len":262144,"root":"/models/Qwen4-35B-A3B-NVFP4","capabilities":{"vision":true,"tools":true,"reasoning":true}}]}
+
+== /metrics context/KV 2026-12-21T15:02:49Z
+pico_qwen4_info{model="qwen4-35b-a3b",max_context="262144",max_slots="8"} 1
+# HELP pico_qwen4_max_slots Configured maximum concurrent engine slots (0 if unspecified).
+# TYPE pico_qwen4_max_slots gauge
+pico_qwen4_max_slots 8
+# HELP pico_qwen4_max_context_tokens Configured maximum context length per slot in tokens.
+# TYPE pico_qwen4_max_context_tokens gauge
+pico_qwen4_max_context_tokens 262144
+vllm:cache_config_info{model_name="qwen4-35b-a3b",kv_cache_size_tokens="2097152"} 1

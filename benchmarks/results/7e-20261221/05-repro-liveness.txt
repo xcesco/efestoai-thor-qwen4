@@ -1,0 +1,2 @@
+health_http=200
+status=running restarts=0 oom=false

@@ -1,0 +1,21 @@
+== docker logs pico-qwen4 (head 25) 2026-12-21T15:01:46Z
+[pico-entrypoint] starting pico-qwen4: model=/models/Qwen4-35B-A3B-NVFP4 dflash2=/models/Qwen4-35B-A3B-DFlash2-Agent lora=none slots=1 ctx=262144 port=8030
+[pico-qwen4] PLE 2-way cache: 512 MiB (2097152 sets x 2 ways, 4 KiB page backfill)
+[pico-qwen4] Loading embed_tokens, lm_head, hyper_connection_mixer...
+[pico-qwen4] Loaded layer  1/40 (VRAM 2.41 GiB)
+[pico-qwen4] Loaded layer 10/40 (VRAM 7.00 GiB)
+[pico-qwen4] Loaded layer 20/40 (VRAM 12.04 GiB)
+[pico-qwen4] Loaded layer 30/40 (VRAM 17.09 GiB)
+[pico-qwen4] Loaded layer 40/40 (VRAM 22.14 GiB)
+[pico-qwen4] Loading native Qwen4-VL Vision Encoder (27L ViT + 2x2 Merger, BF16)...
+[pico-qwen4] Loaded Vision Encoder: 27L ViT + Merger (851.8 MiB BF16 VRAM)
+[pico-qwen4] Loading DFlash2 drafter (native BF16, shadow_lm_head=shared) from /models/Qwen4-35B-A3B-DFlash2-Agent...
+[pico-qwen4] Weights loaded directly from safetensors in 2.40s: 23.71 GiB GPU VRAM (dense=bf16, dflash2=on, vision=on, ablate=0L)
+[pico-qwen4] Engine ready: 1 slots x 262144 ctx (kv=fp8, vision=bf16-vit, ckpts=2+4, slots=3.13 GiB, l2_ram=0.00 GiB), GPU free=26.03 / 122.74 GiB
+[srv] Serving 'qwen4-35b-a3b' on http://0.0.0.0:8030 (pure C++20 in-process, max_slots=1, max_context=262144, web_dir=/opt/pico/web)
+
+== container state
+status=running restarts=0 oom=false
+
+MemTotal:       128702712 kB
+MemAvailable:   91871776 kB

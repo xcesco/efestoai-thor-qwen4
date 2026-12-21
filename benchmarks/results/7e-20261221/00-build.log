@@ -1,0 +1,95 @@
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 4.12kB done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for nvcr.io/nvidia/cuda:13.5.1-devel-ubuntu24.04
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/ubuntu:24.04
+#3 ...
+
+#4 [auth] library/ubuntu:pull token for registry-1.docker.io
+#4 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/ubuntu:24.04
+#3 DONE 1.0s
+
+#5 [internal] load .dockerignore
+#5 transferring context: 2B done
+#5 DONE 0.0s
+
+#6 [runtime  1/10] FROM docker.io/library/ubuntu:24.04@sha256:541f4bc68ba6724c7bbf055e3f8e9fd1be134f690a5521a22e7904249ed82f09
+#6 resolve docker.io/library/ubuntu:24.04@sha256:541f4bc68ba6724c7bbf055e3f8e9fd1be134f690a5521a22e7904249ed82f09 0.0s done
+#6 DONE 0.0s
+
+#7 [builder 1/9] FROM nvcr.io/nvidia/cuda:13.5.1-devel-ubuntu24.04@sha256:eb219cfc50a7073426a21de46fdd8756394ca71ed115b6a33963536ceb199971
+#7 resolve nvcr.io/nvidia/cuda:13.5.1-devel-ubuntu24.04@sha256:eb219cfc50a7073426a21de46fdd8756394ca71ed115b6a33963536ceb199971 0.0s done
+#7 DONE 0.0s
+
+#8 [internal] load build context
+#8 transferring context: 8.13kB done
+#8 DONE 0.0s
+
+#9 [builder 5/9] COPY patches/jetson-thor patches/jetson-thor
+#9 CACHED
+
+#10 [builder 7/9] RUN cd upstream/pico-thor-qwen4     && make -j"$(nproc)" EXTRA_LIB="-L/usr/local/cuda/lib64/stubs"
+#10 CACHED
+
+#11 [runtime  8/10] WORKDIR /opt/pico
+#11 CACHED
+
+#12 [builder 9/9] RUN mkdir -p /stage     && cp -L /usr/local/cuda/lib64/libcudart.so.13 /stage/     && cp -L /usr/local/cuda/lib64/libcublas.so.13 /stage/     && cp -L /usr/local/cuda/lib64/libcublasLt.so.13 /stage/     && ls -la /stage/
+#12 CACHED
+
+#13 [runtime  3/10] COPY --from=builder /stage/ /usr/local/cuda/lib64/
+#13 CACHED
+
+#14 [runtime  7/10] COPY --from=builder /src/upstream/pico-thor-qwen4/THIRD_PARTY_LICENSES /opt/pico/THIRD_PARTY_LICENSES
+#14 CACHED
+
+#15 [builder 8/9] RUN cd upstream/pico-thor-qwen4     && ldd build/pico-qwen4 > /tmp/ldd.txt || true
+#15 CACHED
+
+#16 [builder 4/9] COPY upstream/pico-thor-qwen4 upstream/pico-thor-qwen4
+#16 CACHED
+
+#17 [builder 2/9] RUN apt-get update && apt-get install -y --no-install-recommends         git ca-certificates patch     && rm -rf /var/lib/apt/lists/*
+#17 CACHED
+
+#18 [runtime  2/10] RUN apt-get update && apt-get install -y --no-install-recommends         ca-certificates curl libgomp1 libstdc++6     && rm -rf /var/lib/apt/lists/*
+#18 CACHED
+
+#19 [runtime  4/10] COPY --from=builder /src/upstream/pico-thor-qwen4/build/pico-qwen4 /opt/pico/bin/pico-qwen4
+#19 CACHED
+
+#20 [runtime  6/10] COPY --from=builder /src/upstream/pico-thor-qwen4/LICENSE /opt/pico/LICENSE
+#20 CACHED
+
+#21 [runtime  5/10] COPY --from=builder /src/upstream/pico-thor-qwen4/web /opt/pico/web
+#21 CACHED
+
+#22 [builder 6/9] RUN cd upstream/pico-thor-qwen4     && for p in /src/patches/jetson-thor/*.patch; do          [ -e "$p" ] || continue;          echo "Applying patch: $p";          git apply --verbose "$p" || patch -p1 < "$p";        done
+#22 CACHED
+
+#23 [runtime  9/10] COPY scripts/container-entrypoint.sh /usr/local/bin/container-entrypoint.sh
+#23 CACHED
+
+#24 [builder 3/9] WORKDIR /src
+#24 CACHED
+
+#25 [runtime 10/10] RUN chmod +x /usr/local/bin/container-entrypoint.sh
+#25 CACHED
+
+#26 exporting to image
+#26 exporting layers done
+#26 exporting manifest sha256:a0cf98eb2dc4712da534f479ed4e1726da004aa4ae9c8d3d4b820b9af77177ff done
+#26 exporting config sha256:25f50d7b8dd70f1abbab19e404d0a29fe4f1dc60a33eea58839c40488581574e done
+#26 exporting attestation manifest sha256:cbc25ea42a0ceee3708d0da5366323835276194703378f39d0fc6ad9e99a8b61 done
+#26 exporting manifest list sha256:d88477b065d1d35166da8d57849d786e0b857283c693e9351447bc3bd1de8a07 done
+#26 naming to docker.io/library/pico-qwen4-jetson-thor:runtime-cuda135 done
+#26 unpacking to docker.io/library/pico-qwen4-jetson-thor:runtime-cuda135
+#26 unpacking to docker.io/library/pico-qwen4-jetson-thor:runtime-cuda135 2.8s done
+#26 DONE 2.8s
