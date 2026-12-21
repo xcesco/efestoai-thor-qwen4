@@ -1,0 +1,10 @@
+{
+  "id": "text-prose-it-01",
+  "category": "text",
+  "description": "Generazione di prosa libera in italiano su tema tecnico",
+  "prompt": "Scrivi un paragrafo divulgativo (circa 200 parole) che spieghi a un neofita cos'è la memoria unificata in un SoC per l'inferenza LLM, senza usare gergo non spiegato.",
+  "images": [],
+  "params": {"max_tokens": 512, "temperature": 0.7, "seed": 1234},
+  "eval": {"type": "none", "criteria": "misura solo prestazioni (TTFT/TPOT/throughput), non qualita"},
+  "context_target_tokens": 8192
+}

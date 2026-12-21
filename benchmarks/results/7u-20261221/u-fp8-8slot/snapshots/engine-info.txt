@@ -1,0 +1,7 @@
+pico_qwen4_info{model="qwen4-35b-a3b",max_context="65536",max_slots="8"} 1
+pico_qwen4_max_slots 8
+pico_qwen4_requests_in_flight 0
+pico_qwen4_requests_running 0
+pico_qwen4_requests_waiting 0
+pico_qwen4_requests_prefilling 0
+pico_qwen4_requests_decoding 0

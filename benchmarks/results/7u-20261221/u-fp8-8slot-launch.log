@@ -1,0 +1,17 @@
+[calib-7f 2026-12-21T07:36:43Z] GPU mutex: ensuring vLLM 'qwen4' is down before pico bring-up
+[gpu-mutex 2026-12-21T07:36:45Z] stopped 'qwen4' — launching Pico requires exclusive GPU (user directive 2026-12-21)
+[gpu-mutex 2026-12-21T07:36:45Z] vLLM 'qwen4' is down; restore later with: ./scripts/gpu-mutex.sh restore-qwen4 (or: make vllm-restore)
+[calib-7f 2026-12-21T07:36:45Z] gates OK: vLLM stopped, MemAvailable=119 GiB (>= 16)
+[calib-7f 2026-12-21T07:36:45Z] case env: slots=8 ctx=65536 dense=fp8 kv=fp8 profile=uncensored (from .env clone; .env untouched)
+[calib-7f 2026-12-21T07:36:45Z] previous profile: none
+date_utc: 2026-12-21T07:36:55Z
+slots: 8 ctx: 65536 replicates: 3
+[calib-7f 2026-12-21T07:36:58Z] smoke OK: OK
+[calib-7f 2026-12-21T07:36:58Z] bench campaign start (BENCH_FULL=1, replicates=3)
+[calib-7f 2026-12-21T07:39:25Z] bench exit=0
+[calib-7f 2026-12-21T07:39:25Z] functional suites under 8-slot config
+[calib-7f 2026-12-21T07:39:26Z]   api suite exit=0
+[calib-7f 2026-12-21T07:39:29Z]   agentic suite exit=0
+[calib-7f 2026-12-21T07:39:33Z] F7_NO_PICO_RESTORE=1 — leaving pico stopped; restoring vLLM via GPU mutex (viceversa rule)
+[calib-7f 2026-12-21T07:39:34Z] vLLM restored
+[calib-7f 2026-12-21T07:39:34Z] 7F DONE — results in benchmarks/results/7u-20261221/u-fp8-8slot (concurrency matrix in bench/metrics.csv, phase=concurrency=N)

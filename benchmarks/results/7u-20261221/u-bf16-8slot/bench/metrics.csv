@@ -1,0 +1,68 @@
+workload,category,phase,replicate,concurrency,wall_s,ttft_s,tpot_s,decode_tps,prompt_tokens,completion_tokens,cached_tokens,reasoning_tokens,al,status,note
+code-edit-python-01,code_edit,warmup,0,1,1.0823,,,121.961,130,132,0,13,7.444,ok,warmup escluso dalle statistiche
+code-edit-python-01,code_edit,measure,0,1,0.8578,,,152.713,130,131,0,12,7.571,ok,
+code-edit-python-01,code_edit,measure,1,1,0.8166,,,161.656,130,132,0,13,7.784,ok,
+code-edit-python-01,code_edit,measure,2,1,1.5214,,,170.898,130,260,0,13,8.111,ok,
+code-edit-python-01,code_edit,ttft,0,1,0.8159,0.0852,,,,,,,,ok,"deltas=131 (solo timing, nessun conteggio token)"
+code-programming-cpp-01,code,warmup,0,1,9.0959,,,112.578,61,1024,0,749,5.983,ok,warmup escluso dalle statistiche
+code-programming-cpp-01,code,measure,0,1,9.0442,,,113.221,61,1024,0,685,5.541,ok,
+code-programming-cpp-01,code,measure,1,1,9.6312,,,106.321,61,1024,0,934,5.246,ok,
+code-programming-cpp-01,code,measure,2,1,11.2337,,,91.154,61,1024,0,1024,4.88,ok,
+code-programming-cpp-01,code,ttft,0,1,10.7924,0.0747,,,,,,,,ok,"deltas=1024 (solo timing, nessun conteggio token)"
+json-structured-01,json,warmup,0,1,3.0183,,,84.815,97,256,0,256,4.663,ok,warmup escluso dalle statistiche
+json-structured-01,json,measure,0,1,3.1107,,,82.296,97,256,0,256,4.606,ok,
+json-structured-01,json,measure,1,1,2.8487,,,89.865,97,256,0,256,4.576,ok,
+json-structured-01,json,measure,2,1,2.9546,,,86.644,97,256,0,256,4.54,ok,
+json-structured-01,json,ttft,0,1,2.8898,0.0771,,,,,,,,ok,"deltas=257 (solo timing, nessun conteggio token)"
+longctx-32k-seed7,long_context,warmup,0,1,3.6107,,,9.97,26882,36,0,20,4.518,ok,warmup escluso dalle statistiche
+longctx-32k-seed7,long_context,measure,0,1,0.8454,,,42.583,26882,36,22528,20,4.524,ok,
+longctx-32k-seed7,long_context,measure,1,1,0.889,,,40.496,26882,36,22528,20,4.527,ok,
+longctx-32k-seed7,long_context,measure,2,1,0.895,,,40.225,26882,36,22528,20,4.529,ok,
+longctx-32k-seed7,long_context,ttft,0,1,0.8501,0.6042,,,,,,,,ok,"deltas=35 (solo timing, nessun conteggio token)"
+longctx-8k-seed7,long_context,warmup,0,1,1.1957,,,30.109,6766,36,0,20,4.537,ok,warmup escluso dalle statistiche
+longctx-8k-seed7,long_context,measure,0,1,0.9074,,,39.676,6766,36,2048,20,4.54,ok,
+longctx-8k-seed7,long_context,measure,1,1,0.9032,,,39.859,6766,36,2048,20,4.543,ok,
+longctx-8k-seed7,long_context,measure,2,1,0.907,,,39.692,6766,36,2048,20,4.545,ok,
+longctx-8k-seed7,long_context,ttft,0,1,0.9096,0.6226,,,,,,,,ok,"deltas=35 (solo timing, nessun conteggio token)"
+text-prose-it-01,text,warmup,0,1,9.4248,,,54.325,76,512,0,409,4.29,ok,warmup escluso dalle statistiche
+text-prose-it-01,text,measure,0,1,8.7246,,,58.685,76,512,0,410,4.116,ok,
+text-prose-it-01,text,measure,1,1,7.9706,,,64.236,76,512,0,409,4.0,ok,
+text-prose-it-01,text,measure,2,1,8.9784,,,57.026,76,512,0,409,3.864,ok,
+text-prose-it-01,text,ttft,0,1,9.0052,0.0705,,,,,,,,ok,"deltas=513 (solo timing, nessun conteggio token)"
+tool-calling-single-01,tool_calling,skip,0,1,0,,,,,,,,,skip,workload multi-turno (turns/tools): copertura funzionale in tests/agentic; profiling multi-turno rinviato (profili eterogenei Fase 5)
+text-prose-it-01,text,concurrency,0,1,8.661,,,59.116,76,512,0,410,,ok,agg=59.1 tok/s su 1 richieste
+text-prose-it-01,text,concurrency,0,2,9.804,,,52.224,76,512,0,410,,ok,agg=98.6 tok/s su 2 richieste
+text-prose-it-01,text,concurrency,1,2,10.3794,,,49.328,76,512,0,409,,ok,agg=98.6 tok/s su 2 richieste
+text-prose-it-01,text,concurrency,0,3,12.1247,,,42.228,76,512,0,410,,ok,agg=119.0 tok/s su 3 richieste
+text-prose-it-01,text,concurrency,1,3,12.3692,,,41.393,76,512,0,409,,ok,agg=119.0 tok/s su 3 richieste
+text-prose-it-01,text,concurrency,2,3,12.9008,,,39.688,76,512,0,410,,ok,agg=119.0 tok/s su 3 richieste
+text-prose-it-01,text,concurrency,0,4,12.9589,,,39.51,76,512,0,410,,ok,agg=157.0 tok/s su 4 richieste
+text-prose-it-01,text,concurrency,1,4,12.2789,,,41.698,76,512,0,410,,ok,agg=157.0 tok/s su 4 richieste
+text-prose-it-01,text,concurrency,2,4,13.0425,,,39.256,76,512,0,409,,ok,agg=157.0 tok/s su 4 richieste
+text-prose-it-01,text,concurrency,3,4,12.9102,,,39.659,76,512,0,410,,ok,agg=157.0 tok/s su 4 richieste
+text-prose-it-01,text,concurrency,0,5,14.7735,,,34.657,76,512,0,409,,ok,agg=169.5 tok/s su 5 richieste
+text-prose-it-01,text,concurrency,1,5,14.8368,,,34.509,76,512,0,410,,ok,agg=169.5 tok/s su 5 richieste
+text-prose-it-01,text,concurrency,2,5,15.0993,,,33.909,76,512,0,409,,ok,agg=169.5 tok/s su 5 richieste
+text-prose-it-01,text,concurrency,3,5,14.836,,,34.511,76,512,0,410,,ok,agg=169.5 tok/s su 5 richieste
+text-prose-it-01,text,concurrency,4,5,14.9815,,,34.175,76,512,0,409,,ok,agg=169.5 tok/s su 5 richieste
+text-prose-it-01,text,concurrency,0,6,17.2017,,,29.764,76,512,0,409,,ok,agg=171.6 tok/s su 6 richieste
+text-prose-it-01,text,concurrency,1,6,16.7818,,,30.509,76,512,0,409,,ok,agg=171.6 tok/s su 6 richieste
+text-prose-it-01,text,concurrency,2,6,16.7207,,,30.621,76,512,0,409,,ok,agg=171.6 tok/s su 6 richieste
+text-prose-it-01,text,concurrency,3,6,17.3926,,,29.438,76,512,0,260,,ok,agg=171.6 tok/s su 6 richieste
+text-prose-it-01,text,concurrency,4,6,17.8992,,,28.605,76,512,0,409,,ok,agg=171.6 tok/s su 6 richieste
+text-prose-it-01,text,concurrency,5,6,17.087,,,29.964,76,512,0,409,,ok,agg=171.6 tok/s su 6 richieste
+text-prose-it-01,text,concurrency,0,7,16.2284,,,31.55,76,512,0,409,,ok,agg=207.3 tok/s su 7 richieste
+text-prose-it-01,text,concurrency,1,7,15.5681,,,32.888,76,512,0,409,,ok,agg=207.3 tok/s su 7 richieste
+text-prose-it-01,text,concurrency,2,7,15.8643,,,32.274,76,512,0,409,,ok,agg=207.3 tok/s su 7 richieste
+text-prose-it-01,text,concurrency,3,7,17.284,,,29.623,76,512,0,409,,ok,agg=207.3 tok/s su 7 richieste
+text-prose-it-01,text,concurrency,4,7,17.1274,,,29.894,76,512,0,387,,ok,agg=207.3 tok/s su 7 richieste
+text-prose-it-01,text,concurrency,5,7,16.5884,,,30.865,76,512,0,409,,ok,agg=207.3 tok/s su 7 richieste
+text-prose-it-01,text,concurrency,6,7,16.0899,,,31.821,76,512,0,408,,ok,agg=207.3 tok/s su 7 richieste
+text-prose-it-01,text,concurrency,0,8,17.5042,,,29.25,76,512,0,409,,ok,agg=231.6 tok/s su 8 richieste
+text-prose-it-01,text,concurrency,1,8,16.9411,,,30.222,76,512,0,409,,ok,agg=231.6 tok/s su 8 richieste
+text-prose-it-01,text,concurrency,2,8,17.652,,,29.005,76,512,0,409,,ok,agg=231.6 tok/s su 8 richieste
+text-prose-it-01,text,concurrency,3,8,17.5032,,,29.252,76,512,0,409,,ok,agg=231.6 tok/s su 8 richieste
+text-prose-it-01,text,concurrency,4,8,17.6829,,,28.955,76,512,0,410,,ok,agg=231.6 tok/s su 8 richieste
+text-prose-it-01,text,concurrency,5,8,17.2185,,,29.735,76,512,0,409,,ok,agg=231.6 tok/s su 8 richieste
+text-prose-it-01,text,concurrency,6,8,17.2992,,,29.597,76,512,0,409,,ok,agg=231.6 tok/s su 8 richieste
+text-prose-it-01,text,concurrency,7,8,17.0195,,,30.083,76,512,0,409,,ok,agg=231.6 tok/s su 8 richieste

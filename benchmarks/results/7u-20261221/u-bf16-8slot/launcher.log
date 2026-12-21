@@ -1,0 +1,44 @@
+>>> Waiting for service at http://127.0.0.1:8030/health ...
+>>> Service ready.
+[run ] code-edit-python-01 (est ~93 tok, max_tokens=512, replicates=3, warmup=1)
+        rep0: 131 tok in 0.86s (152.7 tok/s, cached=0, AL=7.571)
+        rep1: 132 tok in 0.82s (161.7 tok/s, cached=0, AL=7.784)
+        rep2: 260 tok in 1.52s (170.9 tok/s, cached=0, AL=8.111)
+[run ] code-programming-cpp-01 (est ~44 tok, max_tokens=1024, replicates=3, warmup=1)
+        rep0: 1024 tok in 9.04s (113.2 tok/s, cached=0, AL=5.541)
+        rep1: 1024 tok in 9.63s (106.3 tok/s, cached=0, AL=5.246)
+        rep2: 1024 tok in 11.23s (91.2 tok/s, cached=0, AL=4.88)
+[run ] json-structured-01 (est ~56 tok, max_tokens=256, replicates=3, warmup=1)
+        rep0: 256 tok in 3.11s (82.3 tok/s, cached=0, AL=4.606)
+        rep1: 256 tok in 2.85s (89.9 tok/s, cached=0, AL=4.576)
+        rep2: 256 tok in 2.95s (86.6 tok/s, cached=0, AL=4.54)
+[run ] longctx-32k-seed7 (est ~33129 tok, max_tokens=64, replicates=3, warmup=1)
+        rep0: 36 tok in 0.85s (42.6 tok/s, cached=22528, AL=4.524)
+        rep1: 36 tok in 0.89s (40.5 tok/s, cached=22528, AL=4.527)
+        rep2: 36 tok in 0.89s (40.2 tok/s, cached=22528, AL=4.529)
+[run ] longctx-8k-seed7 (est ~8295 tok, max_tokens=64, replicates=3, warmup=1)
+        rep0: 36 tok in 0.91s (39.7 tok/s, cached=2048, AL=4.54)
+        rep1: 36 tok in 0.90s (39.9 tok/s, cached=2048, AL=4.543)
+        rep2: 36 tok in 0.91s (39.7 tok/s, cached=2048, AL=4.545)
+[run ] text-prose-it-01 (est ~41 tok, max_tokens=512, replicates=3, warmup=1)
+        rep0: 512 tok in 8.72s (58.7 tok/s, cached=0, AL=4.116)
+        rep1: 512 tok in 7.97s (64.2 tok/s, cached=0, AL=4.0)
+        rep2: 512 tok in 8.98s (57.0 tok/s, cached=0, AL=3.864)
+[skip] tool-calling-single-01: workload multi-turno (turns/tools): copertura funzionale in tests/agentic; profiling multi-turno rinviato (profili eterogenei Fase 5)
+[conc] text-prose-it-01 @ concurrency=1
+[conc] text-prose-it-01 @ concurrency=2
+[conc] text-prose-it-01 @ concurrency=3
+[conc] text-prose-it-01 @ concurrency=4
+[conc] text-prose-it-01 @ concurrency=5
+[conc] text-prose-it-01 @ concurrency=6
+[conc] text-prose-it-01 @ concurrency=7
+[conc] text-prose-it-01 @ concurrency=8
+{
+  "run_id": "phase7f",
+  "n_workloads": 7,
+  "n_measured": 18,
+  "n_skips": 1,
+  "n_failures": 0,
+  "aggregate_decode_tps_median": 73.266
+}
+>>> Benchmark campaign finished. Results in benchmarks/results/7u-20261221/u-bf16-8slot/bench

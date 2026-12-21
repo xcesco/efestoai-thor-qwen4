@@ -1,0 +1,98 @@
+[pico-entrypoint] starting pico-qwen4: model=/models/Qwen4-35B-A3B-NVFP4 dflash2=/models/Qwen4-35B-A3B-DFlash2-Agent lora=/models/Qwen4-35B-A3B-Uncensored-LoRA slots=8 ctx=65536 port=8030
+[pico-qwen4] PLE 2-way cache: 512 MiB (2097152 sets x 2 ways, 4 KiB page backfill)
+[pico-qwen4] Loading embed_tokens, lm_head, hyper_connection_mixer...
+[pico-qwen4] Loaded layer  1/40 (VRAM 2.41 GiB)
+[pico-qwen4] Loaded layer 10/40 (VRAM 7.00 GiB)
+[pico-qwen4] Loaded layer 20/40 (VRAM 12.04 GiB)
+[pico-qwen4] Loaded layer 30/40 (VRAM 17.09 GiB)
+[pico-qwen4] Loaded layer 40/40 (VRAM 22.14 GiB)
+[pico-qwen4] Loading native Qwen4-VL Vision Encoder (27L ViT + 2x2 Merger, BF16)...
+[pico-qwen4] Loaded Vision Encoder: 27L ViT + Merger (851.8 MiB BF16 VRAM)
+[pico-qwen4] Loading DFlash2 drafter (native BF16, shadow_lm_head=shared) from /models/Qwen4-35B-A3B-DFlash2-Agent...
+[pico-qwen4] Loaded abliteration LoRA (exact FP32 rank-2 subspace projection) for 26 layers (416.0 KiB VRAM)
+[pico-qwen4] Weights loaded directly from safetensors in 3.43s: 23.71 GiB GPU VRAM (dense=bf16, dflash2=on, vision=on, ablate=26L)
+[pico-qwen4] Engine ready: 8 slots x 65536 ctx (kv=fp8, vision=bf16-vit, ckpts=1+2, slots=7.43 GiB, l2_ram=0.00 GiB), GPU free=23.08 / 122.74 GiB
+[srv] Serving 'qwen4-35b-a3b' on http://0.0.0.0:8030 (pure C++20 in-process, max_slots=8, max_context=65536, web_dir=/opt/pico/web)
+[srv] path=/v1/chat/completions stream=0 prompt=28 cached=0 comp=2 pf=285ms dec=65ms fin=stop wall=0.36s
+[srv] path=/v1/chat/completions stream=0 prompt=130 cached=0 comp=132 pf=232ms dec=845ms fin=stop wall=1.08s
+[srv] path=/v1/chat/completions stream=0 prompt=130 cached=0 comp=131 pf=80ms dec=772ms fin=stop wall=0.86s
+[srv] path=/v1/chat/completions stream=0 prompt=130 cached=0 comp=132 pf=80ms dec=731ms fin=stop wall=0.81s
+[srv] path=/v1/chat/completions stream=0 prompt=130 cached=0 comp=260 pf=80ms dec=1436ms fin=stop wall=1.52s
+[srv] path=/v1/chat/completions stream=1 prompt=130 cached=0 comp=132 pf=80ms dec=730ms fin=stop wall=0.81s
+[srv] path=/v1/chat/completions stream=0 prompt=61 cached=0 comp=1024 pf=114ms dec=8975ms fin=length wall=9.09s
+[srv] path=/v1/chat/completions stream=0 prompt=61 cached=0 comp=1024 pf=70ms dec=8968ms fin=length wall=9.04s
+[srv] path=/v1/chat/completions stream=0 prompt=61 cached=0 comp=1024 pf=70ms dec=9555ms fin=length wall=9.63s
+[srv] path=/v1/chat/completions stream=0 prompt=61 cached=0 comp=1024 pf=69ms dec=11157ms fin=length wall=11.23s
+[srv] path=/v1/chat/completions stream=1 prompt=61 cached=0 comp=1024 pf=70ms dec=10717ms fin=length wall=10.79s
+[srv] path=/v1/chat/completions stream=0 prompt=97 cached=0 comp=256 pf=106ms dec=2906ms fin=length wall=3.02s
+[srv] path=/v1/chat/completions stream=0 prompt=97 cached=0 comp=256 pf=73ms dec=3032ms fin=length wall=3.11s
+[srv] path=/v1/chat/completions stream=0 prompt=97 cached=0 comp=256 pf=72ms dec=2770ms fin=length wall=2.85s
+[srv] path=/v1/chat/completions stream=0 prompt=97 cached=0 comp=256 pf=72ms dec=2876ms fin=length wall=2.95s
+[srv] path=/v1/chat/completions stream=1 prompt=97 cached=0 comp=256 pf=72ms dec=2813ms fin=length wall=2.89s
+[srv] path=/v1/chat/completions stream=0 prompt=26882 cached=0 comp=36 pf=3352ms dec=245ms fin=stop wall=3.60s
+[srv] path=/v1/chat/completions stream=0 prompt=26882 cached=22528 comp=36 pf=589ms dec=244ms fin=stop wall=0.84s
+[srv] path=/v1/chat/completions stream=0 prompt=26882 cached=22528 comp=36 pf=590ms dec=285ms fin=stop wall=0.88s
+[srv] path=/v1/chat/completions stream=0 prompt=26882 cached=22528 comp=36 pf=590ms dec=289ms fin=stop wall=0.89s
+[srv] path=/v1/chat/completions stream=1 prompt=26882 cached=22528 comp=36 pf=589ms dec=246ms fin=stop wall=0.84s
+[srv] path=/v1/chat/completions stream=0 prompt=6766 cached=0 comp=36 pf=902ms dec=284ms fin=stop wall=1.19s
+[srv] path=/v1/chat/completions stream=0 prompt=6766 cached=2048 comp=36 pf=612ms dec=286ms fin=stop wall=0.90s
+[srv] path=/v1/chat/completions stream=0 prompt=6766 cached=2048 comp=36 pf=612ms dec=282ms fin=stop wall=0.90s
+[srv] path=/v1/chat/completions stream=0 prompt=6766 cached=2048 comp=36 pf=612ms dec=285ms fin=stop wall=0.90s
+[srv] path=/v1/chat/completions stream=1 prompt=6766 cached=2048 comp=36 pf=614ms dec=287ms fin=stop wall=0.91s
+[srv] path=/v1/chat/completions stream=0 prompt=76 cached=0 comp=512 pf=108ms dec=9310ms fin=length wall=9.42s think_guard=answer_reserve@410
+[srv] path=/v1/chat/completions stream=0 prompt=76 cached=0 comp=512 pf=65ms dec=8653ms fin=length wall=8.72s think_guard=answer_reserve@410
+[srv] path=/v1/chat/completions stream=0 prompt=76 cached=0 comp=512 pf=65ms dec=7899ms fin=length wall=7.97s think_guard=answer_reserve@410
+[srv] path=/v1/chat/completions stream=0 prompt=76 cached=0 comp=512 pf=65ms dec=8907ms fin=length wall=8.98s think_guard=answer_reserve@410
+[srv] path=/v1/chat/completions stream=1 prompt=76 cached=0 comp=512 pf=65ms dec=8935ms fin=length wall=9.00s
+[srv] path=/v1/chat/completions stream=0 prompt=76 cached=0 comp=512 pf=65ms dec=8589ms fin=length wall=8.66s think_guard=answer_reserve@410
+[srv] path=/v1/chat/completions stream=0 prompt=76 cached=0 comp=512 pf=99ms dec=9693ms fin=length wall=9.80s think_guard=answer_reserve@410
+[srv] path=/v1/chat/completions stream=0 prompt=76 cached=0 comp=512 pf=99ms dec=10278ms fin=length wall=10.38s think_guard=answer_reserve@410
+[srv] path=/v1/chat/completions stream=0 prompt=76 cached=0 comp=512 pf=105ms dec=12007ms fin=length wall=12.12s think_guard=answer_reserve@410
+[srv] path=/v1/chat/completions stream=0 prompt=76 cached=0 comp=512 pf=105ms dec=12252ms fin=length wall=12.37s think_guard=answer_reserve@410
+[srv] path=/v1/chat/completions stream=0 prompt=76 cached=0 comp=512 pf=105ms dec=12794ms fin=length wall=12.90s think_guard=answer_reserve@410
+[srv] path=/v1/chat/completions stream=0 prompt=76 cached=0 comp=512 pf=75ms dec=12190ms fin=length wall=12.28s think_guard=answer_reserve@410
+[srv] path=/v1/chat/completions stream=0 prompt=76 cached=0 comp=512 pf=97ms dec=12721ms fin=length wall=12.91s think_guard=answer_reserve@410
+[srv] path=/v1/chat/completions stream=0 prompt=76 cached=0 comp=512 pf=75ms dec=12872ms fin=length wall=12.96s think_guard=answer_reserve@410
+[srv] path=/v1/chat/completions stream=0 prompt=76 cached=0 comp=512 pf=97ms dec=12861ms fin=length wall=13.04s think_guard=answer_reserve@410
+[srv] path=/v1/chat/completions stream=0 prompt=76 cached=0 comp=512 pf=75ms dec=14682ms fin=length wall=14.77s think_guard=answer_reserve@410
+[srv] path=/v1/chat/completions stream=0 prompt=76 cached=0 comp=512 pf=97ms dec=14645ms fin=length wall=14.83s think_guard=answer_reserve@410
+[srv] path=/v1/chat/completions stream=0 prompt=76 cached=0 comp=512 pf=75ms dec=14750ms fin=length wall=14.83s think_guard=answer_reserve@410
+[srv] path=/v1/chat/completions stream=0 prompt=76 cached=0 comp=512 pf=97ms dec=14791ms fin=length wall=14.98s think_guard=answer_reserve@410
+[srv] path=/v1/chat/completions stream=0 prompt=76 cached=0 comp=512 pf=97ms dec=14916ms fin=length wall=15.10s think_guard=answer_reserve@410
+[srv] path=/v1/chat/completions stream=0 prompt=76 cached=0 comp=512 pf=111ms dec=16507ms fin=length wall=16.72s think_guard=answer_reserve@410
+[srv] path=/v1/chat/completions stream=0 prompt=76 cached=0 comp=512 pf=76ms dec=16690ms fin=length wall=16.78s think_guard=answer_reserve@410
+[srv] path=/v1/chat/completions stream=0 prompt=76 cached=0 comp=512 pf=112ms dec=16879ms fin=length wall=17.08s think_guard=answer_reserve@410
+[srv] path=/v1/chat/completions stream=0 prompt=76 cached=0 comp=512 pf=76ms dec=17113ms fin=length wall=17.20s think_guard=answer_reserve@410
+[srv] path=/v1/chat/completions stream=0 prompt=76 cached=0 comp=512 pf=112ms dec=17186ms fin=length wall=17.39s
+[srv] path=/v1/chat/completions stream=0 prompt=76 cached=0 comp=512 pf=112ms dec=17702ms fin=length wall=17.90s think_guard=answer_reserve@410
+[srv] path=/v1/chat/completions stream=0 prompt=76 cached=0 comp=512 pf=75ms dec=15472ms fin=length wall=15.57s think_guard=answer_reserve@410
+[srv] path=/v1/chat/completions stream=0 prompt=76 cached=0 comp=512 pf=137ms dec=15625ms fin=length wall=15.86s think_guard=answer_reserve@410
+[srv] path=/v1/chat/completions stream=0 prompt=76 cached=0 comp=512 pf=138ms dec=15856ms fin=length wall=16.09s think_guard=answer_reserve@410
+[srv] path=/v1/chat/completions stream=0 prompt=76 cached=0 comp=512 pf=75ms dec=16139ms fin=length wall=16.23s think_guard=answer_reserve@410
+[srv] path=/v1/chat/completions stream=0 prompt=76 cached=0 comp=512 pf=138ms dec=16356ms fin=length wall=16.59s think_guard=answer_reserve@410
+[srv] path=/v1/chat/completions stream=0 prompt=76 cached=0 comp=512 pf=138ms dec=16896ms fin=length wall=17.13s
+[srv] path=/v1/chat/completions stream=0 prompt=76 cached=0 comp=512 pf=137ms dec=17061ms fin=length wall=17.28s think_guard=answer_reserve@410
+[srv] path=/v1/chat/completions stream=0 prompt=76 cached=0 comp=512 pf=75ms dec=16851ms fin=length wall=16.94s think_guard=answer_reserve@410
+[srv] path=/v1/chat/completions stream=0 prompt=76 cached=0 comp=512 pf=136ms dec=16783ms fin=length wall=17.02s think_guard=answer_reserve@410
+[srv] path=/v1/chat/completions stream=0 prompt=76 cached=0 comp=512 pf=135ms dec=16983ms fin=length wall=17.22s think_guard=answer_reserve@410
+[srv] path=/v1/chat/completions stream=0 prompt=76 cached=0 comp=512 pf=135ms dec=17068ms fin=length wall=17.30s think_guard=answer_reserve@410
+[srv] path=/v1/chat/completions stream=0 prompt=76 cached=0 comp=512 pf=75ms dec=17416ms fin=length wall=17.50s think_guard=answer_reserve@410
+[srv] path=/v1/chat/completions stream=0 prompt=76 cached=0 comp=512 pf=135ms dec=17273ms fin=length wall=17.50s think_guard=answer_reserve@410
+[srv] path=/v1/chat/completions stream=0 prompt=76 cached=0 comp=512 pf=135ms dec=17422ms fin=length wall=17.65s think_guard=answer_reserve@410
+[srv] path=/v1/chat/completions stream=0 prompt=76 cached=0 comp=512 pf=135ms dec=17464ms fin=length wall=17.68s think_guard=answer_reserve@410
+[srv] path=/v1/chat/completions stream=0 prompt=28 cached=0 comp=16 pf=56ms dec=127ms fin=stop wall=0.19s
+[srv] path=/v1/chat/completions stream=1 prompt=30 cached=0 comp=31 pf=58ms dec=263ms fin=stop wall=0.32s
+[srv] path=/v1/messages stream=0 prompt=28 cached=0 comp=21 pf=55ms dec=212ms fin=end_turn wall=0.27s
+[srv] path=/v1/chat/completions stream=0 prompt=176 cached=0 comp=27 pf=139ms dec=185ms fin=tool_calls wall=0.33s
+[srv] path=/v1/chat/completions stream=0 prompt=72 cached=0 comp=30 pf=91ms dec=320ms fin=stop wall=0.42s
+[srv] path=/v1/chat/completions stream=0 prompt=237 cached=0 comp=88 pf=111ms dec=675ms fin=tool_calls wall=0.79s
+[srv] path=/v1/chat/completions stream=0 prompt=366 cached=237 comp=127 pf=85ms dec=1543ms fin=stop wall=1.63s
+[srv] path=/v1/chat/completions stream=0 prompt=232 cached=0 comp=23 pf=98ms dec=250ms fin=stop wall=0.35s
+[srv] path=/v1/chat/completions stream=0 prompt=232 cached=0 comp=23 pf=92ms dec=249ms fin=stop wall=0.35s
+[srv] path=/v1/chat/completions stream=0 prompt=275 cached=232 comp=18 pf=79ms dec=179ms fin=stop wall=0.26s
+[srv] path=/v1/chat/completions stream=0 prompt=275 cached=232 comp=18 pf=77ms dec=136ms fin=stop wall=0.22s
+[srv] path=/v1/chat/completions stream=0 prompt=233 cached=0 comp=22 pf=95ms dec=217ms fin=stop wall=0.32s
+[srv] path=/v1/chat/completions stream=0 prompt=273 cached=233 comp=29 pf=68ms dec=390ms fin=stop wall=0.46s
+[srv] path=/v1/chat/completions stream=0 prompt=1243 cached=0 comp=4 pf=209ms dec=84ms fin=stop wall=0.30s
+[srv] path=/v1/chat/completions stream=0 prompt=1243 cached=0 comp=4 pf=198ms dec=82ms fin=stop wall=0.29s
+[srv] path=/v1/chat/completions stream=0 prompt=1243 cached=0 comp=4 pf=198ms dec=84ms fin=stop wall=0.29s

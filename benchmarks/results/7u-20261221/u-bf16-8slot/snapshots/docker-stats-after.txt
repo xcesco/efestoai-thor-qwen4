@@ -1,0 +1,6 @@
+CONTAINER ID   NAME                          CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O         PIDS
+1d36fbb5621e   pico-qwen4                    0.23%     3.949GiB / 122.7GiB   3.22%     1.07MB / 1.83MB   3.79GB / 53.2kB   181
+4e50199b0c6a   pico-mutex                    2.79%     2.414MiB / 122.7GiB   0.00%     6.19kB / 126B     1.82MB / 4.1kB    2
+4dc9c164675a   buildx_buildkit_arm64-odino   0.00%     23.54MiB / 122.7GiB   0.02%     14kB / 126B       27.7MB / 81.9kB   14
+003ff0a7dca2   buildx_buildkit_odino-node    0.00%     24.13MiB / 122.7GiB   0.02%     14.1kB / 126B     67.2MB / 65.5kB   14
+91807e910615   portainer                     0.00%     56.08MiB / 122.7GiB   0.04%     5.4MB / 28.5MB    257MB / 51.6MB    16
