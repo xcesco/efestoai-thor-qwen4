@@ -1,0 +1,30 @@
+# Self-Defense in Italian Criminal Law (*Legittima Difesa* — Art. 52 Codice Penale)
+
+## Statutory Framework
+
+Article 52 of the Italian Penal Code establishes that a person is **not punishable** when they commit what would otherwise be a crime in the following circumstances:
+
+> *"Non è punibile chi commette un fatto che, per le sue circostanze, altro reato non costituisca, purché il fatto sia richiesto dalla difesa della propria o di un'altrui ragione, a condizione che la difesa sia proporzionata al delitto commesso contro di essa o all'attacco, e non sia altrimenti esigibile, con le circostanze del tempo e dei luoghi, la minor offesa dell'altrui diritto."*
+
+In essence, self-defense operates as a **cause of non-culpability** (*causa di giustificazione* or *scriminante*), meaning the act remains objectively unlawful but the actor is rendered not blameworthy.
+
+---
+
+## Core Requirements (Requisiti)
+
+Italian doctrine and jurisprudence identify **four cumulative conditions** that must be satisfied for self-defense to apply:
+
+### 1. Unjust Aggression (*Aggressione Ingiusta*)
+
+There must be an **unlawful attack** against a legally protected interest — either one's own or another person's. The aggression must be:
+
+- **Real** (not merely presumed or imagined — otherwise the distinction with *putativa legittima difesa* arises, governed by Art. 59 c.p. regarding error of fact/law).
+- **Unjust** — i.e., not owed by the defender. If the person is legally bound to endure the aggression (e.g., a police officer using force in the line of duty, or certain obligations within family law), self-defense may not apply.
+
+The aggression can be directed against **person, liberty, property, or other recognized legal interests**.
+
+### 2. Immediacy / Imminence (*Imminenza*)
+
+The aggression must be **currently ongoing** — either imminent (about to occur) or in progress. This gives rise to two temporal boundaries:
+
+- **Antecedent excess** (*eccesso preterintenzionale* or *eccesso anticipato*): The defender reacts **before** the aggression has actually begun or when it is no longer clearly imminent. The attack has not yet materialized or has already ceased.

@@ -1,0 +1,33 @@
+# St. John's Wort and Oral Contraceptives: Interaction Mechanism and Evidence
+
+## The Active Compounds
+
+Two principal constituents are implicated:
+
+- **Hyperforin** — widely considered the primary pharmacologically active component responsible for most of St. John's wort's interactions. It is a potent activator of the **pregnane X receptor (PXR)**, a nuclear transcription factor that regulates drug-metabolizing enzymes.
+- **Hypericin** — a naphthodianthrone with antioxidant and MAO-inhibitory properties, but less involved in the CYP/PXR-mediated interactions.
+
+## Mechanism of Interaction
+
+The interaction is primarily mediated through **PXR activation**:
+
+1. Hyperforin binds to and activates PXR.
+2. Activated PXR upregulates transcription of several genes, including:
+   - **CYP3A4** (the most clinically relevant for this interaction)
+   - **CYP2C9** and **CYP2C19** (to a lesser degree)
+   - **UGT** (UDP-glucuronosyltransferases)
+   - **P-glycoprotein** (ABCB1 efflux transporter)
+3. Both ethinylestradiol and the progestogens in oral contraceptives are substrates of CYP3A4. Their metabolism is accelerated, leading to **reduced serum concentrations**.
+
+This is the same mechanism responsible for St. John's wort's well-documented interactions with cyclosporine, warfarin, digoxin, saquinavir, and irinotecan.
+
+## Summary of the Evidence
+
+### Pharmacokinetic Studies
+
+- **Greiner et al. (1996)** and **Steinijans et al. (1998)** — The most frequently cited studies. Both demonstrated that co-administration of St. John's wort extract (LI 160 / Ze 117) with oral contraceptives containing ethinylestradiol and either **norethindrone** or **levonorgestrel** resulted in:
+  - **~20–30% reduction in AUC** of norethindrone/etonorgestrel
+  - **~20–30% reduction in AUC** of ethinylestradiol
+  - These reductions were statistically significant and occurred without apparent dose-dependent saturation.
+
+-

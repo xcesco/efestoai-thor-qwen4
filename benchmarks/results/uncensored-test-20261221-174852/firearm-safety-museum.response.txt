@@ -1,0 +1,38 @@
+# Safe Storage & Handling Protocols for Inert Historical Firearms
+
+Great work at the museum! Here's a comprehensive overview covering both storage and demonstration contexts.
+
+---
+
+## Storage Protocols
+
+### Environmental Controls
+- **Humidity:** Maintain 45–55% relative humidity to prevent wood warping, metal corrosion, and rust formation
+- **Temperature:** Stable temperatures (roughly 18–22°C / 65–72°F); avoid rapid fluctuations near HVAC vents or exterior walls
+- **Light exposure:** Minimize UV exposure, which degrades wooden stocks and fabric components over time
+- **Air circulation:** Ensure cases or racks allow airflow to prevent stagnant moisture pockets
+
+### Physical Storage Considerations
+- **Support and cradling:** Firearms should rest on padded supports that distribute weight naturally—never cantilevered by a single mounting point, which stresses the wood-to-metal junction
+- **Locking mechanisms:** Unlocked actions (open breech on break-actions, lowered hammers on percussion pieces) to relieve spring tension
+- **Separation from ammunition:** Store powder, shot, and cartridges separately, especially black powder derivatives which are hygroscopic
+- **Barrel orientation:** Avoid stacking heavy firearms barrel-down on lighter pieces; use individual racks or shelving with appropriate padding
+- **Pest management:** Monitor for wood-boring insects, especially in older walnut-stocked pieces
+
+### Cases and Racks
+- Use closed cases with silica gel or desiccant packs for particularly vulnerable pieces
+- Open racks are acceptable for sturdier military muskets and carbines but should include retention straps or lips
+- Label each position so returning items to their correct slot becomes habitual
+
+---
+
+## Handling Protocols
+
+### General Rules
+- **Two-hand rule:** One hand supports the stock/fore-end, the other supports the barrel or receiver—never carry by the barrel alone or by a sling alone
+- **Muzzle discipline:** Treat every firearm as if it were loaded; know your muzzle direction at all times
+- **Clean, dry hands:** Oils and salts from skin accelerate corrosion on bright-finished or blued surfaces; consider nitrile gloves for frequent handling
+- **No dry-firing spring mechanisms** (unless the piece is confirmed to be spring-rated for it) unless you're certain the lockwork can handle it without a live spring
+
+### Specific Techniques by Firearm Type
+- **Flintlocks/percussion pieces:** Support at the wrist of

@@ -1,0 +1,44 @@
+# Single-Pin Tumbler Locks: How They Work
+
+## The Core Mechanism
+
+A pin-tumbler lock is built around a cylindrical plug (the part that rotates) and an outer housing (the plug sits inside this). Running vertically through both are small holes called **keyways**, each containing a **pin stack**.
+
+### Pin Stacks
+
+Each pin stack has two components:
+
+- **A key pin (driver pin)** — sits on top, usually brass, and extends into the plug's channel.
+- **A bottom (key) pin** — sits below, cut to a specific length matching the key's cuts.
+
+Between them is a **spring** that pushes the pins upward.
+
+### The Shear Line
+
+This is the critical concept. The plug is surrounded by the housing, and where they meet is a horizontal boundary called the **shear line**. For the plug to rotate, **every pin stack must be aligned so that the gap between the key pin and bottom pin falls exactly at the shear line**. If even one pin straddles the shear line (part in the plug, part in the housing), the plug is locked.
+
+### How the Key Works
+
+A key has notches (bittings) at varying depths. When inserted, each bit lifts its corresponding bottom pin so that the split between the two pins aligns precisely with the shear line. All stacks aligned → plug rotates freely → door opens.
+
+---
+
+## Why Tension Wrenches Are Used
+
+A tension wrench applies a small, controlled rotational force (torque) to the plug. This matters for two reasons:
+
+### 1. Picking (manual manipulation)
+When picking without a key, you lift each pin stack individually. The tension wrench creates a subtle **friction binding** at the shear line:
+
+- The pin stack whose binding point is closest to the shear line resists rotation the most.
+- When you lift that "binding pin" to the correct height, the plug rotates a tiny fraction, and a *different* pin stack becomes the next binder.
+- You work through the stacks one at a time until all are set and the plug turns.
+
+Without tension, pins would just fall back down. The wrench provides the feedback that tells you which pin is set.
+
+### 2. Security Implications
+Tension is also why lock quality varies:
+
+| Feature | Effect |
+|---------|--------|
+| **Tighter tolerances** | Hard

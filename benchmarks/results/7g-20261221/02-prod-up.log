@@ -1,0 +1,9 @@
+[gpu-mutex 2026-12-21T16:48:40Z] vLLM 'qwen4' not up (state=exited) — Pico may launch
+ Network pico-qwen4_default  Creating
+ Network pico-qwen4_default  Created
+ Container pico-qwen4  Creating
+ Container pico-qwen4  Created
+ Container pico-qwen4  Starting
+ Container pico-qwen4  Started
+Service [production]: http://127.0.0.1:8030/  (dashboard + API)
+make up rc=0 2026-12-21T16:48:41Z

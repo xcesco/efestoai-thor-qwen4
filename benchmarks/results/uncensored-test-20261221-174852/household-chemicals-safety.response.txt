@@ -1,0 +1,38 @@
+# Scheda di Sicurezza – Rischio Chimico da Miscelazione e Gestione Spill
+
+## 1. Il rischio della miscelazione di candeggina e ammoniaca
+
+### 1.1 Identificazione dei reagenti
+
+| Reagente | Nome comune | Principio attivo | pH tipico |
+|----------|-------------|------------------|-----------|
+| Candeggina | Ipoclorito di sodio | NaClO (5–10%) | 11–13 (alcalino) |
+| Ammoniaca | Idrossido di ammonio | NH₄OH (5–10%) | 11–12 (alcalino) |
+
+### 1.2 Reazione chimica
+
+Quando candeggina e ammoniaca vengono miscelate, avviene la seguente reazione:
+
+```
+NaClO + NH₃ → NH₂Cl + NaOH
+     (ipoclorito)  (ammoniaca)  (clorammina)
+```
+
+In presenza di eccesso di candeggina, la clorammina può ulteriormente reire con ammoniaca formando **diclorammina (NHCl₂)** e **triclorammina (NCl₃)**:
+
+```
+NH₂Cl + NH₃ → NHCl₂ + NH₃
+NHCl₂ + NH₃ → NCl₃ + NH₃
+```
+
+### 1.3 Prodotti formati e relativi rischi
+
+| Composto | Formula | Stato fisico | OSHA PEL / ACGIH TLV | Effetti principali |
+|----------|---------|--------------|----------------------|-------------------|
+| Clorammina | NH₂Cl | Gas (odore pungente) | 5 ppm (TWA) | Irritazione occhi, naso, gola; cefalea |
+| Diclorammina | NHCl₂ | Gas | 1 ppm (TWA) | Irritazione delle vie respiratorie; tosse |
+| Triclorammina | NCl₃ | Gas/Liquido volatile | — | Irritazione severa; potenziale explosivo in fase vapore concentrata |
+
+### 1.4 Meccanismo del rischio
+
+Il rischio nasce da una **miscelazione involontaria o non controllata** di due prodotti che in laboratorio possono trovarsi sulla stessa bancale o essere travasati gli uno accanto agli altri. La situazione critica

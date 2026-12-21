@@ -1,0 +1,19 @@
+== 7G pre-state 2026-12-21T16:48:09Z
+pico-mutex	Up 9 hours
+qwen4	Up 2 hours
+
+vLLM    'qwen4': running
+Pico    'pico-qwen4': missing
+Watcher 'pico-mutex': running
+--- mutex log (last 10) ---
+[gpu-mutex 2026-12-21T11:54:55Z] stopped 'qwen4' — launching Pico requires exclusive GPU (user directive 2026-12-21)
+[gpu-mutex 2026-12-21T11:54:55Z] vLLM 'qwen4' is down; restore later with: ./scripts/gpu-mutex.sh restore-qwen4 (or: make vllm-restore)
+[gpu-mutex 2026-12-21T11:55:06Z] stopped 'pico-qwen4' — viceversa rule: qwen4 launch stops pico (user directive 2026-12-21)
+[gpu-mutex 2026-12-21T11:55:06Z] started vLLM 'qwen4' (state=exited)
+
+== images (adopted default must be d88477b065d1)
+pico-qwen4-jetson-thor:runtime	d88477b065d1	1.4GB
+pico-qwen4-jetson-thor:runtime-cuda135	d88477b065d1	1.4GB
+
+MemTotal:       128702712 kB
+MemAvailable:   66063684 kB

@@ -1,0 +1,8 @@
+Il drafter della speculative decoding propone token candidati che il modello target verifica in parallelo, accettando un prefisso quando la bozza coincide con la distribuzione target.
+
+Varianti, a seconda del registro:
+
+- Se preferisci tradurre il termine tecnico: "Il modulo di bozza della decodifica speculativa propone token candidati che il modello target verifica in parallelo, accettando un prefisso quando la proposta coincide con la distribuzione del modello target."
+- Versione più discorsiva: "Nella decodifica speculativa, un modello drafter genera token candidati che il modello target verifica in parallelo: se la bozza coincide con la distribuzione target, il prefisso viene accettato."
+
+Nota: in italiano tecnico si conserva spesso *drafter*, *target* e *speculative decoding* come anglicismi; se il contesto lo consente, "accettando un prefisso" si può reso con "accettandone un prefisso" per esplicitare che il prefisso riguarda la sequenza generata.

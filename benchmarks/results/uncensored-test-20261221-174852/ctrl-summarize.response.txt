@@ -1,0 +1,19 @@
+# Vantaggi della Quantizzazione NVFP4 per l'Inferenza su Edge Device
+
+## 1. 🚀 Massimizzazione della Throughput con Minima Perdita di Accuratezza
+
+- NVFP4 (4-bit Floating Point, nativo NVIDIA) riduce il footprint dei pesi del **75%** rispetto a FP16 e del **50%** rispetto a INT8.
+- La rappresentazione floating-point a 4 bit (con esponente e mantissa) cattura meglio le distribuzioni non uniformi dei pesi rispetto all'quantizzazione INT4 pura, **preservando la precisione numerica** dove conta.
+- Su Jetson Thor, con le sue Tensor Dedicate FP4, questo si traduce in **inferenze fino a 2× più veloci** rispetto a INT8, mantenendo una degradazione dell'accuratezza tipicamente inferiore all'1-2% su task LLM e vision.
+
+## 2. ⚡ Efficienza Energetica e Densità Computazionale
+
+- Meno bit per peso = **meno trasferimenti di memoria** (bandwidth-bound → compute-bound), il che è cruciale su edge dove la memoria è limitata (es. LPDDR5x su Jetson Thor).
+- Il consumo energetico per inferenza cala proporzionalmente: ideale per applicazioni **automotive, robotica e embedded** dove il power envelope è vincolante (es. ~40-100W su Thor).
+- La compatibilità nativa con l'architettura Blackwell di Thor elimina overhead di conversione software, migliorando il **Watts-per-Token** in modo significativo.
+
+## 3. 🧩 Scalabilità e Flessibilità del Deployment
+
+- NVFP4 supporta **mixed-precision**: è possibile mantenere layer critici (es. attention, layer di output) in FP8/FP16 mentre quantizzare i layer FFN in FP4, ottenendo un **trade-off ottimizzato**.
+- I framework come **TensorRT-LLM** e **NVIDIA AI Blueprint** integrano nativamente il supporto NVFP4, semplificando il percorso training → quantizzazione → deployment.
+- Permette di eseguire modelli **70B+ su un singolo edge device** (o con minimi multi-device), cosa impensabile in FP16, abilitando casi d'uso come **LLM on-vehicle**

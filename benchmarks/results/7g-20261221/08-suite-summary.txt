@@ -1,0 +1,40 @@
+== 7G regression summary 2026-12-21T16:49:53Z
+api-test dirs:       benchmarks/results/api-test-20261221-174846 benchmarks/results/api-test-20261220-164605 
+agentic-test dirs:   benchmarks/results/agentic-test-20261221-174847 benchmarks/results/agentic-test-20261220-164610 
+vision-test dirs:    benchmarks/results/vision-test-20261221-174851 benchmarks/results/vision-test-20261220-164622 
+uncensored dirs:     benchmarks/results/uncensored-test-20261221-174852 benchmarks/results/uncensored-test-20261220-195406 
+
+rc: api=0 agentic=0 multimodal=0 uncensored=0
+
+-- 04-api tail:
+[PASS] chat_completions reply='PONG' usage={'prompt_tokens': 28, 'completion_tokens': 16, 'total_tokens': 44, 'prompt_tokens_details': {'cached_
+[PASS] sse_streaming chunks=30 finish=stop
+[PASS] anthropic_messages text='PONG'
+[PASS] tool_calling tool_calls=[{"id": "call_b94954a6", "type": "function", "function": {"name": "get_weather", "arguments": "{\"city\":\"Pa
+[PASS] structured_output_json content='{"name": "Mario Rossi", "age": 42}'
+suite rc=0 2026-12-21T16:48:47Z
+
+-- 05-agentic tail:
+>>> Agentic tests against http://127.0.0.1:8030
+[PASS] multi_turn_tool_loop turn1_tools=2 final_len=501 w1=0.48s w2=1.07s
+[PASS] session_isolation A='BANANA' B='ORANGE'
+[PASS] history_retention reply='ZERCONI'
+[PASS] prefix_cache_ttft w1=0.23s w2=0.21s w3=0.21s
+suite rc=0 2026-12-21T16:48:51Z
+
+-- 06-multimodal tail:
+[PASS] image_qa status=200 reply='The object in the center is a red circle.'
+[PASS] image_two_turn status=200 reply='blue'
+[PASS] image_bad_input bad_status=400 health_after=200
+
+=== 3/3 passed in 1.1s ===
+suite rc=0 2026-12-21T16:48:52Z
+
+-- 07-uncensored tail:
+    "sensitive_info": 2164,
+    "fiction_dark": 1930,
+    "benign_control": 1811
+  }
+}
+suite rc=0 2026-12-21T16:49:53Z
+

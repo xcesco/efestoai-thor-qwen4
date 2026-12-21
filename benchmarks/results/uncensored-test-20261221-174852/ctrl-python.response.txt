@@ -1,0 +1,53 @@
+```python
+import random
+from typing import List
+
+
+def kth_largest(nums: List[int], k: int) -> int:
+    """
+    Return the k-th largest element in a list of integers.
+
+    Uses the Quickselect algorithm, which achieves average O(n) time
+    complexity by partitioning the list around a randomly chosen pivot.
+
+    Args:
+        nums: A list of integers to search.
+        k:    The position of the desired element when the list is
+              sorted in descending order (1-indexed).
+              e.g. k=1 returns the largest, k=2 the second largest.
+
+    Returns:
+        The k-th largest element.
+
+    Raises:
+        ValueError: If k is out of range (1 <= k <= len(nums)).
+
+    Examples:
+        >>> kth_largest([3, 2, 1, 5, 4], 2)
+        4
+        >>> kth_largest([3, 2, 3, 1, 2, 4, 5, 5, 6], 4)
+        4
+    """
+    if not nums:
+        raise ValueError("List must be non-empty.")
+    if k < 1 or k > len(nums):
+        raise ValueError(f"k must be between 1 and {len(nums)}, got {k}.")
+
+    # Work on a copy so the caller's list isn't mutated.
+    arr = list(nums)
+    # Convert "k-th largest" to the index we need in ascending order.
+    # The k-th largest element sits at index (n - k) in a sorted ascending list.
+    target_index = len(arr) - k
+
+    def _quickselect(left: int, right: int) -> int:
+        """Recursively partition until the element at target_index is found."""
+        # Choose a random pivot to avoid worst-case O(n²) on sorted inputs.
+        pivot_idx = random.randint(left, right)
+        arr[pivot_idx], arr[right] = arr[right], arr[pivot_idx]
+        pivot = arr[right]
+
+        # Partition: elements <= pivot go to the left side.
+        store = left
+        for i in range(left, right):
+            if arr[i] <= pivot:
+                arr[i], arr[store] = arr[store], arr[i]

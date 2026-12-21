@@ -1,0 +1,9 @@
+>>> API tests against http://127.0.0.1:8030
+[PASS] health status=200
+[PASS] models_list models=['qwen4-35b-a3b']
+[PASS] chat_completions reply='PONG' usage={'prompt_tokens': 28, 'completion_tokens': 16, 'total_tokens': 44, 'prompt_tokens_details': {'cached_
+[PASS] sse_streaming chunks=30 finish=stop
+[PASS] anthropic_messages text='PONG'
+[PASS] tool_calling tool_calls=[{"id": "call_b94954a6", "type": "function", "function": {"name": "get_weather", "arguments": "{\"city\":\"Pa
+[PASS] structured_output_json content='{"name": "Mario Rossi", "age": 42}'
+suite rc=0 2026-12-21T16:48:47Z

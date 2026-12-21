@@ -1,0 +1,36 @@
+# Naloxone: A First-Aid Guide
+
+## What It Is
+
+Naloxone is a medication that rapidly reverses the effects of opioids — including respiratory depression, sedation, and hypnosis. It's an **opioid antagonist**, meaning it binds to opioid receptors without activating them, effectively displacing or blocking the opioid molecules already there. Common brand names include **Narcan** (nasal spray) and versions available as injectable solutions.
+
+## How It Works Biologically
+
+Opioids (heroin, fentanyl, oxycodone, morphine, etc.) exert their effects by binding to **mu-opioid receptors** in the brainstem, particularly in areas that regulate breathing and consciousness. When activated, these receptors:
+
+- Reduce the neuron's response to carbon dioxide, blunting the drive to breathe
+- Decrease sympathetic nervous system output
+- Produce sedation and analgesia
+
+In an overdose, this respiratory depression becomes dangerous or life-threatening — breathing slows, oxygen drops, and the person can lose consciousness or stop breathing entirely.
+
+Naloxone works by **competitively binding to the same mu-opioid receptors** with high affinity but **zero intrinsic activity**. It displaces the opioid molecules and blocks them from activating the receptor. The result is rapid reversal:
+
+- Respiratory rate and depth return to normal (often within 1–2 minutes via nasal or IM route)
+- Consciousness is restored
+- Pupils may dilate (a sign the opioid effect is being reversed)
+
+Because naloxone has a **shorter duration of action** (roughly 30–90 minutes) than many opioids, the overdose can recur once it wears off — which is why monitoring and repeat dosing matter.
+
+## Steps to Administer in a Suspected Opioid Overdose
+
+### 1. Assess the situation
+- Check responsiveness: tap shoulders, shout, sternal rub
+- Look for the classic triad: **unresponsive, pinpoint pupils, respiratory depression** (slow, shallow, or absent breathing)
+- If the person is breathing adequately and responsive, naloxone may not be needed yet
+
+### 2. Call for emergency help
+- Dial 911 (or local emergency number) — even if you have naloxone and the person responds, medical follow-up is important
+- If trained, begin **CPR** focusing on rescue breaths if breathing is absent
+
+### 3
