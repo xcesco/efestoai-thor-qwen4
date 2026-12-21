@@ -1,0 +1,10 @@
+== 7UB-RIF pre-state 2026-12-21T20:23:19Z
+pico-mutex	Up 13 hours
+qwen4	Up 4 hours
+
+== images (:runtime must be d88477b065d1 = adopted cuda135/mode 9)
+pico-qwen4-jetson-thor:runtime	d88477b065d1	1.4GB
+pico-qwen4-jetson-thor:runtime-cuda135	d88477b065d1	1.4GB
+
+MemTotal:       128702712 kB
+MemAvailable:   66025312 kB

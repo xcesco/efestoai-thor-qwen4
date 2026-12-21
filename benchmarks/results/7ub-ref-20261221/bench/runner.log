@@ -1,0 +1,41 @@
+[run ] code-edit-python-01 (est ~93 tok, max_tokens=512, replicates=3, warmup=1)
+        rep0: 131 tok in 0.54s (241.4 tok/s, cached=0, AL=7.333)
+        rep1: 131 tok in 0.54s (241.5 tok/s, cached=0, AL=7.453)
+        rep2: 131 tok in 0.54s (242.4 tok/s, cached=0, AL=7.514)
+[run ] code-programming-cpp-01 (est ~44 tok, max_tokens=1024, replicates=3, warmup=1)
+        rep0: 1024 tok in 4.97s (205.9 tok/s, cached=0, AL=5.443)
+        rep1: 1024 tok in 4.95s (206.9 tok/s, cached=0, AL=5.312)
+        rep2: 1024 tok in 4.95s (206.7 tok/s, cached=0, AL=5.24)
+[run ] json-structured-01 (est ~56 tok, max_tokens=256, replicates=3, warmup=1)
+        rep0: 256 tok in 1.62s (158.0 tok/s, cached=0, AL=5.072)
+        rep1: 256 tok in 1.62s (158.0 tok/s, cached=0, AL=5.019)
+        rep2: 256 tok in 1.62s (157.9 tok/s, cached=0, AL=4.971)
+[run ] longctx-32k-seed7 (est ~33129 tok, max_tokens=64, replicates=3, warmup=1)
+        rep0: 36 tok in 0.69s (52.1 tok/s, cached=22528, AL=4.93)
+        rep1: 36 tok in 0.69s (52.1 tok/s, cached=22528, AL=4.931)
+        rep2: 36 tok in 0.69s (51.9 tok/s, cached=22528, AL=4.932)
+[run ] longctx-8k-seed7 (est ~8295 tok, max_tokens=64, replicates=3, warmup=1)
+        rep0: 36 tok in 0.70s (51.7 tok/s, cached=2048, AL=4.935)
+        rep1: 36 tok in 0.70s (51.6 tok/s, cached=2048, AL=4.936)
+        rep2: 36 tok in 0.70s (51.6 tok/s, cached=2048, AL=4.937)
+[run ] text-prose-it-01 (est ~41 tok, max_tokens=512, replicates=3, warmup=1)
+        rep0: 512 tok in 4.73s (108.3 tok/s, cached=0, AL=4.459)
+        rep1: 512 tok in 4.78s (107.1 tok/s, cached=0, AL=4.282)
+        rep2: 512 tok in 4.66s (109.9 tok/s, cached=0, AL=4.144)
+[skip] tool-calling-single-01: workload multi-turno (turns/tools): copertura funzionale in tests/agentic; profiling multi-turno rinviato (profili eterogenei Fase 5)
+[conc] text-prose-it-01 @ concurrency=1
+[conc] text-prose-it-01 @ concurrency=2
+[conc] text-prose-it-01 @ concurrency=3
+[conc] text-prose-it-01 @ concurrency=4
+[conc] text-prose-it-01 @ concurrency=5
+[conc] text-prose-it-01 @ concurrency=6
+[conc] text-prose-it-01 @ concurrency=7
+[conc] text-prose-it-01 @ concurrency=8
+{
+  "run_id": "phase7f",
+  "n_workloads": 7,
+  "n_measured": 18,
+  "n_skips": 1,
+  "n_failures": 0,
+  "aggregate_decode_tps_median": 133.9075
+}
