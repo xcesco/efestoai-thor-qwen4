@@ -242,11 +242,12 @@ tutti i numeri sono estratti dalle evidenze committate in <code>benchmarks/resul
 <table>
 <tr><th>voce</th><th>valore</th><th>fonte</th></tr>
 <tr><td>Profilo Compose</td><td><code>production</code> (U-fp8 + LoRA, 8 slot × 256K, KV fp8, vision)</td><td><code>docker-compose.yml</code></td></tr>
+<tr><td>Servizio</td><td><b>dal cut-over 2026-12-21: servizio permanente</b> su <code>0.0.0.0:8000</code> (porta da <code>.env</code>; alias e API key del <code>qwen4</code> ritirato; API Anthropic nativa <code>/v1/messages</code>); <code>qwen4</code> vLLM fermo, restart <code>no</code> = rollback</td><td><code>docs/switchover-qwen4-pico-20261221.md</code></td></tr>
 <tr><td>Immagine runtime</td><td><code>pico-qwen4-jetson-thor:runtime</code> = <code>{esc(img_id)}</code> (CUDA 13.5.1, cuBLASLt 131100, MoE prefill mode 9)</td><td><code>7e-20261221/16-adoption.txt</code>, <code>7g-20261221/00-pre.txt</code></td></tr>
 <tr><td>Rollback</td><td>immagine mode-5 CUDA 13.2.0 <code>6c68290a6c59</code> (dangling, conservata)</td><td><code>docs/report-7e-20261221.md</code></td></tr>
-<tr><td>Mutex GPU</td><td>pico e <code>qwen4</code> mai up insieme (watcher <code>pico-mutex</code>)</td><td>R-16, <code>scripts/gpu-mutex.sh</code></td></tr>
+<tr><td>Mutex GPU</td><td>pico e <code>qwen4</code> mai up insieme (watcher <code>pico-mutex</code>); post cut-over <code>qwen4</code> è fermo → il watcher è rete di sicurezza</td><td>R-16/R-17, <code>scripts/gpu-mutex.sh</code></td></tr>
 </table>
-<p>Dettagli: <a href="config-production-20261221.md">config-production-20261221.md</a></p>
+<p>Dettagli: <a href="config-production-20261221.md">config-production-20261221.md</a>, <a href="switchover-qwen4-pico-20261221.md">switchover-qwen4-pico-20261221.md</a></p>
 </div>
 
 <h2>Validazione 7E — gate e A/B mode 9 vs mode 5 (produzione)</h2>
@@ -280,10 +281,11 @@ finestra <a href="../benchmarks/results/7g-20261221/">7g-20261221</a></p>
 <tr><th>rischio</th><th>stato</th></tr>
 <tr><td>R-04 toolchain cuBLAS</td><td class="ok">chiuso — build containerizzata 13.5.1 validata, mode 9 default</td></tr>
 <tr><td>R-06 correttezza numerica 13.2 vs 13.5.1</td><td class="ok">validato — parity bit-exact 3/3</td></tr>
-<tr><td>R-13 contesa GPU con vLLM</td><td class="ok">governato — finestra mute con mutex + restore automatico</td></tr>
+<tr><td>R-13 contesa GPU con vLLM</td><td class="ok">governato — finestra mute con mutex + restore automatico; post cut-over: contesa steady state eliminata (<code>qwen4</code> in pensione)</td></tr>
 <tr><td>R-14 confronto vLLM KD03/R20 (7H)</td><td class="bad">bloccato — config assenti sulla macchina</td></tr>
 <tr><td>R-15 crash prefill S-fp8 (mode 5)</td><td class="ok">mitigato — mode 9: riprodotto PASS sulla config originale del crash</td></tr>
-<tr><td>R-16 deadlock memoria vLLM</td><td class="ok">contenuto — mutex GPU, accettazione con 0 restart</td></tr>
+<tr><td>R-16 deadlock memoria vLLM</td><td class="ok">contenuto — mutex GPU, accettazione con 0 restart; post cut-over: <code>qwen4</code> fermo (restart <code>no</code>), Pico production permanente su :8000</td></tr>
+<tr><td>R-17 dipendenza unica del servizio da Pico</td><td class="ok">mitigato — <code>restart: unless-stopped</code> + healthcheck; rollback <code>qwen4</code> documentato; smoke 5/5</td></tr>
 </table></div>
 
 <div class="foot">Generato il {esc(now)} · commit <code>{esc(commit)}</code> · rigenerare con
