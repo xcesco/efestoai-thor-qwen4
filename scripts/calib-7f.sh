@@ -110,7 +110,7 @@ smoke() {
 
 # --- bring up -------------------------------------------------------------------
 mkdir -p "$OUT/snapshots"
-docker compose --profile standard --profile uncensored down > /dev/null 2>&1
+docker compose --profile standard --profile uncensored --profile production down > /dev/null 2>&1
 if ! docker compose --env-file "$CASE_ENV" -f docker-compose.yml --profile "$PROFILE" up -d > "$OUT/compose.log" 2>&1; then
     fail "compose up failed (see $OUT/compose.log)"
 fi
@@ -147,7 +147,7 @@ python3 -I tests/agentic/test_agentic_suite.py --base-url "$BASE" --output "$OUT
 }
 
 # --- teardown + restore ----------------------------------------------------------
-docker compose --profile standard --profile uncensored down > /dev/null 2>&1
+docker compose --profile standard --profile uncensored --profile production down > /dev/null 2>&1
 if [ "${F7_NO_PICO_RESTORE:-0}" = "1" ]; then
     log "F7_NO_PICO_RESTORE=1 — leaving pico stopped; restoring vLLM via GPU mutex (viceversa rule)"
     if GPU_MUTEX_VLLM_CONTAINER="$VLLM_CONTAINER" ./scripts/gpu-mutex.sh restore-qwen4 > "$OUT/restore.log" 2>&1; then

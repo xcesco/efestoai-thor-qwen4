@@ -69,7 +69,7 @@ case "$PREV_PROFILE" in
     *)       PREV_PROFILE="" ;;
 esac
 log "stopping pico service (profile was: ${PREV_PROFILE:-none}) — second engine would OOM"
-docker compose --profile standard --profile uncensored down > /dev/null 2>&1
+docker compose --profile standard --profile uncensored --profile production down > /dev/null 2>&1
 
 log "running one-shot profile (model load included; up to 30 min)"
 timeout 1800 docker compose --profile standard run --rm \

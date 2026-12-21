@@ -100,7 +100,7 @@ service_profile() {
 }
 
 compose_down() {
-    docker compose --profile standard --profile uncensored down > /dev/null 2>&1
+    docker compose --profile standard --profile uncensored --profile production down > /dev/null 2>&1
 }
 
 # Clone the CURRENT .env (never modified) and force fp8 for the crash repro.

@@ -1,10 +1,11 @@
 # pico-qwen4-jetson-thor — inference service
 #
-# Two mutually exclusive profiles share the SAME model/drafter weights (single
+# Three mutually exclusive profiles share the SAME model/drafter weights (single
 # ./models mount, no checkpoint duplication) and the same port/container name:
 #
 #   docker compose --profile standard    up -d   # Pico Standard (no LoRA)
 #   docker compose --profile uncensored up -d   # Pico Uncensored (+ abliteration LoRA)
+#   docker compose --profile production  up -d   # U-fp8 production (uncensored, 8 slots x 256K)
 #
 # Selecting one profile and then the other requires recreating the container
 # (down + up); running both at once is impossible by design (same port 8030 and
@@ -101,3 +102,25 @@ services:
     environment:
       <<: *pico-env
       PICO_LORA_DIR: /models/${PICO_LORA_NAME:-Qwen4-35B-A3B-Uncensored-LoRA}
+
+  # Pico Production: the validated U-fp8 configuration (campaign 7U, 2026-12-21;
+  # benchmarks/results/7u-20261221/u-fp8-8slot/) — fp8 dense + kv-fp8 +
+  # abliteration LoRA, 8 slots x 262144 context, vision tower on.
+  # Performance (8 slots @64K measured): 322.0 tok/s aggregate at 8 concurrent
+  # sessions (project max), 234.7 tok/s single-session code-edit, best TTFT of
+  # all campaigns. The knobs below are DELIBERATELY pinned (not env-overridable):
+  # this profile is the reproducible "production" preset.
+  # Multimodal: images fully supported (<=32 parts/req; base64, data: URL,
+  # http:// fetch, file:// with PICO_ALLOW_LOCAL_IMAGE_PATHS); "video" = send
+  # frames as multiple image parts (engine has no video decoder); NO audio
+  # (the checkpoint ships no audio tower). See docs/config-production-20261221.md.
+  pico-production:
+    <<: *pico-base
+    profiles: ["production"]
+    environment:
+      <<: *pico-env
+      PICO_LORA_DIR: /models/${PICO_LORA_NAME:-Qwen4-35B-A3B-Uncensored-LoRA}
+      PICO_MAX_SLOTS: 8
+      PICO_MAX_CONTEXT: 262144
+      PICO_DENSE_DTYPE: fp8
+      PICO_KV_DTYPE: fp8

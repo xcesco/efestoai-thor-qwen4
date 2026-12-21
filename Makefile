@@ -34,18 +34,18 @@ models: ## Download HF checkpoints (resumable; RadixArk NVFP4 + drafters)
 test-model: ## Validate inference with the real model (requires dedicated memory window, see R-03)
 	@./scripts/test-model.sh
 
-up: ## Start the inference service (PROFILE=standard|uncensored) on $(HOST):$(PORT)
+up: ## Start the inference service (PROFILE=standard|uncensored|production) on $(HOST):$(PORT)
 	@./scripts/gpu-mutex.sh ensure-pico-exclusive
 	@cur=$$(docker inspect -f '{{ index .Config.Labels "com.docker.compose.service" }}' pico-qwen4 2>/dev/null || true); \
 	if [ -n "$$cur" ] && [ "$$cur" != "pico-$(PROFILE)" ]; then \
 		echo "Profile switch: stopping service '$$cur' (profiles are mutually exclusive)"; \
-		docker compose --profile standard --profile uncensored down; \
+		docker compose --profile standard --profile uncensored --profile production down; \
 	fi; \
 	PICO_PORT=$(PORT) PICO_HOST=$(HOST) docker compose --profile $(PROFILE) up -d
 	@echo "Service [$(PROFILE)]: http://$(HOST):$(PORT)/  (dashboard + API)"
 
 down: ## Stop the inference service (any profile)
-	@docker compose --profile standard --profile uncensored down
+	@docker compose --profile standard --profile uncensored --profile production down
 
 mutex-status: ## Show GPU mutex state (pico vs qwen4 + watcher container)
 	@./scripts/gpu-mutex.sh status

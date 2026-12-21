@@ -34,6 +34,29 @@ make validate        # campagna completa
 
 Vedi anche `make help`.
 
+## Configurazioni (profili)
+
+Tre profili mutualmente esclusivi (stesso container `pico-qwen4`, stessa porta 8030,
+stessi pesi — switch con `make down` + `make up PROFILE=…`):
+
+| Profilo | Comando | Descrizione |
+|---|---|---|
+| `standard` | `make up PROFILE=standard` | Riferimento sperimentale Phase 4–6, senza LoRA |
+| `uncensored` | `make up PROFILE=uncensored` | + LoRA abliteration OpenUncensored (rank-2, 26 layer) |
+| **`production`** | `make up PROFILE=production` | **Configurazione validata U-fp8** (campagna 7U): fp8 dense + kv-fp8 + LoRA uncensored, **8 slot × 256K contesto**, vision attiva. Record di progetto: 322.0 tok/s aggregati a 8 sessioni, 234.7 tok/s code-edit singola sessione, TTFT migliori. Knob fissati nel compose (riproducibile) |
+
+Il profilo `production` supporta: contesto fino a **262144 token**, **immagini**
+(fino a 32 parti/richiesta; base64, data-URL, `http://`, `file://` con
+`PICO_ALLOW_LOCAL_IMAGE_PATHS`), **video come sequenza di frame** inviati come più
+parti `image` (il motore non decodifica file video). **Audio: non supportato** — il
+checkpoint non contiene una torre audio. Dettagli e evidenze:
+`docs/config-production-20261221.md`.
+
+Il GPU mutex (`scripts/gpu-mutex.sh`, watcher `pico-mutex`) garantisce che `pico-qwen4`
+e il servizio vLLM `qwen4` non siano mai in esecuzione insieme: `make up` arresta
+`qwen4` prima del bring-up, il watcher arresta pico se qwen4 viene riavviato
+manualmente. Stato: `make mutex-status`; ripristino vLLM: `make vllm-restore`.
+
 ## Struttura
 
 ```
@@ -43,7 +66,7 @@ pico-qwen4-jetson-thor/
 ├── CHANGELOG.md
 ├── Makefile               # comandi operativi
 ├── Dockerfile             # multi-stage: builder / runtime / benchmark
-├── docker-compose.yml     # servizio su porta 8030 (localhost)
+├── docker-compose.yml     # servizio su porta 8030 (profili standard/uncensored/production)
 ├── .env.example
 ├── upstream/              # submodule pico-thor-qwen4 @ v0.10.0 (8368e68)
 ├── patches/jetson-thor/   # patch minime specifiche Jetson
