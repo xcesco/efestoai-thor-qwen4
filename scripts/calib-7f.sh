@@ -147,5 +147,5 @@ else
     log "WARN: baseline restore failed — see $OUT/restore.log"
 fi
 
-log "7F DONE — results in $OUT (concurrency matrix in bench/results.csv, phase=concurrency=N)"
+log "7F DONE — results in $OUT (concurrency matrix in bench/metrics.csv, phase=concurrency=N)"
 exit 0
