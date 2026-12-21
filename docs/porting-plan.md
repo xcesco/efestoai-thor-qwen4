@@ -48,7 +48,7 @@ Regola: ogni variazione è un esperimento A/B con test di correttezza + benchmar
 2. **Fase 1**: Dockerfile multi-stage (builder/runtime/benchmark) arm64; make build; immagine runtime senza Python.
 3. **Fase 2**: test kernel standalone (`--test-kernels`), test loader/antiloop/spec-tree, CUDA graph, memoria — **senza modello**.
 4. **Fase 3**: inferenza con modello (richiede finestra memoria dedicata — vedi R-03).
-5. **Fase 4**: servizio HTTP su porta 8030 (localhost), test API/multimodali/agentici.
+5. **Fase 4**: servizio HTTP su porta 8030 (localhost), test API/multimodali/agentici. *(dal 2026-12-21: servizio su porta 8000 — cut-over `qwen4`→Pico, `docs/switchover-qwen4-pico-20261221.md`)*
 6. **Fase 5**: benchmark (kernel/motore/servizio/agentico), runner riproducibile, report HTML.
 7. **Fase 6**: ottimizzazione T5000 (calibrazione SM ecc.), solo A/B verificati.
 8. **Fase 7**: confronto vLLM (configurazioni KD03/R20 del progetto Agentic LLM on Thor), solo con finestre dedicate.

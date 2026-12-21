@@ -56,9 +56,9 @@
 
 ## Servizi esistenti (VINCOLATI — non toccare)
 
-Container in esecuzione rilevati: `qwen4` (vLLM `xcesco/vllm-qwen4-thor:2026.12`, porta **8000**), `neon-*` (voice lab: 8015–8021, 8445), `docling-serve` (5001), `llm-open-webui` (3000), `swarmui` (7801), `searxng` (81), `portainer` (59000), buildkit.
+Container in esecuzione rilevati: `qwen4` (vLLM `xcesco/vllm-qwen4-thor:2026.12`, porta **8000**), `neon-*` (voice lab: 8015–8021, 8445), `docling-serve` (5001), `llm-open-webui` (3000), `swarmui` (7801), `searxng` (81), `portainer` (59000), buildkit. *(Snapshot iniziale invariato; dal 2026-12-21 `qwen4` è in pensione — fermo con restart `no`, sostituito da Pico su :8000: `docs/switchover-qwen4-pico-20261221.md`.)*
 
-- **Porta dedicata del progetto: 8030 — libera** (verificato con `ss -tln`).
+- **Porta dedicata del progetto: 8030 — libera** (verificato con `ss -tln`). *(Nota 2026-12-21: dal cut-over la porta del servizio è **8000** — `qwen4` ritirato, Pico in servizio permanente su :8000; vedi `docs/switchover-qwen4-pico-20261221.md`. 8030 resta libera come fallback.)*
 - Nota: il container `qwen4` espone una variabile d'ambiente `HF_TOKEN` nei suoi Env: **credenziale non riusare e non copiare nel repository**.
 
 ## Checkpoint disponibili

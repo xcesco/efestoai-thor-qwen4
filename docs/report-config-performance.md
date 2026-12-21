@@ -4,6 +4,11 @@
 
 > Tutti i numeri di questo report derivano da output reali salvati in `benchmarks/results/`
 > (regola 6 di AGENTS.md). Indicazione evidenza per sezione alla fine.
+>
+> **Nota aggiornativa (2026-12-21)**: il servizio è passato alla porta **8000** con
+> **API key attiva** — Pico ha sostituito il vLLM `qwen4` (cut-over;
+> `docs/switchover-qwen4-pico-20261221.md`). I riferimenti di questo report a :8030 e
+> «senza API key» sono fotografici dello stato del 2026-12-20.
 
 ---
 
@@ -134,7 +139,7 @@ Nessun knob runtime produce guadagno tok/s **riproducibile** su 20 SM; default u
 
 - Con vLLM `qwen4` attivo, i valori assoluti pico sono **pessimisti fino a ~2.2×** (misurato: stessa workload, finestra busy vs idle). La campagna Fase 5 (`20261220-phase5-campaign`, 17–78 tok/s) è sotto contesa: usare la baseline quiet §3 come riferimento.
 - Tutte le campagne di questo report sono in **finestra quiet** verificata (gating `vllm_idle_secs` ≥ 240 s; `vllm-activity.txt` vuoto nelle evidenze).
-- Servizio esposto su 0.0.0.0 **senza API key**: chiunque raggiunga :8030 da rete può consumare GPU e usare la console web (pulsante Unload incluso).
+- Servizio esposto su 0.0.0.0 **senza API key**: chiunque raggiunga :8030 da rete può consumare GPU e usare la console web (pulsante Unload incluso). *(superato dal cut-over 2026-12-21: API key attiva e porta 8000)*
 
 ## 9. Indice evidenze
 
