@@ -22,7 +22,10 @@ x-pico-base: &pico-base
   build:
     context: .
     target: runtime
-  image: pico-qwen4-jetson-thor:runtime
+  # PICO_IMAGE lets an alternative runtime image (e.g. the 7E CUDA 13.5.1 build
+  # pico-qwen4-jetson-thor:runtime-cuda135) be used without retagging or editing
+  # this file; the default is unchanged (production behavior identical).
+  image: ${PICO_IMAGE:-pico-qwen4-jetson-thor:runtime}
   container_name: pico-qwen4
   restart: unless-stopped
   ports:
