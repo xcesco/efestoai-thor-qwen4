@@ -1,0 +1,2 @@
+pico_health_utc: 2026-12-21T07:46:06Z
+{"status":"ok","model":"qwen4-35b-a3b","api_key":false} rc=0
