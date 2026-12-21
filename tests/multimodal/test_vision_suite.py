@@ -124,7 +124,7 @@ class Suite:
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--base-url", default="http://127.0.0.1:8030")
+    ap.add_argument("--base-url", default="http://127.0.0.1:8000")
     ap.add_argument("--output", default="")
     args = ap.parse_args()
     suite = Suite(args.base_url)

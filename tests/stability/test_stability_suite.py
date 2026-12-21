@@ -77,7 +77,7 @@ def scrape(base, name):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--base-url", default="http://127.0.0.1:8030")
+    ap.add_argument("--base-url", default="http://127.0.0.1:8000")
     ap.add_argument("--output", required=True, help="path to stability-tests.json")
     ap.add_argument("--requests", type=int, default=150)
     ap.add_argument("--max-tokens", type=int, default=256)

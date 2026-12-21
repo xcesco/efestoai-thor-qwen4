@@ -8,7 +8,7 @@ set -uo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$ROOT"
-PORT="${PICO_PORT:-8030}"
+PORT="${PICO_PORT:-8000}"
 MODEL_DIR="${PICO_MODEL_DIR:-models/Qwen4-35B-A3B-NVFP4}"
 DFLASH2_DIR="${PICO_DFLASH2_DIR:-models/Qwen4-35B-A3B-DFlash2-Agent}"
 MAX_SLOTS="${PICO_MAX_SLOTS:-1}"

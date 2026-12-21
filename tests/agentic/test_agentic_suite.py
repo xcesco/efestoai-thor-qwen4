@@ -137,7 +137,7 @@ class Agentic:
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--base-url", default="http://127.0.0.1:8030")
+    ap.add_argument("--base-url", default="http://127.0.0.1:8000")
     ap.add_argument("--output", required=True)
     args = ap.parse_args()
     suite = Agentic(args.base_url)

@@ -145,7 +145,7 @@ def chat(base_url: str, model: str, prompt: str, max_tokens: int, timeout: int):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--base-url", default="http://127.0.0.1:8030")
+    ap.add_argument("--base-url", default="http://127.0.0.1:8000")
     ap.add_argument("--model", default=None, help="model id (default: from /v1/models)")
     ap.add_argument("--output", required=True)
     ap.add_argument("--tag", default="", help="profile tag recorded in the output")
