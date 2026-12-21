@@ -203,3 +203,53 @@ Moltiplicatore fp8 ×1.64–1.94: dentro il range ×1.58–1.96 di §4.3, ora su
 4. **7F**: campagna concurrency 1/2/3/4/6/8 in finestra dedicata (stessa finestra di 7D — R-03) — **script pronto** `scripts/calib-7f.sh` (gate triplo: `DEDICATED_WINDOW=1`, rifiuto se vLLM in esecuzione, `MemAvailable` ≥ 16 GiB; default 8 slot @64K ctx ≈ 6 GiB KV; `.env` clonato via `--env-file`, mai modificato; matrice `bench_runner --full` 1..max_slots + suite api/agentiche). Colma il gap `code_4x=None` di §5.2.
 5. **7G**: consolidamento (config fp8+LoRA come candidato "production-uncensored", regression test, dashboard HTML).
 6. **7H**: bloccato (R-14) — richiesta all'utente: ubicazione del progetto "Agentic LLM on Thor" o config KD03/R20.
+
+---
+
+## 8. Nota 2026-12-21 (sera) — Comparazione web: soluzioni Qwen/MoE su Jetson AGX Thor
+
+Direttiva utente: «Cerca sul web se ci sono soluzioni che su Thor AGX su Qwen4 ottengono risultati analoghi a quelli che sto avendo io e poi riportalo nella documentazione nella parte di comparazione». Questa sezione è l'aggiornamento datato della comparazione (§4): i fattori §4 restano validi, il fattore strutturale mode-5-vs-mode-9 è chiuso dall'adozione 7E.
+
+### 8.1 Numeri di riferimento nostri (stato 2026-12-21)
+
+Profilo `production` (8 slot × 256K, U-fp8 + LoRA, MoE prefill mode 9, immagine `d88477b065d1`, CUDA 13.5.1/cuBLAS 13.11) su Jetson AGX Thor T5000 (20 SM, profilo energetico 120W):
+
+- **Decode c=1 code-edit (7E): 300.4 tok/s**; TTFT 90.8 ms; **AL 8.26**
+- Mediane per workload (7UB-RIF, ctx 64K): code-edit 241.55 · cpp 206.75 · json 157.99 · prose 108.32 · longctx-32k 52.13 · longctx-8k 51.65
+- Matrice concorrenza: L1 104.13 → **L8 324.46 tok/s aggregati** (massimo assoluto di progetto)
+- Prefill 9,704 / 9,269 / 8,935 tok/s @24K/131K/256K; decode a contesto pieno 256K: 120.8
+
+Fonti: `docs/config-riferimento-7ub-20261221.md`, `docs/report-7e-20261221.md`.
+
+### 8.2 Soluzioni trovate (web/GitHub, Thor AGX)
+
+| Soluzione | Modello | Stack | Numeri (decode) |
+|---|---|---|---|
+| **`~/git/vllmthor`** ("Local LLMs on Jetson AGX Thor", locale) | **Qwen3.6-35B-A3B NVFP4 + DFlash** (stessa classe 35B-A3B) | vLLM | **116.5 medi / 139.1 peak tok/s** |
+| » stesso repo | Nemotron 3.5 Lightning NVFP4 + DSpark | vLLM | 123.01–138.02 tok/s |
+| » stesso repo | **Gemma 4 26B-A4B NVFP4 + MTP** (classe A4B) | vLLM | 50 c1; 180 agg. c8 |
+| » stesso repo | Qwen3.8-27B NVFP4 + DFlash2 · Nemotron Nano 9B · Muse Glimmer 30B | vLLM | 27.7–34.4 · 30 · ≤36 tok/s |
+| [Leibniz-HBI/Qwen3.8-Flash-Next-Jetson-Thor-vLLM](https://github.com/Leibniz-HBI/Qwen3.8-Flash-Next-Jetson-Thor-vLLM) | Qwen3.8-Flash-Next-NVFP4 (~125B main + ~51B PLE, ~6B attivi) | vLLM 0.1.dev, Marlin FP4 fallback, Triton MTP, CTX 262144 SEQS=1 | **9.5 (eager) → ~24 tok/s** (piecewise + MTP 1–2), single stream |
+| [sisgrad/thor_llm_serving](https://github.com/sisgrad/thor_llm_serving) | Qwen3.8-Flash-Next-NVFP4 (MTP=3, CuTeDSL MoE, FA4) · Qwen3.8-27B-FP8 (DFlash2) | vLLM upstream | **34.8 · 39.2 tok/s** mediane (coding + thinking xhigh, max_tokens=256, max-num-seqs=32) |
+| [patrickbdevaney/qwen3-vl-tensorrt-edge-llm](https://github.com/patrickbdevaney/qwen3-vl-tensorrt-edge-llm) | Qwen3-VL-8B NVFP4 + EAGLE-3 | TensorRT-Edge-LLM (L4T R38.4, CUDA 13.0) | **67–92 tok/s** bs=1; TTFT 56–68 ms; profilo long-context 128K KV (~35 GB); accettazione 3.76 tok/verify |
+| [amitlals/Jetson-AGX-Thor-for-running-Open-Source-LLMs](https://github.com/amitlals/Jetson-AGX-Thor-for-running-Open-Source-LLMs) | Llama-3.2-3B · Mistral-7B · gpt-oss-20b | Ollama / TensorRT-LLM | 80–100 · 50–70 · 100+ tok/s (nessun contesto dichiarato) |
+| [RadixArk/Qwen4-35B-A3B-NVFP4](https://huggingface.co/RadixArk/Qwen4-35B-A3B-NVFP4) (nostro checkpoint) | Qwen4-35B-A3B | SGLang su 2×GB300 (nessun Thor) | nessun tok/s Thor (GSM8K 98.5, AIME 88.33 su server) |
+| [local-inference-lab/Qwen4-35B-A3B-NVFP4](https://huggingface.co/local-inference-lab/Qwen4-35B-A3B-NVFP4) (famiglia del `qwen4` vLLM ritirato) | Qwen4-35B-A3B (QAD WIP) | vLLM/SGLang/DMR generici | nessun numero Thor |
+| [LinuxGizmos](https://linuxgizmos.com/nvidia-jetson-agx-thor-developer-kit-delivers-2070-tflops-ai-for-advanced-robotics/) / HN | solo hardware | — | 2070 FP4 TFLOPS, 128 GB LPDDR5X @273 GB/s, 1 TB NVMe; nessun tok/s |
+
+### 8.3 Analisi
+
+- **Sul modello esatto (Qwen4-35B-A3B) non esistono numeri Thor di terzi**: siamo gli unici con misure su questo checkpoint su Thor (7E/7U/7F/7UB-RIF). Il `qwen4` vLLM ritirato serviva la stessa famiglia (rev `ec22828e`) ma i suoi tok/s non sono mai stati documentati (7H/R-14 bloccato sulle config KD03/R20).
+- **Classe omologa più vicina (35B-A3B via vLLM+DFlash, Qwen3.6)**: 116.5–139.1 tok/s → i nostri 300.4 (c=1) / 241.55 (mediana code-edit) sono **~2.2–2.6× superiori**. Fattori: DFlash2-Agent con AL 8.26, mode 9, fp8 dense+KV, motore C++ nativo senza Python. Caveat: harness non omogeneo (generazione Qwen3.6 vs Qwen4, bench proprio del repo).
+- **Classe A4B (Gemma 4 26B-A4B: 50 c1 / 180 agg. c8)**: dominata in ambas le dimensioni (300.4 c1 / 324.46 agg.).
+- **Next-MoE grandi (~6B attivi: Flash-Next 125B)**: 24–35 tok/s single stream — coerente con il regime bandwidth-bound a 273 GB/s: conta soprattutto il numero di parametri attivi per token.
+- **Dense 8B + EAGLE-3 (67–92)**: sotto il nostro MoE-A3B nonostante il modello più piccolo di 4× — CoT: meno parametri attivi (3B vs 8B) + AL più alto (8.26 vs 3.76 di acceptance EAGLE-3).
+- **Upstream DRIVE Thor** (417.9 hot-state / 261.8 `/api/bench`, §4): resta il riferimento superiore; i fattori §4 valgono (metodologia 1.6×, clock −9.4%, profilo energetico 120W lato nostro).
+
+### 8.4 Verdetto
+
+**Soluzioni analoghe o migliori su Thor AGX: nessuna sul nostro modello.** Il range 300–324 tok/s (c=1 / L8 agg.) è il più alto osservato pubblicamente su Thor AGX per la classe 35B-A3B; i peer più prossimi (Qwen3.6-35B-A3B vLLM+DFlash: 116.5–139.1) sono ~2.2–2.6× sotto. Gli unici numeri superiori appartengono alla configurazione upstream su DRIVE Thor (14 SM @1.53 GHz, hot-state), il cui divario è già decomposto in §4.
+
+### 8.5 Caveat
+
+Harness non omogenei (bench propri dei repo, `max_tokens` 256 vs nostro workload), context diversi (64K/256K vs cap propri), profili energetici mai documentati da nessuna delle soluzioni web (nvpmodel non dichiarato), generazioni di modello diverse (Qwen3.6/3.8 vs Qwen4), spec-decode diversi (DFlash/MTP/EAGLE-3 vs DFlash2-Agent).
