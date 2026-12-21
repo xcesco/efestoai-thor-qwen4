@@ -41,7 +41,7 @@ bit-exact, prefill +2,0%, mode 9 MoE; Dockerfile `ARG CUDA_VERSION` default
 
 ```bash
 make up PROFILE=production        # servizio permanente su :8000 (porta da .env; qwen4 è in pensione)
-make mutex-status                 # stato mutex (qwen4/pico/watcher)
+make mutex-status                 # stato mutex (guard make up; watcher se reinstallato)
 make vllm-restore                 # viceversa: ferma pico, riavvia qwen4
 make down                        # ferma il profilo attivo
 # oppure, equivalenti:
@@ -144,3 +144,9 @@ Stato finale della finestra: **qwen4 in esecuzione** (servizio utente ripristina
 **permanente** su :8000 (`qwen4` fermo con restart `no` = rollback); la finestra
 sopra resta il record di validazione iniziale. Vedi
 `docs/switchover-qwen4-pico-20261221.md`.
+
+**Nota (2026-12-21 sera)**: il watcher `pico-mutex` è stato rimosso su
+decisione utente (`make mutex-uninstall`); infrastruttura conservata e
+reinstallabile (`make mutex-install`). Guard `make up` invariato; la
+direzione inversa è manuale (`make vllm-restore` o ordine di rollback
+documentato).

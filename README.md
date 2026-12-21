@@ -83,10 +83,13 @@ parti `image` (il motore non decodifica file video). **Audio: non supportato** �
 checkpoint non contiene una torre audio. Dettagli e evidenze:
 `docs/config-production-20261221.md`.
 
-Il GPU mutex (`scripts/gpu-mutex.sh`, watcher `pico-mutex`) garantisce che `pico-qwen4`
-e il servizio vLLM `qwen4` non siano mai in esecuzione insieme: `make up` arresta
-`qwen4` prima del bring-up, il watcher arresta pico se qwen4 viene riavviato
-manualmente. Stato: `make mutex-status`; ripristino vLLM: `make vllm-restore`.
+Il GPU mutex (`scripts/gpu-mutex.sh`) garantisce che `pico-qwen4` e il servizio
+vLLM `qwen4` non siano mai in esecuzione insieme: `make up` arresta `qwen4`
+prima del bring-up. Il watcher persistente `pico-mutex` (direzione inversa) è
+stato **rimosso post cut-over** su decisione utente (2026-12-21); l'infrastruttura
+resta e si reinstalla con `make mutex-install` (stato: `make mutex-status`).
+Ripristino vLLM: `make vllm-restore` (ferma pico e riavvia `qwen4` — la
+direzione inversa è da allora manuale).
 
 **Dal 2026-12-21 Pico ha sostituito `qwen4`** (direttiva utente): lo stesso
 servizio vLLM esterno è stato fermato e Pico lavora al suo posto sulla porta
@@ -97,8 +100,9 @@ Anthropic Messages (`/v1/messages` con tool e streaming) oltre agli endpoint
 OpenAI-compatible. `qwen4` resta fermo (restart policy `no`, container e
 immagine intatti) come rollback; il cut-over è riproducibile con
 `scripts/switchover-pico.sh` e documentato in
-`docs/switchover-qwen4-pico-20261221.md`. Il watcher `pico-mutex` rimane attivo
-come rete di sicurezza.
+`docs/switchover-qwen4-pico-20261221.md`. Il watcher `pico-mutex` (rete di
+sicurezza della direzione inversa) è stato rimosso post cut-over su decisione
+utente (2026-12-21 sera); reinstallabile con `make mutex-install`.
 
 ## Struttura
 

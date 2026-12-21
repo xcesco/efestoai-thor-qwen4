@@ -94,6 +94,15 @@ policy `no` (container e immagine intatti). Watcher `pico-mutex`: attivo come
 rete di sicurezza (se `qwen4` venisse riavviato a mano, arresterà pico —
 regola «mai insieme» invariata).
 
+**Nota (2026-12-21 sera, decisione utente «il Pico mutex può essere spento e
+rimosso»)**: il watcher `pico-mutex` è stato rimosso (`make mutex-uninstall`);
+`pico-qwen4` in servizio invariato. Infrastruttura conservata
+(`scripts/gpu-mutex.sh`, `docker-compose.mutex.yml`, target `mutex-*` e
+`vllm-restore`): `make mutex-install` lo reinstalla. Il guard in `make up`
+(direzione diretta) resta attivo; la direzione inversa non è più automatica —
+il rollback `qwen4` qui sotto va eseguito in ordine (fermare pico, poi avviare
+`qwen4`).
+
 **Rollback manuale** (riporta `qwen4` in servizio):
 
 ```bash

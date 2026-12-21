@@ -12,6 +12,12 @@
 # Status:    make mutex-status      (docker compose ... ps / scripts/gpu-mutex.sh status)
 # Remove:    make mutex-uninstall   (docker compose -f docker-compose.mutex.yml down)
 #
+# Note 2026-12-21 (evening): uninstalled per user decision after the cut-over
+# (qwen4 retired with restart=no, Pico permanent service on :8000). This file
+# and scripts/gpu-mutex.sh are KEPT: `make mutex-install` reinstalls the
+# watcher. The forward guard (`make up` -> ensure-pico-exclusive) is
+# unaffected; the reverse direction is now manual (see R-16/R-17).
+#
 # Security note: the container mounts /var/run/docker.sock (root-equivalent
 # access to the host Docker daemon). Same pattern already in use on this host
 # by portainer. The watcher only ever runs `docker stop pico-qwen4`; removal

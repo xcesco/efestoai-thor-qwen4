@@ -19,7 +19,7 @@ a{color:#0b5cab}
 </style></head><body><div class="wrap">
 <h1>Pico Qwen4 — dashboard di consolidamento</h1>
 <div class="sub">pico-thor-qwen4 v0.10.0 · Qwen4-35B-A3B-NVFP4 su Jetson AGX Thor T5000 (Odino) ·
-generata 2026-12-21T21:21:53Z da <code>scripts/make-dashboard.py</code> (commit <code>c0cda6b</code>) —
+generata 2026-12-21T21:32:43Z da <code>scripts/make-dashboard.py</code> (commit <code>1cc4987</code>) —
 tutti i numeri sono estratti dalle evidenze committate in <code>benchmarks/results/</code> (regola 6 AGENTS.md)</div>
 
 <h2>Configurazione di produzione (adottata)</h2>
@@ -30,7 +30,7 @@ tutti i numeri sono estratti dalle evidenze committate in <code>benchmarks/resul
 <tr><td>Servizio</td><td><b>dal cut-over 2026-12-21: servizio permanente</b> su <code>0.0.0.0:8000</code> (porta da <code>.env</code>; alias e API key del <code>qwen4</code> ritirato; API Anthropic nativa <code>/v1/messages</code>); <code>qwen4</code> vLLM fermo, restart <code>no</code> = rollback</td><td><code>docs/switchover-qwen4-pico-20261221.md</code></td></tr>
 <tr><td>Immagine runtime</td><td><code>pico-qwen4-jetson-thor:runtime</code> = <code>d88477b065d1</code> (CUDA 13.5.1, cuBLASLt 131100, MoE prefill mode 9)</td><td><code>7e-20261221/16-adoption.txt</code>, <code>7g-20261221/00-pre.txt</code></td></tr>
 <tr><td>Rollback</td><td>immagine mode-5 CUDA 13.2.0 <code>6c68290a6c59</code> (dangling, conservata)</td><td><code>docs/report-7e-20261221.md</code></td></tr>
-<tr><td>Mutex GPU</td><td>pico e <code>qwen4</code> mai up insieme (watcher <code>pico-mutex</code>); post cut-over <code>qwen4</code> è fermo → il watcher è rete di sicurezza</td><td>R-16/R-17, <code>scripts/gpu-mutex.sh</code></td></tr>
+<tr><td>Mutex GPU</td><td>guard <code>make up</code>: <code>qwen4</code> fermato prima del bring-up pico; watcher <code>pico-mutex</code> <b>rimosso post cut-over</b> (decisione utente 2026-12-21) — reinstallabile <code>make mutex-install</code></td><td>R-16/R-17, <code>scripts/gpu-mutex.sh</code></td></tr>
 </table>
 <p>Dettagli: <a href="config-production-20261221.md">config-production-20261221.md</a>, <a href="switchover-qwen4-pico-20261221.md">switchover-qwen4-pico-20261221.md</a></p>
 </div>
@@ -113,11 +113,11 @@ finestra <a href="../benchmarks/results/7g-20261221/">7g-20261221</a></p>
 <tr><td>R-13 contesa GPU con vLLM</td><td class="ok">governato — finestra mute con mutex + restore automatico; post cut-over: contesa steady state eliminata (<code>qwen4</code> in pensione)</td></tr>
 <tr><td>R-14 confronto vLLM KD03/R20 (7H)</td><td class="bad">bloccato — config assenti sulla macchina</td></tr>
 <tr><td>R-15 crash prefill S-fp8 (mode 5)</td><td class="ok">mitigato — mode 9: riprodotto PASS sulla config originale del crash</td></tr>
-<tr><td>R-16 deadlock memoria vLLM</td><td class="ok">contenuto — mutex GPU, accettazione con 0 restart; post cut-over: <code>qwen4</code> fermo (restart <code>no</code>), Pico production permanente su :8000</td></tr>
-<tr><td>R-17 dipendenza unica del servizio da Pico</td><td class="ok">mitigato — <code>restart: unless-stopped</code> + healthcheck; rollback <code>qwen4</code> documentato; smoke 5/5</td></tr>
+<tr><td>R-16 deadlock memoria vLLM</td><td class="ok">contenuto — mutex GPU, accettazione con 0 restart; post cut-over: <code>qwen4</code> fermo (restart <code>no</code>), Pico production permanente su :8000; watcher rimosso 2026-12-21 sera (decisione utente), guard <code>make up</code> invariato</td></tr>
+<tr><td>R-17 dipendenza unica del servizio da Pico</td><td class="ok">mitigato — <code>restart: unless-stopped</code> + healthcheck; rollback <code>qwen4</code> documentato; smoke 5/5; watcher <code>pico-mutex</code> rimosso 2026-12-21 sera (decisione utente)</td></tr>
 </table></div>
 
-<div class="foot">Generato il 2026-12-21T21:21:53Z · commit <code>c0cda6b</code> · rigenerare con
+<div class="foot">Generato il 2026-12-21T21:32:43Z · commit <code>1cc4987</code> · rigenerare con
 <code>make dashboard</code> (o <code>python3 -I scripts/make-dashboard.py</code>).
 I valori «n/d» indicano evidenze mancanti — mai dati inventati.</div>
 </div></body></html>
