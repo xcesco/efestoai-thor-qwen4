@@ -1,0 +1,16 @@
+== pre-state 2026-12-21T11:46:23Z
+pico-qwen4	Exited (0) 4 hours ago
+pico-mutex	Up 4 hours
+qwen4	Up 4 hours
+
+vLLM    'qwen4': running
+Pico    'pico-qwen4': exited
+Watcher 'pico-mutex': running
+--- mutex log (last 10) ---
+[gpu-mutex 2026-12-21T07:26:07Z] DRY-RUN: would stop 'buildx_buildkit_odino-node' — viceversa rule: qwen4 takes precedence, pico yields (the watcher NEVER stops qwen4)
+[gpu-mutex 2026-12-21T07:28:18Z] stopped 'qwen4' — launching Pico requires exclusive GPU (user directive 2026-12-21)
+[gpu-mutex 2026-12-21T07:28:18Z] vLLM 'qwen4' is down; restore later with: ./scripts/gpu-mutex.sh restore-qwen4 (or: make vllm-restore)
+[gpu-mutex 2026-12-21T07:32:42Z] started vLLM 'qwen4' (state=exited)
+
+MemTotal:       128702712 kB
+MemAvailable:   66109324 kB

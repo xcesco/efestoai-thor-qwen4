@@ -1,0 +1,53 @@
+probes rerun start 2026-12-21T11:51:31Z
+--- P0 decode sanity (128 max_tokens) ---
+http=200 time_total=0.662239s wall=0.67s
+content: 1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25
+26
+27
+28
+29
+30
+usage: {'prompt_tokens': 39, 'completion_tokens': 107, 'total_tokens': 146, 'prompt_tokens_details': {'cached_tokens': 0}, 'completion_tokens_details': {'reasoning_tokens': 25}}
+
+P0 approx decode: 107/0.662239s = 161.6 tok/s (short prompt, prefill negligible)
+
+--- P1 frames-as-images (red/lime/blue) ---
+http=200 time_total=0.480553s wall=0.49s
+content: 
+usage: {'prompt_tokens': 241, 'completion_tokens': 32, 'total_tokens': 273, 'prompt_tokens_details': {'cached_tokens': 0}, 'completion_tokens_details': {'reasoning_tokens': 32}}
+
+--- P2 video_url probe (placeholder path) ---
+http=200 time_total=0.600756s wall=0.61s
+content: 
+usage: {'prompt_tokens': 35, 'completion_tokens': 64, 'total_tokens': 99, 'prompt_tokens_details': {'cached_tokens': 0}, 'completion_tokens_details': {'reasoning_tokens': 64}}
+
+--- P3 audio_url probe (no audio tower) ---
+http=200 time_total=0.509760s wall=0.52s
+content: 
+usage: {'prompt_tokens': 35, 'completion_tokens': 64, 'total_tokens': 99, 'prompt_tokens_details': {'cached_tokens': 0}, 'completion_tokens_details': {'reasoning_tokens': 64}}
+
+probes rerun end 2026-12-21T11:51:33Z

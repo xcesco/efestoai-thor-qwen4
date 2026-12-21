@@ -1,0 +1,14 @@
+== post-state 2026-12-21T11:49:47Z
+pico-qwen4	Exited (0) 2 minutes ago
+pico-mutex	Up 4 hours
+qwen4	Up 2 minutes
+
+vLLM    'qwen4': running
+Pico    'pico-qwen4': exited
+Watcher 'pico-mutex': running
+--- mutex log (last 10) ---
+[gpu-mutex 2026-12-21T07:36:45Z] stopped 'qwen4' — launching Pico requires exclusive GPU (user directive 2026-12-21)
+[gpu-mutex 2026-12-21T07:36:45Z] vLLM 'qwen4' is down; restore later with: ./scripts/gpu-mutex.sh restore-qwen4 (or: make vllm-restore)
+
+qwen4 health: 200 (after 25 cycles)
+marker: mutex.log

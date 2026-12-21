@@ -1,0 +1,9 @@
+== post-probe state 2026-12-21T11:51:50Z
+pico-qwen4	Exited (0) 15 seconds ago
+pico-mutex	Up 4 hours
+qwen4	Up 15 seconds
+[srv] Serving 'qwen4-35b-a3b' on http://0.0.0.0:8030 (pure C++20 in-process, max_slots=8, max_context=262144, web_dir=/opt/pico/web)
+[srv] path=/v1/chat/completions stream=0 prompt=39 cached=0 comp=107 pf=243ms dec=413ms fin=stop wall=0.66s
+[srv] path=/v1/chat/completions stream=0 prompt=241 cached=0 imgs=3 comp=32 pf=238ms dec=230ms fin=length wall=0.48s
+[srv] path=/v1/chat/completions stream=0 prompt=35 cached=0 comp=64 pf=47ms dec=548ms fin=length wall=0.60s
+[srv] path=/v1/chat/completions stream=0 prompt=35 cached=0 comp=64 pf=49ms dec=456ms fin=length wall=0.51s

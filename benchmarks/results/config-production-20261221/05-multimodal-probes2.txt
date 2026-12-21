@@ -1,0 +1,17 @@
+probes run2 (max_tokens=512) start 2026-12-21T11:55:01Z
+--- P1b frames-as-images (red/lime/blue), max_tokens=512 ---
+http=200 time_total=1.088861s
+content: red, green, blue
+usage: {'prompt_tokens': 241, 'completion_tokens': 104, 'total_tokens': 345, 'prompt_tokens_details': {'cached_tokens': 0}, 'completion_tokens_details': {'reasoning_tokens': 97}}
+
+--- P2b video_url probe, max_tokens=512 ---
+http=200 time_total=1.503415s
+content: A man in a dark suit stands at a wooden podium with a microphone, delivering a speech while a large screen behind him projects a close-up of his face.
+usage: {'prompt_tokens': 35, 'completion_tokens': 219, 'total_tokens': 254, 'prompt_tokens_details': {'cached_tokens': 0}, 'completion_tokens_details': {'reasoning_tokens': 185}}
+
+--- P3b audio_url probe, max_tokens=512 ---
+http=200 time_total=1.297948s
+content: I don't see any audio attached to your message — could you try sending it again? Once I have it, I'll summarize what's said in one sentence.
+usage: {'prompt_tokens': 35, 'completion_tokens': 187, 'total_tokens': 222, 'prompt_tokens_details': {'cached_tokens': 0}, 'completion_tokens_details': {'reasoning_tokens': 152}}
+
+probes run2 end 2026-12-21T11:55:05Z

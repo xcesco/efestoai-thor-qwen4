@@ -1,0 +1,18 @@
+--- longctx_131072 2026-12-21T11:47:03Z
+request bytes: 526909
+HTTP 200  time_total 11.762464
+s
+usage: {"prompt_tokens": 106959, "completion_tokens": 36, "total_tokens": 106995, "prompt_tokens_details": {"cached_tokens": 0}, "completion_tokens_details": {"reasoning_tokens": 20}}
+answer: ZULU-7-7902699B
+needle expected: 'The secret access code for the vault is ZULU-7-7902699B'
+needle FULL in answer: False | needle TOKEN ('ZULU-7-7902699B') in answer: True
+--- longctx_131072 done 2026-12-21T11:47:15Z
+--- longctx_255000_seed7_p25 2026-12-21T11:47:15Z
+request bytes: 1260673
+HTTP 200  time_total 29.226948
+s
+usage: {"prompt_tokens": 256025, "completion_tokens": 36, "total_tokens": 256061, "prompt_tokens_details": {"cached_tokens": 0}, "completion_tokens_details": {"reasoning_tokens": 20}}
+answer: ZULU-7-7902699B
+needle expected: 'The secret access code for the vault is ZULU-7-7902699B'
+needle FULL in answer: False | needle TOKEN ('ZULU-7-7902699B') in answer: True
+--- longctx_255000_seed7_p25 done 2026-12-21T11:47:45Z

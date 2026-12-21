@@ -1,0 +1,2 @@
+[gpu-mutex 2026-12-21T11:55:06Z] stopped 'pico-qwen4' — viceversa rule: qwen4 launch stops pico (user directive 2026-12-21)
+[gpu-mutex 2026-12-21T11:55:06Z] started vLLM 'qwen4' (state=exited)

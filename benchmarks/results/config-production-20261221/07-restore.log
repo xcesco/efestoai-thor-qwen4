@@ -1,0 +1,4 @@
+== make vllm-restore 2026-12-21T11:47:45Z
+[gpu-mutex 2026-12-21T11:47:46Z] stopped 'pico-qwen4' — viceversa rule: qwen4 launch stops pico (user directive 2026-12-21)
+[gpu-mutex 2026-12-21T11:47:46Z] started vLLM 'qwen4' (state=exited)
+restore rc=0 2026-12-21T11:47:46Z

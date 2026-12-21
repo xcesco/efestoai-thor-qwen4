@@ -1,0 +1,6 @@
+[gpu-mutex 2026-12-21T11:51:25Z] stopped 'qwen4' — launching Pico requires exclusive GPU (user directive 2026-12-21)
+[gpu-mutex 2026-12-21T11:51:25Z] vLLM 'qwen4' is down; restore later with: ./scripts/gpu-mutex.sh restore-qwen4 (or: make vllm-restore)
+ Container pico-qwen4  Starting
+ Container pico-qwen4  Started
+Service [production]: http://127.0.0.1:8030/  (dashboard + API)
+[2026-12-21T11:51:31Z] health=200 after 2 cycles
