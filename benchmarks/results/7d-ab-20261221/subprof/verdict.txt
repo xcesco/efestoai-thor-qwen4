@@ -1,0 +1,7 @@
+case: subprof
+knobs: PICO_SUBPROF=1
+bench_exit_nonzero: 1
+crash_in_engine_log: yes
+prefill_tps_runs: none
+subprof_lines: 1
+date_utc: 2026-12-20T23:33:01Z

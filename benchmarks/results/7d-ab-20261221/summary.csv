@@ -1,0 +1,7 @@
+case,verdict,bench_rc,prefill_tps,subprof_lines
+base,CRASH,rc1,"",0
+thresh100k,PASS,rc0,"7535.7;8400.8",0
+mode0,PASS,rc0,"7813.6;8852.5",0
+subprof,CRASH,rc1,"",1
+streams1,PASS,rc0,"8358.8;9518.2",0
+streams4,CHECK,rc1,"",0

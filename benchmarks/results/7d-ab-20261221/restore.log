@@ -1,0 +1,7 @@
+ Network pico-qwen4_default  Creating
+ Network pico-qwen4_default  Created
+ Container pico-qwen4  Creating
+ Container pico-qwen4  Created
+ Container pico-qwen4  Starting
+ Container pico-qwen4  Started
+Service [standard]: http://127.0.0.1:8030/  (dashboard + API)

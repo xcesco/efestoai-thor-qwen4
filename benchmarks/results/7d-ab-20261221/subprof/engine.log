@@ -1,0 +1,21 @@
+[pico-entrypoint] starting pico-qwen4: model=/models/Qwen4-35B-A3B-NVFP4 dflash2=/models/Qwen4-35B-A3B-DFlash2-Agent lora=none slots=1 ctx=262144 port=8030
+[pico-qwen4] PLE 2-way cache: 512 MiB (2097152 sets x 2 ways, 4 KiB page backfill)
+[pico-qwen4] Loading embed_tokens, lm_head, hyper_connection_mixer...
+[pico-qwen4] Loaded layer  1/40 (VRAM 1.89 GiB)
+[pico-qwen4] Loaded layer 10/40 (VRAM 6.09 GiB)
+[pico-qwen4] Loaded layer 20/40 (VRAM 10.73 GiB)
+[pico-qwen4] Loaded layer 30/40 (VRAM 15.37 GiB)
+[pico-qwen4] Loaded layer 40/40 (VRAM 20.01 GiB)
+[pico-qwen4] Loading native Qwen4-VL Vision Encoder (27L ViT + 2x2 Merger, BF16)...
+[pico-qwen4] Loaded Vision Encoder: 27L ViT + Merger (851.8 MiB BF16 VRAM)
+[pico-qwen4] Loading DFlash2 drafter (FP8, shadow_lm_head=shared) from /models/Qwen4-35B-A3B-DFlash2-Agent...
+[pico-qwen4] Weights loaded directly from safetensors in 2.21s: 21.34 GiB GPU VRAM (dense=fp8, dflash2=on, vision=on, ablate=0L)
+[pico-qwen4] Engine ready: 1 slots x 262144 ctx (kv=fp8, vision=bf16-vit, ckpts=2+4, slots=3.13 GiB, l2_ram=0.00 GiB), GPU free=49.34 / 122.74 GiB
+[srv] Serving 'qwen4-35b-a3b' on http://0.0.0.0:8030 (pure C++20 in-process, max_slots=1, max_context=262144, web_dir=/opt/pico/web)
+[bench] Server-side prefill bench started: points=1
+[chunk  0 ple_l1_ovl T=2048] 10.5ms
+[subprof HC4_FUSED(mode=55 T=2048) x80] total=62.82ms | inj_norm_w=32.03 down=13.05 silu=0.00 up=17.74 mix=0.00
+[subprof GDN_WY T=2048 x30] total=45.29ms | conv=0.20 prep=11.57 kkqk=0.00 solve=10.82 wu=0.00 inter=12.08 intra=0.00 unp=8.18 qfp8=2.44 (occ: sol=4 cp=8)
+[subprof GDN_FULL T=2048 x30] total=74.58ms | qkvz=18.08 ab=2.02 wy=50.11 out=4.37
+[subprof MoE m=5 th=48 ex=7 ov=1 (tc05_v2_mp4 sm=124 lg=59 st=4) x40] total=132.26ms | prep=42.11 (cs=0.73 qx=0.90 shgu=38.37 shsi=0.50 shdn=0.00 shgs=0.00 h2d=1.62) | gath=5.38 gu+dn=67.45 (cpu_launch=33.70) comb=17.33
+[pico-qwen4] CUDA error src/kernels/moe_nvfp4.cu:7708 (cudaEventSynchronize(ev_cnt)): an illegal memory access was encountered

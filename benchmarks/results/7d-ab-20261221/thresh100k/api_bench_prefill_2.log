@@ -1,0 +1,2 @@
+[result] {"targetTokens": 24576, "promptTokens": 23844, "cachedTokens": 0, "ttftMs": 2839.2, "promptMs": 2838.3, "prefillTps": 8400.8, "progressPct": 100, "error": null}
+saved benchmarks/results/7d-ab-20261221/thresh100k/api_bench_prefill_2.json: 18 events (16 status, 1 result) in 2.9s

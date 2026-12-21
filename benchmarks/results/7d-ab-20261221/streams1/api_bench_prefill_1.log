@@ -1,0 +1,2 @@
+[result] {"targetTokens": 24576, "promptTokens": 23844, "cachedTokens": 0, "ttftMs": 2853.9, "promptMs": 2852.5, "prefillTps": 8358.8, "progressPct": 100, "error": null}
+saved benchmarks/results/7d-ab-20261221/streams1/api_bench_prefill_1.json: 18 events (16 status, 1 result) in 2.9s

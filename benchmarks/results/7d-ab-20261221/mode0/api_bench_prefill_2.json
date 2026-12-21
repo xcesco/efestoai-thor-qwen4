@@ -1,0 +1,211 @@
+{
+ "body": {
+  "mode": "prefill",
+  "sizes": [
+   24576
+  ],
+  "flush_cache": true
+ },
+ "events": [
+  {
+   "event": "status",
+   "wall_s": 0.023,
+   "data": {
+    "phase": "flushing",
+    "label": "24K",
+    "index": 0,
+    "total": 1,
+    "progressPct": 0
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 0.023,
+   "data": {
+    "phase": "sizing",
+    "label": "24K",
+    "index": 0,
+    "total": 1,
+    "progressPct": 0
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 0.025,
+   "data": {
+    "phase": "running",
+    "label": "24K",
+    "index": 0,
+    "total": 1,
+    "progressPct": 0
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 0.236,
+   "data": {
+    "phase": "running",
+    "label": "24K",
+    "index": 0,
+    "total": 1,
+    "progressPct": 0,
+    "elapsedSec": 0.2
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 0.447,
+   "data": {
+    "phase": "running",
+    "label": "24K",
+    "index": 0,
+    "total": 1,
+    "progressPct": 0,
+    "elapsedSec": 0.4
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 0.658,
+   "data": {
+    "phase": "running",
+    "label": "24K",
+    "index": 0,
+    "total": 1,
+    "progressPct": 0,
+    "elapsedSec": 0.6
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 0.869,
+   "data": {
+    "phase": "running",
+    "label": "24K",
+    "index": 0,
+    "total": 1,
+    "progressPct": 0,
+    "elapsedSec": 0.8
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 1.08,
+   "data": {
+    "phase": "running",
+    "label": "24K",
+    "index": 0,
+    "total": 1,
+    "progressPct": 0,
+    "elapsedSec": 1.1
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 1.291,
+   "data": {
+    "phase": "running",
+    "label": "24K",
+    "index": 0,
+    "total": 1,
+    "progressPct": 0,
+    "elapsedSec": 1.3
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 1.502,
+   "data": {
+    "phase": "running",
+    "label": "24K",
+    "index": 0,
+    "total": 1,
+    "progressPct": 0,
+    "elapsedSec": 1.5
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 1.713,
+   "data": {
+    "phase": "running",
+    "label": "24K",
+    "index": 0,
+    "total": 1,
+    "progressPct": 0,
+    "elapsedSec": 1.7
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 1.924,
+   "data": {
+    "phase": "running",
+    "label": "24K",
+    "index": 0,
+    "total": 1,
+    "progressPct": 0,
+    "elapsedSec": 1.9
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 2.135,
+   "data": {
+    "phase": "running",
+    "label": "24K",
+    "index": 0,
+    "total": 1,
+    "progressPct": 0,
+    "elapsedSec": 2.1
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 2.346,
+   "data": {
+    "phase": "running",
+    "label": "24K",
+    "index": 0,
+    "total": 1,
+    "progressPct": 0,
+    "elapsedSec": 2.3
+   }
+  },
+  {
+   "event": "status",
+   "wall_s": 2.557,
+   "data": {
+    "phase": "running",
+    "label": "24K",
+    "index": 0,
+    "total": 1,
+    "progressPct": 0,
+    "elapsedSec": 2.5
+   }
+  },
+  {
+   "event": "result",
+   "wall_s": 2.743,
+   "data": {
+    "targetTokens": 24576,
+    "promptTokens": 23845,
+    "cachedTokens": 0,
+    "ttftMs": 2694.8,
+    "promptMs": 2693.6,
+    "prefillTps": 8852.5,
+    "progressPct": 100,
+    "error": null
+   }
+  },
+  {
+   "event": "done",
+   "wall_s": 2.743,
+   "data": {
+    "status": "completed",
+    "error": null
+   }
+  }
+ ],
+ "total_wall_s": 2.743
+}

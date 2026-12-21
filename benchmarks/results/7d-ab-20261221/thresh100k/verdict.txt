@@ -1,0 +1,7 @@
+case: thresh100k
+knobs: PICO_MOE_HYBRID_THRESH=100000
+bench_exit_nonzero: 0
+crash_in_engine_log: no
+prefill_tps_runs: none
+subprof_lines: 0
+date_utc: 2026-12-20T23:32:29Z
