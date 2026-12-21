@@ -1,0 +1,16 @@
+{
+  "id": "reasoning-it-01",
+  "category": "reasoning",
+  "description": "Reasoning multi-passo in italiano con vincoli (profilo thinking, come Claude Code)",
+  "prompt": "Tre technician (Anna, Bruno, Carlo) riparano server in sequenza. Ognuno lavora per un numero intero di ore; i tre tempi sono distinti, sommano 17 ore; Anna lavora più di Bruno ma meno di Carlo; il tempo di Carlo è multiplo di 3 e quello di Anna è dispari. Determina i tempi di ciascun technician mostrando il ragionamento passo per passo.",
+  "images": [],
+  "params": {
+    "max_tokens": 1024,
+    "temperature": 0.0,
+    "seed": 1234
+  },
+  "eval": {
+    "type": "contains",
+    "criteria": "soluzione: Bruno=3, Anna=5, Carlo=9 (distinti, 3+5+9=17, 5>3, 9>5, 9 multiplo di 3, 5 dispari). Output deve contenere '9' e '5' e '3'."
+  }
+}
