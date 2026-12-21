@@ -1,0 +1,13 @@
+off	lat=3.0s	reasoning_chars=0	content_chars=1308	completion_tokens=394	finish=stop
+low	lat=4.7s	reasoning_chars=627	content_chars=1357	completion_tokens=628	finish=stop
+high	lat=6.8s	reasoning_chars=1615	content_chars=1589	completion_tokens=1014	finish=stop
+medium	lat=6.8s	reasoning_chars=1523	content_chars=1615	completion_tokens=1024	finish=length
+xhigh	lat=7.0s	reasoning_chars=1369	content_chars=1773	completion_tokens=1005	finish=stop
+default	lat=6.8s	reasoning_chars=1875	content_chars=1363	completion_tokens=1024	finish=length
+en-th-false	lat=2.9s	reasoning_chars=0	content_chars=1441	completion_tokens=430	finish=stop
+anthropic-thinking-disabled-openai	lat=2.6s	reasoning_chars=0	content_chars=1307	completion_tokens=401	finish=stop
+bt-8000	lat=7.2s	reasoning_chars=1271	content_chars=1842	completion_tokens=1024	finish=length
+rb-200	lat=4.3s	reasoning_chars=545	content_chars=1365	completion_tokens=684	finish=stop
+ant-default	lat=7.6s	thinking_chars=1840	text_chars=1542	blocks=thinking+text	output_tokens=1024	stop=max_tokens
+ant-th-4000	lat=4.8s	thinking_chars=729	text_chars=1449	blocks=thinking+text	output_tokens=648	stop=end_turn
+ant-th-disabled	lat=2.9s	thinking_chars=0	text_chars=1173	blocks=text	output_tokens=388	stop=end_turn
