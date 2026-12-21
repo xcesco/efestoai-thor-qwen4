@@ -24,6 +24,9 @@ __pycache__/
 *.token
 hf_token*
 
+# GPU mutex runtime state (log + markers; see scripts/gpu-mutex.sh)
+.gpu-mutex/
+
 # Logs (except benchmark/test result logs, which must be committed as evidence)
 *.log
 !benchmarks/results/**/*.log

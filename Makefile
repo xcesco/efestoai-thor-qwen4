@@ -13,7 +13,8 @@ RUN_ID ?= $(shell date +%Y%m%d-%H%M%S)
 RESULTS := benchmarks/results/$(RUN_ID)
 
 .PHONY: help doctor build test-engine models test-model up down logs \
-        test-api test-agentic test-multimodal test-stability benchmark benchmark-full benchmark-status report validate update
+        test-api test-agentic test-multimodal test-stability benchmark benchmark-full benchmark-status report validate update \
+        mutex-status mutex-install mutex-uninstall vllm-restore
 
 help: ## Show this help
 	@grep -E '^[a-zA-Z_-]+:.*?## .*$$' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "  \033[36m%-18s\033[0m %s\n", $$1, $$2}'
@@ -34,6 +35,7 @@ test-model: ## Validate inference with the real model (requires dedicated memory
 	@./scripts/test-model.sh
 
 up: ## Start the inference service (PROFILE=standard|uncensored) on $(HOST):$(PORT)
+	@./scripts/gpu-mutex.sh ensure-pico-exclusive
 	@cur=$$(docker inspect -f '{{ index .Config.Labels "com.docker.compose.service" }}' pico-qwen4 2>/dev/null || true); \
 	if [ -n "$$cur" ] && [ "$$cur" != "pico-$(PROFILE)" ]; then \
 		echo "Profile switch: stopping service '$$cur' (profiles are mutually exclusive)"; \
@@ -44,6 +46,18 @@ up: ## Start the inference service (PROFILE=standard|uncensored) on $(HOST):$(PO
 
 down: ## Stop the inference service (any profile)
 	@docker compose --profile standard --profile uncensored down
+
+mutex-status: ## Show GPU mutex state (pico vs qwen4 + watcher container)
+	@./scripts/gpu-mutex.sh status
+
+mutex-install: ## Install persistent watcher: while qwen4 is up, pico yields (viceversa)
+	@docker compose -f docker-compose.mutex.yml up -d
+
+mutex-uninstall: ## Remove the persistent watcher container (pico-mutex)
+	@docker compose -f docker-compose.mutex.yml down
+
+vllm-restore: ## Viceversa: stop pico (if running) and bring vLLM qwen4 back up
+	@./scripts/gpu-mutex.sh restore-qwen4
 
 logs: ## Follow service logs
 	@docker compose logs -f --tail=100

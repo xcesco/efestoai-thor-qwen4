@@ -3,11 +3,16 @@
 # (user spec: 1/2/3/4/6/8 concurrent sessions; bench_runner --full gives the
 # full 1..max_slots matrix, a superset of the requested levels).
 #
-# DEDICATED WINDOW REQUIRED (risk R-03): the vLLM `qwen4` container MUST be
-# stopped by the user before running this script (this script NEVER stops it —
-# AGENTS.md rule 1). The script refuses to start while vLLM is running.
+# DEDICATED WINDOW REQUIRED (risk R-03/R-16): pico and the vLLM `qwen4`
+# container must never be up at the same time (unified memory: vLLM reserves
+# ~86 GiB at startup and crash-loops if pico holds memory — 696-restart
+# incident 2026-12-20/21). Since the user directive of 2026-12-21 ("quando
+# lancio Pico, il modello qwen4 sia spento e viceversa") the GPU mutex
+# (scripts/gpu-mutex.sh ensure-pico-exclusive) stops qwen4 automatically
+# before bring-up; restore it afterwards with `make vllm-restore`.
 #
-# Config: standard profile, dense=bf16 (validated reference), kv=fp8,
+# Config: compose profile ${F7_PROFILE:-standard} (standard|uncensored),
+# dense=${F7_DENSE_DTYPE:-bf16} (bf16 = validated reference), kv=fp8,
 # PICO_MAX_SLOTS=${F7_SLOTS:-8}, PICO_MAX_CONTEXT=${F7_CTX:-65536}
 # (KV ~0.76 GiB/slot @64K fp8 -> ~6 GiB for 8 slots; measured 3.13 GiB/slot
 # @262144, so scale linearly). .env is NEVER modified: a clone is passed via
@@ -17,7 +22,8 @@
 #      + concurrency matrix 1..8 on the first text-category workload
 #      + api/agentic suites under the 8-slot config (regression check).
 #
-# Usage: DEDICATED_WINDOW=1 ./scripts/calib-7f.sh [out-dir]
+# Usage: DEDICATED_WINDOW=1 [F7_PROFILE=uncensored] [F7_DENSE_DTYPE=fp8]
+#        [F7_NO_PICO_RESTORE=1] ./scripts/calib-7f.sh [out-dir]
 set -uo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
@@ -31,18 +37,21 @@ SLOTS="${F7_SLOTS:-8}"
 CTX="${F7_CTX:-65536}"
 MIN_AVAIL_GIB="${PICO_MIN_AVAIL_GIB:-16}"
 REPLICATES="${F7_REPLICATES:-3}"
+PROFILE="${F7_PROFILE:-standard}"
+DENSE="${F7_DENSE_DTYPE:-bf16}"
 
 log() { echo "[calib-7f $(date -u +%FT%TZ)] $*"; }
 fail() { log "ERROR: $1"; exit "${2:-1}"; }
 
 # --- gate 1: explicit dedicated-window acknowledgement ------------------------
 if [ "${DEDICATED_WINDOW:-0}" != "1" ]; then
-    fail "set DEDICATED_WINDOW=1 to acknowledge the dedicated window (R-03): stop the vLLM '$VLLM_CONTAINER' container first (the script will not do it)." 2
+    fail "set DEDICATED_WINDOW=1 to acknowledge the dedicated window (R-03/R-16): the vLLM '$VLLM_CONTAINER' container will be stopped automatically by the GPU mutex before bring-up." 2
 fi
 
-# --- gate 2: vLLM must NOT be running ------------------------------------------
-if [ "$(docker inspect -f '{{.State.Running}}' "$VLLM_CONTAINER" 2>/dev/null || echo false)" = "true" ]; then
-    fail "vLLM container '$VLLM_CONTAINER' is RUNNING — dedicated window required. Stop it yourself (user-authorized), then re-run." 2
+# --- gate 2: vLLM must be down — the GPU mutex stops it (user directive 2026-12-21)
+log "GPU mutex: ensuring vLLM '$VLLM_CONTAINER' is down before pico bring-up"
+if ! GPU_MUTEX_VLLM_CONTAINER="$VLLM_CONTAINER" ./scripts/gpu-mutex.sh ensure-pico-exclusive; then
+    fail "GPU mutex could not stop vLLM '$VLLM_CONTAINER' — aborting (pico and vLLM must never run together, cf. R-16)" 2
 fi
 
 # --- gate 3: memory headroom ---------------------------------------------------
@@ -55,12 +64,12 @@ log "gates OK: vLLM stopped, MemAvailable=${AVAIL_GIB} GiB (>= ${MIN_AVAIL_GIB})
 # --- env: clone .env (never modified), force 7F config -------------------------
 CASE_ENV="$OUT/case.env"
 cp "$ROOT/.env" "$CASE_ENV"
-sed -i "s/^PICO_MAX_SLOTS=.*/PICO_MAX_SLOTS=$SLOTS/; s/^PICO_MAX_CONTEXT=.*/PICO_MAX_CONTEXT=$CTX/; s/^PICO_DENSE_DTYPE=.*/PICO_DENSE_DTYPE=bf16/; s/^PICO_KV_DTYPE=.*/PICO_KV_DTYPE=fp8/" "$CASE_ENV"
+sed -i "s/^PICO_MAX_SLOTS=.*/PICO_MAX_SLOTS=$SLOTS/; s/^PICO_MAX_CONTEXT=.*/PICO_MAX_CONTEXT=$CTX/; s/^PICO_DENSE_DTYPE=.*/PICO_DENSE_DTYPE=$DENSE/; s/^PICO_KV_DTYPE=.*/PICO_KV_DTYPE=fp8/" "$CASE_ENV"
 grep -q '^PICO_MAX_SLOTS=' "$CASE_ENV" || echo "PICO_MAX_SLOTS=$SLOTS" >> "$CASE_ENV"
 grep -q '^PICO_MAX_CONTEXT=' "$CASE_ENV" || echo "PICO_MAX_CONTEXT=$CTX" >> "$CASE_ENV"
-grep -q '^PICO_DENSE_DTYPE=' "$CASE_ENV" || echo "PICO_DENSE_DTYPE=bf16" >> "$CASE_ENV"
+grep -q '^PICO_DENSE_DTYPE=' "$CASE_ENV" || echo "PICO_DENSE_DTYPE=$DENSE" >> "$CASE_ENV"
 grep -q '^PICO_KV_DTYPE=' "$CASE_ENV" || echo "PICO_KV_DTYPE=fp8" >> "$CASE_ENV"
-log "case env: slots=$SLOTS ctx=$CTX dense=bf16 kv=fp8 (from .env clone; .env untouched)"
+log "case env: slots=$SLOTS ctx=$CTX dense=$DENSE kv=fp8 profile=$PROFILE (from .env clone; .env untouched)"
 
 # --- workload subset (same as phase7bc: longctx capped at 32K) ------------------
 WL_DIR="$OUT/workloads"
@@ -102,7 +111,7 @@ smoke() {
 # --- bring up -------------------------------------------------------------------
 mkdir -p "$OUT/snapshots"
 docker compose --profile standard --profile uncensored down > /dev/null 2>&1
-if ! docker compose --env-file "$CASE_ENV" -f docker-compose.yml --profile standard up -d > "$OUT/compose.log" 2>&1; then
+if ! docker compose --env-file "$CASE_ENV" -f docker-compose.yml --profile "$PROFILE" up -d > "$OUT/compose.log" 2>&1; then
     fail "compose up failed (see $OUT/compose.log)"
 fi
 if ! wait_health; then
@@ -137,14 +146,23 @@ python3 -I tests/agentic/test_agentic_suite.py --base-url "$BASE" --output "$OUT
     docker logs pico-qwen4 > "$OUT/snapshots/engine-log-full.txt" 2>&1
 }
 
-# --- teardown + restore validated baseline --------------------------------------
+# --- teardown + restore ----------------------------------------------------------
 docker compose --profile standard --profile uncensored down > /dev/null 2>&1
-RESTORE_PROFILE="${PREV_PROFILE:-standard}"
-log "restoring baseline service (profile=$RESTORE_PROFILE, plain compose, current .env)"
-if PICO_PORT="$PICO_PORT" make up PROFILE="$RESTORE_PROFILE" > "$OUT/restore.log" 2>&1; then
-    log "baseline restored"
+if [ "${F7_NO_PICO_RESTORE:-0}" = "1" ]; then
+    log "F7_NO_PICO_RESTORE=1 — leaving pico stopped; restoring vLLM via GPU mutex (viceversa rule)"
+    if GPU_MUTEX_VLLM_CONTAINER="$VLLM_CONTAINER" ./scripts/gpu-mutex.sh restore-qwen4 > "$OUT/restore.log" 2>&1; then
+        log "vLLM restored"
+    else
+        log "WARN: vLLM restore failed — see $OUT/restore.log"
+    fi
 else
-    log "WARN: baseline restore failed — see $OUT/restore.log"
+    RESTORE_PROFILE="${PREV_PROFILE:-standard}"
+    log "restoring baseline service (profile=$RESTORE_PROFILE, plain compose, current .env)"
+    if PICO_PORT="$PICO_PORT" make up PROFILE="$RESTORE_PROFILE" > "$OUT/restore.log" 2>&1; then
+        log "baseline restored"
+    else
+        log "WARN: baseline restore failed — see $OUT/restore.log"
+    fi
 fi
 
 log "7F DONE — results in $OUT (concurrency matrix in bench/metrics.csv, phase=concurrency=N)"
