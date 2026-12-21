@@ -1,7 +1,7 @@
 # pico-qwen4-jetson-thor — multi-stage Dockerfile (arm64 / Jetson AGX Thor)
 #
 # Targets:
-#   builder   — CUDA 13.2 toolkit + g++ C++20, compiles pico-qwen4 for sm_110a
+#   builder   — CUDA toolkit (ARG CUDA_VERSION, default 13.5.1) + g++ C++20, compiles pico-qwen4 for sm_110a
 #   runtime   — minimal runtime: binary + CUDA runtime libs (cudart/cublas/cublasLt) + web UI
 #               (NO Python, NO PyTorch; driver libs come from the host via nvidia-container-toolkit)
 #   benchmark — Python + HTTP/bench tooling (Python allowed HERE ONLY, never in engine runtime)
@@ -12,7 +12,13 @@
 #     on Jetson the libcuda comes from L4T via the NVIDIA Container Toolkit.
 #   - Upstream sources are expected at ./upstream/pico-thor-qwen4 (git submodule @ v0.10.0).
 
-ARG CUDA_VERSION=13.2.0
+# CUDA 13.5.1 is the default: it matches the upstream reference environment
+# (CUDA 13.5.1 + cuBLAS 13.11.0.59), which enables MoE prefill mode 9
+# (cublasLtGetVersion() >= 130400). Validated 2026-12-21 (7E window): kernels
+# 79 PASS/0 FAIL, parity bit-exact 3/3, +2.0% prefill vs the 13.2.0/mode-5
+# image, and the R-15 crash class eliminated on the config that crashed.
+# Pass --build-arg CUDA_VERSION=13.2.0 to rebuild the previous behavior.
+ARG CUDA_VERSION=13.5.1
 ARG UBUNTU_TAG=24.04
 ARG BASE_IMAGE=nvcr.io/nvidia/cuda:${CUDA_VERSION}-devel-ubuntu${UBUNTU_TAG}
 

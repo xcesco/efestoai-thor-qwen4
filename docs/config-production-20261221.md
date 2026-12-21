@@ -30,7 +30,11 @@ I knob sono **fissati nel compose** (non env-overridable) per riproducibilità:
 **Dockerfile: nessuna modifica necessaria.** La torre vision è compilata nel binario
 (`vision=on` di default all'avvio), non servono ffmpeg/PyTorch: le immagini entrano
 come base64/data-URL e vengono pre-processate in C++ puro (`vision_prep.cpp`).
-L'immagine runtime resta quella delle campagne 7U/7F.
+Per la vision non serve nulla di aggiuntivo nel Dockerfile. L'immagine runtime
+di produzione è dal 2026-12-21 la build **CUDA 13.5.1** validata in 7E (parity
+bit-exact, prefill +2,0%, mode 9 MoE; Dockerfile `ARG CUDA_VERSION` default
+13.5.1) — vedi `docs/report-7e-20261221.md`; la precedente immagine mode-5
+(CUDA 13.2.0) è conservata come rollback.
 
 ### Avvio
 

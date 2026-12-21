@@ -1,0 +1,22 @@
+== 7E adoption decision (2026-12-21, post-window) ==
+
+User decision: "Default di produzione (Consigliato)" — adopt the validated
+CUDA 13.5.1 image as the production default.
+
+Actions (all reversible, no image deleted):
+  1. docker tag pico-qwen4-jetson-thor:runtime-cuda135 pico-qwen4-jetson-thor:runtime
+     - :runtime      now d88477b065d1 (1.4GB, CUDA 13.5.1, cuBLASLt 131100, mode 9)
+     - :runtime-cuda135 still d88477b065d1 (same image, both tags)
+     - previous :runtime (CUDA 13.2.0, mode 5) = 6c68290a6c59 (1.35GB) is now
+       DANGLING but kept on disk; rollback:
+         docker tag 6c68290a6c59 pico-qwen4-jetson-thor:runtime
+  2. Dockerfile: ARG CUDA_VERSION default 13.2.0 -> 13.5.1 (comment documents
+     the 7E validation; --build-arg CUDA_VERSION=13.2.0 restores old behavior)
+  3. docker-compose.yml: comment updated; image line unchanged
+     (${PICO_IMAGE:-pico-qwen4-jetson-thor:runtime})
+
+Verification: docker compose config resolves image pico-qwen4-jetson-thor:runtime;
+the tagged image is byte-identical to the one validated in this window (same ID).
+
+Note: dangling 6c68290a6c59 left in place pending explicit user authorization
+to delete (AGENTS.md rule: no deletion of working configurations without ask).
