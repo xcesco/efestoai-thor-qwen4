@@ -1,0 +1,19 @@
+[2026-12-21T21:06:51Z] === switchover start (grace 90s) ===
+[2026-12-21T21:06:51Z] grace period 90s before touching qwen4 ...
+[2026-12-21T21:08:21Z] stopping qwen4
+[2026-12-21T21:08:23Z] qwen4 restart policy set to 'no' (rollback restores 'unless-stopped')
+[2026-12-21T21:08:23Z] starting pico (profile=production, port 8000)
+[2026-12-21T21:08:24Z] waiting for health at http://127.0.0.1:8000/health (timeout 420s)
+[2026-12-21T21:08:29Z] pico healthy
+[2026-12-21T21:08:29Z] smoke: /v1/models
+[2026-12-21T21:08:29Z] smoke: /v1/models OK (serves 'qwen4')
+[2026-12-21T21:08:29Z] smoke: /v1/messages non-stream
+[2026-12-21T21:08:30Z] smoke: /v1/messages non-stream OK
+[2026-12-21T21:08:30Z] smoke: /v1/messages streaming
+[2026-12-21T21:08:30Z] smoke: /v1/messages streaming OK (message_start seen)
+[2026-12-21T21:08:30Z] smoke: /v1/messages tool_use
+[2026-12-21T21:08:30Z] smoke: /v1/messages tool_use OK
+[2026-12-21T21:08:30Z] smoke: auth negative test (no key -> 401)
+[2026-12-21T21:08:30Z] smoke: auth OK (401 without key)
+[2026-12-21T21:08:30Z] === SWITCHOVER OK: Pico production now serves 'qwen4' on :8000 ===
+[2026-12-21T21:08:30Z] rollback (if ever needed): docker compose --profile production down && docker start qwen4 && docker update --restart=unless-stopped qwen4
