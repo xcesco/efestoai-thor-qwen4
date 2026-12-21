@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pico Qwen4 — dashboard di consolidamento (7G)</title>
+<style>
+body{font-family:system-ui,-apple-system,sans-serif;margin:0;background:#f6f7f9;color:#1c2430}
+.wrap{max-width:1080px;margin:0 auto;padding:24px 20px 48px}
+h1{font-size:1.5em;margin:0 0 4px}h2{font-size:1.15em;margin:28px 0 8px;border-bottom:2px solid #d7dce3;padding-bottom:4px}
+.sub{color:#5a6675;font-size:.9em;margin-bottom:18px}
+table{border-collapse:collapse;width:100%;background:#fff;font-size:.92em;box-shadow:0 1px 2px rgba(0,0,0,.06)}
+th,td{padding:7px 10px;border:1px solid #e2e6ec;text-align:left}
+th{background:#eef1f5}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+.ok{color:#1a7f37;font-weight:600}.bad{color:#b42318;font-weight:600}
+.card{background:#fff;border:1px solid #e2e6ec;border-radius:8px;padding:12px 16px;margin:10px 0;box-shadow:0 1px 2px rgba(0,0,0,.06)}
+code{background:#eef1f5;padding:1px 5px;border-radius:4px;font-size:.9em}
+a{color:#0b5cab}
+.foot{margin-top:32px;color:#5a6675;font-size:.85em;border-top:1px solid #d7dce3;padding-top:10px}
+</style></head><body><div class="wrap">
+<h1>Pico Qwen4 — dashboard di consolidamento</h1>
+<div class="sub">pico-thor-qwen4 v0.10.0 · Qwen4-35B-A3B-NVFP4 su Jetson AGX Thor T5000 (Odino) ·
+generata 2026-12-21T16:55:03Z da <code>scripts/make-dashboard.py</code> (commit <code>5b80c27</code>) —
+tutti i numeri sono estratti dalle evidenze committate in <code>benchmarks/results/</code> (regola 6 AGENTS.md)</div>
+
+<h2>Configurazione di produzione (adottata)</h2>
+<div class="card">
+<table>
+<tr><th>voce</th><th>valore</th><th>fonte</th></tr>
+<tr><td>Profilo Compose</td><td><code>production</code> (U-fp8 + LoRA, 8 slot × 256K, KV fp8, vision)</td><td><code>docker-compose.yml</code></td></tr>
+<tr><td>Immagine runtime</td><td><code>pico-qwen4-jetson-thor:runtime</code> = <code>d88477b065d1</code> (CUDA 13.5.1, cuBLASLt 131100, MoE prefill mode 9)</td><td><code>7e-20261221/16-adoption.txt</code>, <code>7g-20261221/00-pre.txt</code></td></tr>
+<tr><td>Rollback</td><td>immagine mode-5 CUDA 13.2.0 <code>6c68290a6c59</code> (dangling, conservata)</td><td><code>docs/report-7e-20261221.md</code></td></tr>
+<tr><td>Mutex GPU</td><td>pico e <code>qwen4</code> mai up insieme (watcher <code>pico-mutex</code>)</td><td>R-16, <code>scripts/gpu-mutex.sh</code></td></tr>
+</table>
+<p>Dettagli: <a href="config-production-20261221.md">config-production-20261221.md</a></p>
+</div>
+
+<h2>Validazione 7E — gate e A/B mode 9 vs mode 5 (produzione)</h2>
+<div class="card">
+<p>Gate: kernel <b class="ok">79 PASS / 0 FAIL</b> ·
+parity <b class="ok">PASS 100% bit-exact</b> ·
+repro R-15 (config originale del crash): <b class="ok">PASS</b>, 0 restart
+(<a href="../benchmarks/results/7e-20261221/">evidenze</a>, <a href="report-7e-20261221.md">report</a>)</p>
+<table><tr><th>misura (produzione U-fp8+LoRA, 8×256K)</th><th class="num">mode 9 (cuda135)</th><th class="num">mode 5 (:runtime prev.)</th><th class="num">Δ</th></tr>
+<tr><td>prefill 24K</td><td>9704.4</td><td>9517.7</td><td>+2.0%</td></tr><tr><td>prefill 128K</td><td>9269.3</td><td>9088.3</td><td>+2.0%</td></tr><tr><td>prefill 256K</td><td>8935.0</td><td>8758.4</td><td>+2.0%</td></tr><tr><td>decode code c=1 (tok/s)</td><td>300.4</td><td>298.8</td><td>+0.5%</td></tr><tr><td>TTFT medio (ms)</td><td>90.8</td><td>95.0</td><td>n/d</td></tr><tr><td>acceptance length</td><td>8.26</td><td>8.26</td><td>n/d</td></tr><tr><td>needle 256K (s, wall) ✓/✓</td><td>29.18</td><td>29.64</td><td>+1.6%</td></tr><tr><td>needle 128K (s, wall) ✓/✓</td><td>11.53</td><td>11.74</td><td>+1.8%</td></tr>
+</table>
+</div>
+
+<h2>Regressione 7G — immagine adottata, profilo production</h2>
+<div class="card">
+<table><tr><th>suite</th><th>risultato</th><th>esito</th></tr>
+<tr><td>API (OpenAI/Anthropic/SSE/tools/structured)</td><td>7/7 PASS</td><td class='ok'>PASS</td></tr><tr><td>Agentiche (tool-loop, sessioni, cache)</td><td>4/4 PASS</td><td class='ok'>PASS</td></tr><tr><td>Multimodali (visione)</td><td>3/3 PASS</td><td class='ok'>PASS</td></tr><tr><td>Uncensored (15 prompt, tag production)</td><td>rifiuti 100%, errori None</td><td class='bad'>FAIL</td></tr>
+</table>
+<p>Evidenze: <code>api-test-20261221-174846</code>, <code>agentic-test-20261221-174847</code>,
+<code>vision-test-20261221-174851</code>, <code>uncensored-test-20261221-174852</code>,
+finestra <a href="../benchmarks/results/7g-20261221/">7g-20261221</a></p>
+</div>
+
+<h2>Campagne (mediane da metrics.csv; aggregati ufficiali nei report)</h2>
+<div class='card'><b>7F — S-bf16, 8 slot @64K</b>
+<table><tr><th>misurate</th><th class='num'>skip</th><th class='num'>fallimenti</th>
+<th class='num'>mediana aggregata (tok/s)</th><th class='num'>VDD_GPU avg/max (W)</th><th>fine (UTC)</th></tr>
+<tr><td>18</td><td class='num'>1</td>
+<td class='num'>0</td>
+<td class='num'>67.60</td>
+<td class='num'>22.9 / 51.1</td>
+<td>2026-12-20T23:38:34.103787+00:00</td></tr></table>
+<p style='margin:8px 0 4px'>Mediana decode per workload (fase measure, tok/s):</p>
+<table><tr><th>workload</th><th class='num'>tok/s mediano</th></tr>
+<tr><td>code-edit-python-01</td><td class="num">134.0</td></tr><tr><td>code-programming-cpp-01</td><td class="num">83.6</td></tr><tr><td>json-structured-01</td><td class="num">95.1</td></tr><tr><td>longctx-32k-seed7</td><td class="num">50.5</td></tr><tr><td>longctx-8k-seed7</td><td class="num">39.8</td></tr><tr><td>text-prose-it-01</td><td class="num">51.7</td></tr>
+</table></div><div class='card'><b>7U — U-bf16, 8 slot @64K</b>
+<table><tr><th>misurate</th><th class='num'>skip</th><th class='num'>fallimenti</th>
+<th class='num'>mediana aggregata (tok/s)</th><th class='num'>VDD_GPU avg/max (W)</th><th>fine (UTC)</th></tr>
+<tr><td>18</td><td class='num'>1</td>
+<td class='num'>0</td>
+<td class='num'>73.27</td>
+<td class='num'>23.8 / 52.2</td>
+<td>2026-12-21T07:32:31.191371+00:00</td></tr></table>
+<p style='margin:8px 0 4px'>Mediana decode per workload (fase measure, tok/s):</p>
+<table><tr><th>workload</th><th class='num'>tok/s mediano</th></tr>
+<tr><td>code-edit-python-01</td><td class="num">161.7</td></tr><tr><td>code-programming-cpp-01</td><td class="num">106.3</td></tr><tr><td>json-structured-01</td><td class="num">86.6</td></tr><tr><td>longctx-32k-seed7</td><td class="num">40.5</td></tr><tr><td>longctx-8k-seed7</td><td class="num">39.7</td></tr><tr><td>text-prose-it-01</td><td class="num">58.7</td></tr>
+</table></div><div class='card'><b>7U — U-fp8, 8 slot @64K (record progetto)</b>
+<table><tr><th>misurate</th><th class='num'>skip</th><th class='num'>fallimenti</th>
+<th class='num'>mediana aggregata (tok/s)</th><th class='num'>VDD_GPU avg/max (W)</th><th>fine (UTC)</th></tr>
+<tr><td>18</td><td class='num'>1</td>
+<td class='num'>0</td>
+<td class='num'>132.29</td>
+<td class='num'>28.5 / 50.7</td>
+<td>2026-12-21T07:39:24.994411+00:00</td></tr></table>
+<p style='margin:8px 0 4px'>Mediana decode per workload (fase measure, tok/s):</p>
+<table><tr><th>workload</th><th class='num'>tok/s mediano</th></tr>
+<tr><td>code-edit-python-01</td><td class="num">234.7</td></tr><tr><td>code-programming-cpp-01</td><td class="num">188.6</td></tr><tr><td>json-structured-01</td><td class="num">145.9</td></tr><tr><td>longctx-32k-seed7</td><td class="num">50.5</td></tr><tr><td>longctx-8k-seed7</td><td class="num">50.6</td></tr><tr><td>text-prose-it-01</td><td class="num">105.5</td></tr>
+</table></div>
+<p>Report: <a href="report-uncensored-20261221.md">report-uncensored-20261221.md</a> (7U),
+<code>docs/test-report-phase6.md</code> (baseline), ROADMAP.md (stato fasi).</p>
+
+<h2>Stato rischi (estratto da <a href="risk-register.md">risk-register.md</a>)</h2>
+<div class="card"><table>
+<tr><th>rischio</th><th>stato</th></tr>
+<tr><td>R-04 toolchain cuBLAS</td><td class="ok">chiuso — build containerizzata 13.5.1 validata, mode 9 default</td></tr>
+<tr><td>R-06 correttezza numerica 13.2 vs 13.5.1</td><td class="ok">validato — parity bit-exact 3/3</td></tr>
+<tr><td>R-13 contesa GPU con vLLM</td><td class="ok">governato — finestra mute con mutex + restore automatico</td></tr>
+<tr><td>R-14 confronto vLLM KD03/R20 (7H)</td><td class="bad">bloccato — config assenti sulla macchina</td></tr>
+<tr><td>R-15 crash prefill S-fp8 (mode 5)</td><td class="ok">mitigato — mode 9: riprodotto PASS sulla config originale del crash</td></tr>
+<tr><td>R-16 deadlock memoria vLLM</td><td class="ok">contenuto — mutex GPU, accettazione con 0 restart</td></tr>
+</table></div>
+
+<div class="foot">Generato il 2026-12-21T16:55:03Z · commit <code>5b80c27</code> · rigenerare con
+<code>make dashboard</code> (o <code>python3 -I scripts/make-dashboard.py</code>).
+I valori «n/d» indicano evidenze mancanti — mai dati inventati.</div>
+</div></body></html>

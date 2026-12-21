@@ -13,7 +13,7 @@ RUN_ID ?= $(shell date +%Y%m%d-%H%M%S)
 RESULTS := benchmarks/results/$(RUN_ID)
 
 .PHONY: help doctor build test-engine models test-model up down logs \
-        test-api test-agentic test-multimodal test-stability benchmark benchmark-full benchmark-status report validate update \
+        test-api test-agentic test-multimodal test-stability benchmark benchmark-full benchmark-status report dashboard validate update \
         mutex-status mutex-install mutex-uninstall vllm-restore
 
 help: ## Show this help
@@ -90,6 +90,9 @@ benchmark-status: ## Show status of running/last benchmark campaign
 
 report: ## Generate HTML report from latest benchmark results
 	@./scripts/make-report.sh $(RESULTS)
+
+dashboard: ## Generate the project consolidation dashboard (docs/dashboard.html)
+	@python3 -I scripts/make-dashboard.py
 
 validate: ## Full validation campaign (engine + model + api + agentic)
 	@./scripts/validate.sh $(PORT)
