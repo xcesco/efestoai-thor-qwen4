@@ -113,6 +113,7 @@ pico-qwen4-jetson-thor/
 - `docs/upstream-analysis.md` — analisi del motore upstream v0.10.0.
 - `docs/porting-plan.md` — strategia di porting DRIVE→Jetson.
 - `docs/risk-register.md` — rischi e mitigazioni.
+- `docs/dashboard.html` — dashboard di consolidamento del progetto (numeri estratti dalle evidenze; rigenerabile con `make dashboard`).
 
 ## Licenza e attribuzioni
 
