@@ -2,6 +2,8 @@
 
 **Data**: 2026-12-20 · **Piattaforma**: Jetson AGX Thor T5000 (20 SM), L4T R39.2.2 · **Servizio**: `pico-qwen4` 127.0.0.1:8030, 2 slot × 32K, memoria condivisa con vLLM `:8000` (R-03/R-13) · **Evidenze**: `benchmarks/results/calib3-20261220/`, `calib3-confirm-20261220/`, `calib3-highN-20261220/`
 
+> **Nota 2026-12-21 (cut-over, posteriori)**: tutte le misure qui riportate riguardano l'assetto di allora (:8030, 2 slot × 32K, GPU condivisa con vLLM `qwen4`). Assetto corrente: Pico `production` 8 slot × 256K su :8000, vLLM ritirato (`docs/switchover-qwen4-pico-20261221.md`, `docs/config-riferimento-7ub-20261221.md`). I verdetti restano validi per il regime misurato; il retest dei knob nel regime production è elencato fra le leve residue.
+
 ## Obiettivo
 
 Dopo il falso negativo dei knob di split QSA/DFlash2 (Fase 6, v2), verificare se altri **knob runtime** dei sorgenti upstream offrano guadagno riproducibile su tok/s per T5000: precisione drafter DFlash2 (`PICO_DF2_NVFP4`), budget albero spec-tree (`PICO_DDTREE`), fusione MoE HC4 (`PICO_MOE_FUSE_HC4`), cache PLE (`PICO_PLE_CACHE_MB`). Profilo energetico lasciato a 120W su richiesta utente.

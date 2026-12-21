@@ -2,6 +2,8 @@
 
 **Data**: 2026-12-20 · **Piattaforma**: Jetson AGX Thor T5000 (20 SM, L2 24 MiB), L4T R39.2.2 · **Servizio**: `pico-qwen4` 127.0.0.1:8030, 2 slot × 32K, memoria condivisa vLLM `:8000` (R-03/R-13) · **Evidenze**: `benchmarks/results/calib3d-20261220/` (v3d), `calib3e-20261220/` (v3e)
 
+> **Nota 2026-12-21 (cut-over, posteriori)**: misure nell'assetto di allora (:8030, 2 slot × 32K, GPU condivisa con vLLM `qwen4`). Assetto corrente: Pico `production` 8 slot × 256K su :8000, vLLM ritirato (`docs/switchover-qwen4-pico-20261221.md`, `docs/config-riferimento-7ub-20261221.md`). Verdetti validi per il regime misurato; il retest dei knob GDN/L2 nel regime production (più pressione KV/L2 a 8 slot) è elencato fra le leve residue.
+
 ## Obiettivo
 
 Testare gli ultimi knob runtime non ancora valutati nei sorgenti upstream, legati alla memoria L2 e al blocco GDN (linear attention):
