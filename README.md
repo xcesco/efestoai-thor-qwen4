@@ -11,11 +11,41 @@ funzionale al sistema agentico *Tantalo*.
 
 ## Modello
 
-- **Modello principale**: [RadixArk/Qwen4-35B-A3B-NVFP4](https://huggingface.co/RadixArk/Qwen4-35B-A3B-NVFP4) (rev `b5e5f103d0413640b83981af5b9cb932fd0e6d53`)
-- **Drafter**: [RadixArk/Qwen4-35B-A3B-Dflash2](https://huggingface.co/RadixArk/Qwen4-35B-A3B-Dflash2) (rev `162f0a55c9d0649a91eaf7d4514df15f6c5c95c8`)
-- **Drafter agentico**: [dari-ai/Qwen4-35B-A3B-DFlash2-Agent](https://huggingface.co/dari-ai/Qwen4-35B-A3B-DFlash2-Agent) (rev `3c4b6387b3e90fd0bf0cf4b1fbb0a6ae4d26d8f9`)
+**Checkpoint principale**: [RadixArk/Qwen4-35B-A3B-NVFP4](https://huggingface.co/RadixArk/Qwen4-35B-A3B-NVFP4)
+(rev `b5e5f103d0413640b83981af5b9cb932fd0e6d53`, 44 GB su 11 shard safetensors,
+licenza Apache 2.0). I safetensors vengono caricati direttamente, senza conversione
+di formato. Quantizzazione **NVFP4**: float a 4 bit con gruppi di 16, applicata agli
+esperti MoE (vedi `quantization_config` nel `config.json` del checkpoint).
 
-I safetensors vengono caricati direttamente, senza conversione di formato.
+**Architettura** (verificata dal `config.json` del checkpoint:
+`Qwen4MoeForConditionalGeneration`):
+
+- MoE: 40 layer, hidden 2048, vocabolario 248.320; **256 esperti per layer con
+  routing top-8** + esperto condiviso
+- **Attenzione ibrida**: 30 layer a attenzione lineare (Gated DeltaNet, stato
+  ricorrente) + 10 layer a attenzione piena (QSA, KV cache in FP8 nel profilo production)
+- Limite posizionale nativo: 1.048.576 token; il profilo production usa 262.144
+  (default del motore)
+- **Vision-language nativo**: ViT 27 layer BF16 (temporal patch 2, spatial merge 2),
+  fino a 32 immagini per richiesta; **audio: non supportato** — il checkpoint non
+  contiene una torre audio
+- Modello di tipo *reasoning*: il budget `max_tokens` include i token di reasoning
+
+**Drafter per speculative decoding (DFlash2**, 754 MB ciascuno**)**:
+
+- [RadixArk/Qwen4-35B-A3B-Dflash2](https://huggingface.co/RadixArk/Qwen4-35B-A3B-Dflash2) (rev `162f0a55c9d0649a91eaf7d4514df15f6c5c95c8`)
+- [dari-ai/Qwen4-35B-A3B-DFlash2-Agent](https://huggingface.co/dari-ai/Qwen4-35B-A3B-DFlash2-Agent) (rev `3c4b6387b3e90fd0bf0cf4b1fbb0a6ae4d26d8f9`) — variante agentica
+
+**LoRA uncensored** (profili `uncensored` e `production`):
+[OpenUncensored/Qwen4-35B-A3B-Uncensored-LoRA](https://huggingface.co/OpenUncensored/Qwen4-35B-A3B-Uncensored-LoRA)
+(rev `9ee1c4d4a1857b24a48693361224671d3b54e30c`, 132 MB, Apache 2.0) — abliteration
+rank-2 su 26 layer; il motore applica la proiezione sull'output MoE aggregato, il che
+è **esattamente equivalente** all'applicazione per-esperto (verificato in
+`docs/phase7a-uncensored.md` §3).
+
+**Layout su disco**: `./models/` (~46 GB in totale), montato read-only nel container e
+**non incluso nell'immagine Docker**. Download riprendibile con `make models`;
+inventario di repository, revisione e checksum in `models/MANIFEST.json`.
 
 ## Avvio rapido
 
