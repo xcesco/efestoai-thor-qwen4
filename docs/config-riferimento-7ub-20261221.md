@@ -119,8 +119,13 @@ F7_CTX=65536 F7_REPLICATES=3 F7_NO_PICO_RESTORE=1 \
 ```
 
 Durante la finestra `scripts/gpu-mutex.sh` mantiene spento il servizio vLLM
-esterno (`qwen4`, porta 8000) e lo ripristina a fine finestra; `make down`
-ripristina l'assetto corrente.
+esterno (`qwen4`) e lo ripristina a fine finestra; `make down` ripristina
+l'assetto corrente.
+
+**Dal cut-over del 2026-12-21 il profilo `production` è il servizio
+permanente** sulla porta **8000** (stesso alias/token del `qwen4` ritirato;
+Claude Code invariato) — `docs/switchover-qwen4-pico-20261221.md`. La porta è
+letta da `.env` (`PICO_PORT`); `qwen4` è fermo con restart `no` (= rollback).
 
 ## 6. Buchi noti e limiti (onestà dei numeri)
 
@@ -150,3 +155,4 @@ ripristina l'assetto corrente.
 | `docs/config-production-20261221.md` | Definizione completa del profilo production |
 | `docs/report-7e-20261221.md`, `docs/report-7g-20261221.md` | Report 7E e 7G |
 | `docs/dashboard.html` | Dashboard di consolidamento (rigenerabile con `make dashboard`) |
+| `docs/switchover-qwen4-pico-20261221.md` + `benchmarks/results/switchover-pico-20261221/` | Cut-over di servizio: Pico sostituisce `qwen4` su :8000 (timeline, smoke 5/5, rollback) |

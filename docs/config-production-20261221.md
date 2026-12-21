@@ -1,6 +1,6 @@
 # Configurazione «production» — U-fp8 uncensored, 8 slot × 256K, vision
 
-**Data**: 2026-12-21 · **Stato**: preparata e validata live · **Evidenze**:
+**Data**: 2026-12-21 · **Stato**: **in servizio permanente** (dal cut-over del 2026-12-21, porta 8000 — `docs/switchover-qwen4-pico-20261221.md`); preparata e validata live · **Evidenze**:
 `benchmarks/results/config-production-20261221/`
 
 Richiesta utente (2026-12-21): preparare Dockerfile e docker-compose per la
@@ -13,7 +13,8 @@ modello — anche **audio**.
 ## 1. La configurazione
 
 Profilo **`production`** in `docker-compose.yml` (servizio `pico-production`, stesso
-container `pico-qwen4` e porta 8030 degli altri profili, mutualmente esclusivi).
+container `pico-qwen4` e porta degli altri profili — **8000** dal cut-over del
+2026-12-21, letta da `.env` (`PICO_PORT`) — mutualmente esclusivi).
 I knob sono **fissati nel compose** (non env-overridable) per riproducibilità:
 
 | Knob | Valore | Origine |
@@ -39,7 +40,7 @@ bit-exact, prefill +2,0%, mode 9 MoE; Dockerfile `ARG CUDA_VERSION` default
 ### Avvio
 
 ```bash
-make up PROFILE=production        # il GPU mutex arresta qwen4 prima del bring-up
+make up PROFILE=production        # servizio permanente su :8000 (porta da .env; qwen4 è in pensione)
 make mutex-status                 # stato mutex (qwen4/pico/watcher)
 make vllm-restore                 # viceversa: ferma pico, riavvia qwen4
 make down                        # ferma il profilo attivo
@@ -48,8 +49,10 @@ docker compose --profile production up -d
 ```
 
 Nota: con `PICO_BIND=0.0.0.0` (come nell'`.env` corrente, autorizzato 2026-12-20)
-l'API è esposta su tutte le interfacce **senza autenticazione** di default; per
-proteggerla impostare `PICO_API_KEY` nell'`.env`.
+l'API è esposta su tutte le interfacce; dal cut-over del 2026-12-21 `PICO_API_KEY`
+è **attiva** (stesso token/alias del `qwen4` ritirato, custodito in `.env` — mai
+nel repository): richieste senza chiave ottengono 401 su `/v1/messages` e
+`/v1/chat/completions`.
 
 ---
 
@@ -136,3 +139,8 @@ Engine ready: 8 slots x 262144 ctx (kv=fp8, slots=23.01 GiB), GPU free=8.86/122.
 Stato finale della finestra: **qwen4 in esecuzione** (servizio utente ripristinato),
 **pico-qwen4 fermo**, watcher `pico-mutex` attivo. Per attivare la configurazione:
 `make up PROFILE=production`.
+
+**Nota (cut-over 2026-12-21)**: da allora il profilo `production` è il servizio
+**permanente** su :8000 (`qwen4` fermo con restart `no` = rollback); la finestra
+sopra resta il record di validazione iniziale. Vedi
+`docs/switchover-qwen4-pico-20261221.md`.
