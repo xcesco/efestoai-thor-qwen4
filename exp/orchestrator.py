@@ -212,7 +212,10 @@ class Orchestrator:
         deadline = time.monotonic() + T_BOOT
         out = ""
         while time.monotonic() < deadline:
-            out = self.sh(["docker", "logs", CONTAINER], timeout=60, check=False)
+            # il motore scrive su stderr: unire i due stream, altrimenti
+            # "Engine ready" non compare mai nell'output catturato
+            out = self.sh(["sh", "-c", f"docker logs {CONTAINER} 2>&1"],
+                          timeout=60, check=False)
             if "Engine ready" in out:
                 break
             time.sleep(10)
