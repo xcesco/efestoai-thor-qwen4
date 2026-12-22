@@ -10,7 +10,7 @@
 # Notes:
 #   - We deliberately do NOT bundle the DRIVE-OS compat libcuda (upstream cuda13/compat):
 #     on Jetson the libcuda comes from L4T via the NVIDIA Container Toolkit.
-#   - Upstream sources are expected at ./upstream/pico-thor-qwen4 (git submodule @ v0.10.0).
+#   - Upstream sources are expected at ./upstream/pico-thor-qwen4 (git submodule @ v0.11.0).
 
 # CUDA 13.5.1 is the default: it matches the upstream reference environment
 # (CUDA 13.5.1 + cuBLAS 13.11.0.59), which enables MoE prefill mode 9
@@ -25,7 +25,7 @@ ARG BASE_IMAGE=nvcr.io/nvidia/cuda:${CUDA_VERSION}-devel-ubuntu${UBUNTU_TAG}
 # ---------------------------------------------------------------- builder
 FROM ${BASE_IMAGE} AS builder
 
-ARG PICO_REF=v0.10.0
+ARG PICO_REF=v0.11.0
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
         git ca-certificates patch \
@@ -47,8 +47,11 @@ RUN cd upstream/pico-thor-qwen4 \
 # the binary links against the toolkit's cudart/cublas; libcuda is linked against
 # the toolkit STUB and replaced at runtime by the Jetson L4T driver library
 # (injected by nvidia-container-toolkit).
+# Since v0.11.0 the upstream Makefile defaults to `all: qwen4 muse`; we pin the
+# `qwen4` target because the runtime image ships only build/pico-qwen4 + web/
+# (the Muse engine is not used on this machine).
 RUN cd upstream/pico-thor-qwen4 \
-    && make -j"$(nproc)" EXTRA_LIB="-L/usr/local/cuda/lib64/stubs"
+    && make qwen4 -j"$(nproc)" EXTRA_LIB="-L/usr/local/cuda/lib64/stubs"
 
 RUN cd upstream/pico-thor-qwen4 \
     && ldd build/pico-qwen4 > /tmp/ldd.txt || true
