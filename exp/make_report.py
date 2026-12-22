@@ -212,10 +212,14 @@ class Data:
         return (self.summary.get(cand) or {}).get("power") or {}
 
     def errors(self):
-        """Errori/fasi fallite dalla history dello stato."""
+        """Errori/fasi fallite dalla history dello stato.
+
+        Lo stato ``done`` della entry terminale ``campaign`` è un marcatore
+        di successo, non un errore: va escluso dal rendering di §14.
+        """
         out = []
         for h in (self.state or {}).get("history") or []:
-            if h.get("status") not in ("ok", None):
+            if h.get("status") not in ("ok", "done", None):
                 out.append(h)
         return out
 
