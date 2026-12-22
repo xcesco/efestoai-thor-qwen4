@@ -1,0 +1,79 @@
+{
+ "status": "ok",
+ "reference": "/home/odino/git/pico-qwen4-exp/benchmarks/results/df2-v011-20261222/REF-NOSPEC/ref-greedy.json",
+ "comparisons": [
+  {
+   "workload": "code-edit-python-01",
+   "exact_match": true,
+   "similarity": 1.0,
+   "first_divergence_char": null,
+   "ref_len": 356,
+   "cand_len": 356,
+   "code_tests": {
+    "ok": false,
+    "reason": "invalid syntax (<string>, line 14)"
+   }
+  },
+  {
+   "workload": "code-programming-cpp-01",
+   "exact_match": true,
+   "similarity": 1.0,
+   "first_divergence_char": null,
+   "ref_len": 0,
+   "cand_len": 0
+  },
+  {
+   "workload": "json-structured-01",
+   "exact_match": false,
+   "similarity": 0.897,
+   "first_divergence_char": 21,
+   "ref_len": 83,
+   "cand_len": 82,
+   "json_valid": true
+  },
+  {
+   "workload": "text-prose-it-01",
+   "exact_match": false,
+   "similarity": 0.0648,
+   "first_divergence_char": 46,
+   "ref_len": 1266,
+   "cand_len": 1295
+  },
+  {
+   "workload": "reasoning-it-01",
+   "exact_match": true,
+   "similarity": 1.0,
+   "first_divergence_char": null,
+   "ref_len": 0,
+   "cand_len": 0
+  }
+ ],
+ "tool_calling": {
+  "turn1_tool_calls": [
+   "read_file",
+   "run_tests"
+  ],
+  "valid": true,
+  "tool_calls_seen": 2
+ },
+ "stochastic_sanity": [
+  {
+   "finish_reason": "stop",
+   "n_chars": 356,
+   "rep_ratio": 1.0,
+   "code_tests": {
+    "ok": false,
+    "reason": "invalid syntax (<string>, line 14)"
+   }
+  },
+  {
+   "finish_reason": "stop",
+   "n_chars": 356,
+   "rep_ratio": 1.0,
+   "code_tests": {
+    "ok": false,
+    "reason": "invalid syntax (<string>, line 14)"
+   }
+  }
+ ]
+}

@@ -1,0 +1,12 @@
+{
+ "available": true,
+ "n_samples": 1234,
+ "vdd_gpu_mw_avg": 30795.8,
+ "vdd_gpu_mw_max": 53006,
+ "vin_mw_avg": 76734.9,
+ "vin_mw_max": 165472,
+ "gpu_c_avg": 59.56,
+ "gpu_c_max": 67.875,
+ "ram_used_mb_avg": 55516.8,
+ "ram_used_mb_max": 55958
+}

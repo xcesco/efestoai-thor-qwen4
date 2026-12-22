@@ -1,0 +1,29 @@
+{
+ "run_id": "df2-v011-20261222",
+ "candidate": "D00",
+ "finished_utc": "2026-12-22T08:40:52.988485+00:00",
+ "n_rows": 130,
+ "sections": {
+  "smoke": "ok",
+  "single": "ok",
+  "concurrency": "ok",
+  "longctx": "ok",
+  "agentic": "ok",
+  "multimodal": "ok",
+  "quality": "ok",
+  "power": null
+ },
+ "errors": [],
+ "power": {
+  "available": true,
+  "n_samples": 1042,
+  "vdd_gpu_mw_avg": 32433.4,
+  "vdd_gpu_mw_max": 55339,
+  "vin_mw_avg": 77816.3,
+  "vin_mw_max": 159584,
+  "gpu_c_avg": 60.19,
+  "gpu_c_max": 68.75,
+  "ram_used_mb_avg": 55637.4,
+  "ram_used_mb_max": 56030
+ }
+}
