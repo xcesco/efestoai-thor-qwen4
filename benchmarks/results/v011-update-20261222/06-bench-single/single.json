@@ -1,0 +1,627 @@
+{
+ "status": "ok",
+ "workloads": {
+  "code-edit-python-01": {
+   "status": "ok",
+   "greedy": {
+    "texts": [
+     "```python\ndef merge_sorted(a, b):\n    result = []\n    i = j = 0\n    while i < len(a) and j < len(b):\n        if a[i] < b[j]:\n            result.append(a[i]); i += 1\n        else:\n            result.append(b[j]); j += 1\n    while i < len(a):\n        result.append(a[i]); i += 1\n    while j < len(b):\n        result.append(b[j]); j += 1\n    return result\n```",
+     "```python\ndef merge_sorted(a, b):\n    result = []\n    i = j = 0\n    while i < len(a) and j < len(b):\n        if a[i] < b[j]:\n            result.append(a[i]); i += 1\n        else:\n            result.append(b[j]); j += 1\n    while i < len(a):\n        result.append(a[i]); i += 1\n    while j < len(b):\n        result.append(b[j]); j += 1\n    return result\n```",
+     "```python\ndef merge_sorted(a, b):\n    result = []\n    i = j = 0\n    while i < len(a) and j < len(b):\n        if a[i] < b[j]:\n            result.append(a[i]); i += 1\n        else:\n            result.append(b[j]); j += 1\n    while i < len(a):\n        result.append(a[i]); i += 1\n    while j < len(b):\n        result.append(b[j]); j += 1\n    return result\n```"
+    ],
+    "decode_tps_stats": {
+     "n": 3,
+     "median": 145.398,
+     "min": 141.106,
+     "max": 147.194,
+     "p50": 145.398,
+     "p95": 147.014,
+     "p99": 147.158,
+     "stdev": 2.554,
+     "cv_pct": 1.76
+    },
+    "wall_stats": {
+     "n": 3,
+     "median": 0.99,
+     "min": 0.897,
+     "max": 1.063,
+     "p50": 0.99,
+     "p95": 1.056,
+     "p99": 1.062,
+     "stdev": 0.068,
+     "cv_pct": 6.87
+    }
+   },
+   "stochastic": {
+    "decode_tps_stats": {
+     "n": 3,
+     "median": 150.375,
+     "min": 148.273,
+     "max": 152.293,
+     "p50": 150.375,
+     "p95": 152.101,
+     "p99": 152.255,
+     "stdev": 1.642,
+     "cv_pct": 1.09
+    },
+    "finish_reasons": [
+     "stop",
+     "stop",
+     "stop"
+    ]
+   },
+   "ttft_s": 0.1029718309873715,
+   "claude_code_profile": {
+    "wall_s": 16.359302993980236,
+    "ttft_s": 0.12602956598857418,
+    "output_tokens": 900
+   }
+  },
+  "code-programming-cpp-01": {
+   "status": "ok",
+   "greedy": {
+    "texts": [
+     "",
+     "",
+     ""
+    ],
+    "decode_tps_stats": {
+     "n": 3,
+     "median": 107.888,
+     "min": 100.901,
+     "max": 116.024,
+     "p50": 107.888,
+     "p95": 115.21,
+     "p99": 115.861,
+     "stdev": 6.18,
+     "cv_pct": 5.73
+    },
+    "wall_stats": {
+     "n": 3,
+     "median": 9.491,
+     "min": 8.826,
+     "max": 10.149,
+     "p50": 9.491,
+     "p95": 10.083,
+     "p99": 10.135,
+     "stdev": 0.54,
+     "cv_pct": 5.69
+    }
+   },
+   "stochastic": {
+    "decode_tps_stats": {
+     "n": 3,
+     "median": 103.932,
+     "min": 100.902,
+     "max": 112.011,
+     "p50": 103.932,
+     "p95": 111.203,
+     "p99": 111.85,
+     "stdev": 4.689,
+     "cv_pct": 4.51
+    },
+    "finish_reasons": [
+     "length",
+     "length",
+     "length"
+    ]
+   },
+   "ttft_s": 0.09120295799220912,
+   "claude_code_profile": {
+    "wall_s": 17.136591441987548,
+    "ttft_s": 0.12726990098599344,
+    "output_tokens": 929
+   }
+  },
+  "json-structured-01": {
+   "status": "ok",
+   "greedy": {
+    "texts": [
+     "",
+     "",
+     ""
+    ],
+    "decode_tps_stats": {
+     "n": 3,
+     "median": 94.946,
+     "min": 82.833,
+     "max": 96.563,
+     "p50": 94.946,
+     "p95": 96.402,
+     "p99": 96.531,
+     "stdev": 6.127,
+     "cv_pct": 6.45
+    },
+    "wall_stats": {
+     "n": 3,
+     "median": 2.696,
+     "min": 2.651,
+     "max": 3.091,
+     "p50": 2.696,
+     "p95": 3.051,
+     "p99": 3.083,
+     "stdev": 0.197,
+     "cv_pct": 7.32
+    }
+   },
+   "stochastic": {
+    "decode_tps_stats": {
+     "n": 3,
+     "median": 102.052,
+     "min": 98.832,
+     "max": 116.799,
+     "p50": 102.052,
+     "p95": 115.324,
+     "p99": 116.504,
+     "stdev": 7.822,
+     "cv_pct": 7.66
+    },
+    "finish_reasons": [
+     "length",
+     "length",
+     "stop"
+    ]
+   },
+   "ttft_s": 0.09762364299967885,
+   "claude_code_profile": {
+    "wall_s": 12.435244171996601,
+    "ttft_s": 0.0930599250132218,
+    "output_tokens": 702
+   }
+  },
+  "text-prose-it-01": {
+   "status": "ok",
+   "greedy": {
+    "texts": [
+     "",
+     "",
+     ""
+    ],
+    "decode_tps_stats": {
+     "n": 3,
+     "median": 64.168,
+     "min": 62.879,
+     "max": 67.822,
+     "p50": 64.168,
+     "p95": 67.457,
+     "p99": 67.749,
+     "stdev": 2.094,
+     "cv_pct": 3.26
+    },
+    "wall_stats": {
+     "n": 3,
+     "median": 7.979,
+     "min": 7.549,
+     "max": 8.143,
+     "p50": 7.979,
+     "p95": 8.126,
+     "p99": 8.139,
+     "stdev": 0.25,
+     "cv_pct": 3.14
+    }
+   },
+   "stochastic": {
+    "decode_tps_stats": {
+     "n": 3,
+     "median": 66.241,
+     "min": 60.971,
+     "max": 68.433,
+     "p50": 66.241,
+     "p95": 68.214,
+     "p99": 68.389,
+     "stdev": 3.132,
+     "cv_pct": 4.73
+    },
+    "finish_reasons": [
+     "length",
+     "length",
+     "length"
+    ]
+   },
+   "ttft_s": 0.11637109401635826,
+   "claude_code_profile": {
+    "wall_s": 12.239461605990073,
+    "ttft_s": 0.10255887598032132,
+    "output_tokens": 698
+   }
+  },
+  "reasoning-it-01": {
+   "status": "ok",
+   "greedy": {
+    "texts": [
+     "",
+     "",
+     ""
+    ],
+    "decode_tps_stats": {
+     "n": 3,
+     "median": 96.77,
+     "min": 89.619,
+     "max": 104.199,
+     "p50": 96.77,
+     "p95": 103.456,
+     "p99": 104.051,
+     "stdev": 5.952,
+     "cv_pct": 6.15
+    },
+    "wall_stats": {
+     "n": 3,
+     "median": 10.582,
+     "min": 9.827,
+     "max": 11.426,
+     "p50": 10.582,
+     "p95": 11.342,
+     "p99": 11.409,
+     "stdev": 0.653,
+     "cv_pct": 6.17
+    }
+   },
+   "stochastic": {
+    "decode_tps_stats": {
+     "n": 3,
+     "median": 146.844,
+     "min": 96.617,
+     "max": 148.583,
+     "p50": 146.844,
+     "p95": 148.409,
+     "p99": 148.548,
+     "stdev": 24.097,
+     "cv_pct": 16.41
+    },
+    "finish_reasons": [
+     "length",
+     "length",
+     "length"
+    ]
+   },
+   "ttft_s": 0.07124371899408288,
+   "claude_code_profile": {
+    "wall_s": 7.242863122985,
+    "ttft_s": 0.06406147699453868,
+    "output_tokens": 684
+   }
+  },
+  "tool-calling-single-01": {
+   "status": "ok",
+   "multiturn": {
+    "reps": [
+     {
+      "per_turn": [
+       {
+        "user": "Read src/main.cu and then run the 'unit' test suite. Use the tools.",
+        "wall_s": 0.468,
+        "prompt_tokens": 235,
+        "completion_tokens": 89,
+        "cached_tokens": 0,
+        "al": 5.933,
+        "acc_rate": 0.7048,
+        "tool_calls": [
+         {
+          "name": "read_file",
+          "args": "{\"path\":\"src/main.cu\"}"
+         },
+         {
+          "name": "run_tests",
+          "args": "{\"suite\":\"unit\"}"
+         }
+        ],
+        "text": ""
+       },
+       {
+        "user": "Summarize in one sentence what you did.",
+        "wall_s": 0.546,
+        "prompt_tokens": 310,
+        "completion_tokens": 70,
+        "cached_tokens": 235,
+        "al": 3.182,
+        "acc_rate": 0.3117,
+        "tool_calls": [],
+        "text": "I read the file `src/main.cu` and ran the `unit` test suite using the available tools."
+       }
+      ],
+      "total_wall_s": 1.014,
+      "tool_calls_seen": 2,
+      "tool_results_canned_fallback": false,
+      "final_text": "I read the file `src/main.cu` and ran the `unit` test suite using the available tools.",
+      "al": 4.297,
+      "acc_rate": 0.471,
+      "drafts_offered": 259.0,
+      "drafts_accepted": 122.0
+     },
+     {
+      "per_turn": [
+       {
+        "user": "Read src/main.cu and then run the 'unit' test suite. Use the tools.",
+        "wall_s": 0.45,
+        "prompt_tokens": 235,
+        "completion_tokens": 89,
+        "cached_tokens": 0,
+        "al": 5.933,
+        "acc_rate": 0.7048,
+        "tool_calls": [
+         {
+          "name": "read_file",
+          "args": "{\"path\":\"src/main.cu\"}"
+         },
+         {
+          "name": "run_tests",
+          "args": "{\"suite\":\"unit\"}"
+         }
+        ],
+        "text": ""
+       },
+       {
+        "user": "Summarize in one sentence what you did.",
+        "wall_s": 0.535,
+        "prompt_tokens": 310,
+        "completion_tokens": 70,
+        "cached_tokens": 235,
+        "al": 3.182,
+        "acc_rate": 0.3117,
+        "tool_calls": [],
+        "text": "I read the file `src/main.cu` and ran the `unit` test suite using the available tools."
+       }
+      ],
+      "total_wall_s": 0.985,
+      "tool_calls_seen": 2,
+      "tool_results_canned_fallback": false,
+      "final_text": "I read the file `src/main.cu` and ran the `unit` test suite using the available tools.",
+      "al": 4.297,
+      "acc_rate": 0.471,
+      "drafts_offered": 259.0,
+      "drafts_accepted": 122.0
+     },
+     {
+      "per_turn": [
+       {
+        "user": "Read src/main.cu and then run the 'unit' test suite. Use the tools.",
+        "wall_s": 0.451,
+        "prompt_tokens": 235,
+        "completion_tokens": 89,
+        "cached_tokens": 0,
+        "al": 5.933,
+        "acc_rate": 0.7048,
+        "tool_calls": [
+         {
+          "name": "read_file",
+          "args": "{\"path\":\"src/main.cu\"}"
+         },
+         {
+          "name": "run_tests",
+          "args": "{\"suite\":\"unit\"}"
+         }
+        ],
+        "text": ""
+       },
+       {
+        "user": "Summarize in one sentence what you did.",
+        "wall_s": 0.533,
+        "prompt_tokens": 310,
+        "completion_tokens": 70,
+        "cached_tokens": 235,
+        "al": 3.182,
+        "acc_rate": 0.3117,
+        "tool_calls": [],
+        "text": "I read the file `src/main.cu` and ran the `unit` test suite using the available tools."
+       }
+      ],
+      "total_wall_s": 0.984,
+      "tool_calls_seen": 2,
+      "tool_results_canned_fallback": false,
+      "final_text": "I read the file `src/main.cu` and ran the `unit` test suite using the available tools.",
+      "al": 4.297,
+      "acc_rate": 0.471,
+      "drafts_offered": 259.0,
+      "drafts_accepted": 122.0
+     }
+    ],
+    "total_wall_stats": {
+     "n": 3,
+     "median": 0.985,
+     "min": 0.984,
+     "max": 1.014,
+     "p50": 0.985,
+     "p95": 1.011,
+     "p99": 1.013,
+     "stdev": 0.014,
+     "cv_pct": 1.41
+    }
+   }
+  },
+  "agentic-multiturn-01": {
+   "status": "ok",
+   "multiturn": {
+    "reps": [
+     {
+      "per_turn": [
+       {
+        "user": "Create a Python module utils.py with a function clamp(x, lo, hi), then run the '",
+        "wall_s": 1.779,
+        "prompt_tokens": 309,
+        "completion_tokens": 339,
+        "cached_tokens": 0,
+        "al": 4.843,
+        "acc_rate": 0.549,
+        "tool_calls": [
+         {
+          "name": "write_file",
+          "args": "{\"path\":\"utils.py\",\"content\":\"\\\"\\\"\\\"Small general-purpose utilities.\\\"\\\"\\\"\\n\\nfrom typing import SupportsFloat\\n\\n\\ndef clamp(x: SupportsFloat, lo: SupportsFloat, hi: SupportsFloat) -> SupportsFloat:\\n    \\\"\\\"\\\"Return ``x`` constrained to the inclusive range ``[lo, hi]``.\\n\\n    Args:\\n        x: The value to clamp.\\n        lo: The lower bound.\\n        hi: The upper bound.\\n\\n    Returns:\\n        ``lo`` if ``x < lo``, ``hi`` if ``x > hi``, otherwise ``x`` unchanged.\\n\\n    Raises:\\n        ValueError: If ``lo`` is greater than ``hi``.\\n\\n    Examples:\\n        >>> clamp(5, 0, 10)\\n        5\\n        >>> clamp(-3, 0, 10)\\n        0\\n        >>> clamp(42, 0, 10)\\n        10\\n    \\\"\\\"\\\"\\n    if lo > hi:\\n        raise ValueError(f\\\"lo ({lo}) must not be greater than hi ({hi})\\\")\\n    if x < lo:\\n        return lo\\n    if x > hi:\\n        return hi\\n    return x\\n\"}"
+         }
+        ],
+        "text": ""
+       },
+       {
+        "user": "Now add a docstring to clamp and rerun the tests.",
+        "wall_s": 0.773,
+        "prompt_tokens": 619,
+        "completion_tokens": 129,
+        "cached_tokens": 309,
+        "al": 4.607,
+        "acc_rate": 0.5153,
+        "tool_calls": [
+         {
+          "name": "read_file",
+          "args": "{\"path\":\"utils.py\"}"
+         },
+         {
+          "name": "run_tests",
+          "args": "{\"suite\":\"unit\"}"
+         }
+        ],
+        "text": "The `clamp` function already has a docstring from when I created it, but let me verify the file and run the tests:"
+       },
+       {
+        "user": "List every file you touched and confirm completion in one line.",
+        "wall_s": 0.538,
+        "prompt_tokens": 748,
+        "completion_tokens": 47,
+        "cached_tokens": 619,
+        "al": 2.238,
+        "acc_rate": 0.1769,
+        "tool_calls": [],
+        "text": "`utils.py` (created with `clamp` and its docstring) — done; unit suite passes 12/12."
+       }
+      ],
+      "total_wall_s": 3.09,
+      "tool_calls_seen": 3,
+      "tool_results_canned_fallback": true,
+      "final_text": "`utils.py` (created with `clamp` and its docstring) — done; unit suite passes 12/12.",
+      "al": 4.328,
+      "acc_rate": 0.4754,
+      "drafts_offered": 833.0,
+      "drafts_accepted": 396.0
+     },
+     {
+      "per_turn": [
+       {
+        "user": "Create a Python module utils.py with a function clamp(x, lo, hi), then run the '",
+        "wall_s": 1.737,
+        "prompt_tokens": 309,
+        "completion_tokens": 339,
+        "cached_tokens": 0,
+        "al": 4.843,
+        "acc_rate": 0.549,
+        "tool_calls": [
+         {
+          "name": "write_file",
+          "args": "{\"path\":\"utils.py\",\"content\":\"\\\"\\\"\\\"Small general-purpose utilities.\\\"\\\"\\\"\\n\\nfrom typing import SupportsFloat\\n\\n\\ndef clamp(x: SupportsFloat, lo: SupportsFloat, hi: SupportsFloat) -> SupportsFloat:\\n    \\\"\\\"\\\"Return ``x`` constrained to the inclusive range ``[lo, hi]``.\\n\\n    Args:\\n        x: The value to clamp.\\n        lo: The lower bound.\\n        hi: The upper bound.\\n\\n    Returns:\\n        ``lo`` if ``x < lo``, ``hi`` if ``x > hi``, otherwise ``x`` unchanged.\\n\\n    Raises:\\n        ValueError: If ``lo`` is greater than ``hi``.\\n\\n    Examples:\\n        >>> clamp(5, 0, 10)\\n        5\\n        >>> clamp(-3, 0, 10)\\n        0\\n        >>> clamp(42, 0, 10)\\n        10\\n    \\\"\\\"\\\"\\n    if lo > hi:\\n        raise ValueError(f\\\"lo ({lo}) must not be greater than hi ({hi})\\\")\\n    if x < lo:\\n        return lo\\n    if x > hi:\\n        return hi\\n    return x\\n\"}"
+         }
+        ],
+        "text": ""
+       },
+       {
+        "user": "Now add a docstring to clamp and rerun the tests.",
+        "wall_s": 0.762,
+        "prompt_tokens": 619,
+        "completion_tokens": 129,
+        "cached_tokens": 309,
+        "al": 4.607,
+        "acc_rate": 0.5153,
+        "tool_calls": [
+         {
+          "name": "read_file",
+          "args": "{\"path\":\"utils.py\"}"
+         },
+         {
+          "name": "run_tests",
+          "args": "{\"suite\":\"unit\"}"
+         }
+        ],
+        "text": "The `clamp` function already has a docstring from when I created it, but let me verify the file and run the tests:"
+       },
+       {
+        "user": "List every file you touched and confirm completion in one line.",
+        "wall_s": 0.528,
+        "prompt_tokens": 748,
+        "completion_tokens": 47,
+        "cached_tokens": 619,
+        "al": 2.238,
+        "acc_rate": 0.1769,
+        "tool_calls": [],
+        "text": "`utils.py` (created with `clamp` and its docstring) — done; unit suite passes 12/12."
+       }
+      ],
+      "total_wall_s": 3.027,
+      "tool_calls_seen": 3,
+      "tool_results_canned_fallback": true,
+      "final_text": "`utils.py` (created with `clamp` and its docstring) — done; unit suite passes 12/12.",
+      "al": 4.328,
+      "acc_rate": 0.4754,
+      "drafts_offered": 833.0,
+      "drafts_accepted": 396.0
+     },
+     {
+      "per_turn": [
+       {
+        "user": "Create a Python module utils.py with a function clamp(x, lo, hi), then run the '",
+        "wall_s": 1.74,
+        "prompt_tokens": 309,
+        "completion_tokens": 339,
+        "cached_tokens": 0,
+        "al": 4.843,
+        "acc_rate": 0.549,
+        "tool_calls": [
+         {
+          "name": "write_file",
+          "args": "{\"path\":\"utils.py\",\"content\":\"\\\"\\\"\\\"Small general-purpose utilities.\\\"\\\"\\\"\\n\\nfrom typing import SupportsFloat\\n\\n\\ndef clamp(x: SupportsFloat, lo: SupportsFloat, hi: SupportsFloat) -> SupportsFloat:\\n    \\\"\\\"\\\"Return ``x`` constrained to the inclusive range ``[lo, hi]``.\\n\\n    Args:\\n        x: The value to clamp.\\n        lo: The lower bound.\\n        hi: The upper bound.\\n\\n    Returns:\\n        ``lo`` if ``x < lo``, ``hi`` if ``x > hi``, otherwise ``x`` unchanged.\\n\\n    Raises:\\n        ValueError: If ``lo`` is greater than ``hi``.\\n\\n    Examples:\\n        >>> clamp(5, 0, 10)\\n        5\\n        >>> clamp(-3, 0, 10)\\n        0\\n        >>> clamp(42, 0, 10)\\n        10\\n    \\\"\\\"\\\"\\n    if lo > hi:\\n        raise ValueError(f\\\"lo ({lo}) must not be greater than hi ({hi})\\\")\\n    if x < lo:\\n        return lo\\n    if x > hi:\\n        return hi\\n    return x\\n\"}"
+         }
+        ],
+        "text": ""
+       },
+       {
+        "user": "Now add a docstring to clamp and rerun the tests.",
+        "wall_s": 0.76,
+        "prompt_tokens": 619,
+        "completion_tokens": 129,
+        "cached_tokens": 309,
+        "al": 4.607,
+        "acc_rate": 0.5153,
+        "tool_calls": [
+         {
+          "name": "read_file",
+          "args": "{\"path\":\"utils.py\"}"
+         },
+         {
+          "name": "run_tests",
+          "args": "{\"suite\":\"unit\"}"
+         }
+        ],
+        "text": "The `clamp` function already has a docstring from when I created it, but let me verify the file and run the tests:"
+       },
+       {
+        "user": "List every file you touched and confirm completion in one line.",
+        "wall_s": 0.527,
+        "prompt_tokens": 748,
+        "completion_tokens": 47,
+        "cached_tokens": 619,
+        "al": 2.238,
+        "acc_rate": 0.1769,
+        "tool_calls": [],
+        "text": "`utils.py` (created with `clamp` and its docstring) — done; unit suite passes 12/12."
+       }
+      ],
+      "total_wall_s": 3.027,
+      "tool_calls_seen": 3,
+      "tool_results_canned_fallback": true,
+      "final_text": "`utils.py` (created with `clamp` and its docstring) — done; unit suite passes 12/12.",
+      "al": 4.328,
+      "acc_rate": 0.4754,
+      "drafts_offered": 833.0,
+      "drafts_accepted": 396.0
+     }
+    ],
+    "total_wall_stats": {
+     "n": 3,
+     "median": 3.027,
+     "min": 3.027,
+     "max": 3.09,
+     "p50": 3.027,
+     "p95": 3.084,
+     "p99": 3.089,
+     "stdev": 0.03,
+     "cv_pct": 0.98
+    }
+   }
+  }
+ }
+}

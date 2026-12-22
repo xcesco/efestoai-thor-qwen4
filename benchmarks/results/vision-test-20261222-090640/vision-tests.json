@@ -1,0 +1,21 @@
+{
+  "ok": true,
+  "elapsed_s": 1.606288194656372,
+  "results": [
+    {
+      "name": "image_qa",
+      "ok": true,
+      "detail": "status=200 reply='The object in the center is a red circle.'"
+    },
+    {
+      "name": "image_two_turn",
+      "ok": true,
+      "detail": "status=200 reply='blue'"
+    },
+    {
+      "name": "image_bad_input",
+      "ok": true,
+      "detail": "bad_status=400 health_after=200"
+    }
+  ]
+}

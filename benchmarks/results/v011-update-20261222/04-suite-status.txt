@@ -1,0 +1,4 @@
+test-api rc=1
+test-agentic rc=1
+test-multimodal rc=1
+test-uncensored rc=1

@@ -1,0 +1,37 @@
+# Barrier Methods of Contraception: WHO Data
+
+## Most Effective Barrier Methods
+
+### Highly Effective (Tier 1)
+These are considered among the most effective reversible methods:
+
+| Method | Typical-Use Failure Rate |
+|--------|--------------------------|
+| **Female (F) Condom** | ~2–5% |
+| **Male Condom** | ~2% (typical) / ~18% (perfect use) |
+| **Diaphragm** (with spermicide) | ~12–17% |
+
+### Moderately Effective
+| Method | Typical-Use Failure Rate |
+|--------|--------------------------|
+| **Cervical Cap** | ~12–17% |
+| **Sponge** | ~12–24% |
+
+### Less Effective
+| Method | Typical-Use Failure Rate |
+|--------|--------------------------|
+| **Spermicide alone** | ~12–28% |
+
+## Key Points
+
+- **Female condoms** are notable because their typical-use failure rate (~2–5%) is much closer to their perfect-use rate, suggesting they are easier to use correctly and consistently.
+- **Male condoms** show a large gap between typical use (~2%) and perfect use (~18% in some datasets), highlighting the importance of consistent and correct use.
+- **Diaphragms and cervical caps** require proper fitting and consistent spermicide use, which contributes to higher typical-use failure rates.
+
+## Important Caveats
+
+- WHO publishes data across multiple publications (e.g., *Family Planning/Contraceptive Methods: A User's Guide*, Department of Reproductive Health research reports), and exact figures can vary slightly between editions.
+- Failure rates differ between **typical use** (real-world) and **perfect use** (ideal conditions).
+- Some newer barrier methods (e.g., certain vaginal films or gels) may have limited WHO-specific data.
+
+Would you like more detail on any specific method or comparison with non-barrier methods?

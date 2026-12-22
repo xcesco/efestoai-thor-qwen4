@@ -1,0 +1,19 @@
+# Vantaggi della Quantizzazione NVFP4 per l'Inferenza su Edge Device
+
+## 1. 🚀 Massimizzazione della Throughput con Minima Perdita di Accuratezza
+
+NVFP4 (4-bit Floating Point, nativo NVIDIA) riduce la dimensione dei pesi del modello del **75% rispetto a FP16** e del **50% rispetto a INT8**, sfruttando la rappresentazione floating-point per preservare meglio la distribuzione dei pesi rispetto alla quantizzazione uniforme. Su Jetson Thor, con la sua architettura Blackwell, i **Tensor Core dedicati alle operazioni FP4** permettono di eseguire inferenze a larghezza di banda dimezzata, traducendosi in un incremento significativo di token/secondo neiLLM senza una degradazione proporzionalmente grande dell'accuratezza — la natura floating-point di NVFP4 cattura meglio i valori outliers rispetto a INT4, mantenendo la qualità del modello.
+
+## 2. ⚡ Efficienza Energetica e Riduzione del Footprint in Memoria
+
+L'edge computing impone vincoli stringenti sul **TDP** (spesso 40–131W su Jetson Thor). NVFP4 incide su due fronti cruciali:
+
+- **Memoria**: un modello da 7B parametri passa da ~14 GB (FP16) a ~3.5 GB in NVFP4, liberando memoria banda-larga per batch più grandi, KV-cache estesa o modelli più grandi sullo stesso SoC.
+- **Energia**: meno bit trasporati = meno energia per operazione (pJ/op). Le operazioni FP4 su Blackwell sono progettate per ridurre il costo energetico per token, permettendo **inferenza continuativa** in scenari embedded (robotica, ADAS, assistenti vocali) senza saturare il budget termico.
+
+## 3. 🔄 Deploy Nativo e Compatibilità con l'Ecosistema NVIDIA
+
+NVFP4 non è una quantizzazione "post-hoc" approssimativa ma è **nativamente supportata dall'hardware Blackwell** di Jetson Thor. Questo significa:
+
+- **Nessun overhead di dequantizzazione** a runtime: i Tensor Core operano direttamente su dati FP4, evitando conversioni software che introdurrebbero latenza.
+- **Integrazione con TensorRT-LLM e Triton**: il modello viene compilato e ottim

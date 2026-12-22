@@ -1,0 +1,5 @@
+>>> Agentic tests against http://127.0.0.1:8000
+[FAIL] multi_turn_tool_loop HTTP Error 401: Unauthorized
+[FAIL] session_isolation HTTP Error 401: Unauthorized
+[FAIL] history_retention HTTP Error 401: Unauthorized
+[FAIL] prefix_cache_ttft HTTP Error 401: Unauthorized

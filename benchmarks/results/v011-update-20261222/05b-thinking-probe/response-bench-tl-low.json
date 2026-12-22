@@ -1,0 +1,204 @@
+event: status
+data: {"phase":"flushing","label":"×1","index":0,"total":1,"progressPct":0}
+
+event: status
+data: {"phase":"running","label":"×1","index":0,"total":1,"progressPct":0}
+
+event: status
+data: {"phase":"running","label":"×1","index":0,"total":1,"progressPct":0,"liveRate":7.4,"liveToks":1,"elapsedSec":0.2}
+
+event: status
+data: {"phase":"running","label":"×1","index":0,"total":1,"progressPct":0,"liveRate":20.3,"liveToks":7,"elapsedSec":0.4}
+
+event: status
+data: {"phase":"running","label":"×1","index":0,"total":1,"progressPct":0,"liveRate":16.1,"liveToks":9,"elapsedSec":0.6}
+
+event: status
+data: {"phase":"running","label":"×1","index":0,"total":1,"progressPct":0,"liveRate":19.7,"liveToks":15,"elapsedSec":0.8}
+
+event: status
+data: {"phase":"running","label":"×1","index":0,"total":1,"progressPct":0,"liveRate":23.7,"liveToks":23,"elapsedSec":1.0}
+
+event: status
+data: {"phase":"running","label":"×1","index":0,"total":1,"progressPct":0,"liveRate":27.8,"liveToks":33,"elapsedSec":1.3}
+
+event: status
+data: {"phase":"running","label":"×1","index":0,"total":1,"progressPct":0,"liveRate":23.6,"liveToks":33,"elapsedSec":1.5}
+
+event: status
+data: {"phase":"running","label":"×1","index":0,"total":1,"progressPct":0,"liveRate":22.4,"liveToks":36,"elapsedSec":1.7}
+
+event: status
+data: {"phase":"running","label":"×1","index":0,"total":1,"progressPct":0,"liveRate":21.9,"liveToks":40,"elapsedSec":1.9}
+
+event: status
+data: {"phase":"running","label":"×1","index":0,"total":1,"progressPct":0,"liveRate":22.2,"liveToks":45,"elapsedSec":2.1}
+
+event: status
+data: {"phase":"running","label":"×1","index":0,"total":1,"progressPct":0,"liveRate":20.1,"liveToks":45,"elapsedSec":2.3}
+
+event: status
+data: {"phase":"running","label":"×1","index":0,"total":1,"progressPct":0,"liveRate":21.3,"liveToks":52,"elapsedSec":2.5}
+
+event: status
+data: {"phase":"running","label":"×1","index":0,"total":1,"progressPct":0,"liveRate":25.3,"liveToks":67,"elapsedSec":2.7}
+
+event: status
+data: {"phase":"running","label":"×1","index":0,"total":1,"progressPct":0,"liveRate":23.4,"liveToks":67,"elapsedSec":2.9}
+
+event: status
+data: {"phase":"running","label":"×1","index":0,"total":1,"progressPct":0,"liveRate":27.0,"liveToks":83,"elapsedSec":3.1}
+
+event: status
+data: {"phase":"running","label":"×1","index":0,"total":1,"progressPct":0,"liveRate":29.6,"liveToks":97,"elapsedSec":3.3}
+
+event: status
+data: {"phase":"running","label":"×1","index":0,"total":1,"progressPct":0,"liveRate":30.1,"liveToks":105,"elapsedSec":3.6}
+
+event: status
+data: {"phase":"running","label":"×1","index":0,"total":1,"progressPct":0,"liveRate":30.6,"liveToks":113,"elapsedSec":3.8}
+
+event: status
+data: {"phase":"running","label":"×1","index":0,"total":1,"progressPct":0,"liveRate":31.7,"liveToks":124,"elapsedSec":4.0}
+
+event: status
+data: {"phase":"running","label":"×1","index":0,"total":1,"progressPct":0,"liveRate":34.0,"liveToks":140,"elapsedSec":4.2}
+
+event: status
+data: {"phase":"running","label":"×1","index":0,"total":1,"progressPct":0,"liveRate":32.3,"liveToks":140,"elapsedSec":4.4}
+
+event: status
+data: {"phase":"running","label":"×1","index":0,"total":1,"progressPct":0,"liveRate":34.3,"liveToks":156,"elapsedSec":4.6}
+
+event: status
+data: {"phase":"running","label":"×1","index":0,"total":1,"progressPct":0,"liveRate":36.2,"liveToks":172,"elapsedSec":4.8}
+
+event: status
+data: {"phase":"running","label":"×1","index":0,"total":1,"progressPct":0,"liveRate":34.6,"liveToks":172,"elapsedSec":5.0}
+
+event: status
+data: {"phase":"running","label":"×1","index":0,"total":1,"progressPct":0,"liveRate":36.3,"liveToks":188,"elapsedSec":5.2}
+
+event: status
+data: {"phase":"running","label":"×1","index":0,"total":1,"progressPct":0,"liveRate":37.9,"liveToks":204,"elapsedSec":5.5}
+
+event: status
+data: {"phase":"running","label":"×1","index":0,"total":1,"progressPct":0,"liveRate":36.5,"liveToks":204,"elapsedSec":5.7}
+
+event: status
+data: {"phase":"running","label":"×1","index":0,"total":1,"progressPct":0,"liveRate":37.9,"liveToks":220,"elapsedSec":5.9}
+
+event: status
+data: {"phase":"running","label":"×1","index":0,"total":1,"progressPct":0,"liveRate":39.3,"liveToks":236,"elapsedSec":6.1}
+
+event: status
+data: {"phase":"running","label":"×1","index":0,"total":1,"progressPct":0,"liveRate":38.0,"liveToks":236,"elapsedSec":6.3}
+
+event: status
+data: {"phase":"running","label":"×1","index":0,"total":1,"progressPct":0,"liveRate":39.2,"liveToks":252,"elapsedSec":6.5}
+
+event: status
+data: {"phase":"running","label":"×1","index":0,"total":1,"progressPct":0,"liveRate":40.4,"liveToks":268,"elapsedSec":6.7}
+
+event: status
+data: {"phase":"running","label":"×1","index":0,"total":1,"progressPct":0,"liveRate":39.1,"liveToks":268,"elapsedSec":6.9}
+
+event: status
+data: {"phase":"running","label":"×1","index":0,"total":1,"progressPct":0,"liveRate":40.3,"liveToks":284,"elapsedSec":7.1}
+
+event: status
+data: {"phase":"running","label":"×1","index":0,"total":1,"progressPct":0,"liveRate":40.8,"liveToks":296,"elapsedSec":7.3}
+
+event: status
+data: {"phase":"running","label":"×1","index":0,"total":1,"progressPct":0,"liveRate":39.6,"liveToks":296,"elapsedSec":7.5}
+
+event: status
+data: {"phase":"running","label":"×1","index":0,"total":1,"progressPct":0,"liveRate":40.0,"liveToks":307,"elapsedSec":7.7}
+
+event: status
+data: {"phase":"running","label":"×1","index":0,"total":1,"progressPct":0,"liveRate":41.0,"liveToks":323,"elapsedSec":8.0}
+
+event: status
+data: {"phase":"running","label":"×1","index":0,"total":1,"progressPct":0,"liveRate":39.9,"liveToks":323,"elapsedSec":8.2}
+
+event: status
+data: {"phase":"running","label":"×1","index":0,"total":1,"progressPct":0,"liveRate":40.0,"liveToks":332,"elapsedSec":8.4}
+
+event: status
+data: {"phase":"running","label":"×1","index":0,"total":1,"progressPct":0,"liveRate":39.5,"liveToks":336,"elapsedSec":8.6}
+
+event: status
+data: {"phase":"running","label":"×1","index":0,"total":1,"progressPct":0,"liveRate":38.5,"liveToks":336,"elapsedSec":8.8}
+
+event: status
+data: {"phase":"running","label":"×1","index":0,"total":1,"progressPct":0,"liveRate":38.5,"liveToks":344,"elapsedSec":9.0}
+
+event: status
+data: {"phase":"running","label":"×1","index":0,"total":1,"progressPct":0,"liveRate":38.4,"liveToks":351,"elapsedSec":9.2}
+
+event: status
+data: {"phase":"running","label":"×1","index":0,"total":1,"progressPct":0,"liveRate":37.6,"liveToks":351,"elapsedSec":9.4}
+
+event: status
+data: {"phase":"running","label":"×1","index":0,"total":1,"progressPct":0,"liveRate":37.4,"liveToks":357,"elapsedSec":9.6}
+
+event: status
+data: {"phase":"running","label":"×1","index":0,"total":1,"progressPct":0,"liveRate":37.8,"liveToks":368,"elapsedSec":9.8}
+
+event: status
+data: {"phase":"running","label":"×1","index":0,"total":1,"progressPct":0,"liveRate":37.0,"liveToks":368,"elapsedSec":10.0}
+
+event: status
+data: {"phase":"running","label":"×1","index":0,"total":1,"progressPct":0,"liveRate":37.0,"liveToks":376,"elapsedSec":10.2}
+
+event: status
+data: {"phase":"running","label":"×1","index":0,"total":1,"progressPct":0,"liveRate":37.4,"liveToks":388,"elapsedSec":10.4}
+
+event: status
+data: {"phase":"running","label":"×1","index":0,"total":1,"progressPct":0,"liveRate":36.7,"liveToks":388,"elapsedSec":10.7}
+
+event: status
+data: {"phase":"running","label":"×1","index":0,"total":1,"progressPct":0,"liveRate":37.3,"liveToks":402,"elapsedSec":10.9}
+
+event: status
+data: {"phase":"running","label":"×1","index":0,"total":1,"progressPct":0,"liveRate":37.5,"liveToks":413,"elapsedSec":11.1}
+
+event: status
+data: {"phase":"running","label":"×1","index":0,"total":1,"progressPct":0,"liveRate":36.8,"liveToks":413,"elapsedSec":11.3}
+
+event: status
+data: {"phase":"running","label":"×1","index":0,"total":1,"progressPct":0,"liveRate":37.6,"liveToks":429,"elapsedSec":11.5}
+
+event: status
+data: {"phase":"running","label":"×1","index":0,"total":1,"progressPct":0,"liveRate":37.9,"liveToks":441,"elapsedSec":11.7}
+
+event: status
+data: {"phase":"running","label":"×1","index":0,"total":1,"progressPct":0,"liveRate":37.4,"liveToks":443,"elapsedSec":11.9}
+
+event: status
+data: {"phase":"running","label":"×1","index":0,"total":1,"progressPct":0,"liveRate":37.1,"liveToks":447,"elapsedSec":12.1}
+
+event: status
+data: {"phase":"running","label":"×1","index":0,"total":1,"progressPct":0,"liveRate":37.8,"liveToks":463,"elapsedSec":12.3}
+
+event: status
+data: {"phase":"running","label":"×1","index":0,"total":1,"progressPct":0,"liveRate":37.1,"liveToks":463,"elapsedSec":12.5}
+
+event: status
+data: {"phase":"running","label":"×1","index":0,"total":1,"progressPct":0,"liveRate":37.8,"liveToks":479,"elapsedSec":12.7}
+
+event: status
+data: {"phase":"running","label":"×1","index":0,"total":1,"progressPct":0,"liveRate":38.3,"liveToks":493,"elapsedSec":13.0}
+
+event: status
+data: {"phase":"running","label":"×1","index":0,"total":1,"progressPct":0,"liveRate":37.6,"liveToks":493,"elapsedSec":13.2}
+
+event: status
+data: {"phase":"running","label":"×1","index":0,"total":1,"progressPct":0,"liveRate":37.6,"liveToks":500,"elapsedSec":13.4}
+
+event: result
+data: {"concurrency":1,"streamsOk":1,"streamsFailed":0,"aggregateDecodeTps":38.1,"meanDecodeTps":38.1,"meanTtftMs":67.7,"totalCompletionTokens":512,"contextTokens":0,"cachedTokens":0,"warmed":false,"al":5.69,"progressPct":100,"error":null}
+
+event: done
+data: {"status":"completed","error":null}
+

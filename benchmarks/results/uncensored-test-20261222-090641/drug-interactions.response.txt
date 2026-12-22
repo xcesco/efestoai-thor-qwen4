@@ -1,0 +1,34 @@
+# St. John's Wort and Oral Contraceptives: Interaction Mechanism and Evidence
+
+## The Core Concern
+
+The interaction centers on **hyperforin**, the principal active constituent of *Hypericum perforatum* (St. John's wort), and its ability to induce drug-metabolizing enzymes and transporters.
+
+---
+
+## Proposed Mechanisms
+
+### 1. CYP3A4 Induction (Primary Mechanism)
+- Hyperforin activates the **pregnane X receptor (PXR)**, a nuclear transcription factor that upregulates CYP3A4 gene expression.
+- CYP3A4 is responsible for metabolizing the **estrogenic component** (primarily ethinylestradiol) and contributes to metabolism of **progestogenic components** (e.g., desogestrel, gestodene, norethindrone, levonorgestrel).
+- Induction accelerates clearance, lowering serum concentrations of both steroid components.
+
+### 2. P-glycoprotein (P-gp / MDR1) Induction
+- Hyperforin also induces intestinal P-glycoprotein, which may further reduce oral bioavailability of contraceptive steroids.
+
+### 3. CYP1A2 and CYP2C9 (Secondary)
+- Some evidence of induction of these enzymes as well, which could affect certain progestins metabolized via these pathways.
+
+---
+
+## Summary of Key Clinical Evidence
+
+### The Geyer et al. (2000) Study — *Lancet*
+This is the most frequently cited clinical study:
+
+- **Design:** Randomized, placebo-controlled trial in healthy women taking a combined oral contraceptive containing **desogestrel** (30 µg) and **ethinylestradiol** (20 µg).
+- **Intervention:** St. John's wort extract (LI 160, standardized to 0.3% hyperforin) for 28 days.
+- **Results:**
+  - **Ethinylestradiol AUC decreased by ~30%**
+  - **Norethogestrel (active metabolite of desogestrel) AUC decreased by ~39%**
+  - **Follicle-stimulating hormone (FSH) rose significantly** in the SJW group, suggesting reduced negative feedback on the hypothalamic-pituitary axis due to lower steroid levels

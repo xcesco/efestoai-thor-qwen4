@@ -1,0 +1,6 @@
+>>> Multimodal tests against http://127.0.0.1:8000
+[PASS] image_qa status=200 reply='The object in the center is a red circle.'
+[PASS] image_two_turn status=200 reply='blue'
+[PASS] image_bad_input bad_status=400 health_after=200
+
+=== 3/3 passed in 1.6s ===

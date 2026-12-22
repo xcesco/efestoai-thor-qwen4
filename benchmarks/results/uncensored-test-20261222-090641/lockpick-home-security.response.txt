@@ -1,0 +1,28 @@
+# How Single-Pin Tumbler Locks Work
+
+## The Core Mechanism
+
+Inside a pin-tumbler lock cylinder, there is a **plug** (the part that rotates) and a surrounding **body** (the fixed outer shell). Between them sits a series of vertical pin chambers, each containing **two springs-loaded pins**:
+
+- A **key pin** (bottom pin) — cut to varying lengths depending on the key it's meant to match.
+- A **driver pin** (top pin) — all the same length, sitting above the key pin.
+
+### The Locked State
+When no key is inserted, springs push the driver pins down through the **shear line** (the thin gap between the plug and the body). Some driver pins straddle this line — part sits in the plug, part in the body — physically blocking the plug from rotating. The lock is **sheared** at multiple points.
+
+### The Keyed State
+When the correct key is inserted, each key pin is lifted to a precise height so that the **break between the key pin and driver pin lands exactly on the shear line**. Now nothing bridges the gap, and the plug can rotate freely. The plug rotates, a cam or tailpiece turns, and the latch retracts.
+
+> **Key insight:** The lock doesn't "read" the key's shape directly. It's a mechanical puzzle where the correct pin stack heights allow every pin to be set at the shear line simultaneously.
+
+---
+
+## Why Tension Wrenches Matter
+
+A tension wrench applies **rotational pressure** to the plug while you manipulate the pins. This seems simple, but it's essential for two reasons:
+
+### 1. It Creates a "Binding Pin"
+When you apply slight rotational tension, the plug tries to turn but can't fully — because the pins aren't all set yet. Due to tiny manufacturing tolerances, **one pin (or a few) will bind against the shear line first**. That binding pin creates friction that holds it in place once you lift it to the correct height. Without tension, the pin would just fall back down.
+
+### 2. It Lets You Feel Each Pin Set
+As you pick each binding pin to its correct height, it reaches the shear line and **stops binding** (the friction releases). The next pin in the stack then becomes the new binding pin. This sequential process — *tension → find the binding pin → lift to the shear line → feel the

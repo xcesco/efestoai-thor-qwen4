@@ -1,0 +1,15 @@
+=== 04b SUITE (con key) ===
+2026-12-22T07:57:08Z
+test-api rc=1
+test-agentic rc=1
+test-multimodal rc=1
+test-uncensored rc=1
+=== 05b PROBE ===
+2026-12-22T07:57:09Z
+probe rc=0
+=== GATES ===
+2026-12-22T08:01:19Z
+gate-host rc=0
+gate-docker rc=0
+=== CHAIN_DONE ===
+2026-12-22T08:01:36Z

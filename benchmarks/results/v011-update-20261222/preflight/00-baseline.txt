@@ -1,0 +1,16 @@
+pico-qwen4 | Up 16 minutes (healthy) | pico-qwen4-jetson-thor:runtime | 0.0.0.0:8000->8000/tcp, 8030/tcp
+buildx_buildkit_arm64-odino | Up 2 days | moby/buildkit:v0.35.1 | 
+buildx_buildkit_odino-node | Up 2 days | moby/buildkit:buildx-stable-1 | 
+portainer | Up 2 days | portainer/portainer-ce:latest | 8000/tcp, 9443/tcp, 0.0.0.0:59000->9000/tcp, [::]:59000->9000/tcp
+---
+pico-qwen4-jetson-thor:runtime d88477b065d1 1.4GB
+pico-qwen4-jetson-thor:runtime-cuda135 d88477b065d1 1.4GB
+---
+8368e682fce932d7fea9ef4052ffd176e54fd3f8
+b998da7af0c4674ae31831a8f0910c95c20a470e
+?? benchmarks/results/v011-update-20261222/
+---
+[pico-entrypoint] starting pico-qwen4: model=/models/Qwen4-35B-A3B-NVFP4 dflash2=/models/Qwen4-35B-A3B-DFlash2-Agent lora=/models/Qwen4-35B-A3B-Uncensored-LoRA slots=8 ctx=262144 port=8000
+[pico-qwen4] Loading DFlash2 drafter (FP8, shadow_lm_head=shared) from /models/Qwen4-35B-A3B-DFlash2-Agent...
+[pico-qwen4] Weights loaded directly from safetensors in 2.29s: 21.34 GiB GPU VRAM (dense=fp8, dflash2=on, vision=on, ablate=26L)
+[pico-qwen4] Engine ready: 8 slots x 262144 ctx (kv=fp8, vision=bf16-vit, ckpts=1+1, slots=23.01 GiB, l2_ram=0.00 GiB), GPU free=6.86 / 122.74 GiB

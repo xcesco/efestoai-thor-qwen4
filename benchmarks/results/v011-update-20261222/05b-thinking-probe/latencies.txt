@@ -1,0 +1,17 @@
+eff-off lat=2.6s
+eff-low lat=4.2s
+eff-high lat=8.1s
+eff-xhigh lat=8.9s
+eff-default lat=8.8s
+enth-false lat=2.0s
+ctkw-false lat=4.4s
+ant-disabled lat=2.7s
+ant-budget4000 lat=4.3s
+ant-default lat=8.5s
+bench-tl-off wall=13.3s
+bench-tl-low wall=16.2s
+bench-tl-high wall=15.1s
+bench-tl-xhigh wall=16.1s
+bench-tl-invalid wall=12.0s
+bench-th-true wall=18.1s
+bench-th-false wall=11.8s

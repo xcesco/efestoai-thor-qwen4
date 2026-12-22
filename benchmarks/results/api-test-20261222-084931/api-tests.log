@@ -1,0 +1,44 @@
+[PASS] health status=200
+Traceback (most recent call last):
+  File "/home/odino/git/pico-qwen4/tests/api/test_api_suite.py", line 49, in t_models
+    s, b = self._get("/v1/models")
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/odino/git/pico-qwen4/tests/api/test_api_suite.py", line 32, in _get
+    with urllib.request.urlopen(req, timeout=timeout) as r:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/urllib/request.py", line 215, in urlopen
+    return opener.open(url, data, timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/urllib/request.py", line 521, in open
+    response = meth(req, response)
+               ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/urllib/request.py", line 630, in http_response
+    response = self.parent.error(
+               ^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/urllib/request.py", line 559, in error
+    return self._call_chain(*args)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/urllib/request.py", line 492, in _call_chain
+    result = func(*args)
+             ^^^^^^^^^^^
+  File "/usr/lib/python3.12/urllib/request.py", line 639, in http_error_default
+    raise HTTPError(req.full_url, code, msg, hdrs, fp)
+urllib.error.HTTPError: HTTP Error 401: Unauthorized
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/odino/git/pico-qwen4/tests/api/test_api_suite.py", line 187, in <module>
+    main()
+  File "/home/odino/git/pico-qwen4/tests/api/test_api_suite.py", line 174, in main
+    results = suite.run_all()
+              ^^^^^^^^^^^^^^^
+  File "/home/odino/git/pico-qwen4/tests/api/test_api_suite.py", line 159, in run_all
+    model = self.t_models()
+            ^^^^^^^^^^^^^^^
+  File "/home/odino/git/pico-qwen4/tests/api/test_api_suite.py", line 55, in t_models
+    self.record("models_list", False, e)
+  File "/home/odino/git/pico-qwen4/tests/api/test_api_suite.py", line 37, in record
+    print(f"[{'PASS' if ok else 'FAIL'}] {name} {detail[:120]}")
+                                                 ~~~~~~^^^^^^
+TypeError: 'HTTPError' object is not subscriptable

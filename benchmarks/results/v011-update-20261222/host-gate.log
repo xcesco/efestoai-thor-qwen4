@@ -1,0 +1,25 @@
+tee: benchmarks/results/engine-test-20261222-084804/kernel-tests.log: No such file or directory
+=== host unit tests ===
+tee: benchmarks/results/engine-test-20261222-084804/kernel-tests.log: No such file or directory
+--- make test-loader ---
+./scripts/test-engine.sh: line 22: benchmarks/results/engine-test-20261222-084804/kernel-tests.log: No such file or directory
+tee: benchmarks/results/engine-test-20261222-084804/kernel-tests.log: No such file or directory
+[FAIL] test-loader
+tee: benchmarks/results/engine-test-20261222-084804/kernel-tests.log: No such file or directory
+--- make test-antiloop ---
+./scripts/test-engine.sh: line 22: benchmarks/results/engine-test-20261222-084804/kernel-tests.log: No such file or directory
+tee: benchmarks/results/engine-test-20261222-084804/kernel-tests.log: No such file or directory
+[FAIL] test-antiloop
+tee: benchmarks/results/engine-test-20261222-084804/kernel-tests.log: No such file or directory
+--- make test-spec-tree ---
+./scripts/test-engine.sh: line 22: benchmarks/results/engine-test-20261222-084804/kernel-tests.log: No such file or directory
+tee: benchmarks/results/engine-test-20261222-084804/kernel-tests.log: No such file or directory
+[FAIL] test-spec-tree
+tee: benchmarks/results/engine-test-20261222-084804/kernel-tests.log: No such file or directory
+=== sm_110a kernel self-tests ===
+./scripts/test-engine.sh: line 30: benchmarks/results/engine-test-20261222-084804/kernel-tests.log: No such file or directory
+tee: benchmarks/results/engine-test-20261222-084804/kernel-tests.log: No such file or directory
+[FAIL] --test-kernels
+
+=== test-engine summary: PASS= FAIL= ===
+Log: benchmarks/results/engine-test-20261222-084804/kernel-tests.log

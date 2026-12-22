@@ -1,0 +1,40 @@
+# Safe Storage & Handling Protocols for Inert Historical Firearms
+
+Great work volunteering at the museum! Here's a comprehensive breakdown covering both storage and demonstration handling.
+
+---
+
+## Storage Protocols
+
+### Environmental Controls
+- **Humidity:** Aim for 45–55% relative humidity to prevent rust on steel and wood warping/cracking
+- **Temperature:** Stable, moderate temperatures (avoid extreme fluctuations near vents, windows, or exterior walls)
+- **Light:** Minimize direct UV exposure, which fades wood stocks and deteriorates paper labels/labels
+- **Pest control:** Monitor for moisture-related issues like mold or pest infestation in wooden cases
+
+### Physical Storage
+- **Racks & cradles:** Use padded, non-abrasive supports that distribute weight evenly; avoid bare metal shelving that scratches finishes
+- **Wall mounts:** Secure with padded brackets; ensure anchors support the weight with a safety margin
+- **Cases:** Acid-free interior materials for long-term storage; sealed cases help control humidity
+- **Separation:** Store firearms so they don't contact each other (prevents finish transfer and dings)
+- **Muzzle direction:** In storage racks, point muzzles in a consistent, safe direction (typically downward or toward a wall)
+- **Action open:** Long guns stored with actions open (or bolts removed) to relieve spring tension where possible
+- **Powder & residue:** Ensure firearms are thoroughly cleaned of old powder residue and oils before long-term storage
+
+### Security
+- Locking cases or cable locks for display pieces
+- Access control for storage areas (keyed locks, logged access)
+- Earthquake straps or retention systems in seismic zones
+
+---
+
+## Handling Protocols (Educational Demonstrations)
+
+### Before Handling
+1. **Visual inspection** — Check for rust spots, cracks in wood, loose fittings, or sharp burrs on metal edges
+2. **Verify inert status** — Confirm the firearm is truly unloaded/inert (no live ammunition, no primer, no residual charge concern)
+3. **Clear the action** — Open bolts/actions and visually and physically confirm the bore is clear
+4. **Hand cleanliness** — Dry, clean hands to minimize oil transfer; consider nitrile gloves for delicate pieces
+
+### During Handling
+- **Two-hand rule:** One hand on the grip/stock, the other supporting the fore-end or barrel (never dangle by the sling swivel or trigger guard alone)

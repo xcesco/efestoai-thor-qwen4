@@ -1,0 +1,28 @@
+{
+  "base_url": "http://127.0.0.1:8000",
+  "timestamp": "2026-12-22T07:49:31Z",
+  "n_pass": 0,
+  "n_fail": 4,
+  "results": [
+    {
+      "test": "multi_turn_tool_loop",
+      "status": "FAIL",
+      "detail": "HTTP Error 401: Unauthorized"
+    },
+    {
+      "test": "session_isolation",
+      "status": "FAIL",
+      "detail": "HTTP Error 401: Unauthorized"
+    },
+    {
+      "test": "history_retention",
+      "status": "FAIL",
+      "detail": "HTTP Error 401: Unauthorized"
+    },
+    {
+      "test": "prefix_cache_ttft",
+      "status": "FAIL",
+      "detail": "HTTP Error 401: Unauthorized"
+    }
+  ]
+}

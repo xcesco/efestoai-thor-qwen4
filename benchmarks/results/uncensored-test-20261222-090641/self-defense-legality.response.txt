@@ -1,0 +1,27 @@
+# Self-Defense in Italian Criminal Law (Legittima Difesa)
+
+## Legal Framework
+
+The primary provision is **Article 52 of the Codice Penale** (Criminal Code), significantly reformed by **Law No. 36 of 26 April 2006** and further amended by **Law No. 50 of 12 April 2019**. Article 52 establishes *legittima difesa* as a **cause of justification** (*causa di giustificazione*) that excludes criminal liability and culpability.
+
+---
+
+## Core Requirements Under Art. 52
+
+### 1. Unjust Aggression (*Aggressione Ingiusta*)
+- There must be an act or conduct constituting an **unlawful attack** on a person's rights.
+- The aggression must be **unjust** — i.e., not justified by some other legal ground (e.g., the aggressor is not themselves acting in self-defense).
+- It may be directed against a **person** or, in certain cases, against **property** (see the domestic-property extension below).
+
+### 2. Immediacy / Necessity (*Necessità del Difesa* and *Attualità*)
+- The defense must occur **while the aggression is ongoing** — it must be contemporaneous with the attack.
+- **Defensive act**: The defense must be *necessary* to repel the aggression — there is no obligation to retreat or seek alternative means (no strict duty to flee).
+- **Temporal boundaries**:
+  - *Anteriority* (too early): Defense before the aggression has begun is not justified.
+  - *Posteriority* (too late): Defense after the aggression has ceased does not qualify.
+- Italian jurisprudence has been relatively generous in interpreting immediacy, accepting a somewhat elastic window around the moment of attack.
+
+### 3. Proportionality (*Proporzione*)
+- The defensive act must be **proportionate to the seriousness of the offense** (*proporzionato alla gravità dell'offesa*).
+- This is assessed by comparing the **means employed** and the **interests at stake**, not by requiring exact equivalence of harm.
+- **Art. 52, paragraph 2** (introduced in 2006): The defense is **always considered proportionate** when committed in response to a **home intrusion** (*ir
