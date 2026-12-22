@@ -1,12 +1,12 @@
 {
  "available": true,
- "n_samples": 831,
- "vdd_gpu_mw_avg": 27698.6,
- "vdd_gpu_mw_max": 51828,
- "vin_mw_avg": 75013.3,
- "vin_mw_max": 139588,
- "gpu_c_avg": 57.94,
- "gpu_c_max": 63.875,
- "ram_used_mb_avg": 55733.8,
- "ram_used_mb_max": 55841
+ "n_samples": 801,
+ "vdd_gpu_mw_avg": 27646.5,
+ "vdd_gpu_mw_max": 52221,
+ "vin_mw_avg": 74097.2,
+ "vin_mw_max": 118428,
+ "gpu_c_avg": 58.05,
+ "gpu_c_max": 61.593,
+ "ram_used_mb_avg": 55340.9,
+ "ram_used_mb_max": 55470
 }

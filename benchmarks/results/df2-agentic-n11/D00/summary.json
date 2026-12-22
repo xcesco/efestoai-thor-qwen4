@@ -1,7 +1,7 @@
 {
  "run_id": "agentic-n11",
  "candidate": "D00",
- "finished_utc": "2026-12-22T06:58:31.614433+00:00",
+ "finished_utc": "2026-12-22T09:43:23.288178+00:00",
  "n_rows": 154,
  "sections": {
   "agentic": "ok",
@@ -10,14 +10,14 @@
  "errors": [],
  "power": {
   "available": true,
-  "n_samples": 750,
-  "vdd_gpu_mw_avg": 28033.6,
-  "vdd_gpu_mw_max": 51849,
-  "vin_mw_avg": 74676.4,
-  "vin_mw_max": 150628,
-  "gpu_c_avg": 54.1,
-  "gpu_c_max": 58.375,
-  "ram_used_mb_avg": 55759.8,
-  "ram_used_mb_max": 55937
+  "n_samples": 932,
+  "vdd_gpu_mw_avg": 27666.5,
+  "vdd_gpu_mw_max": 51435,
+  "vin_mw_avg": 73066.6,
+  "vin_mw_max": 123464,
+  "gpu_c_avg": 57.63,
+  "gpu_c_max": 63.093,
+  "ram_used_mb_avg": 55355.0,
+  "ram_used_mb_max": 55507
  }
 }

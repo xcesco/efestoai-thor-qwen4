@@ -1,0 +1,23 @@
+{
+ "run_id": "agentic-n11",
+ "candidate": "D02",
+ "finished_utc": "2026-12-22T07:24:56.137441+00:00",
+ "n_rows": 154,
+ "sections": {
+  "agentic": "ok",
+  "power": null
+ },
+ "errors": [],
+ "power": {
+  "available": true,
+  "n_samples": 831,
+  "vdd_gpu_mw_avg": 27698.6,
+  "vdd_gpu_mw_max": 51828,
+  "vin_mw_avg": 75013.3,
+  "vin_mw_max": 139588,
+  "gpu_c_avg": 57.94,
+  "gpu_c_max": 63.875,
+  "ram_used_mb_avg": 55733.8,
+  "ram_used_mb_max": 55841
+ }
+}
