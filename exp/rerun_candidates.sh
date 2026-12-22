@@ -8,6 +8,12 @@
 # ref-greedy.json è valido; rotta solo il lookup in section_quality).
 set -u
 cd /home/odino/git/pico-qwen4-exp || exit 2
+# .env del worktree: PICO_API_KEY serve al client bench_suite (401 senza),
+# PICO_PORT ecc. vengono ereditati da docker compose. Come l'orchestrator.
+set -a
+. ./.env
+set +a
+export PICO_BENCH_HOST=127.0.0.1
 RES=benchmarks/results/df2-exp-20261222
 RUN_ID=df2-exp-20261222
 LOG="$RES/rerun.log"
