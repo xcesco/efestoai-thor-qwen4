@@ -485,6 +485,14 @@ class Orchestrator:
 
         try:
             self.step_preflight()
+            # riferimento greedy con drafter OFF: deve precedere i candidati
+            # così la sezione quality di ciascuno trova ref-greedy.json
+            try:
+                self.step_ref_nospec()
+                self.record("ref-nospec", "REF-NOSPEC", "ok")
+            except Exception as e:
+                self.log(f"ERRORE REF-NOSPEC (riferimento spec-off): {e}")
+                self.record("ref-nospec", "REF-NOSPEC", "fail", note=str(e))
             for cand in CANDIDATES:
                 if self.terminate:
                     raise RuntimeError("terminate: candidati saltati")
