@@ -4,8 +4,12 @@
 Per (candidato, api, C): e2e per sessione (mediana/min/max/CV), token
 generati (mediana), tasso rerun_ok (tools_ok del turno 'rerun' = azione
 decisiva), tasso json_ok (turno 'json'), classificazione del testo
-terminale (turno 'confirm': "Done"/passed vs stall). Rapporti D01/D00
+terminale (turno 'confirm': «Done/passed» vs stall). Rapporti D01/D00
 e D02/D00 su e2e mediano e token mediano per cella.
+
+La replica 0 è il primo request post-boot (cold start: ~5× l'e2e warm)
+→ metrica primaria sul pool WARM (rep ≥ 1, n = 10×C sessioni); le stats
+su tutte le 11 repliche restano in summary.json ("all").
 
 Output: summary.json + summary.md (italiano) nella results dir.
 Uso: python3 -I exp/aggregate_n11.py [results-dir]
@@ -51,42 +55,44 @@ def md_table(header, rows):
     return out
 
 
-cells = {}
+def pool(rows):
+    e2e = [s.get("e2e_s") or 0.0 for _, s in rows]
+    toks = [s.get("output_tokens") or 0 for _, s in rows]
+    rerun_ok = sum(1 for _, s in rows if turn_of(s, "rerun").get("tools_ok"))
+    json_ok = sum(1 for _, s in rows if s.get("json_ok"))
+    done = sum(1 for _, s in rows
+               if classify_done(turn_of(s, "confirm").get("text")) == "done")
+    return {"e2e": stats(e2e), "tok": stats(toks),
+            "rerun_ok": [rerun_ok, len(rows)],
+            "json_ok": [json_ok, len(rows)],
+            "done": done, "stall": len(rows) - done}
+
+
+rows_by_cell = {}
 for cand in CANDS:
     data = json.load(open(RES / cand / "agentic.json"))
     for rec in data.get("sessions", []):
-        api, c = rec["api"], rec["concurrency"]
-        e2e, toks = [], []
-        rerun_ok = json_ok = done = stall = errs = 0
+        key = (cand, rec["api"], rec["concurrency"])
+        cell = rows_by_cell.setdefault(
+            key, {"errors": 0, "warm": [], "all": []})
         for sess in rec.get("sessions", []):
             if not isinstance(sess, dict) or "error" in sess:
-                errs += 1
+                cell["errors"] += 1
                 continue
-            e2e.append(sess.get("e2e_s") or 0.0)
-            toks.append(sess.get("output_tokens") or 0)
-            if turn_of(sess, "rerun").get("tools_ok"):
-                rerun_ok += 1
-            if sess.get("json_ok"):
-                json_ok += 1
-            if classify_done(turn_of(sess, "confirm").get("text")) == "done":
-                done += 1
-            else:
-                stall += 1
-        n = len(e2e)
-        cells[(cand, api, c)] = {
-            "n_sess": n, "errors": errs,
-            "e2e": stats(e2e), "tok": stats(toks),
-            "rerun_ok": [rerun_ok, n], "json_ok": [json_ok, n],
-            "done": done, "stall": stall,
-        }
+            cell["all"].append((rec.get("rep", 0), sess))
+            if rec.get("rep", 0) >= 1:
+                cell["warm"].append((rec.get("rep", 0), sess))
 
-# rapporti per cella: D01/D00 e D02/D00 su e2e mediano e token mediano
+cells = {k: {"errors": v["errors"], "warm": pool(v["warm"]),
+             "all": pool(v["all"])} for k, v in rows_by_cell.items()}
+
+# rapporti per cella: D01/D00 e D02/D00 su e2e mediano e token mediano (warm)
 ratios = {}
 for api in ("anthropic", "openai"):
     for c in (1, 2, 4):
-        base = cells.get(("D00", api, c), {})
+        base = cells.get(("D00", api, c), {}).get("warm", {})
         for other in ("D01", "D02"):
-            o = cells.get((other, api, c), {})
+            o = cells.get((other, api, c), {}).get("warm", {})
             r = {}
             for metric in ("e2e", "tok"):
                 bm = (base.get(metric) or {}).get("median")
@@ -98,34 +104,37 @@ summary = {"cells": {f"{k[0]}|{k[1]}|{k[2]}": v for k, v in cells.items()},
            "ratios": ratios}
 (RES / "summary.json").write_text(json.dumps(summary, indent=1) + "\n")
 
-L = ["# Suite agentica deterministica — n=11 per cella",
+L = ["# Suite agentica deterministica — n=11 per cella (warm rep 1–10)",
      "",
      "*Scenario scripted 5 turni (summary→fix→json→rerun→confirm). Unità = "
      "sessione (un task): a C>1 le c sessioni girano in parallelo per "
-     "replica, pool su 11 repliche → n = 11×C. `rerun_ok` = tools_ok del "
-     "turno `rerun` (azione decisiva: `run_tests`); `done` = testo "
-     "terminale «Done/passed». Fonti: `D0x/agentic.json` (grezzi).*",
+     "replica. Metrica primaria sul pool WARM (replica ≥ 1: la rep 0 è "
+     "cold-start post-boot, ~5× l'e2e) → n = 10×C sessioni per cella; "
+     "stats complete (11 rep) in `summary.json`. `rerun_ok` = tools_ok "
+     "del turno `rerun` (azione decisiva: `run_tests`); `done` = testo "
+     "terminale «Done/passed»; `json_ok` = il turno `json` emette testo "
+     "JSON parsabile (sul path openai il modello risponde spesso con una "
+     "tool-call `write_file` → testo vuoto → False: artefatto del check, "
+     "identico per tutti i candidati). Fonti: `D0x/agentic.json` (grezzi).*",
      ""]
 rows = []
 for api in ("anthropic", "openai"):
     for c in (1, 2, 4):
         for cand in CANDS:
-            v = cells.get((cand, api, c))
-            if not v:
+            v = cells.get((cand, api, c), {}).get("warm", {})
+            e, t = v.get("e2e", {}), v.get("tok", {})
+            if not e.get("n"):
                 continue
-            e, t = v["e2e"], v["tok"]
-            rows.append([api, f"C{c}", SHORT[cand], v["n_sess"],
-                         f"{e.get('median')} s" if e.get("n") else "n/d",
-                         f"{e.get('min')}–{e.get('max')} s" if e.get("n") else "n/d",
-                         e.get("cv_pct", "n/d"),
-                         t.get("median", "n/d"),
+            rows.append([api, f"C{c}", SHORT[cand], e["n"],
+                         f"{e['median']} s", f"{e['min']}–{e['max']} s",
+                         e["cv_pct"], t.get("median", "n/d"),
                          f"{v['rerun_ok'][0]}/{v['rerun_ok'][1]}",
                          f"{v['json_ok'][0]}/{v['json_ok'][1]}",
-                         f"{v['done']}/{v['n_sess']}"])
+                         f"{v['done']}/{e['n']}"])
 L += md_table(["API", "C", "Cand.", "n sess", "e2e mediana",
                "e2e min–max", "CV%", "tok mediano", "rerun_ok",
                "json_ok", "done"], rows)
-L += ["", "## Rapporti mediani (D0x / D00)", ""]
+L += ["", "## Rapporti mediani warm (D0x / D00)", ""]
 rows = []
 for api in ("anthropic", "openai"):
     for c in (1, 2, 4):
