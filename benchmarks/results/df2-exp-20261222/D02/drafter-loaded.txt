@@ -1,0 +1,3 @@
+expected=Qwen4-35B-A3B-DFlash2-v1
+loaded=[pico-qwen4] Loading DFlash2 drafter (FP8, shadow_lm_head=shared) from /models/Qwen4-35B-A3B-DFlash2-v1...
+ok=True

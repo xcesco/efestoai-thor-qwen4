@@ -1,0 +1,32 @@
+[
+ {
+  "name": "docker disponibile",
+  "status": "ok",
+  "detail": "Client:\n Version:           29.1.3\n API version:       1.52\n"
+ },
+ {
+  "name": "immagine produzione",
+  "status": "ok",
+  "detail": "sha256:d88477b065d1d35166da8d57849d786e0b857283c693e9351447bc3bd1de8a07"
+ },
+ {
+  "name": "checkpoint D00 (Qwen4-35B-A3B-DFlash2-Agent)",
+  "status": "ok",
+  "detail": "790326328"
+ },
+ {
+  "name": "checkpoint D01 (Qwen4-35B-A3B-DFlash2-Agent)",
+  "status": "ok",
+  "detail": "790326328"
+ },
+ {
+  "name": "checkpoint D02 (Qwen4-35B-A3B-DFlash2-v1)",
+  "status": "ok",
+  "detail": "790326328"
+ },
+ {
+  "name": "spazio disco >= 20G",
+  "status": "ok",
+  "detail": "217"
+ }
+]

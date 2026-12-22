@@ -1,0 +1,10 @@
+NVIDIA Thor, 595.113
+NV Power Mode: 120W
+1
+AnonHugePages:   1499136 kB
+ShmemHugePages:        0 kB
+FileHugePages:         0 kB
+HugePages_Total:       0
+               total        used        free      shared  buff/cache   available
+Mem:           122Gi        53Gi       5.7Gi       272Mi        63Gi        68Gi
+/dev/nvme0n1p1  936G  670G  218G  76% /

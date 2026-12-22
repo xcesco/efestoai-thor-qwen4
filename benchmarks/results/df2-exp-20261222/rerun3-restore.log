@@ -1,0 +1,10 @@
+[2026-12-22T03:06:57Z] restore: stop/rm container corrente (pico-qwen4)
+[2026-12-22T03:06:57Z] restore: make up PROFILE=production PORT=8000 (repo principale)
+[gpu-mutex 2026-12-22T03:06:57Z] vLLM 'qwen4' not up (state=exited) — Pico may launch
+ Container pico-qwen4  Creating
+ Container pico-qwen4  Created
+ Container pico-qwen4  Starting
+ Container pico-qwen4  Started
+Service [production]: http://0.0.0.0:8000/  (dashboard + API)
+[2026-12-22T03:06:58Z] restore: attesa health (max 15 min)
+[2026-12-22T03:07:08Z] restore: healthy

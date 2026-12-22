@@ -1,0 +1,3 @@
+expected=spec-off (--no-dflash)
+loaded=dir_arg=/models/spec-off loading_lines=0 ready=True
+ok=True

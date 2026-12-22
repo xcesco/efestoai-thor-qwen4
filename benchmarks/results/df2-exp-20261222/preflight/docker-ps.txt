@@ -1,0 +1,18 @@
+NAMES                         IMAGE                                          STATUS
+pico-qwen4                    pico-qwen4-jetson-thor:runtime                 Up 56 seconds (healthy)
+docling-serve                 quay.io/docling-project/docling-serve:latest   Exited (0) 41 hours ago
+neon-web                      neon-voice-lab-web                             Exited (0) 2 days ago
+neon-tts-qwen3                neon-tts-engine:qwen3                          Exited (0) 2 days ago
+neon-tts-qwen3-customvoice    neon-tts-engine:qwen3-customvoice              Exited (0) 2 days ago
+neon-tts-qwen3-voicedesign    neon-tts-engine:qwen3-voicedesign              Exited (0) 2 days ago
+neon-tts-reverb               neon-tts-engine:reverb                         Exited (0) 2 days ago
+neon-orchestrator             neon-voice-lab-orchestrator                    Exited (0) 2 days ago
+neon-backend                  neon-voice-lab-backend                         Exited (0) 2 days ago
+neon-asr-engine               vllm/vllm-openai:cohere-asr-v2                 Exited (0) 2 days ago
+swarmui                       swarmui                                        Exited (137) 41 hours ago
+qwen4                         xcesco/vllm-qwen4-thor:2026.12                 Exited (0) 4 hours ago
+llm-open-webui                ghcr.io/open-webui/open-webui:v0.13.5-slim     Exited (0) 21 hours ago
+searxng                       searxng/searxng:2026.11.29-254cb8159           Exited (0) 21 hours ago
+buildx_buildkit_arm64-odino   moby/buildkit:v0.35.1                          Up 2 days
+buildx_buildkit_odino-node    moby/buildkit:buildx-stable-1                  Up 2 days
+portainer                     portainer/portainer-ce:latest                  Up 2 days

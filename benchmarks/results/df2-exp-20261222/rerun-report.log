@@ -1,0 +1,14 @@
+report -> benchmarks/results/df2-exp-20261222/report.md
+report -> benchmarks/results/df2-exp-20261222/report.html
+chart  -> benchmarks/results/df2-exp-20261222/charts/chart-agentic.png
+chart  -> benchmarks/results/df2-exp-20261222/charts/chart-concurrency.png
+chart  -> benchmarks/results/df2-exp-20261222/charts/chart-longctx.png
+chart  -> benchmarks/results/df2-exp-20261222/charts/chart-power.png
+chart  -> benchmarks/results/df2-exp-20261222/charts/chart-single.png
+report -> benchmarks/results/df2-exp-20261222/report.md
+report -> benchmarks/results/df2-exp-20261222/report.html
+chart  -> benchmarks/results/df2-exp-20261222/charts/chart-agentic.png
+chart  -> benchmarks/results/df2-exp-20261222/charts/chart-concurrency.png
+chart  -> benchmarks/results/df2-exp-20261222/charts/chart-longctx.png
+chart  -> benchmarks/results/df2-exp-20261222/charts/chart-power.png
+chart  -> benchmarks/results/df2-exp-20261222/charts/chart-single.png

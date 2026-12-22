@@ -1,0 +1,6 @@
+candidate,section,workload,phase,replicate,concurrency,api,wall_s,ttft_s,tpot_s,decode_tps,prefill_tps,prompt_tokens,completion_tokens,cached_tokens,reasoning_tokens,al,acc_rate,status,note
+REF-NOSPEC,ref,code-edit-python-01,greedy,0,1,openai,6.4895,,,20.186,,130,131,0,12,,,ok,
+REF-NOSPEC,ref,code-programming-cpp-01,greedy,0,1,openai,35.375,,,57.894,,61,2048,0,1707,,,ok,
+REF-NOSPEC,ref,json-structured-01,greedy,0,1,openai,11.7047,,,58.78,,97,688,0,637,,,ok,
+REF-NOSPEC,ref,text-prose-it-01,greedy,0,1,openai,16.3939,,,57.094,,76,936,0,618,,,ok,
+REF-NOSPEC,ref,reasoning-it-01,greedy,0,1,openai,35.7115,,,57.348,,106,2048,0,2048,,,ok,
