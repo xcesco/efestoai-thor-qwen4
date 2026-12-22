@@ -1107,39 +1107,44 @@ def section_longctx(suite: Suite, client: Client, model: str, replicates: int,
     return out
 
 
-def section_agentic(suite: Suite, client: Client, model: str, quick: bool):
+def section_agentic(suite: Suite, client: Client, model: str, quick: bool,
+                    reps: int = 1):
     out = {"status": "ok", "sessions": [], "prefix_cache": {}}
     levels = [1] if quick else [1, 2, 4]
     for api in ("anthropic", "openai"):
         for c in levels:
-            t0 = time.perf_counter()
-            sessions = []
-            with ThreadPoolExecutor(max_workers=c) as ex:
-                futs = [ex.submit(agentic_session, client, model, api, sid)
-                        for sid in range(c)]
-                for f in futs:
-                    try:
-                        sessions.append(f.result())
-                    except Exception as e:
-                        sessions.append({"error": str(e)[:200]})
-            window = time.perf_counter() - t0
-            tot_out = sum(s.get("output_tokens") or 0 for s in sessions)
-            rec = {"api": api, "concurrency": c, "window_s": round(window, 3),
-                   "sessions": sessions, "total_output_tokens": tot_out,
-                   "agg_tps": round(tot_out / window, 2) if window else None,
-                   "all_tools_ok": all(s.get("tools_ok", True) for s in sessions),
-                   "all_json_ok": all(s.get("json_ok", True)
-                                      for s in sessions if s.get("json_ok") is not None)}
-            out["sessions"].append(rec)
-            for s in sessions:
-                suite.row("agentic", f"agent-{api}", "measure", s.get("session_id", 0),
-                          {"wall_s": s.get("e2e_s", 0),
-                           "completion_tokens": s.get("output_tokens"),
-                           "prompt_tokens": sum(t.get("prompt_tokens") or 0
-                                                for t in s.get("turns", []))},
-                          concurrency=c, api=api,
-                          extra={"note": f"e2e={s.get('e2e_s')}s tools_ok={s.get('tools_ok')} "
-                                         f"json_ok={s.get('json_ok')} agg={rec['agg_tps']}"})
+            for r in range(reps):
+                t0 = time.perf_counter()
+                sessions = []
+                with ThreadPoolExecutor(max_workers=c) as ex:
+                    futs = [ex.submit(agentic_session, client, model, api, sid)
+                            for sid in range(c)]
+                    for f in futs:
+                        try:
+                            sessions.append(f.result())
+                        except Exception as e:
+                            sessions.append({"error": str(e)[:200]})
+                window = time.perf_counter() - t0
+                tot_out = sum(s.get("output_tokens") or 0 for s in sessions)
+                rec = {"api": api, "concurrency": c, "rep": r,
+                       "window_s": round(window, 3),
+                       "sessions": sessions, "total_output_tokens": tot_out,
+                       "agg_tps": round(tot_out / window, 2) if window else None,
+                       "all_tools_ok": all(s.get("tools_ok", True) for s in sessions),
+                       "all_json_ok": all(s.get("json_ok", True)
+                                          for s in sessions if s.get("json_ok") is not None)}
+                out["sessions"].append(rec)
+                for s in sessions:
+                    suite.row("agentic", f"agent-{api}", "measure",
+                              r * 10 + s.get("session_id", 0),
+                              {"wall_s": s.get("e2e_s", 0),
+                               "completion_tokens": s.get("output_tokens"),
+                               "prompt_tokens": sum(t.get("prompt_tokens") or 0
+                                                    for t in s.get("turns", []))},
+                              concurrency=c, api=api,
+                              extra={"note": f"rep={r} e2e={s.get('e2e_s')}s "
+                                             f"tools_ok={s.get('tools_ok')} "
+                                             f"json_ok={s.get('json_ok')} agg={rec['agg_tps']}"})
     # --- riuso prefix cache: stessa sessione 2 volte (anthropic) ---
     s1 = agentic_session(client, model, "anthropic", 900)
     ttft_cold = [t.get("ttft_s") for t in s1["turns"] if t.get("ttft_s")]
@@ -1378,6 +1383,9 @@ def main():
     ap.add_argument("--run-id", default="")
     ap.add_argument("--sections", default="smoke,single,concurrency,longctx,agentic,multimodal,quality")
     ap.add_argument("--replicates", type=int, default=3)
+    ap.add_argument("--agentic-reps", type=int, default=1,
+                    help="repliche per cella (api × C) della suite agentica "
+                         "deterministica; default 1 = comportamento storico")
     ap.add_argument("--quick", action="store_true")
     ap.add_argument("--ref-mode", action="store_true",
                     help="esegue solo il set di riferimento greedy")
@@ -1410,7 +1418,8 @@ def main():
             elif sec == "longctx":
                 section_longctx(suite, client, model, args.replicates, args.quick)
             elif sec == "agentic":
-                section_agentic(suite, client, model, args.quick)
+                section_agentic(suite, client, model, args.quick,
+                                args.agentic_reps)
             elif sec == "multimodal":
                 section_multimodal(suite, client, model)
             elif sec == "quality":
