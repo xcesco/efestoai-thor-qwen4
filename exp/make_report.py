@@ -863,10 +863,14 @@ def build_markdown(data: Data, charts: dict) -> str:
                 continue
             any_q = True
             ct = comp.get("code_tests") or {}
+            rl, cl = comp.get("ref_len"), comp.get("cand_len")
+            vacuous = (rl == 0 and cl == 0)
             rows.append([SHORT[c], comp["workload"],
-                         "sì" if comp["exact_match"] else "no",
-                         comp.get("similarity"),
+                         "n/d (vuoto)" if vacuous
+                         else ("sì" if comp["exact_match"] else "no"),
+                         "—" if vacuous else comp.get("similarity"),
                          comp.get("first_divergence_char"),
+                         f"{rl}/{cl}",
                          ("sì" if ct.get("ok") else "no")
                          if "ok" in ct else "n/a",
                          "sì" if comp.get("json_valid") else "no"
@@ -877,8 +881,16 @@ def build_markdown(data: Data, charts: dict) -> str:
         L.append("")
         L.append(md_table(["Cand.", "Workload", "match esatto",
                            "similarità", "1ª divergenza (char)",
-                           "test codice", "JSON valido"], rows))
+                           "lung. ref/cand", "test codice",
+                           "JSON valido"], rows))
         L.append("")
+        L.append("*`lung. ref/cand` = caratteri del testo generato. "
+                 "`0/0` → budget `max_tokens` (pavimento 2048) interamente "
+                 "assorbito da `reasoning_content` con thinking ON: ref e "
+                 "candidati entrambi vuoti, confronto non interpretabile "
+                 "(segnalato `n/d`). Troncature `fin=length` identiche su "
+                 "ref e candidati perché stesso budget: il confronto "
+                 "resta fair.*")
     for c in SERIES:
         q = data.quality(c)
         tc = q.get("tool_calling") or {}
