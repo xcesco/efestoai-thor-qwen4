@@ -664,7 +664,8 @@ def _openai_turn(client: Client, model: str, prompt: str, hist=None):
     messages.append({"role": "user", "content": prompt})
     t0 = time.perf_counter()
     payload = {"model": model, "messages": messages, "max_tokens": 2048,
-               "temperature": 0.0, "tools": AGENTIC_TOOLS, "stream": True}
+               "temperature": 0.0, "tools": AGENTIC_TOOLS, "stream": True,
+               "stream_options": {"include_usage": True}}
     req = urllib.request.Request(client.base + "/v1/chat/completions",
                                  json.dumps(payload).encode(), client._headers())
     ttft = None
@@ -1248,6 +1249,8 @@ def section_quality(suite: Suite, client: Client, model: str, quick: bool):
     else:
         out["status"] = "no-reference"
         out["note"] = "ref-greedy.json assente: confronto rinviato"
+    # i testi di riferimento sono annidati sotto ref["texts"]
+    ref_texts = ref.get("texts") or {}
     n_rep = 1 if quick else 2
     for fname in QUALITY_WORKLOADS:
         wl = load_workload(fname)
@@ -1261,8 +1264,8 @@ def section_quality(suite: Suite, client: Client, model: str, quick: bool):
             texts.append(rec["text"])
             suite.row("quality", wid, "greedy", i, rec)
         comp = {"workload": wid}
-        if ref.get(wid):
-            rtext = ref[wid]["text"]
+        if ref_texts.get(wid):
+            rtext = ref_texts[wid]["text"]
             ctext = texts[0]
             comp["exact_match"] = (rtext.strip() == ctext.strip())
             comp["similarity"] = round(

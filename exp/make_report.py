@@ -459,20 +459,24 @@ def build_markdown(data: Data, charts: dict) -> str:
     L.append("")
     L.append(f"- **D00 e D01 condividono gli stessi pesi** (drafter di "
              f"produzione = `dari-ai/Qwen4-35B-A3B-DFlash2-Agent`): D01 funge "
-             "da controllo del rumore di misura. Se il campaign ha funzionato, "
-             f"la variazione massima D01/D00 sui workload single-stream è "
+             f"da controllo del rumore di misura. La variazione massima "
+             f"D01/D00 sui workload single-stream è "
              f"**{fmt(noise, 1, '%')}** — è la soglia sotto la "
              "quale un vantaggio va considerato rumore.")
     if d02_gain is not None:
         L.append(f"- **D02 vs D00** (decode single-stream, mediana delle "
                  f"variazioni per workload): **{fmt_pct(d02_gain)}**.")
     ag_c = {c: aggro(c) for c in SERIES}
+    ag_noise = (abs(pct_delta(ag_c["D01"], ag_c["D00"]))
+                if (ag_c["D00"] and ag_c["D01"]) else None)
     if all(ag_c[c] for c in SERIES):
         gain = pct_delta(ag_c["D02"], ag_c["D00"])
+        agn = (f" (rumore D01/D00 sulla stessa metrica: "
+               f"{fmt(ag_noise, 1, '%')})") if ag_noise is not None else ""
         L.append(f"- **Workload agentico** (throughput aggregato mediano su "
                  f"C1/C2/C4, entrambe le API): D00 {fmt(ag_c['D00'])} tok/s, "
                  f"D01 {fmt(ag_c['D01'])} tok/s, D02 {fmt(ag_c['D02'])} tok/s "
-                 f"→ D02/D00 **{fmt_pct(gain)}**.")
+                 f"→ D02/D00 **{fmt_pct(gain)}**{agn}.")
     L.append("- La raccomandazione finale (sezione 15) applica i criteri in "
              "ordine di priorità: throughput agentico e2e → nessuna "
              "regressione qualitativa → C4 → long context → stabilità → "
@@ -932,7 +936,11 @@ def build_markdown(data: Data, charts: dict) -> str:
     L.append("")
     crit = []
     if noise is not None:
-        crit.append(("rumore di misura D01/D00 (max |Δ|)", f"{fmt(noise, 1, '%')}"))
+        crit.append(("rumore di misura D01/D00 (max |Δ|, single-stream)",
+                     f"{fmt(noise, 1, '%')}"))
+    if ag_noise is not None:
+        crit.append(("rumore agentico D01/D00 (stessi pesi, throughput "
+                     "aggregato mediano)", f"{fmt(ag_noise, 1, '%')}"))
     if ag_c.get("D00") and ag_c.get("D02"):
         crit.append(("throughput agentico aggregato mediano",
                      f"D00 {fmt(ag_c['D00'])} / D01 {fmt(ag_c['D01'])} / "
@@ -956,10 +964,27 @@ def build_markdown(data: Data, charts: dict) -> str:
     L.append("")
     verdict, why = classify(data, single, ag, noise)
     L.append(f"**Classificazione D02: {verdict}.** {why}")
+    # regressioni per workload oltre la soglia single-stream
+    reg_wl = []
+    if single["D00"] and single["D02"]:
+        for w, v00 in single["D00"].items():
+            if w in single["D02"]:
+                d = pct_delta(single["D02"][w], v00)
+                if d is not None and d <= -((noise or 0.0) + 2.0):
+                    reg_wl.append(f"`{w}` {fmt_pct(d)}")
+    if reg_wl:
+        L.append("")
+        L.append(f"*Regressioni single-stream D02/D00 oltre la soglia "
+                 f"(rumore+2%): {', '.join(reg_wl)} — il criterio primario "
+                 "(agentico) prevale, ma la regressione va pesata prima di "
+                 "promuovere.*")
     L.append("")
+    d01_noise = (f"single-stream {fmt(noise, 1, '%')}"
+                 + (f", agentico {fmt(ag_noise, 1, '%')}"
+                    if ag_noise is not None else ""))
     L.append(f"**Classificazione D01: Nessun vantaggio significativo** "
-             f"(pesi identici a D00 per costruzione; serve da calibratura "
-             f"del rumore: {fmt(noise, 1, '%')}).")
+             f"(pesi identici a D00 per costruzione; calibratura del rumore: "
+             f"{d01_noise}).")
     L.append("")
     L.append("*Nessuna promozione automatica in produzione: il winner resta "
              "da promote manualmente (`PICO_DFLASH2_NAME` in `.env` o "
@@ -992,19 +1017,25 @@ def build_markdown(data: Data, charts: dict) -> str:
 
 
 def classify(data, single, ag, noise):
-    """Classificazione D02 secondo i criteri §12 del task."""
+    """Classificazione D02 secondo i criteri §12 del task.
+
+    Il criterio primario è il throughput agentico: la soglia usa il massimo
+    tra rumore single-stream e rumore agentico D01/D00 (stessi pesi), così
+    che un vantaggio agentico sia confrontato con il rumore della *stessa*
+    metrica.
+    """
     def aggro(c):
         vals = [rec.get("agg_tps") for k, rec in data.agentic(c).items()
                 if isinstance(k, tuple) and rec.get("agg_tps")]
         return med(vals)
-    a00, a02 = aggro("D00"), aggro("D02")
+    a00, a01, a02 = aggro("D00"), aggro("D01"), aggro("D02")
     gain = pct_delta(a02, a00)
+    ag_noise = abs(pct_delta(a01, a00)) if (a00 and a01) else None
     s_gain = None
     if single.get("D00") and single.get("D02"):
         ds = [pct_delta(single["D02"][w], single["D00"][w])
               for w in single["D00"] if w in single["D02"]]
         s_gain = med(ds) if ds else None
-    thr = (noise if noise is not None else 2.0) + 2.0   # soglia = rumore + margine
     # regressione qualitativa?
     sim00 = [c.get("similarity") for c in
              (data.quality("D00") or {}).get("comparisons") or []
@@ -1017,30 +1048,38 @@ def classify(data, single, ag, noise):
         return ("Dato non disponibile",
                 "Misure agentiche/single-stream mancanti: classificazione "
                 "rinviata.")
-    prim = gain if gain is not None else s_gain
-    if regr:
-        return ("Non raccomandato",
-                f"Regressione qualitativa (similarità min scende) e "
-                f"throughput agentico {fmt_pct(prim)}.")
+    if gain is not None:
+        prim, prim_name = gain, "throughput agentico"
+        n_eff = max(noise or 0.0, ag_noise or 0.0)
+    else:
+        prim, prim_name = s_gain, "decode single-stream mediano"
+        n_eff = noise or 0.0
     if prim is None:
         return ("Nessun vantaggio significativo",
                 "Confronto non calcolabile su tutte le metriche primarie.")
+    thr = n_eff + 2.0   # soglia = rumore della metrica primaria + margine
+    if regr:
+        return ("Non raccomandato",
+                f"Regressione qualitativa (similarità min scende) e "
+                f"{prim_name} {fmt_pct(prim)}.")
     if prim >= thr:
         return ("Raccomandato",
-                f"Vantaggio oltre il rumore di misura: throughput agentico "
-                f"{fmt_pct(gain)} (soglia {fmt(thr, 1, '%')}), nessuna "
-                f"regressione qualitativa rilevata.")
-    if prim >= max(noise or 0, 0.5):
+                f"Vantaggio oltre il rumore di misura: {prim_name} "
+                f"{fmt_pct(prim)} (rumore max {fmt(n_eff, 1, '%')}, soglia "
+                f"{fmt(thr, 1, '%')}), nessuna regressione qualitativa "
+                f"rilevata.")
+    if prim >= max(n_eff, 0.5):
         return ("Raccomandato per workload specifici",
-                f"Vantaggio contenuto ({fmt_pct(prim)}) entro/near il rumore "
-                f"({fmt(noise, 1, '%')}): da valutare per i workload "
-                f"speculari (coding agent/tool calling).")
+                f"Vantaggio contenuto ({fmt_pct(prim)}) vicino al rumore di "
+                f"misura ({fmt(n_eff, 1, '%')}): da valutare sui workload su "
+                f"cui agisce il criterio primario ({prim_name}).")
     if prim <= -thr:
         return ("Non raccomandato",
-                f"Svantaggio {fmt_pct(prim)} oltre il rumore.")
+                f"Svantaggio {fmt_pct(prim)} oltre il rumore "
+                f"({fmt(n_eff, 1, '%')}).")
     return ("Nessun vantaggio significativo",
-            f"Variazione {fmt_pct(prim)} dentro la soglia di rumore "
-            f"({fmt(noise, 1, '%')}).")
+            f"Variazione {fmt_pct(prim)} dentro la soglia di rumore della "
+            f"metrica primaria ({fmt(n_eff, 1, '%')}).")
 
 
 # ---------------------------------------------------------------- HTML
