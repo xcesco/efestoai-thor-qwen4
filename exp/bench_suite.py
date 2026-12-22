@@ -1256,7 +1256,9 @@ def section_quality(suite: Suite, client: Client, model: str, quick: bool):
         wl = load_workload(fname)
         wid = wl.get("id", fname)
         params = wl.get("params") or {}
-        mt = int(params.get("max_tokens", 512))
+        # pavimento 2048: il thinking di default può consumare tutto
+        # max_tokens lasciando content vuoto (confronto vacuo col ref)
+        mt = max(int(params.get("max_tokens", 512)), 2048)
         content = workload_content(wl)
         texts = []
         for i in range(n_rep):
@@ -1348,7 +1350,8 @@ def section_ref(suite: Suite, client: Client, model: str):
         wl = load_workload(fname)
         wid = wl.get("id", fname)
         params = wl.get("params") or {}
-        mt = int(params.get("max_tokens", 512))
+        # stesso pavimento di section_quality: ref e candidati confrontabili
+        mt = max(int(params.get("max_tokens", 512)), 2048)
         rec = run_openai(client, model, workload_content(wl), mt, 0.0, seed=42)
         out["texts"][wid] = {"text": rec["text"],
                              "completion_tokens": rec.get("completion_tokens"),
