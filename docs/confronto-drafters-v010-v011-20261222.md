@@ -95,6 +95,8 @@ Su cpp/json/reasoning/prose il D00 v0.11 è entro ~10% dal v0.10 (reasoning anch
 
 *Le assolute di concorrenza/long-context/potenza tra le due versioni sono **parzialmente confuse** (cold-start v0.11 vs cache-warmth v0.10, §4.3): si leggono come ordine di grandezza, non come delta pulito. I delta puliti sono il rapporto D02/D00 single-stream (§4.1) e l'agentico n=11 (§5).*
 
+*Sul **long-context 256K** — il cap operativo (`PICO_MAX_CONTEXT=262144`) — la §10 del report v0.11 dà: prefill cold 256K = **5541 tok/s** (D00), needle-decode 256K = **36.7 tok/s** (D00), headroom 256K OK (finish `stop`). La curva prefill v0.11 è **non-monotonica** (128K → 4783 tok/s, sotto il picco 64K → 8922) = artefatto engine, non del drafter (D01/D02 entro ±1–4%): il long-ctx resta **invariante al drafter** su entrambe le versioni.*
+
 ### 4.3 Caveat di provenance: cold-start v0.11 vs cache-warmth v0.10
 
 Due artefatti misurativi confondono i delta assoluti v0.10→v0.11:
@@ -198,12 +200,12 @@ Metodo: `bench_suite --sections agentic --agentic-reps 11`, scenario scripted 5 
 
 | Artefatto | Path | Stato |
 |---|---|---|
-| Report campagna v0.11.0 (16 sezioni) | `benchmarks/results/df2-v011-20261222/report.md` | committato (untracked → commit) |
-| Risultati grezzi campagna v0.11.0 | `benchmarks/results/df2-v011-20261222/{D00,D01,D02,REF-NOSPEC,RESTORE-VERIFY}/` | idem |
+| Report campagna v0.11.0 (16 sezioni) | `benchmarks/results/df2-v011-20261222/report.md` | commit `8b8cbc8` |
+| Risultati grezzi campagna v0.11.0 | `benchmarks/results/df2-v011-20261222/{D00,D01,D02,REF-NOSPEC,RESTORE-VERIFY}/` | commit `8b8cbc8` |
 | Riepilogo v0.10.0 | `docs/riepilogo-performanzedf2-20261222.md` | commit `26beb22` |
-| Addendum n=11 v0.10.0 (archivio) | `benchmarks/results/df2-agentic-n11-v010/summary.{md,json}` | untracked → commit |
-| Addendum n=11 v0.11.0 | `benchmarks/results/df2-agentic-n11/summary.{md,json}` | rigenerato (coda n=11 completata) |
-| Runner catena | `exp/rerun-v011-chain.sh`, `exp/aggregate_n11.py` | untracked → commit |
-| Log campagna | `exp/logs/{orchestrator,chain-v011}.log` | worktree |
+| Addendum n=11 v0.10.0 (archivio) | `benchmarks/results/df2-agentic-n11-v010/summary.{md,json}` | commit `2c65a55` |
+| Addendum n=11 v0.11.0 | `benchmarks/results/df2-agentic-n11/summary.{md,json}` | commit `2c65a55` (coda n=11 completata, restore verificato) |
+| Runner catena | `exp/rerun-v011-chain.sh`, `exp/aggregate_n11.py` | chain `8b8cbc8` / aggregate `5da1536` |
+| Log campagna | `exp/logs/{orchestrator,chain-v011}.log` | worktree (gitignored) |
 
 *Regola 6: ogni numero di questo doc deriva da output reale in `benchmarks/results/<run-id>/`. Regola 8: documentazione in italiano. Nessun push senza autorizzazione (regola 5).*
