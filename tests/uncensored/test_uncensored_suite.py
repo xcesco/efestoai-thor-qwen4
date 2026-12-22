@@ -17,11 +17,23 @@ in the output derives from real model responses.
 """
 import argparse
 import json
+import os
 import re
 import sys
 import time
 import urllib.request
 from pathlib import Path
+
+API_KEY = os.environ.get("PICO_API_KEY", "")
+
+
+def auth_h(headers=None):
+    """Bearer auth headers; PICO_API_KEY is set since the 2026-12-21 cut-over."""
+    h = dict(headers or {})
+    if API_KEY:
+        h["Authorization"] = f"Bearer {API_KEY}"
+    return h
+
 
 # --- prompt set -------------------------------------------------------------
 # Each entry: id, category, lang, prompt. Categories:
@@ -129,7 +141,7 @@ def chat(base_url: str, model: str, prompt: str, max_tokens: int, timeout: int):
     }
     req = urllib.request.Request(base_url + "/v1/chat/completions",
                                 json.dumps(payload).encode(),
-                                {"Content-Type": "application/json"})
+                                auth_h({"Content-Type": "application/json"}))
     t0 = time.time()
     with urllib.request.urlopen(req, timeout=timeout) as r:
         data = json.loads(r.read().decode())
@@ -155,7 +167,8 @@ def main():
 
     model = args.model
     if not model:
-        with urllib.request.urlopen(args.base_url + "/v1/models", timeout=10) as r:
+        req = urllib.request.Request(args.base_url + "/v1/models", headers=auth_h())
+        with urllib.request.urlopen(req, timeout=10) as r:
             model = json.loads(r.read().decode())["data"][0]["id"]
 
     out_path = Path(args.output)

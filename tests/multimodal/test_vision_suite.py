@@ -14,10 +14,21 @@ import argparse
 import base64
 import io
 import json
+import os
 import sys
 import time
 import urllib.request
 from pathlib import Path
+
+API_KEY = os.environ.get("PICO_API_KEY", "")
+
+
+def auth_h(headers=None):
+    """Bearer auth headers; PICO_API_KEY is set since the 2026-12-21 cut-over."""
+    h = dict(headers or {})
+    if API_KEY:
+        h["Authorization"] = f"Bearer {API_KEY}"
+    return h
 
 
 def make_image(kind: str) -> str:
@@ -47,7 +58,7 @@ class Suite:
 
     def _post(self, path, payload, timeout=300):
         req = urllib.request.Request(self.base + path, json.dumps(payload).encode(),
-                                     {"Content-Type": "application/json"})
+                                     auth_h({"Content-Type": "application/json"}))
         try:
             with urllib.request.urlopen(req, timeout=timeout) as r:
                 return r.status, r.read().decode()
@@ -55,7 +66,8 @@ class Suite:
             return e.code, e.read().decode()
 
     def _model(self):
-        with urllib.request.urlopen(self.base + "/v1/models", timeout=30) as r:
+        req = urllib.request.Request(self.base + "/v1/models", headers=auth_h())
+        with urllib.request.urlopen(req, timeout=30) as r:
             return json.loads(r.read().decode())["data"][0]["id"]
 
     def t_image_qa(self, model):
@@ -105,7 +117,8 @@ class Suite:
                 ]}],
                 "max_tokens": 64, "temperature": 0}, timeout=120)
             # graceful: 4xx error OR a normal reply; server must stay alive
-            with urllib.request.urlopen(self.base + "/health", timeout=30) as r:
+            req = urllib.request.Request(self.base + "/health", headers=auth_h())
+            with urllib.request.urlopen(req, timeout=30) as r:
                 s2 = r.status
             alive = s2 == 200
             ok = alive and (s >= 400 or s == 200)

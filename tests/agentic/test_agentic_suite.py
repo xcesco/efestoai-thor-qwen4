@@ -6,10 +6,22 @@ history retention, and prefix-cache effect on TTFT. Real measurements only.
 """
 import argparse
 import json
+import os
 import sys
 import time
 import urllib.request
 from pathlib import Path
+
+API_KEY = os.environ.get("PICO_API_KEY", "")
+
+
+def auth_h(headers=None):
+    """Bearer auth headers; PICO_API_KEY is set since the 2026-12-21 cut-over."""
+    h = dict(headers or {})
+    if API_KEY:
+        h["Authorization"] = f"Bearer {API_KEY}"
+    return h
+
 
 TOOLS = [{
     "type": "function",
@@ -35,7 +47,7 @@ class Agentic:
 
     def _post(self, path, payload, timeout=600):
         req = urllib.request.Request(self.base + path, json.dumps(payload).encode(),
-                                     {"Content-Type": "application/json"})
+                                     auth_h({"Content-Type": "application/json"}))
         with urllib.request.urlopen(req, timeout=timeout) as r:
             return json.loads(r.read().decode())
 
@@ -123,7 +135,7 @@ class Agentic:
     def run_all(self):
         models = self._post("/v1/models", None) if False else None
         try:
-            req = urllib.request.Request(self.base + "/v1/models")
+            req = urllib.request.Request(self.base + "/v1/models", headers=auth_h())
             with urllib.request.urlopen(req, timeout=30) as r:
                 model = json.loads(r.read().decode())["data"][0]["id"]
         except Exception:

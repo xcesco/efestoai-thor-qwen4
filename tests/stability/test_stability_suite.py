@@ -19,6 +19,7 @@ is measured against the live service.
 """
 import argparse
 import json
+import os
 import re
 import statistics
 import sys
@@ -26,6 +27,17 @@ import time
 import urllib.request
 import urllib.error
 from pathlib import Path
+
+API_KEY = os.environ.get("PICO_API_KEY", "")
+
+
+def auth_h(headers=None):
+    """Bearer auth headers; PICO_API_KEY is set since the 2026-12-21 cut-over."""
+    h = dict(headers or {})
+    if API_KEY:
+        h["Authorization"] = f"Bearer {API_KEY}"
+    return h
+
 
 DRIFT_WARN = 1.5
 DRIFT_FAIL = 2.0
@@ -42,10 +54,10 @@ PROMPTS = [
 
 def http_json(base, path, payload=None, timeout=300):
     if payload is None:
-        req = urllib.request.Request(base + path)
+        req = urllib.request.Request(base + path, headers=auth_h())
     else:
         req = urllib.request.Request(base + path, json.dumps(payload).encode(),
-                                     {"Content-Type": "application/json"})
+                                     auth_h({"Content-Type": "application/json"}))
     with urllib.request.urlopen(req, timeout=timeout) as r:
         return r.status, json.loads(r.read().decode())
 
@@ -61,7 +73,7 @@ def mem_available_gib():
 def scrape(base, name):
     """Return a metric value by exact name prefix from /metrics (Prometheus)."""
     try:
-        req = urllib.request.Request(base + "/metrics")
+        req = urllib.request.Request(base + "/metrics", headers=auth_h())
         with urllib.request.urlopen(req, timeout=30) as r:
             txt = r.read().decode()
     except Exception:

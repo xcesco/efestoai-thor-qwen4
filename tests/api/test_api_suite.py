@@ -7,11 +7,22 @@ Every test records a real PASS/FAIL with evidence; nothing is assumed.
 """
 import argparse
 import json
+import os
 import sys
 import time
 import urllib.request
 import urllib.error
 from pathlib import Path
+
+API_KEY = os.environ.get("PICO_API_KEY", "")
+
+
+def auth_h(headers=None):
+    """Bearer auth headers; PICO_API_KEY is set since the 2026-12-21 cut-over."""
+    h = dict(headers or {})
+    if API_KEY:
+        h["Authorization"] = f"Bearer {API_KEY}"
+    return h
 
 
 class Suite:
@@ -20,7 +31,7 @@ class Suite:
         self.results = []
 
     def _post(self, path, payload, timeout=300, headers=None):
-        h = {"Content-Type": "application/json"}
+        h = auth_h({"Content-Type": "application/json"})
         if headers:
             h.update(headers)
         req = urllib.request.Request(self.base + path, json.dumps(payload).encode(), h)
@@ -28,7 +39,7 @@ class Suite:
             return r.status, r.read().decode()
 
     def _get(self, path, timeout=30):
-        req = urllib.request.Request(self.base + path)
+        req = urllib.request.Request(self.base + path, headers=auth_h())
         with urllib.request.urlopen(req, timeout=timeout) as r:
             return r.status, r.read().decode()
 
@@ -77,7 +88,7 @@ class Suite:
                 "model": model,
                 "messages": [{"role": "user", "content": "Count from 1 to 5."}],
                 "max_tokens": 256, "temperature": 0, "stream": True}).encode(),
-                {"Content-Type": "application/json"})
+                auth_h({"Content-Type": "application/json"}))
             n_chunks = 0
             finish = None
             with urllib.request.urlopen(req, timeout=300) as r:
