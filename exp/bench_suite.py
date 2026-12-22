@@ -810,7 +810,7 @@ def section_smoke(suite: Suite, client: Client, model: str, quick: bool):
             out["status"] = "fail"
 
     chk("health", lambda: client.get("/health")[:80])
-    chk("models", lambda: [m["id"] for m in client.post("/v1/models", {})["data"]])
+    chk("models", lambda: [m["id"] for m in json.loads(client.get("/v1/models"))["data"]])
     chk("openai_completion", lambda: run_openai(
         client, model, "Rispondi con una sola parola: OK", 16, 0.0, seed=42)["text"][:40])
     chk("anthropic_completion", lambda: (run_anthropic(
@@ -823,8 +823,11 @@ def section_smoke(suite: Suite, client: Client, model: str, quick: bool):
     # disponibilita' dei campi spec nella UI JSON (/status): draft_len,
     # drafts_offered, drafts_accepted (metrics_store.cpp:1011-1014).
     def status_probe():
-        st = json.loads(client.get("/status"))
-        keys = sorted(k for k in st if "draft" in k.lower() or "spec" in k.lower())
+        # i campi speculativi sono per-slot in /slots (draft_len,
+        # drafts_offered, drafts_accepted); /status non li espone
+        sl = json.loads(client.get("/slots"))
+        first = sl[0] if isinstance(sl, list) and sl else (sl if isinstance(sl, dict) else {})
+        keys = sorted(k for k in first if "draft" in k.lower() or "spec" in k.lower())
         return {"spec_fields": keys}
     chk("status_spec_fields", status_probe)
     suite.sections["smoke"] = out
@@ -1378,7 +1381,7 @@ def main():
     out.mkdir(parents=True, exist_ok=True)
     api_key = os.environ.get("PICO_API_KEY", "")
     client = Client(args.base_url, api_key)
-    models = client.post("/v1/models", {})
+    models = json.loads(client.get("/v1/models"))
     model = models["data"][0]["id"] if models.get("data") else "qwen4"
 
     suite = Suite(out, args.candidate)

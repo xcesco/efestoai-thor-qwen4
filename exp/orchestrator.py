@@ -207,17 +207,26 @@ class Orchestrator:
         motore 'Loading DFlash2 drafter (...) from <dir>'. Per il riferimento
         spec-off (--no-dflash) NON deve esserci alcuna riga di loading.
         """
-        out = self.sh(["docker", "logs", CONTAINER], timeout=60, check=False)
+        # il motore stampa "Engine ready" solo a pesi caricati: poll fino
+        # a T_BOOT, altrimenti la riga di loading non c'è ancora (boot ~60-120s)
+        deadline = time.monotonic() + T_BOOT
+        out = ""
+        while time.monotonic() < deadline:
+            out = self.sh(["docker", "logs", CONTAINER], timeout=60, check=False)
+            if "Engine ready" in out:
+                break
+            time.sleep(10)
         loading = [l for l in out.splitlines() if "Loading DFlash2 drafter" in l]
         starting = [l for l in out.splitlines() if "starting pico-qwen4" in l]
         dir_arg = starting[0].split("dflash2=")[1].split()[0] if starting else None
+        ready = "Engine ready" in out
         if drafter_name == REF_DRAFTER:
-            ok = not loading
-            detail = f"dir_arg={dir_arg} loading_lines={len(loading)}"
+            ok = not loading and ready
+            detail = f"dir_arg={dir_arg} loading_lines={len(loading)} ready={ready}"
         else:
-            ok = any(f"/models/{drafter_name}" in l for l in loading)
+            ok = any(f"/models/{drafter_name}" in l for l in loading) and ready
             detail = (loading[0] if loading else
-                      f"dir_arg={dir_arg} (nessuna riga di loading)")
+                      f"dir_arg={dir_arg} (nessuna riga di loading, ready={ready})")
         return ok, detail
 
     def bench_suite(self, candidate, out_dir, sections=None, ref_mode=False,
