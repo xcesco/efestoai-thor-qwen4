@@ -10,7 +10,7 @@ USE_DOCKER=0
 [ "${1:-}" = "--docker" ] && USE_DOCKER=1
 
 TS=$(date +%Y%m%d-%H%M%S)
-OUT="benchmarks/results/engine-test-$TS"
+OUT="$ROOT/benchmarks/results/engine-test-$TS"
 mkdir -p "$OUT"
 LOG="$OUT/kernel-tests.log"
 
