@@ -1,0 +1,41 @@
+[migrate 2026-12-23T18:54:41Z] === T06 migration start ===
+[migrate 2026-12-23T18:54:41Z] run_repo=/home/odino/git/pico-qwen4 compose_file=/home/odino/git/wt-consolidation/t06/docker-compose.yml legacy=pico-qwen4/qwen4 new=efestoai-thor-qwen4/efestoai-thor-qwen4 image=efestoai-thor-qwen4:runtime port=8000 timeout=900s dry_run=0
+host: Linux odino 6.8.12-1029-tegra #1 SMP PREEMPT Thu Nov 12 22:18:33 PST 2026 aarch64 aarch64 aarch64 GNU/Linux
+pre-state:
+docling-serve	quay.io/docling-project/docling-serve:latest	Exited (0) 3 days ago	
+neon-web	neon-voice-lab-web	Exited (0) 3 days ago	
+neon-tts-qwen3	neon-tts-engine:qwen3	Exited (0) 3 days ago	
+neon-tts-qwen3-customvoice	neon-tts-engine:qwen3-customvoice	Exited (0) 3 days ago	
+neon-tts-qwen3-voicedesign	neon-tts-engine:qwen3-voicedesign	Exited (0) 3 days ago	
+neon-tts-reverb	neon-tts-engine:reverb	Exited (0) 3 days ago	
+neon-orchestrator	neon-voice-lab-orchestrator	Exited (0) 3 days ago	
+neon-backend	neon-voice-lab-backend	Exited (0) 3 days ago	
+neon-asr-engine	vllm/vllm-openai:cohere-asr-v2	Exited (0) 3 days ago	
+swarmui	swarmui	Exited (137) 3 days ago	
+qwen4	xcesco/vllm-qwen4-thor:2026.12	Up 6 minutes	0.0.0.0:8000->8000/tcp, [::]:8000->8000/tcp
+llm-open-webui	ghcr.io/open-webui/open-webui:v0.13.5-slim	Exited (0) 2 days ago	
+searxng	searxng/searxng:2026.11.29-254cb8159	Exited (0) 2 days ago	
+buildx_buildkit_arm64-odino	moby/buildkit:v0.35.1	Up 12 hours	
+buildx_buildkit_odino-node	moby/buildkit:buildx-stable-1	Up 12 hours	
+portainer	portainer/portainer-ce:latest	Up 12 hours	8000/tcp, 9443/tcp, 0.0.0.0:59000->9000/tcp, [::]:59000->9000/tcp
+[migrate 2026-12-23T18:54:42Z] preflight: OK (image, legacy container, .env, models, compose config)
+[gpu-mutex 2026-12-23T18:55:12Z] stopped 'qwen4' — launching Pico requires exclusive GPU (user directive 2026-12-21)
+[gpu-mutex 2026-12-23T18:55:12Z] vLLM 'qwen4' is down; restore later with: ./scripts/gpu-mutex.sh restore-qwen4 (or: make vllm-restore)
+[migrate 2026-12-23T18:55:12Z] downtime clock starts: stopping 'qwen4'
+[migrate 2026-12-23T18:55:12Z] legacy 'qwen4' stopped (state=exited)
+[migrate 2026-12-23T18:55:12Z] up: docker compose -f /home/odino/git/wt-consolidation/t06/docker-compose.yml --project-directory /home/odino/git/pico-qwen4 --profile production up -d
+ Network efestoai-thor-qwen4_default  Creating
+ Network efestoai-thor-qwen4_default  Created
+ Container efestoai-thor-qwen4  Creating
+ Container efestoai-thor-qwen4  Created
+ Container efestoai-thor-qwen4  Starting
+ Container efestoai-thor-qwen4  Started
+[migrate 2026-12-23T18:55:13Z] new container 'efestoai-thor-qwen4' created (state=running) — waiting for healthy
+[migrate 2026-12-23T18:55:14Z] watchdog: 'efestoai-thor-qwen4' state=running health=starting waited=0s/900s
+[migrate 2026-12-23T18:55:34Z] 'efestoai-thor-qwen4': running + /health verified (ok/0.12.0-cpp/qwen4) after 20s
+[migrate 2026-12-23T18:55:34Z] VERIFIED: /health = {"status":"ok","version":"0.12.0-cpp","model":"qwen4","pp_stage":0,"api_key":true}
+[migrate 2026-12-23T18:55:34Z] downtime (legacy stop -> verified /health): 22s
+[migrate 2026-12-23T18:55:34Z] evidence: /home/odino/git/wt-consolidation/t06/benchmarks/results/migrate-20261223-1855/{migrate.log,post-migration.txt,health.json,summary.txt}
+[migrate 2026-12-23T18:55:34Z] removing legacy project 'pico-qwen4' (container 'qwen4' stopped)
+time="2026-12-23T19:55:34+01:00" level=warning msg="Warning: No resource found to remove for project \"pico-qwen4\"."
+[migrate 2026-12-23T18:55:34Z] === T06 migration COMPLETE (exit 0, downtime 22s) ===

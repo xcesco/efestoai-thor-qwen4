@@ -1,0 +1,21 @@
+== post-migration state (2026-12-23T18:55:34Z)
+efestoai-thor-qwen4	efestoai-thor-qwen4:runtime	Up 20 seconds (healthy)	0.0.0.0:8000->8000/tcp
+buildx_buildkit_arm64-odino	moby/buildkit:v0.35.1	Up 12 hours	
+buildx_buildkit_odino-node	moby/buildkit:buildx-stable-1	Up 12 hours	
+portainer	portainer/portainer-ce:latest	Up 12 hours	8000/tcp, 9443/tcp, 0.0.0.0:59000->9000/tcp, [::]:59000->9000/tcp
+
+restart policies:
+  efestoai-thor-qwen4: unless-stopped
+  qwen4 (vLLM, retired rollback): no
+
+image: efestoai-thor-qwen4:runtime sha256:d87d8b4b39bae8a9be33d6100355d7940003eb11ba8278a92e38a9b8c850ad4e
+slots/ctx env:
+PICO_ALIAS=qwen4
+PICO_MAX_CONTEXT=262144
+PICO_MAX_SLOTS=8
+PICO_PORT=8000
+
+engine boot log (Weights loaded / Engine ready):
+[pico-qwen4] Weights loaded directly from safetensors in 8.49s: 21.34 GiB GPU VRAM (dense=fp8, dflash2=on, vision=on, ablate=26L)
+[pico-qwen4] Engine ready: 8 slots x 262144 ctx (kv=fp8, vision=bf16-vit, ckpts=1+1, slots=23.01 GiB, l2_ram=0.00 GiB), GPU free=3.16 / 122.74 GiB
+[srv] Serving 'qwen4' on http://0.0.0.0:8000 (pure C++20 in-process, max_slots=8, max_context=262144, web_dir=/opt/pico/web)
