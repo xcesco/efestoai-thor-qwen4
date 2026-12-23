@@ -497,10 +497,10 @@ def probe_snapshot(a) -> dict:
     # docker stats (no-stream)
     try:
         p = subprocess.run(["docker", "stats", "--no-stream", "--format",
-                            "{{.Name}}\t{{.CPUPerc}}\t{{.MemUsage}}\t{{.MemPercent}}\t{{.PIDs}}",
+                            "{{.Name}}\t{{.CPUPerc}}\t{{.MemUsage}}\t{{.PIDs}}",
                             "efestoai-thor-qwen4"],
                            capture_output=True, text=True, timeout=30)
-        rec["docker_stats"] = p.stdout.strip()
+        rec["docker_stats"] = (p.stdout.strip() or f"rc={p.returncode} {p.stderr.strip()[:200]}")
     except Exception as e:  # noqa: BLE001
         rec["docker_stats"] = f"unavailable: {e}"
 
