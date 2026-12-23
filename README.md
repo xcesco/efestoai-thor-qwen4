@@ -20,14 +20,20 @@ CUDA 13.5.1, engine **v0.12.0**) and tagged with the release name used by the
 
 | Tag | Image ID | Engine | Built |
 |---|---|---|---|
-| **`efestoai-thor:qwen4-v1.0.0`** | `51d5b70672bb` | pico-thor-qwen4 v0.12.0 | 2026-12-23 |
+| **`xcesco/efestoai-thor:qwen4-v1.0.0`** | `51d5b70672bb` | pico-thor-qwen4 v0.12.0 | 2026-12-23 |
 
-On Odino the image is already tagged and running (it backs the `pico-qwen4`
-container). To (re)create it anywhere else:
+Published on Docker Hub. On Odino the image is already tagged and running (it
+backs the `pico-qwen4` container). On any other machine:
+
+```bash
+docker pull xcesco/efestoai-thor:qwen4-v1.0.0
+```
+
+To (re)build it from this repository instead:
 
 ```bash
 make build    # builds the runtime image as pico-qwen4-jetson-thor:runtime
-docker tag pico-qwen4-jetson-thor:runtime efestoai-thor:qwen4-v1.0.0
+docker tag pico-qwen4-jetson-thor:runtime xcesco/efestoai-thor:qwen4-v1.0.0
 ```
 
 The image ships **only the engine** (binary + web console); all configuration
@@ -139,7 +145,7 @@ one base). The essential shape — production profile, image
 ```yaml
 services:
   pico-production:
-    image: efestoai-thor:qwen4-v1.0.0     # = ${PICO_IMAGE:-pico-qwen4-jetson-thor:runtime}
+    image: xcesco/efestoai-thor:qwen4-v1.0.0   # = ${PICO_IMAGE:-pico-qwen4-jetson-thor:runtime}
     container_name: pico-qwen4
     restart: unless-stopped
     profiles: ["production"]
@@ -196,7 +202,7 @@ PICO_BIND=0.0.0.0         # 127.0.0.1 = localhost only; 0.0.0.0 authorized 2026-
 PICO_ALIAS=qwen4          # served model name (same as the retired vLLM service)
 
 # --- image (optional) ----------------------------------------------------
-# PICO_IMAGE=efestoai-thor:qwen4-v1.0.0   # default: pico-qwen4-jetson-thor:runtime
+# PICO_IMAGE=xcesco/efestoai-thor:qwen4-v1.0.0   # default: pico-qwen4-jetson-thor:runtime
 
 # --- engine knobs (used by standard/uncensored; production pins its own) --
 PICO_MAX_SLOTS=8
