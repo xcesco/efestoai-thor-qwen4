@@ -27,7 +27,7 @@ RUN_ID ?= $(shell date +%Y%m%d-%H%M%S)
 RESULTS := benchmarks/results/$(RUN_ID)
 
 .PHONY: help doctor build test-engine models test-model up down logs \
-        test-api test-agentic test-multimodal test-stability benchmark benchmark-full benchmark-status report dashboard validate update \
+        test-api test-agentic test-multimodal test-stability benchmark benchmark-full benchmark-status report dashboard validate update update-dry \
         mutex-status mutex-install mutex-uninstall vllm-restore \
         test-github-workflow
 
@@ -121,8 +121,11 @@ dashboard: ## Generate the project consolidation dashboard (docs/dashboard.html)
 validate: ## Full validation campaign (engine + model + api + agentic)
 	@./scripts/validate.sh $(PORT)
 
-update: ## Update upstream submodule + rebuild + regression tests (never auto-promotes unvalidated)
-	@./scripts/update.sh
+update: ## Transactional upstream update: verified checkout + candidate build + gate + promote/rollback (T05; REF=..., UPDATE_* knobs in scripts/update.sh)
+	@./scripts/update.sh $(REF)
+
+update-dry: ## Preview the transactional update plan (no changes; REF=... optional)
+	@UPDATE_DRY_RUN=1 ./scripts/update.sh $(REF)
 
 test-github-workflow: ## Run the GitHub Agentic Workflow protocol tests (mock gh, isolated state)
 	@./tests/github-workflow/run-tests.sh

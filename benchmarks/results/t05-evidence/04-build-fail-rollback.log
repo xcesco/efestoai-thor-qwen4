@@ -1,0 +1,13 @@
+18:23:29 >>> Transactional update: 6e32cf7b1fd5643f1075daaa96d74fd413c6920d -> v0.12.0 (6b747da37d307580f82c409b106fa0ce4ee23f9a)
+18:23:29     gate=engine skip_build=0 commit_bump=0
+18:23:29     current efestoai-thor-qwen4:runtime: sha256:51d5b70672bb13486b59469078b3edfd59d057fa82fd2051ec2cd14234febec8
+18:23:29 >>> Fetching tags from origin ...
+18:23:29     
+18:23:29 >>> Checking out v0.12.0 (6b747da37d307580f82c409b106fa0ce4ee23f9a) ...
+18:23:29 >>> Checkout verified: HEAD = 6b747da37d307580f82c409b106fa0ce4ee23f9a
+18:23:29 >>> [SIMULATED] candidate build failure (UPDATE_FAIL_BUILD=1)
+18:23:29 >>> build FAILED (rc=1) — rolling back
+18:23:30 >>> Rollback: submodule back at 6e32cf7b1fd5643f1075daaa96d74fd413c6920d — VERIFIED
+18:23:30 >>> Runtime image untouched: sha256:51d5b70672bb13486b59469078b3edfd59d057fa82fd2051ec2cd14234febec8 (efestoai-thor-qwen4:runtime)
+18:23:30     state: /home/odino/git/wt-consolidation/t05/.update-state — run log: /home/odino/git/wt-consolidation/t05/benchmarks/results/update-20261223-182329/update.log
+RC=1

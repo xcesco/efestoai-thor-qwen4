@@ -1,0 +1,11 @@
+18:23:30 >>> Checkout verified: HEAD = 6b747da37d307580f82c409b106fa0ce4ee23f9a
+18:23:30 >>> Candidate = tag of existing image sha256:51d5b70672bb13486b59469078b3edfd59d057fa82fd2051ec2cd14234febec8 (UPDATE_SKIP_BUILD=1)
+18:23:30 >>> Candidate image ready: efestoai-thor-qwen4:runtime-candidate -> sha256:51d5b70672bb13486b59469078b3edfd59d057fa82fd2051ec2cd14234febec8
+18:23:30 >>> Regression gate: test-engine.sh --docker (PICO_TEST_IMAGE=efestoai-thor-qwen4:runtime-candidate)
+18:23:35 >>> Gate logs: /home/odino/git/wt-consolidation/t05/benchmarks/results/update-20261223-182330/gate/engine-test-20261223-182330
+18:23:35 >>> [SIMULATED] regression failure (UPDATE_FAIL_TESTS=1)
+18:23:35 >>> gate FAILED (rc=1) — rolling back
+18:23:35 >>> Rollback: submodule back at 6e32cf7b1fd5643f1075daaa96d74fd413c6920d — VERIFIED
+18:23:35 >>> Candidate tag efestoai-thor-qwen4:runtime-candidate removed
+18:23:35 >>> Runtime image untouched: sha256:51d5b70672bb13486b59469078b3edfd59d057fa82fd2051ec2cd14234febec8 (efestoai-thor-qwen4:runtime)
+18:23:35     state: /home/odino/git/wt-consolidation/t05/.update-state — run log: /home/odino/git/wt-consolidation/t05/benchmarks/results/update-20261223-182330/update.log

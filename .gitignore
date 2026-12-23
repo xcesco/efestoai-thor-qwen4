@@ -27,6 +27,9 @@ hf_token*
 # GPU mutex runtime state (log + markers; see scripts/gpu-mutex.sh)
 .gpu-mutex/
 
+# update.sh last-run state (see scripts/update.sh)
+.update-state
+
 # GitHub Agentic Workflow runtime state (journal + locks; see scripts/github-workflow/ghw.sh)
 .ghw/
 

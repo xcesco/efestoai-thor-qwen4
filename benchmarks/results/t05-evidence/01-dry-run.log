@@ -1,0 +1,8 @@
+>>> DRY RUN — transactional update plan (nothing changed)
+    previous ref : 6b747da37d307580f82c409b106fa0ce4ee23f9a (recorded gitlink)
+    new ref      : v0.11.0 -> 6e32cf7b1fd5643f1075daaa96d74fd413c6920d
+    candidate    : docker build --target runtime -t efestoai-thor-qwen4:runtime-candidate
+    gate         : engine
+    promotion    : previous image kept as efestoai-thor-qwen4:runtime-prev; efestoai-thor-qwen4:runtime -> candidate
+    commit bump  : print the command only
+RC=0
