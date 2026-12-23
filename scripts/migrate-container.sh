@@ -47,6 +47,11 @@
 #                   (default 900; cold load ~360s + margin)
 #   RESTORE_TIMEOUT seconds to wait for the legacy container after auto-restore
 #                   (default 300)
+#   LEGACY_HTTP200_RESTORE=1
+#                   the legacy restore target answers /health with HTTP 200 and
+#                   an EMPTY body (vLLM-style): the auto-restore health check
+#                   degrades to "HTTP 200 is enough" instead of matching the
+#                   Pico status/version/model fields
 #   EXPECT_STATUS / EXPECT_VERSION / EXPECT_MODEL
 #                   expected /health fields (default ok / 0.12.0-cpp / qwen4)
 #   OUT_DIR         evidence dir (default <script repo>/benchmarks/results/migrate-<TS>)
@@ -68,6 +73,7 @@ NEW_PROJECT=${NEW_PROJECT:-efestoai-thor-qwen4}
 IMAGE=${PICO_IMAGE:-efestoai-thor-qwen4:runtime}
 HEALTH_TIMEOUT=${HEALTH_TIMEOUT:-900}
 RESTORE_TIMEOUT=${RESTORE_TIMEOUT:-300}
+LEGACY_HTTP200_RESTORE=${LEGACY_HTTP200_RESTORE:-0}
 EXPECT_STATUS=${EXPECT_STATUS:-ok}
 EXPECT_VERSION=${EXPECT_VERSION:-0.12.0-cpp}
 EXPECT_MODEL=${EXPECT_MODEL:-qwen4}
@@ -138,6 +144,28 @@ wait_health() {
     return 1
 }
 
+# wait_restore_health <port> <timeout> <container> — restore-side health wait.
+# With LEGACY_HTTP200_RESTORE=1 the legacy target is vLLM-style (/health =
+# HTTP 200, empty body), so the Pico body match is not applicable.
+wait_restore_health() {
+    local port=$1 timeout=$2 name=$3 waited=0
+    if [ "$LEGACY_HTTP200_RESTORE" != "1" ]; then
+        wait_health "$port" "$timeout" "$name"
+        return $?
+    fi
+    while [ "$waited" -lt "$timeout" ]; do
+        if [ "$(cstate "$name")" = "running" ] \
+            && curl -fsS -o /dev/null --max-time 5 "http://127.0.0.1:$port/health" 2>/dev/null; then
+            log "'$name': running + HTTP 200 on /health after ${waited}s (vLLM-style restore)"
+            return 0
+        fi
+        sleep 5
+        waited=$((waited + 5))
+    done
+    log "TIMEOUT: '$name' not serving HTTP 200 after ${timeout}s"
+    return 1
+}
+
 # --- auto-restore (trap target) ---------------------------------------------
 RESTORED=0
 restore_legacy() {
@@ -155,7 +183,7 @@ restore_legacy() {
     fi
     if docker start "$LEGACY_CONTAINER" >>"$LOG" 2>&1; then
         log "auto-restore: started '$LEGACY_CONTAINER' — waiting for /health (timeout ${RESTORE_TIMEOUT}s)"
-        if wait_health "$HEALTH_PORT" "$RESTORE_TIMEOUT" "$LEGACY_CONTAINER"; then
+        if wait_restore_health "$HEALTH_PORT" "$RESTORE_TIMEOUT" "$LEGACY_CONTAINER"; then
             log "AUTO-RESTORE: OK — legacy service healthy again (downtime absorbed by the trap)"
             return 0
         fi
