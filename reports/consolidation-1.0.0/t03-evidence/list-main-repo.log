@@ -1,0 +1,13 @@
+$ download-models.sh list --models-dir /home/odino/git/pico-qwen4/models
+>>> Model inventory (/home/odino/git/pico-qwen4/models)
+Qwen4-35B-A3B-NVFP4                    role=base            pin=b5e5f103d041... state=ok
+    installed: 44G
+Qwen4-35B-A3B-Dflash2                  role=drafter         pin=162f0a55c9d0... state=ok
+    installed: 754M
+Qwen4-35B-A3B-DFlash2-Agent            role=drafter         pin=3c4b6387b3e9... state=ok
+    installed: 754M
+Qwen4-35B-A3B-DFlash2-v1               role=drafter-legacy  pin=f5d4c4809f8d... state=ok
+    installed: 754M
+Qwen4-35B-A3B-Uncensored-LoRA          role=lora            pin=9ee1c4d4a185... state=ok
+    installed: 132M
+rc=0

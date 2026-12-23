@@ -1,0 +1,26 @@
+$ rm -rf /tmp/t03-empty-cache && mkdir -p /tmp/t03-empty-cache
+$ download-models.sh download --models-dir /tmp/t03-empty-cache   (run 1 — empty models dir, 5 repos, ~47 G)
+$ (time: real 8m52.8s — hf blobs from local HF cache ~/.cache/huggingface + full sha256 verification)
+>>> Downloading RadixArk/Qwen4-35B-A3B-NVFP4 @ b5e5f103d041... -> /tmp/t03-empty-cache/Qwen4-35B-A3B-NVFP4
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+path=/tmp/t03-empty-cache/Qwen4-35B-A3B-NVFP4
+>>> Qwen4-35B-A3B-NVFP4: integrity OK
+>>> Downloading RadixArk/Qwen4-35B-A3B-Dflash2 @ 162f0a55c9d0... -> /tmp/t03-empty-cache/Qwen4-35B-A3B-Dflash2
+Still waiting to acquire lock on /tmp/t03-empty-cache/Qwen4-35B-A3B-Dflash2/.cache/huggingface/.gitignore.lock (elapsed: 0.1 seconds)
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+path=/tmp/t03-empty-cache/Qwen4-35B-A3B-Dflash2
+>>> Qwen4-35B-A3B-Dflash2: integrity OK
+>>> Downloading dari-ai/Qwen4-35B-A3B-DFlash2-Agent @ 3c4b6387b3e9... -> /tmp/t03-empty-cache/Qwen4-35B-A3B-DFlash2-Agent
+Still waiting to acquire lock on /tmp/t03-empty-cache/Qwen4-35B-A3B-DFlash2-Agent/.cache/huggingface/.gitignore.lock (elapsed: 0.1 seconds)
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+path=/tmp/t03-empty-cache/Qwen4-35B-A3B-DFlash2-Agent
+>>> Qwen4-35B-A3B-DFlash2-Agent: integrity OK
+>>> Downloading omkardamame/Qwen4-35B-A3B-DFlash2-v1 @ f5d4c4809f8d... -> /tmp/t03-empty-cache/Qwen4-35B-A3B-DFlash2-v1
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+path=/tmp/t03-empty-cache/Qwen4-35B-A3B-DFlash2-v1
+>>> Qwen4-35B-A3B-DFlash2-v1: integrity OK
+>>> Downloading OpenUncensored/Qwen4-35B-A3B-Uncensored-LoRA @ 9ee1c4d4a185... -> /tmp/t03-empty-cache/Qwen4-35B-A3B-Uncensored-LoRA
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+path=/tmp/t03-empty-cache/Qwen4-35B-A3B-Uncensored-LoRA
+>>> Qwen4-35B-A3B-Uncensored-LoRA: integrity OK
+>>> Manifest written to /tmp/t03-empty-cache/MANIFEST.json

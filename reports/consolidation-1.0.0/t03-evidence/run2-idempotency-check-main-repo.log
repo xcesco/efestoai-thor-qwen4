@@ -1,0 +1,24 @@
+$ download-models.sh download --models-dir /home/odino/git/pico-qwen4/models   (2nd run — idempotency)
+>>> Qwen4-35B-A3B-NVFP4: up to date at b5e5f103d041... — skipped (idempotent)
+>>> Qwen4-35B-A3B-Dflash2: up to date at 162f0a55c9d0... — skipped (idempotent)
+>>> Qwen4-35B-A3B-DFlash2-Agent: up to date at 3c4b6387b3e9... — skipped (idempotent)
+>>> Qwen4-35B-A3B-DFlash2-v1: up to date at f5d4c4809f8d... — skipped (idempotent)
+>>> Qwen4-35B-A3B-Uncensored-LoRA: up to date at 9ee1c4d4a185... — skipped (idempotent)
+>>> Manifest written to /home/odino/git/pico-qwen4/models/MANIFEST.json
+
+real	0m0.497s
+user	0m0.400s
+sys	0m0.149s
+
+$ download-models.sh check --models-dir /home/odino/git/pico-qwen4/models
+>>> Verifying local install (/home/odino/git/pico-qwen4/models)
+  Qwen4-35B-A3B-NVFP4: OK (revision b5e5f103d041..., sha256 verified)
+  Qwen4-35B-A3B-Dflash2: OK (revision 162f0a55c9d0..., sha256 verified)
+  Qwen4-35B-A3B-DFlash2-Agent: OK (revision 3c4b6387b3e9..., sha256 verified)
+  Qwen4-35B-A3B-DFlash2-v1: OK (revision f5d4c4809f8d..., sha256 verified)
+  Qwen4-35B-A3B-Uncensored-LoRA: OK (revision 9ee1c4d4a185..., sha256 verified)
+
+real	0m52.174s
+user	0m30.884s
+sys	0m16.011s
+rc=0

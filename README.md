@@ -80,6 +80,7 @@ the MoE experts (see `quantization_config` in the checkpoint `config.json`).
 
 - [RadixArk/Qwen4-35B-A3B-Dflash2](https://huggingface.co/RadixArk/Qwen4-35B-A3B-Dflash2) (rev `162f0a55c9d0649a91eaf7d4514df15f6c5c95c8`)
 - [dari-ai/Qwen4-35B-A3B-DFlash2-Agent](https://huggingface.co/dari-ai/Qwen4-35B-A3B-DFlash2-Agent) (rev `3c4b6387b3e90fd0bf0cf4b1fbb0a6ae4d26d8f9`) — agentic variant
+- [omkardamame/Qwen4-35B-A3B-DFlash2-v1](https://huggingface.co/omkardamame/Qwen4-35B-A3B-DFlash2-v1) (rev `f5d4c4809f8dd1afffdd0db4c2d8cf56771888f7`) — legacy v1, kept for historical benchmarks
 
 **Uncensored LoRA** (`uncensored` and `production` profiles):
 [OpenUncensored/Qwen4-35B-A3B-Uncensored-LoRA](https://huggingface.co/OpenUncensored/Qwen4-35B-A3B-Uncensored-LoRA)
@@ -89,9 +90,11 @@ aggregated MoE output, which is **exactly equivalent** to per-expert
 application (verified in `docs/phase7a-uncensored.md` §3).
 
 **On-disk layout**: `./models/` (~46 GB total), mounted read-only into the
-container and **not included in the Docker image**. Resumable download with
-`make models`; repository/revision/checksum inventory in
-`models/MANIFEST.json`.
+container and **not included in the Docker image**. Idempotent download with
+pinned revisions via `make models` (re-runs skip models already at the pinned
+revision); inventory with repository/revision/per-file sha256 in
+`models/MANIFEST.json`; `make models-check` re-verifies the install (sha256 +
+shard completeness) without downloading.
 
 ## Quick start
 
@@ -99,7 +102,8 @@ container and **not included in the Docker image**. Resumable download with
 make doctor          # platform inventory and prerequisite checks
 make build           # build the Docker image (builder + runtime)
 make test-engine     # kernel/engine self-tests without the model
-make models          # download checkpoints (resumable)
+make models          # download checkpoints (pinned revisions, idempotent)
+make models-check    # verify local checkpoints (sha256, no download)
 make test-model      # inference validation (needs a dedicated memory window)
 make up                      # start the service (production profile = default since T02)
 make test-api        # API / OpenAI / Anthropic tests

@@ -1,0 +1,22 @@
+$ drift: same-size flip of one char in Dflash2/config.json
+size before: 2072
+size after drift: 2072
+
+$ download-models.sh check --models-dir /home/odino/git/pico-qwen4/models
+>>> Verifying local install (/home/odino/git/pico-qwen4/models)
+  Qwen4-35B-A3B-NVFP4: OK (revision b5e5f103d041..., sha256 verified)
+    FAIL config.json: sha256 413228dc0bde1cb04117611d4d0d886b9ff16db33f67f8aa4bdb8adc2c36b39f != recorded 62812584d0cb5a1824a8141d7996cd546a97df952fe785a8e6e0c07e96a0801f (MANIFEST.json)
+  Qwen4-35B-A3B-Dflash2: FAIL (1 problem(s))
+  Qwen4-35B-A3B-DFlash2-Agent: OK (revision 3c4b6387b3e9..., sha256 verified)
+  Qwen4-35B-A3B-DFlash2-v1: OK (revision f5d4c4809f8d..., sha256 verified)
+  Qwen4-35B-A3B-Uncensored-LoRA: OK (revision 9ee1c4d4a185..., sha256 verified)
+rc=1
+
+$ restore original config.json + re-check
+>>> Verifying local install (/home/odino/git/pico-qwen4/models)
+  Qwen4-35B-A3B-NVFP4: OK (revision b5e5f103d041..., sha256 verified)
+  Qwen4-35B-A3B-Dflash2: OK (revision 162f0a55c9d0..., sha256 verified)
+  Qwen4-35B-A3B-DFlash2-Agent: OK (revision 3c4b6387b3e9..., sha256 verified)
+  Qwen4-35B-A3B-DFlash2-v1: OK (revision f5d4c4809f8d..., sha256 verified)
+  Qwen4-35B-A3B-Uncensored-LoRA: OK (revision 9ee1c4d4a185..., sha256 verified)
+rc=0
