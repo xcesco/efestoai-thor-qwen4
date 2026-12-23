@@ -101,7 +101,7 @@ make build           # build the Docker image (builder + runtime)
 make test-engine     # kernel/engine self-tests without the model
 make models          # download checkpoints (resumable)
 make test-model      # inference validation (needs a dedicated memory window)
-make up PROFILE=production   # start the service (reference profile)
+make up                      # start the service (production profile = default since T02)
 make test-api        # API / OpenAI / Anthropic tests
 make benchmark       # benchmark campaign (background, resumable)
 make report          # HTML report
@@ -114,7 +114,8 @@ See also `make help`.
 
 Three mutually exclusive profiles (same container `efestoai-thor-qwen4`, same port —
 **8000 since the 2026-12-21 switchover**, defined in `.env` — same weights;
-switch with `make down` + `make up PROFILE=…`):
+switch with `make down` + `make up PROFILE=…`). Since T02 (2026-12-23)
+`make up` with no `PROFILE=` defaults to **production**:
 
 | Profile | Command | Description |
 |---|---|---|
@@ -156,7 +157,7 @@ services:
     restart: unless-stopped
     profiles: ["production"]
     ports:
-      - "${PICO_BIND:-127.0.0.1}:${PICO_PORT:-8030}:${PICO_PORT:-8030}"
+      - "${PICO_BIND:-127.0.0.1}:${PICO_PORT:-8000}:${PICO_PORT:-8000}"
     volumes:
       - ./models:/models:ro               # checkpoints, read-only
     environment:
