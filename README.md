@@ -12,23 +12,32 @@ agentic system. Since the 2026-12-21 switchover, Pico **replaced** the external
 vLLM `qwen4` service on port **8000** (same served-model name, same API token),
 so existing clients — including Claude Code — keep working unchanged.
 
+**Versioning: engine vs project.** The upstream engine version is **v0.12.0**
+(submodule pin `6b747da`); the *project* release is **1.0.0** (image/release
+tag `xcesco/efestoai-thor-qwen4:1.0.0`). The two numbers are independent: the
+`1.0.0` image ships engine v0.12.0. Historical benchmarks in
+`benchmarks/results/` were measured on earlier images (CUDA 13.2/13.5.1,
+engine v0.10.0–v0.12.0) and are cited with their run-id, not re-run.
+
 ## Docker image
 
 The runtime image is built from this repository (multi-stage `Dockerfile`,
 CUDA 13.5.1, engine **v0.12.0**) and tagged with the release name used by the
 *efestoai* stack:
 
-| Tag | Image ID | Engine | Built |
-|---|---|---|---|
-| **`xcesco/efestoai-thor-qwen4:1.0.0`** | `51d5b70672bb` | pico-thor-qwen4 v0.12.0 | 2026-12-23 |
+| Tag | Image ID | Engine | Built | Hub status (2026-12-23, T10) |
+|---|---|---|---|---|
+| **`xcesco/efestoai-thor-qwen4:1.0.0`** | `51d5b70672bb` | pico-thor-qwen4 v0.12.0 | 2026-12-23 | **publish pending** — the naming was unified 2026-12-23 under Epic #1/T01, but the `docker push` still awaits authorization (AGENTS.md rule 5); the same image ID is published as `xcesco/efestoai-thor:qwen4-v1.0.0` |
 
-Published on Docker Hub as `xcesco/efestoai-thor-qwen4:1.0.0` (the naming
-unified 2026-12-23 under Epic #1/T01; the previously published tag
-`xcesco/efestoai-thor:qwen4-v1.0.0` is the same image ID and will be
-republished as `1.0.0` when the host migration runs — task T06). On Odino the
-image is already present and running (it backs the service container; the
-container is renamed `pico-qwen4` → `efestoai-thor-qwen4` at the same
-migration). On any other machine:
+On Odino the service runs from this repository: container
+`efestoai-thor-qwen4` (migrated 2026-12-23, task T06; the legacy `pico-qwen4`
+container is gone) uses the local tag `efestoai-thor-qwen4:runtime` =
+`d87d8b4b39ba` — a rebuild of the **same v0.12.0 sources** made during the
+T06 migration window (unified naming, `EXPOSE 8000`). The release image
+`51d5b70672bb` is kept on the host as
+`efestoai-thor-qwen4:runtime-prev` (rollback, promoted by T05), and the
+retired vLLM `qwen4` container stays stopped as the second rollback path. On
+any other machine:
 
 ```bash
 docker pull xcesco/efestoai-thor-qwen4:1.0.0
@@ -104,6 +113,7 @@ make build           # build the Docker image (builder + runtime)
 make test-engine     # kernel/engine self-tests without the model
 make models          # download checkpoints (pinned revisions, idempotent)
 make models-check    # verify local checkpoints (sha256, no download)
+make models-list     # show installed model inventory and revision pins
 make test-model      # inference validation (needs a dedicated memory window)
 make up                      # start the service (production profile = default since T02)
 make test-api        # API / OpenAI / Anthropic tests
@@ -201,7 +211,7 @@ services:
       PICO_DENSE_DTYPE: fp8
       PICO_KV_DTYPE: fp8
       PICO_API_KEY: ${PICO_API_KEY:-}     # Bearer / x-api-key auth
-      PICO_PLE_CACHE_MB: 512              # host-RAM cache (not VRAM)
+      PICO_PLE_CACHE_MB: ${PICO_PLE_CACHE_MB:-2048}   # host-RAM cache (not VRAM); the Odino .env pins 512 (memory-tight shared mode)
     deploy:
       resources:
         reservations:
@@ -214,7 +224,7 @@ services:
       interval: 30s
       timeout: 5s
       retries: 5
-      start_period: 120s
+      start_period: 480s   # cold model load ~6 min (T06 measurement); warm load ~10-20 s
 ```
 
 Start it with:
@@ -262,7 +272,9 @@ PICO_API_KEY=<token>
 
 - **Safe defaults**: without a local `.env`, compose binds `127.0.0.1:8000`
   (localhost only) and `PICO_API_KEY` is empty — the engine then disables
-  authentication. Loopback-only by default (AGENTS.md rule 2).
+  authentication. Loopback-only by default (AGENTS.md rule 2); the shipped
+  `.env.example` keeps `PICO_BIND` commented out so a copy of it starts in the
+  same safe posture.
 - **Explicit LAN config**: `PICO_BIND=0.0.0.0` (authorized 2026-12-20) plus
   `PICO_API_KEY=<token>` in `.env`: API + web console reachable on all
   interfaces, and every inference/admin endpoint requires `Authorization:
@@ -327,11 +339,12 @@ efestoai-thor-qwen4/
 ├── docker-compose.yml     # service on port 8000 (profiles standard/uncensored/production)
 ├── .env.example           # configuration template (.env is local, never committed)
 ├── upstream/              # submodule pico-thor-qwen4 @ v0.12.0 (6b747da)
-├── patches/jetson-thor/   # minimal Jetson-specific patches (quilt-style)
-├── configs/               # execution configurations
-├── scripts/               # build/deploy/test/benchmark utilities
-├── tests/                 # platform/ kernels/ inference/ api/ multimodal/ agentic/ stability/
+├── patches/jetson-thor/   # minimal Jetson-specific patches (quilt-style; empty since v0.12.0)
+├── configs/               # execution configurations (engine-defaults.yaml = validated profile doc)
+├── scripts/               # build/deploy/test/benchmark/update utilities
+├── tests/                 # platform/ kernels/ inference/ api/ multimodal/ agentic/ stability/ github-workflow/
 ├── benchmarks/            # workloads/ runner/ results/<run-id>/
+├── reports/               # consolidation-1.0.0/ — Epic #1 reports (Italian)
 └── docs/                  # analysis, inventory, plan, risk register (Italian)
 ```
 
@@ -340,12 +353,15 @@ efestoai-thor-qwen4/
 Most project docs are in Italian:
 
 - `docs/platform-inventory.md` — measured inventory of Odino.
-- `docs/upstream-analysis.md` — upstream engine v0.10.0 analysis.
+- `docs/upstream-analysis.md` — upstream engine v0.10.0 analysis (historical; the pinned engine is now v0.12.0).
 - `docs/porting-plan.md` — DRIVE→Jetson porting strategy.
 - `docs/risk-register.md` — risks and mitigations.
 - `docs/config-production-20261221.md` — full `production` profile definition (U-fp8).
 - `docs/config-riferimento-7ub-20261221.md` — **project reference version** (matrix, gates, known gaps).
 - `docs/switchover-qwen4-pico-20261221.md` — service switchover: Pico replaces vLLM `qwen4` on port 8000 (analysis, timeline, rollback).
+- `docs/update-v012-20261223.md` — v0.11.0→v0.12.0 engine update, re-validation and known gaps.
+- `docs/github-workflow.md` — the GitHub Agentic Workflow protocol guide (issues lifecycle, gate, labels).
+- `reports/consolidation-1.0.0/` — Epic #1 consolidation reports (T01…T10 + independent verifications), Italian.
 - `docs/dashboard.html` — project consolidation dashboard (regenerate with `make dashboard`).
 
 ## License and attributions
@@ -355,4 +371,5 @@ The upstream engine carries its own license (see
 intact. HF checkpoints belong to their respective authors/organizations (see
 the licenses in the HF repositories). This orchestration repository adds no
 proprietary code to the engine: Jetson-specific changes are minimal patches
-tracked in `patches/jetson-thor/` and in `CHANGELOG.md`.
+tracked in `patches/jetson-thor/` and in `CHANGELOG.md` (the patch directory is
+empty since the v0.12.0 update — no patches were needed).
