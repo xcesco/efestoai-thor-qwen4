@@ -1,0 +1,46 @@
+== make -n up (worktree senza .env: fallback PORT=8000 HOST=127.0.0.1, PROFILE=production default) ==
+	echo "Profile switch: stopping service '$cur' (profiles are mutually exclusive)"; \
+	docker compose --profile standard --profile uncensored --profile production down; \
+PICO_PORT=8000 PICO_HOST=127.0.0.1 docker compose --profile production up -d
+echo "Service [production]: http://127.0.0.1:8000/  (dashboard + API)"
+rc=0
+
+== make -n up PROFILE=standard (override) ==
+	docker compose --profile standard --profile uncensored --profile production down; \
+PICO_PORT=8000 PICO_HOST=127.0.0.1 docker compose --profile standard up -d
+
+== make -n up PORT=9000 HOST=10.0.0.5 (CLI vince) ==
+PICO_PORT=9000 PICO_HOST=10.0.0.5 docker compose --profile production up -d
+echo "Service [production]: http://10.0.0.5:9000/  (dashboard + API)"
+
+== make help (ritagli operativo) ==
+  [36mhelp              [0m Show this help
+  [36mdoctor            [0m Inventory platform and check prerequisites (read-only)
+  [36mbuild             [0m Build Docker images (builder + runtime + benchmark)
+  [36mtest-engine       [0m Run engine self-tests without model (kernel/loader/antiloop/spec-tree)
+  [36mmodels            [0m Download HF checkpoints (pinned revisions; NVFP4 base + drafters + LoRA; idempotent)
+  [36mmodels-check      [0m Verify local models against pinned revisions and sha256 (no download)
+  [36mmodels-list       [0m Show installed model inventory and revision pins
+  [36mtest-model        [0m Validate inference with the real model (requires dedicated memory window, see R-03)
+  [36mup                [0m Start the inference service (PROFILE=standard|uncensored|production; default production) on $(HOST):$(PORT)
+  [36mdown              [0m Stop the inference service (any profile)
+  [36mmigrate           [0m T06 runtime migration: legacy project pico-qwen4 -> efestoai-thor-qwen4 (detached; watchdog + trap auto-restore; RUN_REPO/HEALTH_TIMEOUT/DRY_RUN env)
+  [36mmutex-status      [0m Show GPU mutex state (pico vs qwen4 + watcher container)
+  [36mmutex-install     [0m Install persistent watcher: while qwen4 is up, pico yields (viceversa)
+  [36mmutex-uninstall   [0m Remove the persistent watcher container (pico-mutex)
+  [36mvllm-restore      [0m Viceversa: stop pico (if running) and bring vLLM qwen4 back up
+  [36mlogs              [0m Follow service logs
+  [36mtest-api          [0m Run API tests (OpenAI/Anthropic/streaming/tools/structured)
+  [36mtest-security     [0m Run security validation (auth matrix, admin endpoints, secrets, defaults) (T07)
+  [36mtest-agentic      [0m Run agentic multi-turn tests
+  [36mtest-multimodal   [0m Run multimodal vision tests (generated test images)
+  [36mtest-stability    [0m Run stability/soak tests (long-run, latency drift, memory)
+  [36mbenchmark         [0m Launch benchmark campaign in background (detached, resumable)
+  [36mbenchmark-full    [0m Launch full benchmark campaign (contexts 8K..256K, concurrency 1..4)
+  [36mbenchmark-status  [0m Show status of running/last benchmark campaign
+  [36mreport            [0m Generate HTML report from latest benchmark results
+  [36mdashboard         [0m Generate the project consolidation dashboard (docs/dashboard.html)
+  [36mvalidate          [0m Full validation campaign (engine + model + api + agentic)
+  [36mupdate            [0m Transactional upstream update: verified checkout + candidate build + gate + promote/rollback (T05; REF=..., UPDATE_* knobs in scripts/update.sh)
+  [36mupdate-dry        [0m Preview the transactional update plan (no changes; REF=... optional)
+  [36mtest-github-workflow[0m Run the GitHub Agentic Workflow protocol tests (mock gh, isolated state)

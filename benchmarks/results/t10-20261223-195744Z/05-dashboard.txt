@@ -1,0 +1,15 @@
+== dashboard rigenerato da make-dashboard.py (evidenze parsificate; regola 6) ==
+>>> dashboard: /home/odino/git/wt-consolidation/t10/docs/dashboard.html
+
+== diff artefatto ==
+ docs/dashboard.html       |  9 +++++----
+ scripts/make-dashboard.py | 10 ++++++++--
+ 2 files changed, 13 insertions(+), 6 deletions(-)
+
+== note ==
+- sottotitolo: pico-thor-qwen4 v0.10.0 -> v0.12.0 (submodule 6b747da), release progetto 1.0.0
+- nuova riga «Immagine runtime corrente (T06)»: image id d87d8b4b39ba parsificato da
+  benchmarks/results/migrate-20261223-1855/post-migration.txt (regex sha256:12 hex)
+- riga 7E rinominata «Immagine runtime (adozione 7E)» (id d88477b065d1 da 7g-20261221/00-pre.txt)
+- tutti gli altri numeri invariati (parsificati dalle evidenze committate)
+- py_compile: OK (vedi 04-grep-syntax.txt)
