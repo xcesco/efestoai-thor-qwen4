@@ -42,7 +42,7 @@ build: ## Build Docker images (pins verified first; OCI metadata from the checko
 	@PICO_SHA=$$(git -C upstream/pico-thor-qwen4 rev-parse HEAD 2>/dev/null || echo unknown); \
 	BUILD_SHA=$$(git rev-parse HEAD 2>/dev/null || echo unknown); \
 	export PICO_SHA BUILD_SHA; \
-	docker compose build
+	docker compose --profile production build
 
 test-engine: ## Run engine self-tests without model (kernel/loader/antiloop/spec-tree)
 	@./scripts/test-engine.sh
