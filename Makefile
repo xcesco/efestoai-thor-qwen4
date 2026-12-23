@@ -27,7 +27,7 @@ RUN_ID ?= $(shell date +%Y%m%d-%H%M%S)
 RESULTS := benchmarks/results/$(RUN_ID)
 
 .PHONY: help doctor build test-engine models test-model up down logs \
-        test-api test-agentic test-multimodal test-stability benchmark benchmark-full benchmark-status report dashboard validate update update-dry \
+        test-api test-security test-agentic test-multimodal test-stability benchmark benchmark-full benchmark-status report dashboard validate update update-dry \
         mutex-status mutex-install mutex-uninstall vllm-restore \
         test-github-workflow
 
@@ -88,6 +88,9 @@ logs: ## Follow service logs
 
 test-api: ## Run API tests (OpenAI/Anthropic/streaming/tools/structured)
 	@./scripts/test-api.sh $(PORT)
+
+test-security: ## Run security validation (auth matrix, admin endpoints, secrets, defaults) (T07)
+	@./scripts/test-security.sh $(PORT)
 
 test-agentic: ## Run agentic multi-turn tests
 	@./scripts/test-agentic.sh $(PORT)
