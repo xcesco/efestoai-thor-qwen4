@@ -283,8 +283,12 @@ PICO_API_KEY=<token>
 - **Secrets**: the key lives only in `.env` (never committed); it is never
   printed in container logs, and (since T07) it is not passed on the engine
   command line either — the engine reads `PICO_API_KEY` from the container
-  environment when `--api-key` is absent. It remains visible via
-  `docker inspect` (container env), which is host-administrator surface only.
+  environment when `--api-key` is absent (the fix is baked in the repo
+  entrypoint and takes effect on the next image rebuild; the container
+  currently running on Odino predates it and still passes the key via argv —
+  same effective behaviour, see `reports/consolidation-1.0.0/T07.md`). It
+  remains visible via `docker inspect` (container env), which is
+  host-administrator surface only.
 - **Admin surface**: `/status`, `/slots`, `/get_model_info`,
   `/get_server_info`, `/api/logs`, `/flush_cache`, `/tokenize`,
   `/detokenize` require the key; `/health`, `/api/health`, `/metrics`,
