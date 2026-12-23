@@ -1,0 +1,9 @@
+[run ] t04-tiny-01 (est ~13 tok, max_tokens=32, replicates=1, warmup=1)
+{
+  "run_id": "t04-rb-runnerfail",
+  "n_workloads": 1,
+  "n_measured": 0,
+  "n_skips": 0,
+  "n_failures": 3,
+  "aggregate_decode_tps_median": null
+}

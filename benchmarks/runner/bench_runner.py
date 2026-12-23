@@ -20,6 +20,7 @@ Usage:
 import argparse
 import csv
 import json
+import os
 import re
 import statistics
 import subprocess
@@ -117,10 +118,18 @@ class PowerSampler:
 
 # ---------------------------------------------------------------- HTTP helpers
 
+def auth_headers() -> dict:
+    """Bearer auth when the service requires PICO_API_KEY (T04: the production
+    profile rejects keyless requests with 401 invalid_api_key)."""
+    key = os.environ.get("PICO_API_KEY", "")
+    return {"Authorization": f"Bearer {key}"} if key else {}
+
+
 def http_json(base_url: str, path: str, payload: dict | None = None, timeout: int = 1800):
     url = base_url + path
     data = json.dumps(payload).encode() if payload is not None else None
-    req = urllib.request.Request(url, data=data, headers={"Content-Type": "application/json"})
+    headers = {"Content-Type": "application/json", **auth_headers()}
+    req = urllib.request.Request(url, data=data, headers=headers)
     with urllib.request.urlopen(req, timeout=timeout) as r:
         return json.loads(r.read().decode())
 
@@ -203,7 +212,7 @@ def run_ttft_stream(base_url: str, model: str, prompt, max_tokens: int) -> dict:
     }
     req = urllib.request.Request(base_url + "/v1/chat/completions",
                                  json.dumps(payload).encode(),
-                                 {"Content-Type": "application/json"})
+                                 {"Content-Type": "application/json", **auth_headers()})
     t0 = time.perf_counter()
     ttft = None
     n_deltas = 0

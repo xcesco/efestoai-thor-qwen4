@@ -1,0 +1,4 @@
+workload,category,phase,replicate,concurrency,wall_s,ttft_s,tpot_s,decode_tps,prompt_tokens,completion_tokens,cached_tokens,reasoning_tokens,al,status,note
+t04-tiny-01,text,warmup,0,1,0,,,,,,,,,fail,HTTP Error 500: Internal Server Error
+t04-tiny-01,text,measure,0,1,0,,,,,,,,,fail,HTTP Error 500: Internal Server Error
+t04-tiny-01,text,ttft,0,1,0,,,,,,,,,fail,HTTP Error 500: Internal Server Error

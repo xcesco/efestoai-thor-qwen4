@@ -1,0 +1,8 @@
+{
+  "run_id": "t04-rb-deadport",
+  "started_utc": "2026-12-23T16:58:58Z",
+  "base_url": "http://127.0.0.1:9999",
+  "full_matrix": 0,
+  "git_commit": "b56063c385b3a3b6e55665f2cd7c029c8b01c782",
+  "upstream_ref": "6b747da37d307580f82c409b106fa0ce4ee23f9a"
+}

@@ -1,0 +1,10 @@
+{
+  "id": "t04-tiny-01",
+  "category": "text",
+  "description": "T04 fast-mode smoke workload (minimal tokens)",
+  "prompt": "Rispondi con una sola parola: che colore e il cielo?",
+  "images": [],
+  "params": {"max_tokens": 32, "temperature": 0.7, "seed": 1234},
+  "eval": {"type": "none", "criteria": "solo prestazioni"},
+  "context_target_tokens": 8192
+}

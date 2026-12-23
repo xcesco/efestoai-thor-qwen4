@@ -1,0 +1,13 @@
+=== host unit tests ===
+--- make test-loader ---
+[OK] test-loader
+--- make test-antiloop ---
+[OK] test-antiloop
+--- make test-spec-tree ---
+[OK] test-spec-tree
+=== sm_110a kernel self-tests ===
+[OK] --test-kernels
+
+=== test-engine summary: PASS=82 FAIL=0 ===
+Log: /home/odino/git/wt-consolidation/t04/benchmarks/results/engine-test-20261223-180025/kernel-tests.log
+EXIT=0

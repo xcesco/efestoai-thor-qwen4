@@ -1,0 +1,31 @@
+{
+  "run_id": "t04-rb-runnerfail",
+  "finished_utc": "2026-12-23T16:59:23.592309+00:00",
+  "n_workloads": 1,
+  "n_measured": 0,
+  "n_skips": 0,
+  "n_failures": 3,
+  "aggregate_decode_tps_median": null,
+  "power": {
+    "available": false
+  },
+  "skips": [],
+  "failures": [
+    {
+      "workload": "t04-tiny-01",
+      "phase": "warmup",
+      "error": "HTTP Error 500: Internal Server Error"
+    },
+    {
+      "workload": "t04-tiny-01",
+      "phase": "measure",
+      "replicate": 0,
+      "error": "HTTP Error 500: Internal Server Error"
+    },
+    {
+      "workload": "t04-tiny-01",
+      "phase": "ttft",
+      "error": "HTTP Error 500: Internal Server Error"
+    }
+  ]
+}
