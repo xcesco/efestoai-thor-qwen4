@@ -1,9 +1,10 @@
 # Final report — Epic #1 «Consolidamento EfestoAI Thor Qwen4 — sostituzione release 1.0.0»
 
 Repo: `xcesco/efestoai-thor-qwen4` (GitHub) — Hub: `xcesco/efestoai-thor-qwen4`
-(pubblicazione in sospeso) — piattaforma: Jetson AGX Thor "Odino", L4T R39,
-CUDA 13.2, Docker 29.1.3. Compilato il 2026-12-23 a chiusura di T12
-(issue #13, ultimo task dell'epic); dettaglio per task nei report
+(pubblicato il 2026-12-23, tag `1.0.0` = image `sha256:edfc1d67…`) —
+piattaforma: Jetson AGX Thor "Odino", L4T R39, CUDA 13.2, Docker 29.1.3.
+Compilato il 2026-12-23 a chiusura di T12 (issue #13, ultimo task dell'epic)
+e aggiornato a pubblicazione eseguita; dettaglio per task nei report
 `T01.md`…`T12.md` (+ `*-verifica.md`) della stessa directory, baseline in
 `baseline.md`.
 
@@ -35,18 +36,18 @@ in ogni documento); **nessuna 1.0.1** è stata introdotta.
 | T09 (#10) | PASS + verificato | Campagna benchmark 8 dimensioni su 7U storico (`t09-20261223-200206`): bench 21 misurazioni/0 failure, agentic 4/4, needle-260k 2/2, vision ok, toolquality ok, claudecode ok; qualità 4/6 workload ok — C++/JSON `finish=length` a budget manifest con thinking-on, diagnosed da `probe-budget` (raggiungibili con thinking-off o budget ×4); nessun peggioramento materiale non approvato |
 | T10 (#11) | PASS + verificato | Documentazione e UI: README inglese allineato alla configurazione effettiva (claim verificati con probe), `.env.example` corretto, CHANGELOG, dashboard |
 | T11 (#12) | PASS + verificato | Build riproducibile + CI: pin digest base image, `ARG PICO_REF` consumato, label OCI, `scripts/verify-pins.sh`, `scripts/test-ci.sh` (`make test-ci`: verify-pins + `bash -n` + shellcheck error-level + compose config ×3 + ghw 96 PASS), `patches/jetson-thor/` tracked |
-| T12 (#13) | PASS (pubblicazione in sospeso) | Validazione finale: regressione completa su Odino (test-ci 7/7, ghw 96, verify-pins 9+1 WARN, security 43/0/1, engine 79/0 ×2 immagini), smoke live (quality/budget/claudecode), gauge 8×262144, verifica rollback senza esecuzione, immagine candidata 1.0.0 costruita e verificata, publish plan |
+| T12 (#13) | PASS + pubblicata | Validazione finale: regressione completa su Odino (test-ci 7/7, ghw 96, verify-pins 9+1 WARN, security 43/0/1, engine 79/0 ×2 immagini), smoke live (quality/budget/claudecode), gauge 8×262144, verifica rollback senza esecuzione, immagine candidata 1.0.0 costruita e verificata, publish plan; pubblicazione eseguita 2026-12-23 (docker push + git tag/release + recreate container) |
 
-## Stato release: prima / dopo T12
+## Stato release: prima / dopo T12 + pubblicazione
 
-| Voce | PRIMA (baseline + inventario T12) | DOPO (T12, pubblicazione pendente) |
+| Voce | PRIMA (baseline + inventario T12) | DOPO (T12 + pubblicazione 2026-12-23) |
 |---|---|---|
-| Immagine release Hub | `xcesco/efestoai-thor:qwen4-v1.0.0` = `sha256:51d5b70672bb…` (index; arm64 `32eb41bc…`) | invariata (conservata); nuovo riferimento `xcesco/efestoai-thor-qwen4:1.0.0` da pubblicare |
-| Immagine candidato 1.0.0 | — | `efestoai-thor-qwen4:runtime` = `sha256:edfc1d670a40a99fae7afa3465787c3b76fba2d8677dc834ca18c03f86c9e811`, label OCI `version=1.0.0`, `revision=2b0d0cf…`, `upstream-ref=v0.12.0`/`upstream-revision=6b747da…`; engine self-test PASS=79 sull'immagine stessa |
-| Container vivo | `efestoai-thor-qwen4` su `d87d8b4b39ba` (build T06), healthy, 0.0.0.0:8000, restart `unless-stopped` | invariato (nessun restart durante T12); converge a `:runtime` (= candidata) al prossimo recreate |
+| Immagine release Hub | `xcesco/efestoai-thor:qwen4-v1.0.0` = `sha256:51d5b70672bb…` (index; arm64 `32eb41bc…`) | **pubblicata** `xcesco/efestoai-thor-qwen4:1.0.0` = `sha256:edfc1d67…` (repo Hub creato il 2026-12-23, prima 404); release precedente invariata (conservata) |
+| Immagine candidato 1.0.0 | — | `efestoai-thor-qwen4:runtime` = `sha256:edfc1d670a40a99fae7afa3465787c3b76fba2d8677dc834ca18c03f86c9e811`, label OCI `version=1.0.0`, `revision=2b0d0cf…`, `upstream-ref=v0.12.0`/`upstream-revision=6b747da…`; engine self-test PASS=79 sull'immagine stessa; `docker pull` Hub verificato (`RepoDigests` coerenti) |
+| Container vivo | `efestoai-thor-qwen4` su `d87d8b4b39ba` (build T06), healthy, 0.0.0.0:8000, restart `unless-stopped` | **recreato 2026-12-23** da `:runtime` = `edfc1d67…` (downtime 12 s, health OK, gauge 8×262144, PID1 **senza** `--api-key`); immagine T06 `d87d8b4b39ba` GC durante il recreate (ID conservato in `pre-inspect.txt`) |
 | Rollback locale | `efestoai-thor-qwen4:runtime-prev` = `51d5b70672bb…` | intatto |
 | Rollback vLLM | container `qwen4` (`xcesco/vllm-qwen4-thor:2026.12`) exited (0), restart `no` | intatto |
-| Tag git / GitHub release | nessuno; `origin/main` = `4067cd5` (dietro il main locale `0f233ef`) | invariati (push = autorizzazione utente; piano in `T12-publish-plan.md`) |
+| Tag git / GitHub release | nessuno; `origin/main` = `4067cd5` (dietro il main locale `0f233ef`) | **pubblicati** 2026-12-23: push `main` + tag annotated `1.0.0` + `gh release create 1.0.0` (piano in `T12-publish-plan.md`, eseguito su autorizzazione utente) |
 | Versione | progetto 1.0.0 / engine v0.12.0 | invariata — **nessuna 1.0.1** |
 
 ## SHA/digest conservati (vincolo epic)
@@ -77,15 +78,17 @@ claudecode ok (ttft 0.064 s, 106 tok/s med), gauge `max_slots=8`,
 
 ## Rischi residui
 
-- **R-T12-1** — tag `:runtime` (candidata `edfc1d67…`) avanzato rispetto al
-  container vivo (`d87d8b4b39ba`, immagine assente dall'image store):
-  convergenza al prossimo recreate;rollback completo = `runtime-prev`.
-- **R-T12-2** — chiave API in argv di PID1 nel container vivo (entrypoint
-  pre-T07 dentro `d87d8b4b39ba`): si chiude al recreate (entrypoint T07+
-  passa la chiave solo via env). Il container vLLM di rollback ha la chiave
-  in argv (design storico vLLM, preservato volutamente).
-- **R-T12-3** — pubblicazione in sospeso: Hub unificato 404, `origin/main`
-  dietro, nessun tag/release git. Richiede autorizzazione (piano dedicato).
+- **R-T12-1** — *chiuso 2026-12-23*: recreate del container vivo da
+  `:runtime` = `edfc1d67…` (evidenza
+  `benchmarks/results/t12-recreate-20261223-210607/`); rollback completo =
+  `runtime-prev`.
+- **R-T12-2** — *chiuso 2026-12-23*: PID1 del container recreated **senza**
+  `--api-key` in argv (chiave solo via env, entrypoint T07+; evidenza
+  `post-pid1-cmdline.txt`). Il container vLLM di rollback ha la chiave in
+  argv (design storico vLLM, preservato volutamente).
+- **R-T12-3** — *chiuso 2026-12-23*: pubblicazione eseguita (docker push
+  `xcesco/efestoai-thor-qwen4:1.0.0`, push `main` + tag `1.0.0`,
+  `gh release create 1.0.0`).
 - **R-T12-4** — criteri qualità C++/JSON non raggiungibili a budget manifest
   con thinking-on (nota T09): workarounds documentati e verificati
   (thinking-off, budget eskalato).
@@ -95,11 +98,10 @@ claudecode ok (ttft 0.064 s, 106 tok/s med), gauge `max_slots=8`,
 
 ## Limitazioni note
 
-- Chiave in argv del container vivo fino al recreate (R-T12-2).
-- Drift tag `:runtime` vs container vivo (R-T12-1).
-- Hub repo `xcesco/efestoai-thor-qwen4` 404 fino al push autorizzato.
-- `origin/main` fermo alla baseline `4067cd5`: i merge T01–T11 vivono solo
-  nel main locale fino al push.
+- L'immagine T06 `d87d8b4b39ba` (container vivo pre-recreate) è stata GC
+  durante il recreate del 2026-12-23: l'ID resta tracciato nelle evidenze
+  (`pre-inspect.txt`); i rollback (`runtime-prev`, vLLM `qwen4`) sono
+  intatti.
 - Il watcher persistente `pico-mutex` non è installato (mutex ad-hoc via
   `make up`, come a baseline): `make mutex-install` esiste se serve.
 - Misure live compartite con la sessione Claude Code dell'utente (rumore di
@@ -107,11 +109,11 @@ claudecode ok (ttft 0.064 s, 106 tok/s med), gauge `max_slots=8`,
 
 ## Blocker
 
-Nessuno. L'unica operazione pendente è la pubblicazione (git push + tag +
-gh release + docker push), subordinata ad autorizzazione utente: comandi
-esatti in `T12-publish-plan.md`. In caso di blocco della pubblicazione, la
-release precedente (`xcesco/efestoai-thor:qwen4-v1.0.0` / `runtime-prev` /
-vLLM `qwen4`) resta la release viva — vincolo epic soddisfatto.
+Nessuno. Pubblicazione eseguita il 2026-12-23 su autorizzazione utente
+(docker push + git push main/tag `1.0.0` + `gh release create 1.0.0` +
+recreate del container vivo; comandi in `T12-publish-plan.md`). La release
+precedente (`xcesco/efestoai-thor:qwen4-v1.0.0` / `runtime-prev` / vLLM
+`qwen4`) resta la release di rollback — vincolo epic soddisfatto.
 
 ## Comandi di sintesi
 

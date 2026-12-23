@@ -2,6 +2,11 @@
 
 Tutte le modifiche significative a questo progetto sono documentate in questo file.
 
+## [1.0.0] — 2026-12-23
+
+### Released
+- **Release di progetto 1.0.0 — consolidamento EfestoAI Thor Qwen4 (Epic #1, T01–T12, issues #2–#13)**: tutte e 12 le subtask PASS con verifica indipendente (agente ≠ implementer). Contenuto: uniformazione naming repo/container/compose/immagine `efestoai-thor-qwen4` (T01); profilo `production` di default 8 slot × 262144 fp8 + LoRA uncensored + DFlash2-Agent (T02); download modelli pinnato con sha256 (T03); harness test affidabile con exit code propagati (T04); `update.sh` transazionale con rollback (T05); `gpu-mutex.sh` + migrazione container su :8000 senza doppio motore (T06); sicurezza API con matrice auth 43 PASS e chiave solo via env (T07); validazione 256K reale + multimodalità + matrice slot 1/2/4/8 (T08); campagna benchmark 8 dimensioni su 7U storico (T09); documentazione/UI allineate (T10); build riproducibile con pin digest, label OCI e `make test-ci` (T11); regressione finale + immagine candidata (T12: test-ci 7/7, ghw 96 PASS, verify-pins 9+1 WARN, security 43/0/1, engine 79/0 ×2 immagini). **Pubblicata** su Docker Hub `xcesco/efestoai-thor-qwen4:1.0.0` (image `sha256:edfc1d67…`, arm64 manifest `sha256:8a6b0f49…`) e su GitHub (tag annotated `1.0.0` + release); container vivo recreated dalla candidata (downtime 12 s, PID1 senza `--api-key` in argv — evidenze `benchmarks/results/t12-recreate-20261223-210607/`); rollback intatti (`runtime-prev` = `51d5b70672bb…`, vLLM `qwen4` fermo). Dettaglio: `reports/consolidation-1.0.0/FINAL-REPORT.md` + `T01.md`…`T12.md` (+ verifiche). Motore upstream v0.12.0 (gitlink `6b747da`, invariato per tutto l'epic).
+
 ## [Unreleased]
 
 ### Added

@@ -1,5 +1,14 @@
 # T12 — Piano di pubblicazione release 1.0.0 (da autorizzare)
 
+> **ESEGUITO il 2026-12-23** su autorizzazione utente («Pubblica tutto» +
+> «Sì, dopo il publish» + «Epic + subtask»): `docker tag` + `docker push`
+> `xcesco/efestoai-thor-qwen4:1.0.0` (= `edfc1d67…`), `docker pull` di
+> verifica, recreate del container vivo dalla candidata (downtime 12 s,
+> evidenze `benchmarks/results/t12-recreate-20261223-210607/`), docs di
+> chiusura, `git tag -a 1.0.0`, push `main` + tag, `gh release create
+> 1.0.0`, chiusura issues #2–#13 + epic #1. Il piano sotto resta il
+> record di What/Why dell'esecuzione.
+
 Stato al 2026-12-23 (T12): **tutto ciò che non richiede autorizzazione è
 eseguito** (regressione PASS, immagine candidata costruita e verificata,
 rollback intatto). Restano da autorizzare 4 operazioni remote: `git push`

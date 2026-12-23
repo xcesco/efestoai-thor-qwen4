@@ -1,0 +1,1 @@
+efestoai-thor-qwen4 efestoai-thor-qwen4:runtime Up 5 seconds (healthy)

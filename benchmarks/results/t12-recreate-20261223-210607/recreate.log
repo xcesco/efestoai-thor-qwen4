@@ -1,0 +1,26 @@
+=== T12 recreate 2026-12-23T21:06:07Z ===
+--- pre-state ---
+efestoai-thor-qwen4 d87d8b4b39ba Up About an hour (healthy)
+container-image=sha256:d87d8b4b39bae8a9be33d6100355d7940003eb11ba8278a92e38a9b8c850ad4e
+{"status":"ok","version":"0.12.0-cpp","model":"qwen4","pp_stage":0,"api_key":true}--- preserve T06 image as :runtime-t06 ---
+Error response from daemon: No such image: sha256:d87d8b4b39bae8a9b
+--- recreate via make up PROFILE=production (compose up -d) ---
+[gpu-mutex 2026-12-23T21:06:07Z] vLLM 'qwen4' not up (state=exited) — Pico may launch
+ Container efestoai-thor-qwen4  Recreate
+ Container efestoai-thor-qwen4  Recreated
+ Container efestoai-thor-qwen4  Starting
+ Container efestoai-thor-qwen4  Started
+Service [production]: http://0.0.0.0:8000/  (dashboard + API)
+make up: OK
+--- health poll (timeout 900s) ---
+HEALTH OK after 5s: {"status":"ok","version":"0.12.0-cpp","model":"qwen4","pp_stage":0,"api_key":true}
+DOWNTIME: 12s (compose up -> health ok)
+--- post-state ---
+container-image=sha256:edfc1d670a40a99fae7afa3465787c3b76fba2d8677dc834ca18c03f86c9e811
+{"status":"ok","version":"0.12.0-cpp","model":"qwen4","pp_stage":0,"api_key":true}--- PID1 cmdline (key must NOT be in argv after T07 entrypoint fix) ---
+/opt/pico/bin/pico-qwen4 --model /models/Qwen4-35B-A3B-NVFP4 --dflash2 /models/Qwen4-35B-A3B-DFlash2-Agent --lora /models/Qwen4-35B-A3B-Uncensored-LoRA --dense-dtype fp8 --kv-dtype fp8 --max-slots 8 --max-context 262144 --serve-http --host 0.0.0.0 --port 8000 --alias qwen4 --web-dir /opt/pico/web 
+--- gauges ---
+pico_qwen4_max_slots 8
+pico_qwen4_max_context_tokens 262144
+efestoai-thor-qwen4 efestoai-thor-qwen4:runtime Up 5 seconds (healthy)
+=== T12 recreate done 2026-12-23T21:06:19Z — evidence: /home/odino/git/pico-qwen4/benchmarks/results/t12-recreate-20261223-210607 ===

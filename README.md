@@ -25,25 +25,26 @@ The runtime image is built from this repository (multi-stage `Dockerfile`,
 CUDA 13.5.1, engine **v0.12.0**) and tagged with the release name used by the
 *efestoai* stack:
 
-| Tag | Image ID | Engine | Built | Hub status (2026-12-23, T10+T11) |
+| Tag | Image ID | Engine | Built | Hub status |
 |---|---|---|---|---|
-| **`xcesco/efestoai-thor-qwen4:1.0.0`** | `51d5b70672bb` | pico-thor-qwen4 v0.12.0 | 2026-12-23 | **publish pending** — the naming was unified 2026-12-23 under Epic #1/T01, but the `docker push` still awaits authorization (AGENTS.md rule 5); re-checked 2026-12-23/T11: the `xcesco/efestoai-thor-qwen4` Hub repository still returns 404; the same image ID is published as `xcesco/efestoai-thor:qwen4-v1.0.0` |
+| **`xcesco/efestoai-thor-qwen4:1.0.0`** | `edfc1d670a40` | pico-thor-qwen4 v0.12.0 | 2026-12-23 | **published 2026-12-23** — `docker push` of the T12 candidate image (OCI labels `version=1.0.0`, `revision=2b0d0cf…`, `upstream-ref=v0.12.0`); the Hub repository was created that day (it returned 404 through T10/T11); digest verified with `docker pull` + `docker manifest inspect` |
+| `xcesco/efestoai-thor:qwen4-v1.0.0` *(previous release)* | `51d5b70672bb` | pico-thor-qwen4 v0.12.0 | 2026-12-23 | preserved on the Hub and locally as `efestoai-thor-qwen4:runtime-prev` (rollback) |
 
 On Odino the service runs from this repository: container
 `efestoai-thor-qwen4` (migrated 2026-12-23, task T06; the legacy `pico-qwen4`
-container is gone) uses the local tag `efestoai-thor-qwen4:runtime` =
-`d87d8b4b39ba` — a rebuild of the **same v0.12.0 sources** made during the
-T06 migration window (unified naming, `EXPOSE 8000`). The release image
-`51d5b70672bb` is kept on the host as
-`efestoai-thor-qwen4:runtime-prev` (rollback, promoted by T05), and the
-retired vLLM `qwen4` container stays stopped as the second rollback path.
-Note: the T11 reproducible-build check rebuilt `:runtime` as `931aa9bfa151`
-(same v0.12.0 sources, plus OCI labels); the running container still backs
-the T06 image `d87d8b4b39ba` until the next promotion/restart. On
+container is gone) was **recreated 2026-12-23 from `:runtime` = `edfc1d67`**
+(the published `1.0.0` image) via `make up PROFILE=production` — 12 s
+downtime, `/health` ok, gauges 8 slots × 262144, and the API key no longer
+appears in the PID1 argv (T07 entrypoint fix; evidence in
+`benchmarks/results/t12-recreate-20261223-210607/`). The T06-era image
+`d87d8b4b39ba` was garbage-collected during that recreate (its ID is kept in
+the evidence). Rollback paths intact: the release image `51d5b70672bb` stays
+on the host as `efestoai-thor-qwen4:runtime-prev` (promoted by T05), and the
+retired vLLM `qwen4` container stays stopped as the second rollback path. On
 any other machine:
 
 ```bash
-docker pull xcesco/efestoai-thor:qwen4-v1.0.0
+docker pull xcesco/efestoai-thor-qwen4:1.0.0
 ```
 
 To (re)build it from this repository instead:
@@ -94,6 +95,11 @@ The build is **traceable** (T11, issue #12):
   index digest as ID) while a fresh T11 build gets its own ID
   (`sha256:931aa9bf…`, 2026-12-23). Evidence:
   `benchmarks/results/t11-*/remote-vs-local-digest.txt`.
+- **The `1.0.0` release tag** — `xcesco/efestoai-thor-qwen4:1.0.0` (pushed
+  2026-12-23) resolves to index digest `sha256:edfc1d67…`, identical to the
+  local image ID (containerd image store), with arm64 platform manifest
+  `sha256:8a6b0f49…`. Evidence:
+  `benchmarks/results/t12-recreate-20261223-210607/hub-manifest.json`.
 
 Static CI (no GPU, no service, no model) — `make test-ci`:
 
