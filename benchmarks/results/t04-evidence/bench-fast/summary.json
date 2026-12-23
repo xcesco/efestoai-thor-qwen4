@@ -1,0 +1,21 @@
+{
+  "run_id": "t04-bench-fast",
+  "finished_utc": "2026-12-23T16:59:51.160579+00:00",
+  "n_workloads": 1,
+  "n_measured": 1,
+  "n_skips": 0,
+  "n_failures": 0,
+  "aggregate_decode_tps_median": 68.394,
+  "power": {
+    "available": true,
+    "n_samples": 1,
+    "vdd_gpu_mw_avg": 23970,
+    "vdd_gpu_mw_max": 23970,
+    "vin_mw_avg": 76734,
+    "vin_mw_max": 76734,
+    "gpu_c_avg": 56.88,
+    "gpu_c_max": 56.875
+  },
+  "skips": [],
+  "failures": []
+}

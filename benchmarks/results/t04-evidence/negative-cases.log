@@ -1,0 +1,44 @@
+[MATCH] rc=1 expected=1 :: test-engine --docker: docker run rc=1 WITHOUT [FAIL] marker (alpine /bin/false)
+=== test-engine summary: PASS=0 FAIL=1 ===
+Log: /home/odino/git/wt-consolidation/t04/benchmarks/results/engine-test-20261223-175820/kernel-tests.log
+---
+[MATCH] rc=1 expected=1 :: test-engine --docker: docker run rc=0 but NO markers at all (alpine /bin/true)
+=== test-engine summary: PASS=0 FAIL=0 ===
+Log: /home/odino/git/wt-consolidation/t04/benchmarks/results/engine-test-20261223-175830/kernel-tests.log
+---
+[MATCH] rc=1 expected=1 :: test-engine --docker: image build fails (missing image + no patches/ in worktree)
+>>> Building t04-does-notexist:latest (target runtime) ...
+[FAIL] docker build
+---
+[MATCH] rc=1 expected=1 :: run-benchmark: endpoint irraggiungibile (PICO_PORT=9999, 2 tries)
+>>> Waiting for service at http://127.0.0.1:9999/health (2 tries x 10 s) ...
+>>> ERROR: service not ready after 2 tries
+---
+[MATCH] rc=1 expected=1 :: run-benchmark: bench_runner failure (fake 500 server :8901) propagated through tee
+}
+>>> ERROR: bench_runner exited with code 1 (log: benchmarks/results/t04-evidence/rb-runnerfail/runner.log)
+---
+[MATCH] rc=1 expected=1 :: make-report: unwritable results dir (generator crash propagated)
+PermissionError: [Errno 13] Permission denied: '/tmp/t04-mr-bad/report.html'
+>>> ERROR: make_report.py exited with code 1
+---
+[MISMATCH] rc=2 expected=1 :: test-model: engine binary missing (PICO_BIN=/nonexistent)
+>>> are using the unified memory pool. A dedicated test window is required (risk R-03).
+>>> Refusing to start; no existing service will be touched.
+---
+[MISMATCH] rc=2 expected=1 :: test-model: model dir missing (PICO_MODEL_DIR=/nonexistent)
+>>> are using the unified memory pool. A dedicated test window is required (risk R-03).
+>>> Refusing to start; no existing service will be touched.
+---
+[MATCH] rc=2 expected=2 :: test-model: memory gate (PICO_MIN_AVAIL_GIB=999 -> exit 2)
+>>> are using the unified memory pool. A dedicated test window is required (risk R-03).
+>>> Refusing to start; no existing service will be touched.
+---
+[MATCH] rc=1 expected=1 :: test-model: engine binary missing (PICO_BIN=/nonexistent, gate lowered)
+>>> Available memory: 47 GiB
+>>> ERROR: model dir missing: models/Qwen4-35B-A3B-NVFP4 (run 'make models')
+---
+[MATCH] rc=1 expected=1 :: test-model: model dir missing (PICO_MODEL_DIR=/nonexistent, gate lowered)
+>>> Available memory: 47 GiB
+>>> ERROR: model dir missing: /nonexistent (run 'make models')
+---

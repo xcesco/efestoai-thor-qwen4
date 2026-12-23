@@ -1,0 +1,11 @@
+{
+  "base_url": "http://127.0.0.1:8000",
+  "model": "qwen4",
+  "quick": false,
+  "full": false,
+  "replicates": 1,
+  "warmup": 1,
+  "max_slots_reported": 8,
+  "max_context_reported": 262144,
+  "n_workloads": 1
+}

@@ -1,0 +1,10 @@
+[run ] t04-tiny-01 (est ~13 tok, max_tokens=32, replicates=1, warmup=1)
+        rep0: 32 tok in 0.47s (68.4 tok/s, cached=0, AL=3.796)
+{
+  "run_id": "t04-bench-fast",
+  "n_workloads": 1,
+  "n_measured": 1,
+  "n_skips": 0,
+  "n_failures": 0,
+  "aggregate_decode_tps_median": 68.394
+}

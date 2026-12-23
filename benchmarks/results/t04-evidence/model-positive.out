@@ -1,0 +1,11 @@
+>>> Available memory: 68 GiB
+>>> Model validation (slots=1 ctx=32768)
+--- --test-parity ---
+PARITY_EXIT: 0
+--- --test-prefix-cache ---
+PREFIX_EXIT: 2
+
+=== test-model summary: PARITY_EXIT=0 PREFIX_EXIT=2 ===
+Log: benchmarks/results/model-test-20261223-175811/inference-tests.log
+>>> ERROR: --test-prefix-cache failed (PREFIX_EXIT=2)
+EXIT=4

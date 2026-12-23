@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8">
+<title>Report benchmark t04-bench-fast</title>
+<style>
+body{font-family:system-ui,sans-serif;margin:2em;max-width:1100px}
+table{border-collapse:collapse;width:100%;margin:1em 0}
+td,th{border:1px solid #ccc;padding:4px 8px;text-align:left;font-size:14px}
+th{background:#f0f0f0}
+h1{border-bottom:2px solid #333}
+</style></head><body>
+<h1>Report benchmark — t04-bench-fast</h1>
+<p>Generato: 2026-12-23T16:59:44Z · Run dir: <code>/home/odino/git/wt-consolidation/t04/benchmarks/results/t04-evidence/bench-fast</code></p>
+<h2>Manifest</h2><table><tr><td>run_id</td><td>t04-bench-fast</td></tr><tr><td>started_utc</td><td>2026-12-23T16:59:44Z</td></tr><tr><td>base_url</td><td>http://127.0.0.1:8000</td></tr><tr><td>full_matrix</td><td>0</td></tr><tr><td>git_commit</td><td>b56063c385b3a3b6e55665f2cd7c029c8b01c782</td></tr><tr><td>upstream_ref</td><td>6b747da37d307580f82c409b106fa0ce4ee23f9a</td></tr></table>
+<h2>Ambiente</h2><table><tr><td>hostname</td><td>odino</td></tr><tr><td>kernel</td><td>6.8.12-1029-tegra</td></tr><tr><td>l4t</td><td> R39 (release), REVISION: 2.2, GCID: 48648412, BOARD: generic, EABI: aarch64, DATE: Fri Nov 13 07:17:33 AM UTC 2026</td></tr><tr><td>driver</td><td>595.113</td></tr><tr><td>cuda</td><td></td></tr><tr><td>gpu</td><td>NVIDIA Thor</td></tr><tr><td>memory_total_gb</td><td>122</td></tr></table>
+<h2>Configurazione</h2><table><tr><td>base_url</td><td>http://127.0.0.1:8000</td></tr><tr><td>model</td><td>qwen4</td></tr><tr><td>quick</td><td>False</td></tr><tr><td>full</td><td>False</td></tr><tr><td>replicates</td><td>1</td></tr><tr><td>warmup</td><td>1</td></tr><tr><td>max_slots_reported</td><td>8</td></tr><tr><td>max_context_reported</td><td>262144</td></tr><tr><td>n_workloads</td><td>1</td></tr></table>
+<h2>Checkpoint (revisioni)</h2><table><tr><td>note</td><td>model manifest missing</td></tr></table>
+<h2>Sintesi</h2><table><tr><td>run_id</td><td>t04-bench-fast</td></tr><tr><td>finished_utc</td><td>2026-12-23T16:59:51.160579+00:00</td></tr><tr><td>n_workloads</td><td>1</td></tr><tr><td>n_measured</td><td>1</td></tr><tr><td>n_skips</td><td>0</td></tr><tr><td>n_failures</td><td>0</td></tr><tr><td>aggregate_decode_tps_median</td><td>68.394</td></tr><tr><td>power</td><td>{&#x27;available&#x27;: True, &#x27;n_samples&#x27;: 1, &#x27;vdd_gpu_mw_avg&#x27;: 23970, &#x27;vdd_gpu_mw_max&#x27;: 23970, &#x27;vin_mw_avg&#x27;: 76734, &#x27;vin_mw_max&#x27;: 76734, &#x27;gpu_c_avg&#x27;: 56.88, &#x27;gpu_c_max&#x27;: 56.875}</td></tr><tr><td>skips</td><td>[]</td></tr><tr><td>failures</td><td>[]</td></tr></table>
+<h2>Metriche (metrics.csv)</h2>
+<table><tr><th>workload</th><th>category</th><th>phase</th><th>replicate</th><th>concurrency</th><th>wall_s</th><th>ttft_s</th><th>tpot_s</th><th>decode_tps</th><th>prompt_tokens</th><th>completion_tokens</th><th>cached_tokens</th><th>reasoning_tokens</th><th>al</th><th>status</th><th>note</th></tr><tr><td>t04-tiny-01</td><td>text</td><td>warmup</td><td>0</td><td>1</td><td>0.3749</td><td></td><td></td><td>85.356</td><td>35</td><td>32</td><td>0</td><td>32</td><td>3.796</td><td>ok</td><td>warmup escluso dalle statistiche</td></tr><tr><td>t04-tiny-01</td><td>text</td><td>measure</td><td>0</td><td>1</td><td>0.4679</td><td></td><td></td><td>68.394</td><td>35</td><td>32</td><td>0</td><td>32</td><td>3.796</td><td>ok</td><td></td></tr><tr><td>t04-tiny-01</td><td>text</td><td>ttft</td><td>0</td><td>1</td><td>0.3223</td><td>0.086</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>ok</td><td>deltas=33 (solo timing, nessun conteggio token)</td></tr></table>
+<h2>Note</h2>
+<ul>
+<li>I conteggi dei token provengono dai campi <code>usage</code> restituiti dal servizio, non dagli eventi SSE.</li>
+<li>Questa fase della campagna è <strong>parziale</strong>: la matrice completa (contesto 8K–256K, concorrenza 1–4, profili eterogenei) è pianificata in ROADMAP.md.</li>
+<li>Nessun risultato sintetico: tutti i valori derivano da esecuzioni reali loggate in <code>runner.log</code>.</li>
+</ul>
+</body></html>
