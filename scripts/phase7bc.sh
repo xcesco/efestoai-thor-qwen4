@@ -104,7 +104,7 @@ snapshots() {
         echo "driver: $(cat /proc/driver/nvidia/version 2>/dev/null | head -1)"
         echo "profile: $profile dense_dtype: $dtype"
     } > "$dir/snapshots/hw.txt"
-    docker logs pico-qwen4 2>&1 | grep -E "Weights loaded|abliteration|DFlash2|KV|slots|error|ERROR" \
+    docker logs efestoai-thor-qwen4 2>&1 | grep -E "Weights loaded|abliteration|DFlash2|KV|slots|error|ERROR" \
         > "$dir/snapshots/engine-log-boot.txt" 2>&1
 }
 

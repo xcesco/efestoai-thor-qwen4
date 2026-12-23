@@ -96,7 +96,7 @@ wait_health() {
 }
 
 service_profile() {
-    docker inspect -f '{{ index .Config.Labels "com.docker.compose.service" }}' pico-qwen4 2>/dev/null || true
+    docker inspect -f '{{ index .Config.Labels "com.docker.compose.service" }}' efestoai-thor-qwen4 2>/dev/null || true
 }
 
 compose_down() {
@@ -167,7 +167,7 @@ run_case() {
     # dependent (r2 natural experiment).
     local rc_bench=0 i running
     for i in 1 2; do
-        running=$(docker inspect -f '{{.State.Running}}' pico-qwen4 2>/dev/null || echo false)
+        running=$(docker inspect -f '{{.State.Running}}' efestoai-thor-qwen4 2>/dev/null || echo false)
         if [ "$running" != "true" ]; then
             log "case $name: container died after run $((i-1)) — skipping run $i"
             rc_bench=1
@@ -179,7 +179,7 @@ run_case() {
             || rc_bench=1
     done
 
-    docker logs pico-qwen4 > "$dir/engine.log" 2>&1
+    docker logs efestoai-thor-qwen4 > "$dir/engine.log" 2>&1
     local crash="no" tps="" verdict
     # Crash detection BEFORE verdict: the first run computed the verdict from
     # the pre-grep crash value, so summary.csv under-reported CRASH as CHECK.

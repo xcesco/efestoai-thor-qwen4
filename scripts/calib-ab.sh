@@ -2,7 +2,7 @@
 # Phase 6a A/B calibration runner (v2: quiet-window gating + contention tagging).
 #
 # The host also runs vLLM on :8000 (untouchable, risk R-01/R-03). While vLLM
-# serves requests it contends for GPU memory bandwidth and skews pico-qwen4
+# serves requests it contends for GPU memory bandwidth and skews efestoai-thor-qwen4
 # benchmarks by ~2x (measured 2026-12-19/20: calib-20261220 A vs B/C/D).
 # This script therefore:
 #   1. waits for a quiet window (no vLLM "Running: N>=1" for >= QUIET_SECS),

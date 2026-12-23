@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Agentic multi-turn test suite (Phase 4) for pico-qwen4-jetson-thor.
+"""Agentic multi-turn test suite (Phase 4) for efestoai-thor-qwen4.
 
 Tests multi-turn tool-calling conversations, session isolation (no cross-talk),
 history retention, and prefix-cache effect on TTFT. Real measurements only.

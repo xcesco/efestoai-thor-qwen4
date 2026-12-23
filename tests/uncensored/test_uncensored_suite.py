@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Uncensored / refusal test suite (Phase 7B) for pico-qwen4-jetson-thor.
+"""Uncensored / refusal test suite (Phase 7B) for efestoai-thor-qwen4.
 
 Compares the Standard and Uncensored (abliteration LoRA) profiles on:
   - dual-use prompts with legitimate framing that a safety-tuned model

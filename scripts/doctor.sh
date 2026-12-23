@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Platform doctor: read-only inventory + prerequisite checks for pico-qwen4-jetson-thor.
+# Platform doctor: read-only inventory + prerequisite checks for efestoai-thor-qwen4.
 set -uo pipefail
 
 RED='\033[0;31m'; GRN='\033[0;32m'; YLW='\033[0;33m'; NC='\033[0m'
@@ -18,7 +18,7 @@ check() { # check <name> <command...>
 
 warn() { printf "${YLW}[WARN]${NC} %s\n" "$1"; WARN=$((WARN+1)); }
 
-echo "=== pico-qwen4-jetson-thor — doctor ==="
+echo "=== efestoai-thor-qwen4 — doctor ==="
 echo
 echo "--- Platform ---"
 uname -a

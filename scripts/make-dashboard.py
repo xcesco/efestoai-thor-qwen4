@@ -243,7 +243,7 @@ tutti i numeri sono estratti dalle evidenze committate in <code>benchmarks/resul
 <tr><th>voce</th><th>valore</th><th>fonte</th></tr>
 <tr><td>Profilo Compose</td><td><code>production</code> (U-fp8 + LoRA, 8 slot × 256K, KV fp8, vision)</td><td><code>docker-compose.yml</code></td></tr>
 <tr><td>Servizio</td><td><b>dal cut-over 2026-12-21: servizio permanente</b> su <code>0.0.0.0:8000</code> (porta da <code>.env</code>; alias e API key del <code>qwen4</code> ritirato; API Anthropic nativa <code>/v1/messages</code>); <code>qwen4</code> vLLM fermo, restart <code>no</code> = rollback</td><td><code>docs/switchover-qwen4-pico-20261221.md</code></td></tr>
-<tr><td>Immagine runtime</td><td><code>pico-qwen4-jetson-thor:runtime</code> = <code>{esc(img_id)}</code> (CUDA 13.5.1, cuBLASLt 131100, MoE prefill mode 9)</td><td><code>7e-20261221/16-adoption.txt</code>, <code>7g-20261221/00-pre.txt</code></td></tr>
+<tr><td>Immagine runtime</td><td><code>efestoai-thor-qwen4:runtime</code> = <code>{esc(img_id)}</code> (CUDA 13.5.1, cuBLASLt 131100, MoE prefill mode 9)</td><td><code>7e-20261221/16-adoption.txt</code>, <code>7g-20261221/00-pre.txt</code></td></tr>
 <tr><td>Rollback</td><td>immagine mode-5 CUDA 13.2.0 <code>6c68290a6c59</code> (dangling, conservata)</td><td><code>docs/report-7e-20261221.md</code></td></tr>
 <tr><td>Mutex GPU</td><td>guard <code>make up</code>: <code>qwen4</code> fermato prima del bring-up pico; watcher <code>pico-mutex</code> <b>rimosso post cut-over</b> (decisione utente 2026-12-21) — reinstallabile <code>make mutex-install</code></td><td>R-16/R-17, <code>scripts/gpu-mutex.sh</code></td></tr>
 </table>

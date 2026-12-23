@@ -1,4 +1,4 @@
-# AGENTS.md — Operating rules for pico-qwen4-jetson-thor
+# AGENTS.md — Operating rules for efestoai-thor-qwen4
 
 Progetto: porting containerizzato e validato di pico-thor-qwen4 v0.10.0 su NVIDIA Jetson AGX Thor T5000 (machine "Odino").
 

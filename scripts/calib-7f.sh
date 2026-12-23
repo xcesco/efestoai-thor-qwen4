@@ -80,7 +80,7 @@ for f in code_edit.json code_programming.json json_structured.json text_prose.js
 done
 
 service_profile() {
-    docker inspect -f '{{ index .Config.Labels "com.docker.compose.service" }}' pico-qwen4 2>/dev/null || true
+    docker inspect -f '{{ index .Config.Labels "com.docker.compose.service" }}' efestoai-thor-qwen4 2>/dev/null || true
 }
 PREV_PROFILE="$(service_profile)"
 case "$PREV_PROFILE" in
@@ -123,7 +123,7 @@ fi
     curl -s --max-time 5 "$BASE/metrics" | grep -E "^pico_qwen4_info|^pico_qwen4_max_slots|^pico_qwen4_requests" > "$OUT/snapshots/engine-info.txt"
     free -g > "$OUT/snapshots/mem-before.txt"
     docker stats --no-stream > "$OUT/snapshots/docker-stats-before.txt" 2>&1
-    docker logs pico-qwen4 2>&1 | grep -E "Weights loaded|abliteration|DFlash2|KV|slots|error|ERROR" > "$OUT/snapshots/engine-log-boot.txt" 2>&1
+    docker logs efestoai-thor-qwen4 2>&1 | grep -E "Weights loaded|abliteration|DFlash2|KV|slots|error|ERROR" > "$OUT/snapshots/engine-log-boot.txt" 2>&1
 }
 smoke || fail "smoke failed — campaign aborted"
 
@@ -143,7 +143,7 @@ python3 -I tests/agentic/test_agentic_suite.py --base-url "$BASE" --output "$OUT
 {
     free -g > "$OUT/snapshots/mem-after.txt"
     docker stats --no-stream > "$OUT/snapshots/docker-stats-after.txt" 2>&1
-    docker logs pico-qwen4 > "$OUT/snapshots/engine-log-full.txt" 2>&1
+    docker logs efestoai-thor-qwen4 > "$OUT/snapshots/engine-log-full.txt" 2>&1
 }
 
 # --- teardown + restore ----------------------------------------------------------
