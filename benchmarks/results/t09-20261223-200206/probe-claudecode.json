@@ -1,0 +1,101 @@
+{
+  "probe": "claudecode",
+  "model": "qwen4",
+  "replicates": [
+    {
+      "check": "pong",
+      "replicate": 0,
+      "status": 200,
+      "text": "PONG",
+      "ok": true,
+      "wall_s": 0.5075
+    },
+    {
+      "check": "pong",
+      "replicate": 1,
+      "status": 200,
+      "text": "PONG",
+      "ok": true,
+      "wall_s": 0.3162
+    },
+    {
+      "check": "pong",
+      "replicate": 2,
+      "status": 200,
+      "text": "PONG",
+      "ok": true,
+      "wall_s": 0.294
+    },
+    {
+      "check": "stream",
+      "replicate": 0,
+      "ttft_s": 0.3355,
+      "wall_s": 10.693,
+      "events": {
+        "message_start": 1,
+        "content_block_start": 2,
+        "content_block_delta": 511,
+        "message_delta": 1,
+        "message_stop": 1
+      },
+      "usage": {
+        "input_tokens": 53,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 0,
+        "output_tokens": 512
+      },
+      "stop_reason": "max_tokens",
+      "decode_tps": 47.88,
+      "ok": true
+    },
+    {
+      "check": "stream",
+      "replicate": 1,
+      "ttft_s": 0.1166,
+      "wall_s": 11.5531,
+      "events": {
+        "message_start": 1,
+        "content_block_start": 2,
+        "content_block_delta": 511,
+        "message_delta": 1,
+        "message_stop": 1
+      },
+      "usage": {
+        "input_tokens": 53,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 0,
+        "output_tokens": 512
+      },
+      "stop_reason": "max_tokens",
+      "decode_tps": 44.32,
+      "ok": true
+    },
+    {
+      "check": "stream",
+      "replicate": 2,
+      "ttft_s": 0.1343,
+      "wall_s": 8.2736,
+      "events": {
+        "message_start": 1,
+        "content_block_start": 2,
+        "content_block_delta": 511,
+        "message_delta": 1,
+        "message_stop": 1
+      },
+      "usage": {
+        "input_tokens": 53,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 0,
+        "output_tokens": 512
+      },
+      "stop_reason": "max_tokens",
+      "decode_tps": 61.88,
+      "ok": true
+    }
+  ],
+  "finished_utc": "2026-12-23T20:09:55.581877+00:00",
+  "ok": true,
+  "pong_wall_s_median": 0.3162,
+  "stream_ttft_s_median": 0.1343,
+  "stream_decode_tps_median": 47.88
+}

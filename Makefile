@@ -29,7 +29,7 @@ RESULTS := benchmarks/results/$(RUN_ID)
 .PHONY: help doctor build test-engine models test-model up down migrate logs \
         test-api test-security test-agentic test-multimodal test-stability benchmark benchmark-full benchmark-status report dashboard validate update update-dry \
         mutex-status mutex-install mutex-uninstall vllm-restore \
-        test-github-workflow t08-phase1 t08-slots test-ci verify-pins
+        test-github-workflow t08-phase1 t08-slots test-ci verify-pins t09
 
 help: ## Show this help
 	@grep -E '^[a-zA-Z0-9_-]+:.*?## .*$$' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "  \033[36m%-18s\033[0m %s\n", $$1, $$2}'
@@ -126,6 +126,9 @@ t08-phase1: ## T08 phase 1 — 8-slot context ladder + multimodal + prefix-cache
 
 t08-slots: ## T08 phase 2 — slot cycle: one detached restart per configuration (SLOTS=1|2|4|8, T08)
 	@./scripts/t08-slot-cycle.sh $(SLOTS) $(abspath $(RESULTS))-$(SLOTS)slot
+
+t09: ## T09 — benchmark + agentic regression campaign on the live 8-slot service (T09, issue #10)
+	@./scripts/t09-campaign.sh $(abspath $(RESULTS))
 
 report: ## Generate HTML report from latest benchmark results
 	@./scripts/make-report.sh $(RESULTS)

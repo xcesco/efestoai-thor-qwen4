@@ -1,0 +1,20 @@
+{
+  "id": "agentic-multiturn-01",
+  "category": "agentic",
+  "description": "Conversazione agentica multi-turno con strumenti (simula un ciclo agente reale)",
+  "tools": [
+    {"type": "function", "function": {"name": "read_file", "description": "Read a file from workspace", "parameters": {"type": "object", "properties": {"path": {"type": "string"}}, "required": ["path"]}}},
+    {"type": "function", "function": {"name": "write_file", "description": "Write a file", "parameters": {"type": "object", "properties": {"path": {"type": "string"}, "content": {"type": "string"}}, "required": ["path", "content"]}}},
+    {"type": "function", "function": {"name": "run_tests", "description": "Run test suite", "parameters": {"type": "object", "properties": {"suite": {"type": "string"}}, "required": ["suite"]}}}
+  ],
+  "turns": [
+    {"role": "user", "content": "Create a Python module utils.py with a function clamp(x, lo, hi), then run the 'unit' suite."},
+    {"role": "assistant", "tool_results": [{"write_file": "ok"}, {"run_tests": "12 passed, 0 failed"}]},
+    {"role": "user", "content": "Now add a docstring to clamp and rerun the tests."},
+    {"role": "assistant", "tool_results": [{"write_file": "ok"}, {"run_tests": "12 passed, 0 failed"}]},
+    {"role": "user", "content": "List every file you touched and confirm completion in one line."}
+  ],
+  "params": {"max_tokens": 2048, "temperature": 0.0, "seed": 42},
+  "eval": {"type": "none", "criteria": "flusso tool-call completo su 3 turni; metriche: TTFT, TPOT, tok/s per turno, acceptance rate DFlash2"},
+  "context_target_tokens": 32768
+}

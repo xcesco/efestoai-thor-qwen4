@@ -1,0 +1,132 @@
+{
+  "run_id": "t09-20261223-200206",
+  "phase": "t09-campaign",
+  "bench_rc": 0,
+  "agentic_rc": 0,
+  "quality": {
+    "ok": false,
+    "n_workloads": 6,
+    "n_failed": 2
+  },
+  "claudecode": {
+    "ok": true,
+    "stream_ttft_s_median": 0.1343,
+    "stream_decode_tps_median": 47.88
+  },
+  "toolquality": {
+    "ok": true,
+    "w1_s_median": 0.7186,
+    "w2_s_median": 0.9904
+  },
+  "needle-260k": {
+    "ok": true,
+    "needle_code": "ZULU-7-7902699B",
+    "n_measured": 2,
+    "n_needle_hit": 2
+  },
+  "vision-qa": {
+    "ok": true
+  },
+  "vision-longctx": {
+    "ok": true
+  },
+  "bench": {
+    "n_measured": 21,
+    "n_skips": 2,
+    "n_failures": 0,
+    "aggregate_decode_tps_median": 65.534,
+    "power": {
+      "available": true,
+      "n_samples": 355,
+      "vdd_gpu_mw_avg": 31543.9,
+      "vdd_gpu_mw_max": 43975,
+      "vin_mw_avg": 76976.9,
+      "vin_mw_max": 106236,
+      "gpu_c_avg": 59.02,
+      "gpu_c_max": 64.062
+    }
+  },
+  "agentic": {
+    "n_tests": 4,
+    "n_pass": 4
+  },
+  "ok": false,
+  "budget": {
+    "ok": true,
+    "note": "C++/JSON: eval criteria unreachable at the manifest budget with v0.12 default thinking-on (reasoning exhausts the completion budget, finish=length, empty text). Both reachable with enable_thinking=false at the manifest budget AND with an escalated budget (x4, capped 4096) with thinking on. The 7U harness never checked content (reasoning_tokens==completion_tokens columns) and the v012 gate saw the same empty texts — the checks are new, not a harness regression.",
+    "configs": {
+      "code-programming-cpp-01": {
+        "manifest": {
+          "quality_ok": false,
+          "completion_tokens": 1024,
+          "reasoning_tokens": 1024,
+          "finish_reason": "length",
+          "wall_s": 9.2234
+        },
+        "manifest-thinking-off": {
+          "quality_ok": true,
+          "completion_tokens": 798,
+          "reasoning_tokens": 0,
+          "finish_reason": "stop",
+          "wall_s": 4.8231
+        },
+        "escalated-4096": {
+          "quality_ok": true,
+          "completion_tokens": 3111,
+          "reasoning_tokens": 1920,
+          "finish_reason": "stop",
+          "wall_s": 25.12
+        }
+      },
+      "json-structured-01": {
+        "manifest": {
+          "quality_ok": false,
+          "completion_tokens": 256,
+          "reasoning_tokens": 256,
+          "finish_reason": "length",
+          "wall_s": 2.7761
+        },
+        "manifest-thinking-off": {
+          "quality_ok": true,
+          "completion_tokens": 37,
+          "reasoning_tokens": 0,
+          "finish_reason": "stop",
+          "wall_s": 0.2979
+        },
+        "escalated-1024": {
+          "quality_ok": true,
+          "completion_tokens": 550,
+          "reasoning_tokens": 506,
+          "finish_reason": "stop",
+          "wall_s": 5.6653
+        }
+      }
+    }
+  },
+  "concurrency-second-sample": {
+    "ok": true,
+    "workload": "text-prose-it-01",
+    "levels": {
+      "6": {
+        "aggregate_tps": 295.95,
+        "max_requests_running_observed": 7.0,
+        "max_requests_waiting_observed": 0,
+        "finished_utc": "2026-12-23T20:19:01.933890+00:00"
+      },
+      "7": {
+        "aggregate_tps": 306.31,
+        "max_requests_running_observed": 8.0,
+        "max_requests_waiting_observed": 0,
+        "finished_utc": "2026-12-23T20:19:13.906572+00:00"
+      },
+      "8": {
+        "aggregate_tps": 187.26,
+        "max_requests_running_observed": 8.0,
+        "max_requests_waiting_observed": 1.0,
+        "finished_utc": "2026-12-23T20:19:35.961927+00:00"
+      }
+    },
+    "note": "Quiet window (loadavg ~4.1-4.6, T11 buildx finished). The campaign's concurrency-phase dips (per-request dec p50 16.5 @L6 / 14.8 @L8, wall 31.0s/34.7s) are attributed to the T11 docker build running at campaign start (loadavg 7.30). Second sample: L6 295.95 / L7 306.31 agg tok/s ~= 7U parity (7U L6 306.6 / L7 299.6 agg); L8 187.26 with max_running=8 + waiting=1 (user-session traffic joins the queue) — the L8 gap vs 7U (332.8 agg) is real, not noise. 7U per-request dec p50 for reference: L1 111.7 ... L8 41.6."
+  },
+  "quality_note": "quality probe: 4/6 workloads OK (code-edit, reasoning, longctx-8k, longctx-32k); code-programming-cpp-01 and json-structured-01 FAIL at manifest budget — see budget entry. claudecode/toolquality/needle-260k/vision-qa/vision-longctx/agentic(4/4) all OK."
+}

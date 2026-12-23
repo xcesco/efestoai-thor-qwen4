@@ -1,0 +1,10 @@
+{
+  "id": "code-programming-cpp-01",
+  "category": "code",
+  "description": "Scrittura di codice C++20 da zero (task di programmazione)",
+  "prompt": "Write a C++20 function that implements a thread-safe LRU cache with template key/value types, using std::shared_mutex. Include a brief usage example. Code only, no explanation.",
+  "images": [],
+  "params": {"max_tokens": 1024, "temperature": 0.0, "seed": 42},
+  "eval": {"type": "contains", "criteria": "output deve contenere 'shared_mutex' e 'template'"},
+  "context_target_tokens": 8192
+}

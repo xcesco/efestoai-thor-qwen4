@@ -1,0 +1,10 @@
+{
+  "id": "json-structured-01",
+  "category": "json",
+  "description": "Output JSON structured con schema imposto",
+  "prompt": "Extract from the following text a JSON object with keys: name (string), date (ISO string), amount (number).\n\nText: 'Invoice 2026-4581 issued by ACME Srl on March 3, 2026 for a total amount of 12450.75 EUR.'\n\nReturn JSON only.",
+  "images": [],
+  "params": {"max_tokens": 256, "temperature": 0.0, "seed": 7, "response_format": {"type": "json_object"}},
+  "eval": {"type": "json_schema", "criteria": "oggetto JSON valido con le 3 chiavi richieste"},
+  "context_target_tokens": 8192
+}
