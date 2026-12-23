@@ -14,6 +14,9 @@
 #   docker compose --profile uncensored up -d   # Pico Uncensored (+ abliteration LoRA)
 #   docker compose --profile production  up -d   # U-fp8 production (uncensored, 8 slots x 256K)
 #
+# `make up` (Makefile) DEFAULTS TO the production profile since T02
+# (2026-12-23); the other two remain one flag away (PROFILE=standard|uncensored).
+#
 # Selecting one profile and then the other requires recreating the container
 # (down + up); running both at once is impossible by design (same port and
 # container_name efestoai-thor-qwen4) and is never wanted (two model copies
@@ -24,7 +27,9 @@
 # served-model name 'qwen4', same API token) so Claude Code keeps working
 # unchanged. The qwen4 container is kept stopped (restart=no) as rollback;
 # the gpu-mutex watcher remains as a safety net. See
-# docs/switchover-qwen4-pico-20261221.md.
+# docs/switchover-qwen4-pico-20261221.md. The no-.env fallback default is
+# PICO_PORT=8000 (T02, 2026-12-23: the pre-switchover 8030 fallback is retired;
+# the service lives on 8000 permanently).
 #
 # Host bind address is configurable via PICO_BIND (.env); default 127.0.0.1
 # (localhost-only, AGENTS.md rule 2). Setting PICO_BIND=0.0.0.0 exposes the
@@ -49,13 +54,15 @@ x-pico-base: &pico-base
   container_name: efestoai-thor-qwen4
   restart: unless-stopped
   ports:
-    - "${PICO_BIND:-127.0.0.1}:${PICO_PORT:-8030}:${PICO_PORT:-8030}"
+    - "${PICO_BIND:-127.0.0.1}:${PICO_PORT:-8000}:${PICO_PORT:-8000}"
   volumes:
     - ./models:/models:ro
   environment: &pico-env
     PICO_MODEL_DIR: /models/${PICO_MODEL_NAME:-Qwen4-35B-A3B-NVFP4}
     PICO_DFLASH2_DIR: /models/${PICO_DFLASH2_NAME:-Qwen4-35B-A3B-DFlash2-Agent}
-    PICO_ALIAS: ${PICO_ALIAS:-qwen4-35b-a3b}
+    # Served model name: 'qwen4' by default — the name the retired vLLM
+    # service used, preserved since the 2026-12-21 switchover (.env.example).
+    PICO_ALIAS: ${PICO_ALIAS:-qwen4}
     # Defaults = production preset (8 slots × 262144 ctx, dense/kv fp8);
     # env-overridable — pico-production re-pins them to 8/fp8 (see below).
     PICO_MAX_SLOTS: ${PICO_MAX_SLOTS:-8}
@@ -92,7 +99,7 @@ x-pico-base: &pico-base
     PICO_GDN_L2_OUTFP8: ${PICO_GDN_L2_OUTFP8:-1}
     PICO_GDN_DEFER_M: ${PICO_GDN_DEFER_M:-4}
     PICO_HOST: 0.0.0.0   # server bind inside container; host exposure is PICO_BIND (ports:)
-    PICO_PORT: ${PICO_PORT:-8030}
+    PICO_PORT: ${PICO_PORT:-8000}
   deploy:
     resources:
       reservations:
@@ -101,7 +108,7 @@ x-pico-base: &pico-base
             count: all
             capabilities: [gpu]
   healthcheck:
-    test: ["CMD-SHELL", "curl -fsS http://127.0.0.1:${PICO_PORT:-8030}/health || exit 1"]
+    test: ["CMD-SHELL", "curl -fsS http://127.0.0.1:${PICO_PORT:-8000}/health || exit 1"]
     interval: 30s
     timeout: 5s
     retries: 5

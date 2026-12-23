@@ -6,13 +6,23 @@ SHELL := /bin/bash
 
 # Service port: single source of truth is the local .env (PICO_PORT). Since the
 # 2026-12-21 switchover Pico replaced the vLLM qwen4 service on port 8000.
-# Empty result (no .env) degrades gracefully to 8030 via the :- defaults in
-# compose and the test scripts; CLI/env override still wins (PORT=… make up).
+# Empty result (no .env) degrades gracefully to the project defaults below,
+# which match the compose :- default (8000 since T02); CLI/env override still
+# wins (PORT=… make up).
 PORT ?= $(shell sed -n 's/^PICO_PORT=//p' .env 2>/dev/null | head -1)
-HOST ?= 127.0.0.1
-# Compose profile selection: standard | uncensored (Phase 7A).
-# The two profiles are mutually exclusive (same port + container name).
-PROFILE ?= standard
+PORT := $(if $(strip $(PORT)),$(strip $(PORT)),8000)
+# Host bind address for the client-facing URL: same source of truth as the
+# compose `ports:` mapping (PICO_BIND in .env). Fallback 127.0.0.1 =
+# localhost-only (AGENTS.md rule 2); 0.0.0.0 authorized 2026-12-20.
+HOST ?= $(shell sed -n 's/^PICO_BIND=//p' .env 2>/dev/null | head -1)
+HOST := $(if $(strip $(HOST)),$(strip $(HOST)),127.0.0.1)
+# Compose profile selection: standard | uncensored | production (Phase 7A).
+# The three profiles are mutually exclusive (same port + container name).
+# DEFAULT since T02 (2026-12-23): production — the validated U-fp8 reference
+# preset (fp8 dense/KV, 8 slots x 262144 ctx, uncensored LoRA, vision on;
+# docs/config-production-20261221.md). Override per invocation:
+#   make up PROFILE=standard
+PROFILE ?= production
 RUN_ID ?= $(shell date +%Y%m%d-%H%M%S)
 RESULTS := benchmarks/results/$(RUN_ID)
 
@@ -39,7 +49,7 @@ models: ## Download HF checkpoints (resumable; RadixArk NVFP4 + drafters)
 test-model: ## Validate inference with the real model (requires dedicated memory window, see R-03)
 	@./scripts/test-model.sh
 
-up: ## Start the inference service (PROFILE=standard|uncensored|production) on $(HOST):$(PORT)
+up: ## Start the inference service (PROFILE=standard|uncensored|production; default production) on $(HOST):$(PORT)
 	@./scripts/gpu-mutex.sh ensure-pico-exclusive
 	@# Container name: efestoai-thor-qwen4 since T01; pico-qwen4 is the legacy
 	@# name of the container still running on Odino until the T06 migration.

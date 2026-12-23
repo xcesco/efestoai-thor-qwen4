@@ -1,9 +1,14 @@
 # efestoai-thor-qwen4 — engine configuration defaults
 # These values are consumed by docker-compose.yml / scripts via environment
 # variables (see .env.example). Kept as documentation of the validated profile.
+# Aligned to the PRODUCTION preset (T02, 2026-12-23): the default profile of
+# `make up` — fp8 dense/KV, 8 slots x 262144 ctx, DFlash2-Agent drafter,
+# uncensored abliteration LoRA, vision on, service on port 8000
+# (docs/config-production-20261221.md; campaign 7U evidence in
+# benchmarks/results/7u-20261221/u-fp8-8slot/).
 
 profile: jetson-thor-t5000-default
-upstream_ref: v0.10.0 (8368e682fce932d7fea9ef4052ffd176e54fd3f8)
+upstream_ref: v0.12.0 (6b747da37d307580f82c409b106fa0ce4ee23f9a)
 
 model:
   dir: models/Qwen4-35B-A3B-NVFP4
@@ -19,17 +24,35 @@ drafter:
   tensors: 81
   # Alternative (original): RadixArk/Qwen4-35B-A3B-Dflash2 rev 162f0a55c9d0649a91eaf7d4514df15f6c5c95c8
 
+lora:
+  dir: models/Qwen4-35B-A3B-Uncensored-LoRA   # abliteration LoRA (rank-2, 26 layers 8-33);
+                                              # loaded by the production/uncensored profiles
+                                              # (PICO_LORA_DIR); standard profile: none.
+
+# Vision tower: compiled in the binary, ON by default (ViT 27L bf16 + merger,
+# 851.8 MiB; C++ preprocessing in vision_prep.cpp — no ffmpeg/PyTorch needed).
+# Images: <=32 parts/request (base64, data:URL, http://, file:// with
+# PICO_ALLOW_LOCAL_IMAGE_PATHS). No audio tower in the checkpoint.
+
 engine:
   dense_dtype: fp8        # lossless-on-NVFP4 defaults upstream; do NOT change without parity tests
   kv_dtype: fp8
-  max_slots: 4            # 4 concurrent agents (project requirement); max supported 8
-  max_context: 262144      # 256K tokens per sequence
+  max_slots: 8            # production preset (campaign 7U: 322.0 tok/s aggregate at 8 concurrent
+                          # sessions — project record); max supported 8. The `production` compose
+                          # profile pins 8/fp8/fp8 regardless of .env (reproducible reference).
+  max_context: 262144     # 256K tokens per sequence (engine native default)
   kv_ram_cache_gb: 0      # L2 RAM prefix cache: off by default (enable per DEPLOY_AGENT guidance after baseline)
+  ple_cache_mb: 512       # PICO_PLE_CACHE_MB — PLE userspace cache in HOST RAM (safetensors.cpp,
+                          # 0..8192 MiB; upstream default 2048). NOT VRAM. The local .env on Odino
+                          # pins 512 (memory-tight shared mode, risk R-03); production does not pin it.
 
 service:
-  host: 127.0.0.1         # localhost-only initially (project constraint)
-  port: 8030              # dedicated project port (8000 is used by existing vLLM services)
-  alias: qwen4-35b-a3b
+  host: 0.0.0.0           # PICO_BIND — all interfaces (authorized 2026-12-20, AGENTS.md rule 2
+                          # override); authenticated via PICO_API_KEY (.env, never committed)
+  port: 8000              # project port since the 2026-12-21 switchover (Pico REPLACED the vLLM
+                          # qwen4 service on the same port; the pre-switchover 8030 is retired)
+  alias: qwen4            # served model name (PICO_ALIAS) — preserved from the retired vLLM
+                          # service so existing clients (incl. Claude Code) keep working
 
 platform_notes:
   sm_count: 20             # Jetson AGX Thor T5000 (upstream kernels tuned for 14-SM DRIVE Thor)
