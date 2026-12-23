@@ -1,0 +1,30 @@
+=== t09 quality probe ===
+  [code-edit-python-01 rep0] status=200 comp=131 reasoning=12 quality=OK (fixed function uses extend/append loop) wall=0.55s
+  [code-edit-python-01 rep1] status=200 comp=131 reasoning=12 quality=OK (fixed function uses extend/append loop) wall=0.54s
+  [code-edit-python-01 rep2] status=200 comp=131 reasoning=12 quality=OK (fixed function uses extend/append loop) wall=0.54s
+  [code-programming-cpp-01 rep0] status=200 comp=1024 reasoning=1024 quality=FAIL (shared_mutex/template missing) wall=5.04s
+  [code-programming-cpp-01 rep1] status=200 comp=1024 reasoning=1024 quality=FAIL (shared_mutex/template missing) wall=4.98s
+  [code-programming-cpp-01 rep2] status=200 comp=1024 reasoning=1024 quality=FAIL (shared_mutex/template missing) wall=4.93s
+  [json-structured-01 rep0] status=200 comp=256 reasoning=256 quality=FAIL (invalid JSON: Expecting value: line 1 column 1 (char 0)) wall=1.61s
+  [json-structured-01 rep1] status=200 comp=256 reasoning=256 quality=FAIL (invalid JSON: Expecting value: line 1 column 1 (char 0)) wall=1.59s
+  [json-structured-01 rep2] status=200 comp=256 reasoning=256 quality=FAIL (invalid JSON: Expecting value: line 1 column 1 (char 0)) wall=1.59s
+  [reasoning-puzzle-01 rep0] status=200 comp=48 reasoning=43 quality=OK (exact answer 144 present) wall=0.30s
+  [reasoning-puzzle-01 rep1] status=200 comp=48 reasoning=43 quality=OK (exact answer 144 present) wall=0.29s
+  [reasoning-puzzle-01 rep2] status=200 comp=48 reasoning=43 quality=OK (exact answer 144 present) wall=0.29s
+  [longctx-8k-seed7 rep0] status=200 comp=36 reasoning=20 quality=OK (needle ZULU-7-7902699B HIT) wall=0.95s
+  [longctx-8k-seed7 rep1] status=200 comp=36 reasoning=20 quality=OK (needle ZULU-7-7902699B HIT) wall=0.70s
+  [longctx-8k-seed7 rep2] status=200 comp=36 reasoning=20 quality=OK (needle ZULU-7-7902699B HIT) wall=0.70s
+  [longctx-32k-seed7 rep0] status=200 comp=36 reasoning=20 quality=OK (needle ZULU-7-7902699B HIT) wall=2.74s
+  [longctx-32k-seed7 rep1] status=200 comp=36 reasoning=20 quality=OK (needle ZULU-7-7902699B HIT) wall=0.69s
+  [longctx-32k-seed7 rep2] status=200 comp=36 reasoning=20 quality=OK (needle ZULU-7-7902699B HIT) wall=0.69s
+quality: 6 workloads, 2 failed -> ok=False
+rc=0
+=== t09 claudecode probe ===
+  [pong rep0] status=200 text='PONG' ok=True
+  [pong rep1] status=200 text='PONG' ok=True
+  [pong rep2] status=200 text='PONG' ok=True
+  [stream rep0] ttft=0.0674s wall=4.89s out_tokens=512 tok/s=104.7 ok=True
+  [stream rep1] ttft=0.0641s wall=4.82s out_tokens=512 tok/s=106.33 ok=True
+  [stream rep2] ttft=0.0643s wall=4.77s out_tokens=512 tok/s=107.27 ok=True
+claudecode: ok=True ttft_med=0.0643 tok/s_med=106.33
+rc=0

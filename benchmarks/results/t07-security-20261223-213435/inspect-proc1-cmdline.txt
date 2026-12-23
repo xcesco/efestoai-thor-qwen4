@@ -1,0 +1,1 @@
+/opt/pico/bin/pico-qwen4 --model /models/Qwen4-35B-A3B-NVFP4 --dflash2 /models/Qwen4-35B-A3B-DFlash2-Agent --api-key vllm_icp...(len 37) --lora /models/Qwen4-35B-A3B-Uncensored-LoRA --dense-dtype fp8 --kv-dtype fp8 --max-slots 8 --max-context 262144 --serve-http --host 0.0.0.0 --port 8000 --alias qwen4 --web-dir /opt/pico/web 

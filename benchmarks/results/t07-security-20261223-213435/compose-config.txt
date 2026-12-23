@@ -1,0 +1,57 @@
+name: efestoai-thor-qwen4
+services: {}
+x-pico-base:
+  build:
+    args:
+      BUILD_SHA: unknown
+      IMAGE_VERSION: 1.0.0
+      PICO_REF: v0.12.0
+      PICO_SHA: 6b747da37d307580f82c409b106fa0ce4ee23f9a
+    context: .
+    target: runtime
+  container_name: efestoai-thor-qwen4
+  deploy:
+    resources:
+      reservations:
+        devices:
+          - capabilities:
+              - gpu
+            count: all
+            driver: nvidia
+  environment:
+    PICO_ALIAS: qwen4
+    PICO_API_KEY: ""
+    PICO_DDTREE: auto
+    PICO_DENSE_DTYPE: fp8
+    PICO_DF_SPLITS: "7"
+    PICO_DF2_NVFP4: ""
+    PICO_DFLASH2_DIR: /models/Qwen4-35B-A3B-DFlash2-Agent
+    PICO_EXTRA_ARGS: ""
+    PICO_GDN_DEFER_M: "4"
+    PICO_GDN_L2_OUTFP8: "1"
+    PICO_HOST: 0.0.0.0
+    PICO_KV_DTYPE: fp8
+    PICO_KV_RAM_CACHE_GB: "0"
+    PICO_L2_PIN_GDN: ""
+    PICO_MAX_CONTEXT: "262144"
+    PICO_MAX_SLOTS: "8"
+    PICO_MODEL_DIR: /models/Qwen4-35B-A3B-NVFP4
+    PICO_MOE_FUSE_HC4: "0"
+    PICO_PLE_CACHE_MB: "2048"
+    PICO_PORT: "8000"
+    PICO_QSA_BSPLITS: "7"
+    PICO_QSA_VER_SPLITS: "7"
+  healthcheck:
+    interval: 30s
+    retries: 5
+    start_period: 480s
+    test:
+      - CMD-SHELL
+      - curl -fsS http://127.0.0.1:8000/health || exit 1
+    timeout: 5s
+  image: efestoai-thor-qwen4:runtime
+  ports:
+    - 127.0.0.1:8000:8000
+  restart: unless-stopped
+  volumes:
+    - ./models:/models:ro

@@ -1,0 +1,116 @@
+{
+  "probe": "budget",
+  "model": "qwen4",
+  "workloads": [
+    {
+      "workload": "code-programming-cpp-01",
+      "category": "code",
+      "runs": [
+        {
+          "config": "manifest",
+          "max_tokens": 1024,
+          "enable_thinking": true,
+          "status": 200,
+          "wall_s": 6.8406,
+          "prompt_tokens": 61,
+          "completion_tokens": 1024,
+          "cached_tokens": 0,
+          "reasoning_tokens": 1024,
+          "finish_reason": "length",
+          "text_head": "",
+          "quality_ok": false,
+          "quality_reason": "shared_mutex/template missing",
+          "decode_tps": 149.69
+        },
+        {
+          "config": "manifest-thinking-off",
+          "max_tokens": 1024,
+          "enable_thinking": false,
+          "status": 200,
+          "wall_s": 3.5451,
+          "prompt_tokens": 62,
+          "completion_tokens": 828,
+          "cached_tokens": 0,
+          "reasoning_tokens": 0,
+          "finish_reason": "stop",
+          "text_head": "```cpp\n#include <shared_mutex>\n#include <optional>\n#include <list>\n#include <unordered_map>\n#include <iostream>\n#include <string>\n#include <sstream>\n\ntemplate <typename K, typename V>\nclass LRUCache {",
+          "quality_ok": true,
+          "quality_reason": "shared_mutex+template present",
+          "decode_tps": 233.56
+        },
+        {
+          "config": "escalated-4096",
+          "max_tokens": 4096,
+          "enable_thinking": true,
+          "status": 200,
+          "wall_s": 16.2061,
+          "prompt_tokens": 61,
+          "completion_tokens": 3208,
+          "cached_tokens": 0,
+          "reasoning_tokens": 1883,
+          "finish_reason": "stop",
+          "text_head": "```cpp\n#include <cstddef>\n#include <functional>\n#include <iostream>\n#include <list>\n#include <mutex>\n#include <optional>\n#include <shared_mutex>\n#include <string>\n#include <thread>\n#include <unordered",
+          "quality_ok": true,
+          "quality_reason": "shared_mutex+template present",
+          "decode_tps": 197.95
+        }
+      ]
+    },
+    {
+      "workload": "json-structured-01",
+      "category": "json",
+      "runs": [
+        {
+          "config": "manifest",
+          "max_tokens": 256,
+          "enable_thinking": true,
+          "status": 200,
+          "wall_s": 1.5997,
+          "prompt_tokens": 119,
+          "completion_tokens": 256,
+          "cached_tokens": 0,
+          "reasoning_tokens": 256,
+          "finish_reason": "length",
+          "text_head": "",
+          "quality_ok": false,
+          "quality_reason": "invalid JSON: Expecting value: line 1 column 1 (char 0)",
+          "decode_tps": 160.03
+        },
+        {
+          "config": "manifest-thinking-off",
+          "max_tokens": 256,
+          "enable_thinking": false,
+          "status": 200,
+          "wall_s": 0.2113,
+          "prompt_tokens": 120,
+          "completion_tokens": 37,
+          "cached_tokens": 0,
+          "reasoning_tokens": 0,
+          "finish_reason": "stop",
+          "text_head": "{\"name\": \"ACME Srl\", \"date\": \"2026-03-03\", \"amount\": 12450.75}",
+          "quality_ok": true,
+          "quality_reason": "valid JSON object with name/date/amount (amount numeric)",
+          "decode_tps": 175.14
+        },
+        {
+          "config": "escalated-1024",
+          "max_tokens": 1024,
+          "enable_thinking": true,
+          "status": 200,
+          "wall_s": 3.066,
+          "prompt_tokens": 119,
+          "completion_tokens": 483,
+          "cached_tokens": 0,
+          "reasoning_tokens": 445,
+          "finish_reason": "stop",
+          "text_head": "{\"name\": \"ACME Srl\", \"date\": \"2026-03-03\", \"amount\": 12450.75}",
+          "quality_ok": true,
+          "quality_reason": "valid JSON object with name/date/amount (amount numeric)",
+          "decode_tps": 157.54
+        }
+      ]
+    }
+  ],
+  "finished_utc": "2026-12-23T20:36:39.941916+00:00",
+  "ok": true
+}

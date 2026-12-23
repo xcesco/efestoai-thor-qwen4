@@ -1,0 +1,49 @@
+=== rollback inventory (2026-12-23T20:36:55Z) ===
+
+--- previous release image (runtime-prev / Hub qwen4-v1.0.0) ---
+ID=sha256:51d5b70672bb13486b59469078b3edfd59d057fa82fd2051ec2cd14234febec8
+RepoTags=["efestoai-thor-qwen4:runtime-prev","pico-qwen4-jetson-thor:runtime","pico-qwen4-jetson-thor:runtime-cuda135-v12","xcesco/efestoai-thor:qwen4-v1.0.0"]
+RepoDigests=["efestoai-thor-qwen4@sha256:51d5b70672bb13486b59469078b3edfd59d057fa82fd2051ec2cd14234febec8","pico-qwen4-jetson-thor@sha256:51d5b70672bb13486b59469078b3edfd59d057fa82fd2051ec2cd14234febec8","xcesco/efestoai-thor@sha256:51d5b70672bb13486b59469078b3edfd59d057fa82fd2051ec2cd14234febec8"]
+Created=2026-12-23T14:34:40.02185701+01:00
+Labels={"org.opencontainers.image.version":"24.04"}
+
+--- live container ---
+Image=sha256:d87d8b4b39bae8a9be33d6100355d7940003eb11ba8278a92e38a9b8c850ad4e
+ImageName=efestoai-thor-qwen4:runtime
+Status=running Healthy=healthy
+StartedAt=2026-12-23T19:40:51.266036722Z
+Restart={"Name":"unless-stopped","MaximumRetryCount":0}
+
+--- rollback vLLM container (qwen4) ---
+Image=xcesco/vllm-qwen4-thor:2026.12
+Status=exited ExitCode=0
+Restart={"Name":"no","MaximumRetryCount":0}
+
+--- Hub release manifest (previous release) ---
+{
+   "schemaVersion": 2,
+   "mediaType": "application/vnd.oci.image.index.v1+json",
+   "manifests": [
+      {
+         "mediaType": "application/vnd.oci.image.manifest.v1+json",
+         "size": 2191,
+         "digest": "sha256:32eb41bc101dd8a38d33080183467fa424f9d3da01d93a74c899a3999044e53c",
+         "platform": {
+            "architecture": "arm64",
+            "os": "linux"
+         }
+      },
+      {
+         "mediaType": "application/vnd.oci.image.manifest.v1+json",
+         "size": 566,
+         "digest": "sha256:e562f4b2bfe8125839f7a3da525f624993a90f12aa970c2c8051eda496421b40",
+         "platform": {
+            "architecture": "unknown",
+            "os": "unknown"
+         }
+      }
+   ]
+}
+
+--- Hub new repo (expected 404) ---
+no such manifest: docker.io/xcesco/efestoai-thor-qwen4:1.0.0

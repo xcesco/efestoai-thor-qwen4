@@ -1,0 +1,311 @@
+# HELP pico_qwen4_info Static server configuration metadata.
+# TYPE pico_qwen4_info gauge
+pico_qwen4_info{model="qwen4",max_context="262144",max_slots="8"} 1
+# HELP pico_qwen4_uptime_seconds HTTP server process uptime in seconds.
+# TYPE pico_qwen4_uptime_seconds gauge
+pico_qwen4_uptime_seconds 3187.826585
+# HELP pico_qwen4_engine_up Whether the in-process pico-qwen4 engine is healthy (1=up, 0=down).
+# TYPE pico_qwen4_engine_up gauge
+pico_qwen4_engine_up 1
+# HELP pico_qwen4_max_slots Configured maximum concurrent engine slots (0 if unspecified).
+# TYPE pico_qwen4_max_slots gauge
+pico_qwen4_max_slots 8
+# HELP pico_qwen4_max_context_tokens Configured maximum context length per slot in tokens.
+# TYPE pico_qwen4_max_context_tokens gauge
+pico_qwen4_max_context_tokens 262144
+# HELP pico_qwen4_requests_in_flight Total inference requests currently submitted to the engine (running + waiting).
+# TYPE pico_qwen4_requests_in_flight gauge
+pico_qwen4_requests_in_flight 0
+# HELP pico_qwen4_requests_running Estimated inference requests actively occupying engine slots.
+# TYPE pico_qwen4_requests_running gauge
+pico_qwen4_requests_running 0
+# HELP pico_qwen4_requests_waiting Estimated inference requests queued waiting for an engine slot.
+# TYPE pico_qwen4_requests_waiting gauge
+pico_qwen4_requests_waiting 0
+# HELP pico_qwen4_requests_prefilling In-flight inference requests waiting for their first output token.
+# TYPE pico_qwen4_requests_prefilling gauge
+pico_qwen4_requests_prefilling 0
+# HELP pico_qwen4_requests_decoding In-flight inference requests actively streaming output tokens.
+# TYPE pico_qwen4_requests_decoding gauge
+pico_qwen4_requests_decoding 0
+# HELP pico_qwen4_requests_total Total inference requests by endpoint, stream mode, and terminal status.
+# TYPE pico_qwen4_requests_total counter
+pico_qwen4_requests_total{endpoint="/v1/chat/completions",stream="false",status="error"} 1
+pico_qwen4_requests_total{endpoint="/v1/chat/completions",stream="false",status="ok"} 168
+pico_qwen4_requests_total{endpoint="/v1/chat/completions",stream="true",status="ok"} 14
+pico_qwen4_requests_total{endpoint="/v1/messages",stream="false",status="ok"} 7
+pico_qwen4_requests_total{endpoint="/v1/messages",stream="true",status="ok"} 430
+# HELP pico_qwen4_request_finish_reason_total Completed inference requests by normalized finish reason.
+# TYPE pico_qwen4_request_finish_reason_total counter
+pico_qwen4_request_finish_reason_total{finish_reason="length"} 96
+pico_qwen4_request_finish_reason_total{finish_reason="stop"} 112
+pico_qwen4_request_finish_reason_total{finish_reason="tool_calls"} 411
+# HELP pico_qwen4_request_errors_total Total failed HTTP requests by endpoint and error type.
+# TYPE pico_qwen4_request_errors_total counter
+pico_qwen4_request_errors_total{endpoint="/v1/chat/completions",error_type="context_length_exceeded"} 1
+# HELP pico_qwen4_token_count_requests_total Total token-counting API requests by endpoint.
+# TYPE pico_qwen4_token_count_requests_total counter
+pico_qwen4_token_count_requests_total{endpoint="/v1/messages/count_tokens"} 3
+# HELP pico_qwen4_prompt_tokens_total Cumulative full prompt tokens across completed requests (includes cached prefix).
+# TYPE pico_qwen4_prompt_tokens_total counter
+pico_qwen4_prompt_tokens_total 38031388
+# HELP pico_qwen4_prompt_tokens_cached_total Cumulative prompt tokens reused from GPU prefix cache.
+# TYPE pico_qwen4_prompt_tokens_cached_total counter
+pico_qwen4_prompt_tokens_cached_total 35310850
+# HELP pico_qwen4_prompt_tokens_computed_total Cumulative uncached prompt tokens actually computed by prefill.
+# TYPE pico_qwen4_prompt_tokens_computed_total counter
+pico_qwen4_prompt_tokens_computed_total 2720538
+# HELP pico_qwen4_prefix_cache_hit_ratio Cumulative prompt token prefix-cache hit ratio (0..1).
+# TYPE pico_qwen4_prefix_cache_hit_ratio gauge
+pico_qwen4_prefix_cache_hit_ratio 0.928466
+# HELP pico_qwen4_generation_tokens_total Cumulative output tokens generated (incremented live as tokens stream).
+# TYPE pico_qwen4_generation_tokens_total counter
+pico_qwen4_generation_tokens_total 464915
+# HELP pico_qwen4_completed_generation_tokens_total Cumulative output tokens over completed requests (aligned with decode_seconds and verify_steps).
+# TYPE pico_qwen4_completed_generation_tokens_total counter
+pico_qwen4_completed_generation_tokens_total 464915
+# HELP pico_qwen4_decode_verify_steps_total Cumulative engine decode/DFlash2 verify steps over completed requests.
+# TYPE pico_qwen4_decode_verify_steps_total counter
+pico_qwen4_decode_verify_steps_total 142768
+# HELP pico_qwen4_decode_tokens_per_step_avg Cumulative average output tokens emitted per verify step (DFlash2 acceptance length).
+# TYPE pico_qwen4_decode_tokens_per_step_avg gauge
+pico_qwen4_decode_tokens_per_step_avg 3.256437
+# HELP pico_qwen4_time_to_first_token_seconds End-to-end HTTP time to first token (TTFT) in seconds for completed requests.
+# TYPE pico_qwen4_time_to_first_token_seconds histogram
+pico_qwen4_time_to_first_token_seconds_bucket{le="0.02"} 0
+pico_qwen4_time_to_first_token_seconds_bucket{le="0.05"} 5
+pico_qwen4_time_to_first_token_seconds_bucket{le="0.1"} 14
+pico_qwen4_time_to_first_token_seconds_bucket{le="0.25"} 175
+pico_qwen4_time_to_first_token_seconds_bucket{le="0.5"} 390
+pico_qwen4_time_to_first_token_seconds_bucket{le="1"} 537
+pico_qwen4_time_to_first_token_seconds_bucket{le="2.5"} 578
+pico_qwen4_time_to_first_token_seconds_bucket{le="5"} 598
+pico_qwen4_time_to_first_token_seconds_bucket{le="10"} 606
+pico_qwen4_time_to_first_token_seconds_bucket{le="20"} 610
+pico_qwen4_time_to_first_token_seconds_bucket{le="40"} 616
+pico_qwen4_time_to_first_token_seconds_bucket{le="60"} 619
+pico_qwen4_time_to_first_token_seconds_bucket{le="120"} 619
+pico_qwen4_time_to_first_token_seconds_bucket{le="+Inf"} 619
+pico_qwen4_time_to_first_token_seconds_sum 757.882047
+pico_qwen4_time_to_first_token_seconds_count 619
+# HELP pico_qwen4_request_prefill_seconds Engine-measured GPU prefill duration in seconds for completed requests.
+# TYPE pico_qwen4_request_prefill_seconds histogram
+pico_qwen4_request_prefill_seconds_bucket{le="0.02"} 0
+pico_qwen4_request_prefill_seconds_bucket{le="0.05"} 5
+pico_qwen4_request_prefill_seconds_bucket{le="0.1"} 83
+pico_qwen4_request_prefill_seconds_bucket{le="0.25"} 345
+pico_qwen4_request_prefill_seconds_bucket{le="0.5"} 463
+pico_qwen4_request_prefill_seconds_bucket{le="1"} 548
+pico_qwen4_request_prefill_seconds_bucket{le="2.5"} 587
+pico_qwen4_request_prefill_seconds_bucket{le="5"} 603
+pico_qwen4_request_prefill_seconds_bucket{le="10"} 611
+pico_qwen4_request_prefill_seconds_bucket{le="20"} 615
+pico_qwen4_request_prefill_seconds_bucket{le="40"} 616
+pico_qwen4_request_prefill_seconds_bucket{le="60"} 619
+pico_qwen4_request_prefill_seconds_bucket{le="120"} 619
+pico_qwen4_request_prefill_seconds_bucket{le="+Inf"} 619
+pico_qwen4_request_prefill_seconds_sum 540.931417
+pico_qwen4_request_prefill_seconds_count 619
+# HELP pico_qwen4_request_decode_seconds Engine-measured GPU decode duration in seconds for completed requests.
+# TYPE pico_qwen4_request_decode_seconds histogram
+pico_qwen4_request_decode_seconds_bucket{le="0.05"} 4
+pico_qwen4_request_decode_seconds_bucket{le="0.1"} 8
+pico_qwen4_request_decode_seconds_bucket{le="0.25"} 20
+pico_qwen4_request_decode_seconds_bucket{le="0.5"} 55
+pico_qwen4_request_decode_seconds_bucket{le="1"} 91
+pico_qwen4_request_decode_seconds_bucket{le="2.5"} 163
+pico_qwen4_request_decode_seconds_bucket{le="5"} 280
+pico_qwen4_request_decode_seconds_bucket{le="10"} 403
+pico_qwen4_request_decode_seconds_bucket{le="20"} 537
+pico_qwen4_request_decode_seconds_bucket{le="40"} 590
+pico_qwen4_request_decode_seconds_bucket{le="60"} 606
+pico_qwen4_request_decode_seconds_bucket{le="120"} 617
+pico_qwen4_request_decode_seconds_bucket{le="+Inf"} 619
+pico_qwen4_request_decode_seconds_sum 6773.056388
+pico_qwen4_request_decode_seconds_count 619
+# HELP pico_qwen4_request_duration_seconds End-to-end HTTP request wall-clock duration in seconds for completed requests.
+# TYPE pico_qwen4_request_duration_seconds histogram
+pico_qwen4_request_duration_seconds_bucket{le="0.05"} 0
+pico_qwen4_request_duration_seconds_bucket{le="0.1"} 4
+pico_qwen4_request_duration_seconds_bucket{le="0.25"} 5
+pico_qwen4_request_duration_seconds_bucket{le="0.5"} 18
+pico_qwen4_request_duration_seconds_bucket{le="1"} 51
+pico_qwen4_request_duration_seconds_bucket{le="2.5"} 128
+pico_qwen4_request_duration_seconds_bucket{le="5"} 238
+pico_qwen4_request_duration_seconds_bucket{le="10"} 396
+pico_qwen4_request_duration_seconds_bucket{le="20"} 524
+pico_qwen4_request_duration_seconds_bucket{le="40"} 583
+pico_qwen4_request_duration_seconds_bucket{le="60"} 605
+pico_qwen4_request_duration_seconds_bucket{le="120"} 616
+pico_qwen4_request_duration_seconds_bucket{le="300"} 619
+pico_qwen4_request_duration_seconds_bucket{le="+Inf"} 619
+pico_qwen4_request_duration_seconds_sum 7533.673622
+pico_qwen4_request_duration_seconds_count 619
+# HELP pico_qwen4_inter_token_latency_seconds Observed inter-token arrival latency in seconds between consecutive streamed tokens.
+# TYPE pico_qwen4_inter_token_latency_seconds histogram
+pico_qwen4_inter_token_latency_seconds_bucket{le="0.001"} 321643
+pico_qwen4_inter_token_latency_seconds_bucket{le="0.0025"} 321665
+pico_qwen4_inter_token_latency_seconds_bucket{le="0.005"} 321665
+pico_qwen4_inter_token_latency_seconds_bucket{le="0.01"} 321665
+pico_qwen4_inter_token_latency_seconds_bucket{le="0.02"} 323052
+pico_qwen4_inter_token_latency_seconds_bucket{le="0.05"} 422603
+pico_qwen4_inter_token_latency_seconds_bucket{le="0.1"} 460146
+pico_qwen4_inter_token_latency_seconds_bucket{le="0.25"} 460683
+pico_qwen4_inter_token_latency_seconds_bucket{le="0.5"} 463768
+pico_qwen4_inter_token_latency_seconds_bucket{le="1"} 463773
+pico_qwen4_inter_token_latency_seconds_bucket{le="2.5"} 463773
+pico_qwen4_inter_token_latency_seconds_bucket{le="+Inf"} 463773
+pico_qwen4_inter_token_latency_seconds_sum 6770.133326
+pico_qwen4_inter_token_latency_seconds_count 463773
+# HELP pico_qwen4_vision_requests_total Completed inference requests containing at least one image.
+# TYPE pico_qwen4_vision_requests_total counter
+pico_qwen4_vision_requests_total 2
+# HELP pico_qwen4_vision_images_total Total images preprocessed across multimodal requests.
+# TYPE pico_qwen4_vision_images_total counter
+pico_qwen4_vision_images_total 2
+# HELP pico_qwen4_vision_image_tokens_total Total merged visual tokens expanded across multimodal requests.
+# TYPE pico_qwen4_vision_image_tokens_total counter
+pico_qwen4_vision_image_tokens_total 392
+# HELP pico_qwen4_vision_preprocess_seconds CPU image decode, smart_resize, and BF16 patchify latency in seconds.
+# TYPE pico_qwen4_vision_preprocess_seconds histogram
+pico_qwen4_vision_preprocess_seconds_bucket{le="0.005"} 1
+pico_qwen4_vision_preprocess_seconds_bucket{le="0.01"} 2
+pico_qwen4_vision_preprocess_seconds_bucket{le="0.025"} 2
+pico_qwen4_vision_preprocess_seconds_bucket{le="0.05"} 2
+pico_qwen4_vision_preprocess_seconds_bucket{le="0.1"} 2
+pico_qwen4_vision_preprocess_seconds_bucket{le="0.25"} 2
+pico_qwen4_vision_preprocess_seconds_bucket{le="0.5"} 2
+pico_qwen4_vision_preprocess_seconds_bucket{le="1"} 2
+pico_qwen4_vision_preprocess_seconds_bucket{le="2.5"} 2
+pico_qwen4_vision_preprocess_seconds_bucket{le="5"} 2
+pico_qwen4_vision_preprocess_seconds_bucket{le="10"} 2
+pico_qwen4_vision_preprocess_seconds_bucket{le="+Inf"} 2
+pico_qwen4_vision_preprocess_seconds_sum 0.006924
+pico_qwen4_vision_preprocess_seconds_count 2
+# HELP pico_qwen4_vision_prefill_seconds Engine-measured GPU prefill duration (including ViT encoding) in seconds for multimodal requests.
+# TYPE pico_qwen4_vision_prefill_seconds histogram
+pico_qwen4_vision_prefill_seconds_bucket{le="0.05"} 0
+pico_qwen4_vision_prefill_seconds_bucket{le="0.1"} 0
+pico_qwen4_vision_prefill_seconds_bucket{le="0.25"} 1
+pico_qwen4_vision_prefill_seconds_bucket{le="0.5"} 1
+pico_qwen4_vision_prefill_seconds_bucket{le="1"} 1
+pico_qwen4_vision_prefill_seconds_bucket{le="2.5"} 2
+pico_qwen4_vision_prefill_seconds_bucket{le="5"} 2
+pico_qwen4_vision_prefill_seconds_bucket{le="10"} 2
+pico_qwen4_vision_prefill_seconds_bucket{le="20"} 2
+pico_qwen4_vision_prefill_seconds_bucket{le="40"} 2
+pico_qwen4_vision_prefill_seconds_bucket{le="60"} 2
+pico_qwen4_vision_prefill_seconds_bucket{le="120"} 2
+pico_qwen4_vision_prefill_seconds_bucket{le="+Inf"} 2
+pico_qwen4_vision_prefill_seconds_sum 1.217161
+pico_qwen4_vision_prefill_seconds_count 2
+# HELP vllm:num_requests_running Number of requests currently running on GPU.
+# TYPE vllm:num_requests_running gauge
+vllm:num_requests_running{model_name="qwen4"} 0
+# HELP vllm:num_requests_waiting Number of requests waiting to be processed.
+# TYPE vllm:num_requests_waiting gauge
+vllm:num_requests_waiting{model_name="qwen4"} 0
+# HELP vllm:num_preemptions_total Cumulative number of preemptions from the engine.
+# TYPE vllm:num_preemptions_total counter
+vllm:num_preemptions_total{model_name="qwen4"} 0
+# HELP vllm:prompt_tokens_total Number of prefill tokens processed.
+# TYPE vllm:prompt_tokens_total counter
+vllm:prompt_tokens_total{model_name="qwen4"} 38031388
+# HELP vllm:prompt_tokens_cached_total Number of prefill tokens served from prefix cache.
+# TYPE vllm:prompt_tokens_cached_total counter
+vllm:prompt_tokens_cached_total{model_name="qwen4"} 35310850
+# HELP vllm:prompt_tokens_by_source_total Number of prefill tokens broken down by compute vs prefix cache hit.
+# TYPE vllm:prompt_tokens_by_source_total counter
+vllm:prompt_tokens_by_source_total{model_name="qwen4",source="local_compute"} 2720538
+vllm:prompt_tokens_by_source_total{model_name="qwen4",source="local_cache_hit"} 35310850
+# HELP vllm:generation_tokens_total Number of generation tokens processed.
+# TYPE vllm:generation_tokens_total counter
+vllm:generation_tokens_total{model_name="qwen4"} 464915
+# HELP vllm:prefix_cache_queries_total Number of prefix cache queries in terms of tokens.
+# TYPE vllm:prefix_cache_queries_total counter
+vllm:prefix_cache_queries_total{model_name="qwen4"} 38031388
+# HELP vllm:prefix_cache_hits_total Number of prefix cache hits in terms of tokens.
+# TYPE vllm:prefix_cache_hits_total counter
+vllm:prefix_cache_hits_total{model_name="qwen4"} 35310850
+# HELP vllm:request_success_total Count of successfully processed requests.
+# TYPE vllm:request_success_total counter
+vllm:request_success_total{model_name="qwen4",finished_reason="length"} 96
+vllm:request_success_total{model_name="qwen4",finished_reason="stop"} 112
+vllm:request_success_total{model_name="qwen4",finished_reason="tool_calls"} 411
+# HELP vllm:time_to_first_token_seconds Histogram of time to first token in seconds.
+# TYPE vllm:time_to_first_token_seconds histogram
+vllm:time_to_first_token_seconds_bucket{model_name="qwen4",le="0.02"} 0
+vllm:time_to_first_token_seconds_bucket{model_name="qwen4",le="0.05"} 5
+vllm:time_to_first_token_seconds_bucket{model_name="qwen4",le="0.1"} 14
+vllm:time_to_first_token_seconds_bucket{model_name="qwen4",le="0.25"} 175
+vllm:time_to_first_token_seconds_bucket{model_name="qwen4",le="0.5"} 390
+vllm:time_to_first_token_seconds_bucket{model_name="qwen4",le="1"} 537
+vllm:time_to_first_token_seconds_bucket{model_name="qwen4",le="2.5"} 578
+vllm:time_to_first_token_seconds_bucket{model_name="qwen4",le="5"} 598
+vllm:time_to_first_token_seconds_bucket{model_name="qwen4",le="10"} 606
+vllm:time_to_first_token_seconds_bucket{model_name="qwen4",le="20"} 610
+vllm:time_to_first_token_seconds_bucket{model_name="qwen4",le="40"} 616
+vllm:time_to_first_token_seconds_bucket{model_name="qwen4",le="60"} 619
+vllm:time_to_first_token_seconds_bucket{model_name="qwen4",le="120"} 619
+vllm:time_to_first_token_seconds_bucket{model_name="qwen4",le="+Inf"} 619
+vllm:time_to_first_token_seconds_sum{model_name="qwen4"} 757.882047
+vllm:time_to_first_token_seconds_count{model_name="qwen4"} 619
+# HELP vllm:e2e_request_latency_seconds Histogram of end to end request latency in seconds.
+# TYPE vllm:e2e_request_latency_seconds histogram
+vllm:e2e_request_latency_seconds_bucket{model_name="qwen4",le="0.05"} 0
+vllm:e2e_request_latency_seconds_bucket{model_name="qwen4",le="0.1"} 4
+vllm:e2e_request_latency_seconds_bucket{model_name="qwen4",le="0.25"} 5
+vllm:e2e_request_latency_seconds_bucket{model_name="qwen4",le="0.5"} 18
+vllm:e2e_request_latency_seconds_bucket{model_name="qwen4",le="1"} 51
+vllm:e2e_request_latency_seconds_bucket{model_name="qwen4",le="2.5"} 128
+vllm:e2e_request_latency_seconds_bucket{model_name="qwen4",le="5"} 238
+vllm:e2e_request_latency_seconds_bucket{model_name="qwen4",le="10"} 396
+vllm:e2e_request_latency_seconds_bucket{model_name="qwen4",le="20"} 524
+vllm:e2e_request_latency_seconds_bucket{model_name="qwen4",le="40"} 583
+vllm:e2e_request_latency_seconds_bucket{model_name="qwen4",le="60"} 605
+vllm:e2e_request_latency_seconds_bucket{model_name="qwen4",le="120"} 616
+vllm:e2e_request_latency_seconds_bucket{model_name="qwen4",le="300"} 619
+vllm:e2e_request_latency_seconds_bucket{model_name="qwen4",le="+Inf"} 619
+vllm:e2e_request_latency_seconds_sum{model_name="qwen4"} 7533.673622
+vllm:e2e_request_latency_seconds_count{model_name="qwen4"} 619
+# HELP vllm:inter_token_latency_seconds Histogram of inter-token latency in seconds.
+# TYPE vllm:inter_token_latency_seconds histogram
+vllm:inter_token_latency_seconds_bucket{model_name="qwen4",le="0.001"} 321643
+vllm:inter_token_latency_seconds_bucket{model_name="qwen4",le="0.0025"} 321665
+vllm:inter_token_latency_seconds_bucket{model_name="qwen4",le="0.005"} 321665
+vllm:inter_token_latency_seconds_bucket{model_name="qwen4",le="0.01"} 321665
+vllm:inter_token_latency_seconds_bucket{model_name="qwen4",le="0.02"} 323052
+vllm:inter_token_latency_seconds_bucket{model_name="qwen4",le="0.05"} 422603
+vllm:inter_token_latency_seconds_bucket{model_name="qwen4",le="0.1"} 460146
+vllm:inter_token_latency_seconds_bucket{model_name="qwen4",le="0.25"} 460683
+vllm:inter_token_latency_seconds_bucket{model_name="qwen4",le="0.5"} 463768
+vllm:inter_token_latency_seconds_bucket{model_name="qwen4",le="1"} 463773
+vllm:inter_token_latency_seconds_bucket{model_name="qwen4",le="2.5"} 463773
+vllm:inter_token_latency_seconds_bucket{model_name="qwen4",le="+Inf"} 463773
+vllm:inter_token_latency_seconds_sum{model_name="qwen4"} 6770.133326
+vllm:inter_token_latency_seconds_count{model_name="qwen4"} 463773
+# HELP vllm:request_prefill_time_seconds Histogram of time spent in PREFILL phase for request.
+# TYPE vllm:request_prefill_time_seconds histogram
+vllm:request_prefill_time_seconds_bucket{model_name="qwen4",le="0.02"} 0
+vllm:request_prefill_time_seconds_bucket{model_name="qwen4",le="0.05"} 5
+vllm:request_prefill_time_seconds_bucket{model_name="qwen4",le="0.1"} 83
+vllm:request_prefill_time_seconds_bucket{model_name="qwen4",le="0.25"} 345
+vllm:request_prefill_time_seconds_bucket{model_name="qwen4",le="0.5"} 463
+vllm:request_prefill_time_seconds_bucket{model_name="qwen4",le="1"} 548
+vllm:request_prefill_time_seconds_bucket{model_name="qwen4",le="2.5"} 587
+vllm:request_prefill_time_seconds_bucket{model_name="qwen4",le="5"} 603
+vllm:request_prefill_time_seconds_bucket{model_name="qwen4",le="10"} 611
+vllm:request_prefill_time_seconds_bucket{model_name="qwen4",le="20"} 615
+vllm:request_prefill_time_seconds_bucket{model_name="qwen4",le="40"} 616
+vllm:request_prefill_time_seconds_bucket{model_name="qwen4",le="60"} 619
+vllm:request_prefill_time_seconds_bucket{model_name="qwen4",le="120"} 619
+vllm:request_prefill_time_seconds_bucket{model_name="qwen4",le="+Inf"} 619
+vllm:request_prefill_time_seconds_sum{model_name="qwen4"} 540.931417
+vllm:request_prefill_time_seconds_count{model_name="qwen4"} 619
+# HELP vllm:request_prefill_kv_computed_tokens Summary of uncached prompt tokens computed during prefill.
+# TYPE vllm:request_prefill_kv_computed_tokens summary
+vllm:request_prefill_kv_computed_tokens_sum{model_name="qwen4"} 2720538
+vllm:request_prefill_kv_computed_tokens_count{model_name="qwen4"} 619
+# HELP vllm:cache_config_info Information of the KV cache configuration.
+# TYPE vllm:cache_config_info gauge
+vllm:cache_config_info{model_name="qwen4",kv_cache_size_tokens="2097152"} 1
