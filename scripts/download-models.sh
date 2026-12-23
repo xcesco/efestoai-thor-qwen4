@@ -235,9 +235,14 @@ for s in sorted(set(idx["weight_map"].values())):
 }
 
 # write_manifest — deterministic JSON manifest of every model in the table.
+# Hashes are read from models/.sha256cache (REHASH=0): in download mode the
+# preceding verification already re-hashed everything (REHASH=1) and
+# refreshed the cache, so the manifest never re-reads 47 G of weights and a
+# fully-skipped (idempotent) run stays sub-second.
 write_manifest() {
     local meta="$MODELS_DIR/.manifest-meta.tsv" files="$MODELS_DIR/.manifest-files.tsv"
     local name dir rel sum size src
+    REHASH=0
     : > "$meta"
     : > "$files"
     for name in "${NAMES[@]}"; do
