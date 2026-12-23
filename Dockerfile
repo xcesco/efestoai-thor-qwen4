@@ -20,7 +20,15 @@
 # Pass --build-arg CUDA_VERSION=13.2.0 to rebuild the previous behavior.
 ARG CUDA_VERSION=13.5.1
 ARG UBUNTU_TAG=24.04
-ARG BASE_IMAGE=nvcr.io/nvidia/cuda:${CUDA_VERSION}-devel-ubuntu${UBUNTU_TAG}
+# Pinned base-image digests (T11, verified 2026-12-23 by scripts/verify-pins.sh:
+# multi-arch manifest digests resolved with `docker buildx imagetools inspect`).
+# NOTE: when overriding CUDA_VERSION, also override CUDA_IMAGE_DIGEST /
+# RUNTIME_IMAGE_DIGEST with the digests of the matching tags — the pin and the
+# tag must move together (verify-pins.sh checks the default pair).
+ARG CUDA_IMAGE_DIGEST=sha256:eb219cfc50a7073426a21de46fdd8756394ca71ed115b6a33963536ceb199971
+ARG RUNTIME_IMAGE_DIGEST=sha256:541f4bc68ba6724c7bbf055e3f8e9fd1be134f690a5521a22e7904249ed82f09
+ARG PYTHON_IMAGE_DIGEST=sha256:d348349087e79cfc52b4a3eda389c62ff9cee8f71f01cafb9e0f4e3e7eb70c14
+ARG BASE_IMAGE=nvcr.io/nvidia/cuda:${CUDA_VERSION}-devel-ubuntu${UBUNTU_TAG}@${CUDA_IMAGE_DIGEST}
 
 # ---------------------------------------------------------------- builder
 FROM ${BASE_IMAGE} AS builder
@@ -66,7 +74,7 @@ RUN mkdir -p /stage \
     && ls -la /stage/
 
 # ---------------------------------------------------------------- runtime
-FROM ubuntu:${UBUNTU_TAG} AS runtime
+FROM ubuntu:${UBUNTU_TAG}@${RUNTIME_IMAGE_DIGEST} AS runtime
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
         ca-certificates curl libgomp1 libstdc++6 \
@@ -83,6 +91,26 @@ COPY --from=builder /src/upstream/pico-thor-qwen4/THIRD_PARTY_LICENSES /opt/pico
 ENV LD_LIBRARY_PATH=/usr/local/cuda/lib64 \
     PICO_WEB_DIR=/opt/pico/web
 
+# ---------------------------------------------------------------------------
+# OCI metadata (T11 — traceable build). The PICO_REF/PICO_SHA defaults below
+# are checked by scripts/verify-pins.sh against the superproject gitlink and
+# the upstream tag BEFORE the build; `make build` injects the actual SHA of
+# this checkout (BUILD_SHA) via docker-compose build args. Inspect with:
+#   docker image inspect efestoai-thor-qwen4:runtime \
+#     --format '{{json .Config.Labels}}'
+ARG PICO_REF=v0.12.0
+ARG PICO_SHA=6b747da37d307580f82c409b106fa0ce4ee23f9a
+ARG BUILD_SHA=unknown
+ARG IMAGE_VERSION=1.0.0
+LABEL org.opencontainers.image.title="efestoai-thor-qwen4" \
+      org.opencontainers.image.description="Pico Qwen4 35B-A3B inference engine — containerized port for NVIDIA Jetson AGX Thor (upstream pico-thor-qwen4)" \
+      org.opencontainers.image.licenses="MIT" \
+      org.opencontainers.image.source="https://github.com/xcesco/efestoai-thor-qwen4" \
+      org.opencontainers.image.version="${IMAGE_VERSION}" \
+      org.opencontainers.image.revision="${BUILD_SHA}" \
+      io.efestoai.pico.upstream-ref="${PICO_REF}" \
+      io.efestoai.pico.upstream-revision="${PICO_SHA}"
+
 WORKDIR /opt/pico
 # Project service port (PICO_PORT; 8000 since the 2026-12-21 switchover —
 # see .env.example). Informational only: the compose `ports:` mapping and the
@@ -97,7 +125,7 @@ RUN chmod +x /usr/local/bin/container-entrypoint.sh
 ENTRYPOINT ["/usr/local/bin/container-entrypoint.sh"]
 
 # ---------------------------------------------------------------- benchmark
-FROM python:3.12-slim AS benchmark
+FROM python:3.12-slim@${PYTHON_IMAGE_DIGEST} AS benchmark
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
         curl jq git \

@@ -47,6 +47,14 @@ x-pico-base: &pico-base
   build:
     context: .
     target: runtime
+    # Traceable build (T11): pins verified by scripts/verify-pins.sh;
+    # `make build` exports the actual PICO_SHA/BUILD_SHA of the checkout.
+    # The defaults below match the Dockerfile ARG defaults.
+    args:
+      PICO_REF: ${PICO_REF:-v0.12.0}
+      PICO_SHA: ${PICO_SHA:-6b747da37d307580f82c409b106fa0ce4ee23f9a}
+      BUILD_SHA: ${BUILD_SHA:-unknown}
+      IMAGE_VERSION: ${IMAGE_VERSION:-1.0.0}
   # The default :runtime image is the 7E-validated CUDA 13.5.1 build (MoE prefill
   # mode 9; see docs/report-7e-20261221.md). PICO_IMAGE lets an alternative image
   # (e.g. the previous CUDA 13.2.0/mode-5 build, kept tagged as a rollback) be
