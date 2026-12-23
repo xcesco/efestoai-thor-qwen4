@@ -42,10 +42,10 @@ df -h / | tail -1
 echo
 echo "--- Project ports ---"
 # Port comes from the local .env (PICO_PORT; 8000 since the 2026-12-21
-# switchover where Pico replaced the vLLM qwen4 service). Fallback: 8030.
+# switchover where Pico replaced the vLLM qwen4 service). Fallback: 8000 (compose default since T02).
 ROOT_DIR="$(cd "$(dirname "$0")/.." && pwd)"
 PORT="$(sed -n 's/^PICO_PORT=//p' "$ROOT_DIR/.env" 2>/dev/null | head -1)"
-PORT="${PORT:-8030}"
+PORT="${PORT:-8000}"
 if ss -tln | grep -q ":$PORT "; then
     printf "${RED}[FAIL]${NC} port %s is busy\n" "$PORT"; FAIL=$((FAIL+1))
 else

@@ -86,7 +86,7 @@ grep -E "^\[profile\]|^\[PHASE0|=== |ms$|Ms\b" "$OUT/profile-run.log" | head -60
 
 RESTORE_PROFILE="${PREV_PROFILE:-standard}"
 log "restoring baseline service (profile=$RESTORE_PROFILE)"
-if PICO_PORT="${PICO_PORT:-8030}" make up PROFILE="$RESTORE_PROFILE" > "$OUT/restore.log" 2>&1; then
+if PICO_PORT="${PICO_PORT:-8000}" make up PROFILE="$RESTORE_PROFILE" > "$OUT/restore.log" 2>&1; then
     log "baseline restored"
 else
     log "WARN: baseline restore failed — see $OUT/restore.log"
