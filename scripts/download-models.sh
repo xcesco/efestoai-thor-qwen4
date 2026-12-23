@@ -318,7 +318,9 @@ list)
         if [ "$state" = ok ]; then
             du -sh "$MODELS_DIR/$name" 2>/dev/null | awk '{printf "    installed: %s\n", $1}' || true
             miss=$(missing_required "$name")
-            [ -n "$miss" ] && echo "    MISSING: $(echo "$miss" | tr '\n' ' ')"
+            if [ -n "$miss" ]; then
+                echo "    MISSING: $(echo "$miss" | tr '\n' ' ')"
+            fi
         else
             echo "    would download: ${REPOS[$name]} @ ${REVS[$name]}"
         fi
