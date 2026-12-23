@@ -1,0 +1,20 @@
+# T11 — remote manifest digest vs local image ID (2026-12-23)
+
+## Local image IDs (docker image inspect --format '{{.Id}}')
+efestoai-thor-qwen4:runtime      (T11 build, OCI labels) = sha256:931aa9bfa1519cde5b16d9cf05d2effd3e97b9f990ed8136dc328ee72e364aef
+efestoai-thor-qwen4:runtime-prev (pushed release 1.0.0)  = sha256:51d5b70672bb13486b59469078b3edfd59d057fa82fd2051ec2cd14234febec8
+efestoai-thor-qwen4 container (live, untouched)          = sha256:d87d8b4b39bae8a9be33d6100355d7940003eb11ba8278a92e38a9b8c850ad4e
+
+## Remote release manifest (docker buildx imagetools inspect xcesco/efestoai-thor:qwen4-v1.0.0)
+Name:      docker.io/xcesco/efestoai-thor:qwen4-v1.0.0
+MediaType: application/vnd.oci.image.index.v1+json
+Digest:    sha256:51d5b70672bb13486b59469078b3edfd59d057fa82fd2051ec2cd14234febec8
+           
+Manifests: 
+  Name:        docker.io/xcesco/efestoai-thor:qwen4-v1.0.0@sha256:32eb41bc101dd8a38d33080183467fa424f9d3da01d93a74c899a3999044e53c
+  MediaType:   application/vnd.oci.image.manifest.v1+json
+  Platform:    linux/arm64
+               
+  Name:        docker.io/xcesco/efestoai-thor:qwen4-v1.0.0@sha256:e562f4b2bfe8125839f7a3da525f624993a90f12aa970c2c8051eda496421b40
+  MediaType:   application/vnd.oci.image.manifest.v1+json
+  Platform:    unknown/unknown
