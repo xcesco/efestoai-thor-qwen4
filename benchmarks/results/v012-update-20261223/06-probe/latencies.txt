@@ -1,0 +1,11 @@
+tl-off lat=10.3s
+tl-low lat=8.2s
+tl-high lat=5.6s
+tl-xhigh lat=7.2s
+tl-invalid lat=6.5s
+th-false lat=8.2s
+th-true lat=5.2s
+no-params lat=9.5s
+ant-disabled lat=0.0s
+ant-budget4000 lat=0.0s
+ant-default lat=0.0s

@@ -1,0 +1,52 @@
+```python
+import random
+
+
+def kth_largest(nums: list[int], k: int) -> int:
+    """
+    Return the k-th largest element in a list using the Quickselect algorithm.
+
+    Quickselect uses a partitioning strategy similar to quicksort but only
+    recurses into one side, giving an average time complexity of O(n) and
+    worst-case time complexity of O(n^2). Randomized pivot selection is used
+    to avoid degenerate cases on sorted or nearly-sorted inputs.
+
+    Args:
+        nums: A list of integers (or comparable elements).
+        k:    The position of the desired element, where k=1 means the
+              largest element, k=2 the second largest, etc.
+
+    Returns:
+        The k-th largest element in the list.
+
+    Raises:
+        ValueError: If k is not between 1 and len(nums), or if nums is empty.
+
+    Examples:
+        >>> kth_largest([3, 2, 1, 5, 4], 2)
+        4
+        >>> kth_largest([3, 2, 3, 1, 2, 4, 5, 5, 6], 4)
+        4
+        >>> kth_largest([7], 1)
+        7
+    """
+    if not nums:
+        raise ValueError("List must be non-empty.")
+    if k < 1 or k > len(nums):
+        raise ValueError(f"k must be between 1 and {len(nums)}, got {k}.")
+
+    # Work on a copy so the original list is not modified.
+    arr = list(nums)
+    # k-th largest == index (len(arr) - k) in ascending order.
+    target_index = len(arr) - k
+
+    def select(left: int, right: int, target: int) -> int:
+        """Recursively find the element at position `target` in arr[left..right]."""
+        while left < right:
+            # --- Partition around a randomized pivot (Lomuto scheme) ---
+            pivot_idx = random.randint(left, right)
+            arr[pivot_idx], arr[right] = arr[right], arr[pivot_idx]
+            pivot_value = arr[right]
+
+            store = left  # boundary for elements <= pivot_value
+            for i in

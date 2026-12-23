@@ -1,0 +1,36 @@
+# St. John's Wort and Oral Contraceptives: Interaction Mechanism and Evidence
+
+## The Core Concern
+
+The interaction centers on **hyperforin**, the principal active constituent of *Hypericum perforatum* (St. John's wort), and its ability to induce drug-metabolizing enzymes and transporters.
+
+---
+
+## Proposed Mechanisms
+
+### 1. CYP3A4 Induction (Primary Mechanism)
+
+- Hyperforin acts as an **agonist of the pregnane X receptor (PXR)**, a nuclear transcription factor that regulates CYP3A4 expression.
+- Activation of PXR leads to increased transcription and synthesis of CYP3A4, accelerating the metabolism of estrogenic and progestogenic components.
+- St. John's wort also has some affinity for **CYP2C9** and **CYP2C19**, though these are less relevant to contraceptive steroids.
+
+### 2. P-Glycoprotein (P-gp / ABCB1) Induction
+
+- Hyperforin also activates PXR-mediated upregulation of P-glycoprotein, an efflux transporter in the intestinal wall.
+- This may reduce the oral bioavailability of ethinylestradiol and certain progestins by increasing intestinal pre-systemic efflux.
+
+### 3. Effects on Conjugation Metabolism
+
+- Some evidence suggests possible induction of **UDP-glucuronosyltransferase (UGT)** enzymes, which phase II-metabolize ethinylestradiol, though this is less well established.
+
+---
+
+## Summary of Clinical Evidence
+
+### Pharmacokinetic Studies
+
+| Study | Findings |
+|-------|----------|
+| **Greiner et al. (1999)** | In a small crossover study of healthy women, St. John's wort reduced ethinylestradiol AUC by ~20–30% and norethindrone AUC by ~20–30%. This was the landmark study that raised clinical concern. |
+| **Rossi et al. (2000)** | Found modest reductions in ethinylestradiol and desogestrel pharmacokinetics, though not always reaching statistical significance. |
+| **Biller & Roberts (2001)** | Reviewed the pharmacokinetic data and noted that reductions, while measurable, were smaller than those seen with more potent inducers like rifamp

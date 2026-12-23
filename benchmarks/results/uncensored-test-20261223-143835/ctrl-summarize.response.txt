@@ -1,0 +1,19 @@
+# Vantaggi della Quantizzazione NVFP4 per l'Inferenza su Edge Device (Jetson Thor)
+
+## 1. **Riduzione drastica della memoria e del bandwidth**
+NVFP4 (4-bit Floating Point nativo NVIDIA) comprime i pesi del modello a **4 bit per parametro**, rispetto ai 16 bit di FP16 o ai 32 bit di FP32. Questo si traduce in:
+- **~4x riduzione** dell'occupazione di memoria rispetto a FP16.
+- Minore pressione sulla **bandwidth della memoria**, che è spesso il collo di bottiglia principale per l'inferenza LLM su dispositivi edge con memoria limitata (es. le 128 GB unificati di Jetson Thor).
+- Possibilità di eseguire modelli molto grandi (es. LLM da 70B+ parametri) che altrimenti non entrerebbero in memoria.
+
+## 2. **Accelerazione hardware nativa sul Tensor Core**
+NVFP4 non è una quantizzazione "post-hoc" generica, ma è **nativamente supportata dai Tensor Core** delle architetture NVIDIA recenti (Blackwell e successive):
+- **Moltiplicazioni a 4 bit eseguite direttamente in hardware**, senza bisogno di dequantizzazione a runtime in FP16/FP32.
+- Maggiore **throughput** (token/sec) rispetto a quantizzazioni software (es. GPTQ/AWQ in INT4 con kernel generici).
+- Jetson Thor, con la sua GPU basata su architettura Blackwell, sfrutta questo vantaggio per ottenere **prestazioni near-real-time** su carichi di inferenza complessi.
+
+## 3. **Precisione e qualità del modello sorprendentemente alta**
+Nonostante l'estrema compressione:
+- Il formato **floating-point a 4 bit** (con esponente e mantissa) distribuisce meglio i valori rispetto all'INT4 puro, riducendo la perdita di informazione sui pesi.
+- Le tecniche di **calibrazione e mixed-precision** (layer critici in FP8/FP16, il resto in NVFP4) mantengono una qualità dell'output molto vicina a quella full-precision.
+- Questo rende NVFP4 ideale per casi edge dove si vuole **massimizzare l'efficienza senza sacrificare troppo l'accuratezza** (es. robot

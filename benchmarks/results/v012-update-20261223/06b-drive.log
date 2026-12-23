@@ -1,0 +1,20 @@
+# prompt (A/B): 'Spiega perche il cielo e azzurro in massimo cinque frasi. Poi indica quante stelle ha il sistema solare.' temperature=0 max_tokens=1024
+# (C) /api/bench mode=decode concurrency=[1] prompt_type=code temperature=0 max_tokens=512
+ant-budget4000	lat=5.1s	reasoning_chars=220	blocks=thinking+text	content_chars=880	output_tokens=280	stop=end_turn
+ant-default	lat=10.8s	reasoning_chars=1174	blocks=thinking+text	content_chars=1270	output_tokens=619	stop=end_turn
+ant-disabled	lat=4.3s	reasoning_chars=0	blocks=text	content_chars=830	output_tokens=204	stop=end_turn
+bench-th-false	wall=45.3s	BENCH	ok=True	decode_tps=41.7	ttft_ms=368.3	tokens=512	al=6.32	streams=1/0	warmed=False	done=completed	err=None
+bench-th-true	wall=63.0s	BENCH	ok=True	decode_tps=37.0	ttft_ms=362.4	tokens=512	al=5.63	streams=1/0	warmed=False	done=completed	err=None
+bench-tl-high	wall=52.1s	BENCH	ok=True	decode_tps=37.0	ttft_ms=353.2	tokens=512	al=5.63	streams=1/0	warmed=False	done=completed	err=None
+bench-tl-invalid	wall=72.6s	BENCH	ok=True	decode_tps=37.8	ttft_ms=357.7	tokens=512	al=5.75	streams=1/0	warmed=False	done=completed	err=None
+bench-tl-low	wall=63.3s	BENCH	ok=True	decode_tps=37.1	ttft_ms=364.8	tokens=512	al=5.69	streams=1/0	warmed=False	done=completed	err=None
+bench-tl-off	wall=27.3s	BENCH	ok=True	decode_tps=41.8	ttft_ms=390.2	tokens=512	al=6.32	streams=1/0	warmed=False	done=completed	err=None
+bench-tl-xhigh	wall=67.3s	BENCH	ok=True	decode_tps=30.8	ttft_ms=365.4	tokens=512	al=4.74	streams=1/0	warmed=False	done=completed	err=None
+ctkw-false	lat=4.5s	reasoning_chars=0	reasoning_tokens=0	content_chars=988	completion_tokens=240	finish=stop
+eff-default	lat=10.1s	reasoning_chars=1226	reasoning_tokens=299	content_chars=1045	completion_tokens=575	finish=stop
+eff-high	lat=11.7s	reasoning_chars=1384	reasoning_tokens=362	content_chars=1265	completion_tokens=698	finish=stop
+eff-low	lat=6.3s	reasoning_chars=220	reasoning_tokens=51	content_chars=997	completion_tokens=309	finish=stop
+eff-off	lat=5.6s	reasoning_chars=0	reasoning_tokens=0	content_chars=895	completion_tokens=229	finish=stop
+eff-xhigh	lat=10.3s	reasoning_chars=1130	reasoning_tokens=296	content_chars=1151	completion_tokens=596	finish=stop
+enth-false	lat=4.2s	reasoning_chars=0	reasoning_tokens=0	content_chars=871	completion_tokens=204	finish=stop
+PROBE06B_DONE 2026-12-23T13:54:52Z

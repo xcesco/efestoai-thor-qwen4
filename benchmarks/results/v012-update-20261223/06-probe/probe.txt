@@ -1,0 +1,13 @@
+# prompt: 'Spiega perche il cielo e azzurro in massimo cinque frasi. Poi indica quante stelle ha il sistema solare.'
+# schema identico a v011-update-20261222/05b-thinking-probe/probe.txt: lat / reasoning_chars / content_chars / completion_tokens / finish
+ant-budget4000	UNEXPECTED_SHAPE	{"type": "error", "error": {"type": "invalid_request_error", "message": "Invalid JSON: [json.exception.parse_error.101] parse error at line 1, column 191: syntax error while parsing array - unexpected
+ant-default	UNEXPECTED_SHAPE	{"type": "error", "error": {"type": "invalid_request_error", "message": "Invalid JSON: [json.exception.parse_error.101] parse error at line 1, column 180: syntax error while parsing array - unexpected
+ant-disabled	UNEXPECTED_SHAPE	{"type": "error", "error": {"type": "invalid_request_error", "message": "Invalid JSON: [json.exception.parse_error.101] parse error at line 1, column 191: syntax error while parsing array - unexpected
+no-params	lat=9.5s	reasoning_chars=1420	content_chars=1227	completion_tokens=715	finish=stop
+th-false	lat=8.2s	reasoning_chars=631	content_chars=1498	completion_tokens=533	finish=stop
+th-true	lat=5.2s	reasoning_chars=292	content_chars=1104	completion_tokens=349	finish=stop
+tl-high	lat=5.6s	reasoning_chars=456	content_chars=1069	completion_tokens=383	finish=stop
+tl-invalid	lat=6.5s	reasoning_chars=980	content_chars=988	completion_tokens=503	finish=stop
+tl-low	lat=8.2s	reasoning_chars=945	content_chars=1122	completion_tokens=516	finish=stop
+tl-off	lat=10.3s	reasoning_chars=1183	content_chars=1036	completion_tokens=579	finish=stop
+tl-xhigh	lat=7.2s	reasoning_chars=790	content_chars=1282	completion_tokens=521	finish=stop

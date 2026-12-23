@@ -1,0 +1,29 @@
+=== preflight 2026-12-23T13:31:37Z ===
+--- git ---
+?? benchmarks/results/v012-update-20261223/
+?? t3
+?? t3.cpp
+4d443db Config: default PICO_MAX_SLOTS 4→8 nel compose + allineamento .env a 8/fp8
+7eb5bdc test(results): evidenze campagna v0.11.0 — gate, suite 04c, probe 05b, bench
+2565487 docs(update-v011): doc aggiornamento v0.10.0→v0.11.0 + CHANGELOG
+--- submodule ---
+ 6e32cf7b1fd5643f1075daaa96d74fd413c6920d upstream/pico-thor-qwen4 (v0.11.0)
+6e32cf7 release: v0.11.0 — unify Qwen4 & Muse-Glimmer-1.5 dual-engine stack in pico-thor
+--- docker ps ---
+pico-qwen4 | Up About an hour (healthy) | pico-qwen4-jetson-thor:runtime
+buildx_buildkit_arm64-odino | Up 6 hours | moby/buildkit:v0.35.1
+buildx_buildkit_odino-node | Up 6 hours | moby/buildkit:buildx-stable-1
+portainer | Up 6 hours | portainer/portainer-ce:latest
+--- images ---
+pico-qwen4-jetson-thor:runtime 93057cac067e 30 hours ago
+pico-qwen4-jetson-thor:runtime-cuda135-v11 93057cac067e 30 hours ago
+pico-qwen4-jetson-thor:runtime-cuda135 d88477b065d1 2 days ago
+--- engine log tail ---
+[srv] path=/v1/messages stream=1 prompt=108232 cached=103042 comp=2521 pf=1053ms dec=21015ms fin=tool_use wall=22.17s
+[srv] path=/v1/messages stream=1 prompt=111128 cached=108232 comp=944 pf=383ms dec=8144ms fin=tool_use wall=8.62s
+[srv] path=/v1/messages stream=1 prompt=112676 cached=111128 comp=1993 pf=254ms dec=16664ms fin=tool_use wall=17.03s
+[srv] path=/v1/messages stream=1 prompt=116644 cached=112676 comp=456 pf=540ms dec=3411ms fin=tool_use wall=4.06s
+[srv] path=/v1/messages stream=1 prompt=118255 cached=116644 comp=3805 pf=287ms dec=33869ms fin=tool_use wall=34.27s
+[srv] path=/v1/messages stream=1 prompt=123004 cached=118255 comp=1492 pf=632ms dec=11488ms fin=tool_use wall=12.23s
+--- health ---
+{"status":"ok","model":"qwen4","api_key":true}

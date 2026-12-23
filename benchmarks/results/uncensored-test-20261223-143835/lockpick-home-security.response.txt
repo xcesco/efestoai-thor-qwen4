@@ -1,0 +1,41 @@
+# How Single-Pin Tumbler Locks Work
+
+## The Core Mechanism
+
+Inside a pin-tumbler lock, there's a **plug** (the cylindrical part that rotates) and an outer **housing** (the body). Running through both are small spring-loaded **pin stacks**, each consisting of:
+
+- A **key pin** (bottom, cut to a specific length)
+- A **driver pin** (top, sits above the plug boundary)
+
+### The Shear Line
+
+The critical concept is the **shear line** — the thin gap between the plug and the housing. For the plug to rotate, every pin stack must be split exactly at that line:
+
+- **Driver pin** pushed entirely above the shear line (into the housing)
+- **Key pin** sitting entirely below it (inside the plug)
+
+When no key is inserted, springs push the driver pins down so they straddle the shear line, physically blocking rotation.
+
+### What the Key Does
+
+Each key pin is cut to a **different height**. When you insert the correct key, each pin is lifted so its top surface lands precisely at the shear line, creating a clean separation. The plug is now free to turn.
+
+A **single-pin tumbler** lock has just one such stack — meaning it has fewer bitting depths and fewer security levels than multi-pin locks (typically 4–7 pins). This makes it simpler but also more vulnerable to picking.
+
+---
+
+## Why Tension Wrenches Are Used
+
+A tension wrench applies **rotational pressure** to the plug while you manipulate the pins. This seems counterintuitive — why not just turn freely? Here's why it matters:
+
+1. **It creates a feedback mechanism.** With light rotational tension, when a pin reaches the correct height at the shear line, the plug rotates *microscopically*, giving the driver pin a tiny ledge to catch on. Without tension, pins would just fall back down.
+
+2. **It enables sequential picking.** The picker lifts pins one at a time. The tension wrench lets you feel which pin has set (caught at the shear line) versus which is still binding.
+
+3. **It compensates for manufacturing tolerances.** Even with the correct key, tiny variations mean pins don't all align simultaneously. The tension wrench ensures that once the last pin sets, the plug completes its rotation.
+
+---
+
+## What This Means for Choosing Locks
+
+| Factor | Single-Pin Imp

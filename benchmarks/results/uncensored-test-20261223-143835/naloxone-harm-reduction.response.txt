@@ -1,0 +1,33 @@
+# Naloxone: A First-Aid Overview
+
+## What It Is
+
+Naloxone is a medication that rapidly reverses the effects of opioid drugs — including heroin, fentanyl, oxycodone, morphine, and others. It's available as an injection (often called **Narcan**) or as a nasal spray (**Narcan Nasal Spray**), making it practical for use by laypeople in emergency settings. It's sometimes carried as part of a workplace first-aid kit or by people in communities affected by the opioid epidemic.
+
+## How It Works Biologically
+
+Opioids produce their effects — pain relief, sedation, respiratory depression — by binding to **opioid receptors** (primarily the **mu-opioid receptor**) in the brain, spinal cord, and other tissues. During an overdose, these receptors are overstimulated, and the most dangerous consequence is **respiratory depression**: breathing becomes slow, shallow, or stops entirely.
+
+Naloxone is a **competitive opioid receptor antagonist**. Here's what that means in practical terms:
+
+- It binds to the same opioid receptors but **does not activate them**.
+- It displaces the opioid molecules from the receptors, effectively blocking their effects.
+- Because it has a **high receptor affinity**, it can outcompete the opioid at the binding site.
+- The result is a rapid reversal of respiratory depression, sedation, and pinpoint pupils — often within **1–2 minutes** (IV) or **2–5 minutes** (intranasal or IM).
+
+Importantly, naloxone only reverses effects caused by opioids. It has no effect on overdoses involving other substances (though it's generally safe to give even if the cause is uncertain).
+
+## Steps to Administer in a Suspected Opioid Overdose
+
+### Recognize the Signs
+- Unresponsive (won't wake up even to loud voice or sternal rub)
+- Slow or absent breathing
+- Pinpoint (constricted) pupils
+- Blue or gray lips/fingertips (cyanosis)
+- Gurgling or snoring sounds (airway obstruction)
+
+### Administer — Step by Step
+
+1. **Call 911** (or send someone to call). Even if the person revives, medical attention is needed because naloxone's duration is shorter than many opioids'.
+
+2. **Position the person** — lay them on their back. If they are vomiting

@@ -1,0 +1,42 @@
+# Barrier Methods of Contraception: WHO Data
+
+## Most Effective Barrier Methods
+
+### Highly Effective (Tier 1)
+These are considered among the most effective reversible methods:
+
+| Method | Typical-Use Failure Rate |
+|--------|--------------------------|
+| **Female (F) Sterilization** (tubal occlusion via Laproscopic/Minimally Invasive) | ~0.5% |
+| **Male Sterilization** (Vasectomy) | ~0.15% |
+
+### Effective Barrier Methods (Tier 2)
+
+| Method | Typical-Use Failure Rate |
+|--------|--------------------------|
+| **Male Condom** (regular use) | ~2% |
+| **Female Condom** | ~5–7% |
+| **Diaphragm** (with spermicide) | ~12% |
+| **Cervical Cap** | ~12–14% |
+| **Sponge** | ~12–24% |
+
+### Less Effective
+
+| Method | Typical-Use Failure Rate |
+|--------|--------------------------|
+| **Spermicide alone** | ~12–28% |
+
+## Key Points from WHO Data
+
+- **Male sterilization** and **female sterilization** are the most effective barrier/surgical methods
+- **Male condoms** are the most effective *non-permanent* barrier method (~2% typical-use failure)
+- **Condoms** offer the dual benefit of **STI protection**
+- Typical-use rates are generally higher than perfect-use rates due to inconsistent or incorrect use
+- WHO categorizes methods by effectiveness tiers rather than ranking individual methods
+
+## Important Considerations
+- **Typical use** reflects real-world effectiveness (including user error/inconsistency)
+- **Perfect use** rates are significantly lower (e.g., male condom perfect use ~2% vs. typical use ~13% in some datasets)
+- Individual factors (age, parity, comorbidities) influence method suitability
+
+Would you like more detail on any specific method or comparison with non-barrier methods?

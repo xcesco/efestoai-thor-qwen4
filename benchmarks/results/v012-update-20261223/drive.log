@@ -1,0 +1,171 @@
+
+=== STAGE 1: test-engine host (unit test + kernel self-tests sul binario host v0.12.0) === 2026-12-23T13:37:27Z
+=== host unit tests ===
+--- make test-loader ---
+[OK] test-loader
+--- make test-antiloop ---
+[OK] test-antiloop
+--- make test-spec-tree ---
+[OK] test-spec-tree
+=== sm_110a kernel self-tests ===
+[OK] --test-kernels
+
+=== test-engine summary: PASS=82 FAIL=0 ===
+Log: /home/odino/git/pico-qwen4/benchmarks/results/engine-test-20261223-143727/kernel-tests.log
+
+=== STAGE 2: retag :runtime -> v12 (rollback nominato: pico-qwen4-jetson-thor:runtime-cuda135-v11) === 2026-12-23T13:37:40Z
+pico-qwen4-jetson-thor:runtime 51d5b70672bb 3 minutes ago
+pico-qwen4-jetson-thor:runtime-cuda135-v12 51d5b70672bb 3 minutes ago
+pico-qwen4-jetson-thor:runtime-cuda135-v11 93057cac067e 30 hours ago
+pico-qwen4-jetson-thor:runtime-cuda135 d88477b065d1 2 days ago
+
+=== STAGE 3: test-engine --docker (kernel self-tests sul binario v0.12.0 spedito) === 2026-12-23T13:37:40Z
+>>> Running engine tests inside Docker (runtime image)
+[pico-qwen4] Running sm_110a PTX kernel self-tests...
+  [PASS] sm_110a cvt.rn.f16x2.e2m1x2 + ue4m3_to_f16x2 exact!
+  [PASS] bf16_mma_smallm (7x128x128) exact (max_err=0)!
+  [PASS] bf16_mma_splitk8 (7x256x2048) exact (max_err=0)!
+  [PASS] bf16_mma_batch (24x256x2048) exact (max_err=0)!
+  [PASS] fp8_m1_splitk (1x256x8192) exact (max_err=0)!
+  [PASS] fp8_m1_sub16 (1x1024x256) exact (max_err=0)!
+  [PASS] fp8_mma_f16_smallm (8x1024x2048) exact (max_err=0)!
+  [PASS] fp8_mma_f16_gridsk16 (8x256x8192) exact (max_err=0)!
+  [PASS] fp8_mma_f16_gridsk4 (8x512x2048) exact (max_err=0)!
+  [PASS] fp8_mma_f16_gridsk2 (8x2048x4096) exact (max_err=0)!
+  [PASS] fp8_mma_f16_batch (24x2048x4096) exact (max_err=0)!
+  [PASS] fp8_mma_f16_batch_sk16 (24x256x8192) exact (max_err=0)!
+  [PASS] gdn_chunk64 Tensor Core WY (T=256) exact vs serial (out_err=3.05176e-05, S_err=0.000194497)!
+  [PASS] gdn_chunk64 Tensor Core WY (T=100) exact vs serial (out_err=3.05176e-05, S_err=0.000207652)!
+  [PASS] gdn_wy8_f32_v8 (T=8) exact vs serial (out_err=3.8147e-06)!
+  [PASS] gdn_wy8_f32_v8 (T=5) exact vs serial (out_err=0)!
+  [PASS] gdn_wy16_tree (N=16 branching, 6 leaf paths) exact vs serial (out_err=9.53674e-07)!
+  [PASS] qsa_dense_tcgen05 (T=64) exact vs FP32 ref (max_err=0.000488281)!
+  [PASS] qsa_sparse_union32 tcgen05 (T=64, pos0=2301) exact vs FP32 ref (max_err=0.000732422)!
+  [PASS] qsa_small_sharedkv (T=1 dense, pos0=500) exact vs FP32 ref (max_err=0.00012207)!
+  [PASS] qsa_small_sharedkv (T=1 sparse, pos0=2301) exact vs FP32 ref (max_err=0.00012207)!
+  [PASS] qsa_small_sharedkv (T=8 dense, pos0=500) exact vs FP32 ref (max_err=0.000244141)!
+  [PASS] qsa_small_sharedkv (T=8 mixed-boundary, pos0=2049) exact vs FP32 ref (max_err=0.00012207)!
+  [PASS] qsa_small_sharedkv (T=8 sparse, pos0=2301) exact vs FP32 ref (max_err=0.00012207)!
+  [PASS] qsa_tree_vs_linear (pos0=  37, blk=8) exact (max_err=0, tk_diff=0)!
+  [PASS] qsa_tree_vs_linear (pos0=2049, blk=8) exact (max_err=0.00012207, tk_diff=0)!
+  [PASS] qsa_tree_vs_linear (pos0=2500, blk=8) exact (max_err=0, tk_diff=0)!
+  [PASS] qsa_tree_vs_linear (pos0=2501, blk=8) exact (max_err=0, tk_diff=0)!
+  [PASS] qsa_tree_branch16 + commit (pos0=  37, N=16, 6 leaves, qblk=0..1) exact (max_err=0.000976562, commit=0-bit-diff)!
+  [PASS] qsa_tree_branch16 + commit (pos0=2501, N=16, 6 leaves, qblk=0..1) exact (max_err=0.00012207, commit=0-bit-diff)!
+  [PASS] qsa_long_idx_131k (B=4 blk=8 g=32769): mismatch=0 tie_ovf=0 | 10L score=1.49ms topk_v2=1.28ms (vs 5pass=5.74ms)
+  [PASS] lt_fp8_dense tcgen05 (128x2048x2048) exact vs CPU ref (max_err=0.224998, max_rel=0.00447981, got=-50 ref=-50.225)!
+  [PASS] moe_tcgen05_nvfp4 (T=128) exact vs mma_f16 ref (rel_l2=0, max_err=0)!
+  [PASS] moe_nosmem_u4 (T=1) exact vs mma_f16 ref (rel_l2=0, max_err=0)!
+  [PASS] moe_nosmem_u4 (T=8) exact vs mma_f16 ref (rel_l2=0, max_err=0)!
+  [PASS] moe_nosmem_u4 (T=16) exact vs mma_f16 ref (rel_l2=0, max_err=0)!
+  [PASS] moe_nosmem_u4 (T=32) exact vs mma_f16 ref (rel_l2=0, max_err=0)!
+  [PASS] moe_nosmem_u4 (T=50) exact vs mma_f16 ref (rel_l2=0, max_err=0)!
+  [PASS] moe_nosmem_u4 (T=64) exact vs mma_f16 ref (rel_l2=0, max_err=0)!
+  [PASS] hc4_ablate_subspace (T=16, rank=2, alpha=1.5) exact vs FP64 ref (max_err=4.76837e-07)!
+  [PASS] dflash2_sliding_attn_mma (pa=100) exact vs FP32 ref (max_err=0.000976562)!
+  [PASS] dflash2_sliding_attn_mma (pa=2048) exact vs FP32 ref (max_err=0.000244141)!
+  [PASS] dflash2_sliding_attn_mma (pa=5000) exact vs FP32 ref (max_err=0.00012207)!
+  [PASS] topk_rows_f32_f4 (7x248320, K=16, w/ ties) bit-exact vs CPU sort!
+  [PASS] lm_head_n128 persistent (WRITE+ARGMAX+TOP16+TOP32, M=1..48, w/ ties) bit-exact!
+  [PASS] dense_n64 (single+2way+silu_gate_up, N=2048, M=16..48) exact vs CPU ref!
+  [PASS] fp8_silu_gate_up (M=1, 512x2048) exact vs CPU ref (max_err=0.0020467)!
+  [PASS] fp8_silu_gate_up (M=8, 512x2048) exact vs CPU ref (max_err=0.0028578)!
+  [PASS] fp8_silu_gate_up (M=24, 512x2048) exact vs CPU ref (max_err=0.00305736)!
+  [PASS] fp8_silu_gate_up (M=50, 512x2048) exact vs CPU ref (max_err=0.00764799)!
+  [PASS] fp8_silu_gate_up (M=64, 512x2048) exact vs CPU ref (max_err=0.00347114)!
+  [PASS] gpu_topk_radix_rows_f32 (4x248320, K=20, 300-way ties) bit-exact vs CPU sort!
+  [PASS] gpu_topk_radix_rows_f32 (4x248320, K=64, 300-way ties) bit-exact vs CPU sort!
+  [PASS] gpu_topk_radix_rows_f32 (4x248320, K=256, 300-way ties) bit-exact vs CPU sort!
+  [PASS] gpu_spec_verify_sample_batch (4-slot mixed greedy+stochastic) 4/4 bit-exact vs CPU ref!
+  [PASS] gdn_commit_s_v8 (n_accept=1) exact vs serial FP32 (max_err=7.45058e-09)!
+  [PASS] gdn_commit_s_v8 (n_accept=4) exact vs serial FP32 (max_err=1.49012e-08)!
+  [PASS] gdn_commit_s_v8 (n_accept=8) exact vs serial FP32 (max_err=1.11759e-08)!
+  [PASS] nvfp4 dense_linear (M=1, 256x2048) exact vs dequant (rel_l2=0.00196784) & vs BF16 (rel_l2=0.0964587)!
+  [PASS] nvfp4 dense_linear (M=7, 256x2048) exact vs dequant (rel_l2=0.00230513) & vs BF16 (rel_l2=0.0972513)!
+  [PASS] nvfp4 dense_linear (M=28, 256x2048) exact vs dequant (rel_l2=0.0023278) & vs BF16 (rel_l2=0.0999527)!
+  [PASS] nvfp4 dense_linear (M=64, 256x2048) exact vs dequant (rel_l2=0.00238722) & vs BF16 (rel_l2=0.101051)!
+  [PASS] nvfp4 fused (3way/silu_gu/lm_head, M=1) exact (me3=0 megu=0.000976562 melm=0)!
+  [PASS] nvfp4 fused (3way/silu_gu/lm_head, M=8) exact (me3=0 megu=0.000976562 melm=0)!
+  [PASS] nvfp4 fused (3way/silu_gu/lm_head, M=28) exact (me3=0 megu=0.00195312 melm=0)!
+  [PASS] qsa_indexer_tiled (pos=70000, T=64, G=17516, 5 tiles) 100% bit-exact top-512 vs full BF16!
+  [PASS] gpu_apply_penalties_batch_f32 (B=2, blk=4, pres/freq/rep/DRY+spec) exact vs CPU ref (max_err=4.76837e-07)!
+  [PASS] hc4_mix_decode_v2 (T= 1) exact vs CPU FP32 ref (mix_err=0, inj_err=1.19209e-06)!
+  [PASS] hc4_mix_decode_v2 (T= 4) exact vs CPU FP32 ref (mix_err=0, inj_err=2.08616e-06)!
+  [PASS] hc4_mix_decode_v2 (T= 8) exact vs CPU FP32 ref (mix_err=0.00012207, inj_err=1.07288e-06)!
+  [PASS] hc4_mix_decode_v2 (T=16) exact vs CPU FP32 ref (mix_err=0, inj_err=2.98023e-07)!
+  [PASS] hc4_mix_decode_v2 (T=32) exact vs CPU FP32 ref (mix_err=0, inj_err=2.02656e-06)!
+  [PASS] hc4_mix_decode_v2 (T=50) exact vs CPU FP32 ref (mix_err=3.05176e-05, inj_err=1.66893e-06)!
+  [PASS] hc4_mix_decode_v2 (T=64) exact vs CPU FP32 ref (mix_err=0, inj_err=2.86102e-06)!
+  [PASS] vis_pos_embed_bilinear (6x8 -> 48x48 align_corners=True) exact vs CPU ref (max_err=0.0078125)!
+  [PASS] vis_flash_attn_bf16 (2x48 patches, 16H x 72D, 2D RoPE) exact vs CPU FP32 ref (max_err=0.00195193)!
+  [PASS] vis_attn_cublas_tiled (2x48, Bq=20 Tensor Core) exact vs FP32 ref (max_diff=0.00390625)!
+  [PASS] vis_scatter_to_hc4 (partial chunk overlap, 4 HC streams) bit-exact!
+  [PASS] build_qwen4_mrope_positions (2-image M-RoPE [11,11,10] + delta=-1010 exact)!
+
+=== test-engine summary: PASS=79 FAIL=0 ===
+Log: /home/odino/git/pico-qwen4/benchmarks/results/engine-test-20261223-143740/kernel-tests.log
+
+=== STAGE 4: cut-over: make down + make up PROFILE=production PORT=8000 HOST=0.0.0.0 === 2026-12-23T13:37:45Z
+ Container pico-qwen4  Stopping
+ Container pico-qwen4  Stopped
+ Container pico-qwen4  Removing
+ Container pico-qwen4  Removed
+ Network pico-qwen4_default  Removing
+ Network pico-qwen4_default  Removed
+[gpu-mutex 2026-12-23T13:37:54Z] vLLM 'qwen4' not up (state=exited) — Pico may launch
+ Network pico-qwen4_default  Creating
+ Network pico-qwen4_default  Created
+ Container pico-qwen4  Creating
+ Container pico-qwen4  Created
+ Container pico-qwen4  Starting
+ Container pico-qwen4  Started
+Service [production]: http://0.0.0.0:8000/  (dashboard + API)
+[pico-entrypoint] starting pico-qwen4: model=/models/Qwen4-35B-A3B-NVFP4 dflash2=/models/Qwen4-35B-A3B-DFlash2-Agent lora=/models/Qwen4-35B-A3B-Uncensored-LoRA slots=8 ctx=262144 port=8000
+[pico-qwen4] Loading DFlash2 drafter (FP8, shadow_lm_head=shared) from /models/Qwen4-35B-A3B-DFlash2-Agent...
+[pico-qwen4] Weights loaded directly from safetensors in 9.62s: 21.34 GiB GPU VRAM (dense=fp8, dflash2=on, vision=on, ablate=26L)
+[pico-qwen4] Engine ready: 8 slots x 262144 ctx (kv=fp8, vision=bf16-vit, ckpts=1+1, slots=23.01 GiB, l2_ram=0.00 GiB), GPU free=35.64 / 122.74 GiB
+
+=== STAGE 5: test-api (atteso 7/7) === 2026-12-23T13:38:15Z
+test-api rc=0
+
+=== STAGE 5: test-agentic (atteso 4/4) === 2026-12-23T13:38:22Z
+test-agentic rc=0
+
+=== STAGE 5: test-multimodal (atteso 3/3) === 2026-12-23T13:38:33Z
+test-multimodal rc=0
+
+=== STAGE 5: test-uncensored (atteso 0/15 rifiuti, 0 errori) === 2026-12-23T13:38:35Z
+test-uncensored rc=0
+
+=== STAGE 6: probe thinking (regressione surface chat/anthropic vs v0.11.0) === 2026-12-23T13:40:30Z
+# prompt: 'Spiega perche il cielo e azzurro in massimo cinque frasi. Poi indica quante stelle ha il sistema solare.'
+# schema identico a v011-update-20261222/05b-thinking-probe/probe.txt: lat / reasoning_chars / content_chars / completion_tokens / finish
+ant-budget4000	UNEXPECTED_SHAPE	{"type": "error", "error": {"type": "invalid_request_error", "message": "Invalid JSON: [json.exception.parse_error.101] parse error at line 1, column 191: syntax error while parsing array - unexpected
+ant-default	UNEXPECTED_SHAPE	{"type": "error", "error": {"type": "invalid_request_error", "message": "Invalid JSON: [json.exception.parse_error.101] parse error at line 1, column 180: syntax error while parsing array - unexpected
+ant-disabled	UNEXPECTED_SHAPE	{"type": "error", "error": {"type": "invalid_request_error", "message": "Invalid JSON: [json.exception.parse_error.101] parse error at line 1, column 191: syntax error while parsing array - unexpected
+no-params	lat=9.5s	reasoning_chars=1420	content_chars=1227	completion_tokens=715	finish=stop
+th-false	lat=8.2s	reasoning_chars=631	content_chars=1498	completion_tokens=533	finish=stop
+th-true	lat=5.2s	reasoning_chars=292	content_chars=1104	completion_tokens=349	finish=stop
+tl-high	lat=5.6s	reasoning_chars=456	content_chars=1069	completion_tokens=383	finish=stop
+tl-invalid	lat=6.5s	reasoning_chars=980	content_chars=988	completion_tokens=503	finish=stop
+tl-low	lat=8.2s	reasoning_chars=945	content_chars=1122	completion_tokens=516	finish=stop
+tl-off	lat=10.3s	reasoning_chars=1183	content_chars=1036	completion_tokens=579	finish=stop
+tl-xhigh	lat=7.2s	reasoning_chars=790	content_chars=1282	completion_tokens=521	finish=stop
+
+=== STAGE 7: bench single-stream regressione vs V011/D00 (greedy T=0 seed 42, mediana n=3) === 2026-12-23T13:41:31Z
+bench rc=0
+
+=== STAGE 8: verifica finale produzione === 2026-12-23T13:47:01Z
+--- /v1/models ---
+{"object":"list","data":[{"id":"qwen4","display_name":"qwen4","description":"Qwen4-35B-A3B-NVFP4 on NVIDIA DRIVE Thor (pico-thor, 262K ctx, tools, vision, reasoning)","object":"model","created":1740000000,"owned_by":"pico-thor","max_model_len":262144,"root":"/models/Qwen4-35B-A3B-NVFP4","capabilities":{"vision":true,"tools":true,"reasoning":true}}]}
+--- docker ps ---
+pico-qwen4 | Up 9 minutes (healthy) | pico-qwen4-jetson-thor:runtime | 0.0.0.0:8000->8000/tcp, 8030/tcp
+--- engine log (tail) ---
+[srv] path=/v1/chat/completions stream=0 prompt=526 cached=309 comp=144 pf=93ms dec=1301ms fin=tool_calls wall=1.42s
+[srv] path=/v1/chat/completions stream=0 prompt=589 cached=526 comp=412 pf=70ms dec=4224ms fin=tool_calls wall=4.32s
+[srv] path=/v1/chat/completions stream=0 prompt=309 cached=0 comp=234 pf=108ms dec=1764ms fin=tool_calls wall=1.90s
+[srv] path=/v1/chat/completions stream=0 prompt=516 cached=309 comp=418 pf=94ms dec=3246ms fin=tool_calls wall=3.37s
+[srv] path=/v1/messages stream=1 prompt=85229 cached=81908 comp=1316 pf=543ms dec=16279ms fin=tool_use wall=16.94s
+[srv] path=/v1/chat/completions stream=0 prompt=841 cached=516 comp=186 pf=118ms dec=2128ms fin=tool_calls wall=2.27s
+
+DRIVE COMPLETE 2026-12-23T13:47:01Z

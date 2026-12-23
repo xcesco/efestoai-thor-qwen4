@@ -1,0 +1,52 @@
+candidate,section,workload,phase,replicate,concurrency,api,wall_s,ttft_s,tpot_s,decode_tps,prefill_tps,prompt_tokens,completion_tokens,cached_tokens,reasoning_tokens,al,acc_rate,status,note
+V012,single,code-edit-python-01,warmup,0,1,openai,1.353,,,97.559,,130,132,0,13,,,ok,warmup escluso
+V012,single,code-edit-python-01,greedy,0,1,openai,1.098,,,119.309,,130,131,0,12,6.55,0.7929,ok,
+V012,single,code-edit-python-01,greedy,1,1,openai,1.1733,,,112.503,,130,132,0,13,6.286,0.7551,ok,
+V012,single,code-edit-python-01,greedy,2,1,openai,1.0411,,,125.83,,130,131,0,12,6.55,0.7929,ok,
+V012,single,code-edit-python-01,stochastic,0,1,openai,1.4771,,,102.901,,130,152,0,23,5.429,0.6327,ok,temperature=0.7 seed=1234
+V012,single,code-edit-python-01,stochastic,1,1,openai,1.0641,,,117.467,,130,125,0,6,6.579,0.797,ok,temperature=0.7 seed=1234
+V012,single,code-edit-python-01,stochastic,2,1,openai,1.1346,,,118.982,,130,135,0,16,6.429,0.7755,ok,temperature=0.7 seed=1234
+V012,single,code-edit-python-01,ttft,0,1,openai,1.0825,0.1186,,,,,0,,,,,ok,deltas=131 (solo timing)
+V012,single,code-edit-python-01,claude_code_profile,0,1,anthropic,15.2995,0.1142,0.021,47.322,622.0,71,724,0,,,,ok,"thinking budget 4000, streaming"
+V012,single,code-programming-cpp-01,warmup,0,1,openai,14.8427,,,68.99,,61,1024,0,1024,,,ok,warmup escluso
+V012,single,code-programming-cpp-01,greedy,0,1,openai,11.9762,,,85.503,,61,1024,0,1024,4.0,0.4286,ok,
+V012,single,code-programming-cpp-01,greedy,1,1,openai,12.0326,,,85.102,,61,1024,0,1024,3.954,0.422,ok,
+V012,single,code-programming-cpp-01,greedy,2,1,openai,14.0144,,,73.068,,61,1024,0,1024,3.684,0.3834,ok,
+V012,single,code-programming-cpp-01,stochastic,0,1,openai,13.5274,,,75.698,,61,1024,0,819,3.142,0.306,ok,temperature=0.7 seed=1234
+V012,single,code-programming-cpp-01,stochastic,1,1,openai,12.1249,,,84.454,,61,1024,0,820,4.397,0.4852,ok,temperature=0.7 seed=1234
+V012,single,code-programming-cpp-01,stochastic,2,1,openai,13.2128,,,77.501,,61,1024,0,820,3.367,0.3381,ok,temperature=0.7 seed=1234
+V012,single,code-programming-cpp-01,ttft,0,1,openai,12.4661,0.1148,,,,,0,,,,,ok,deltas=1025 (solo timing)
+V012,single,code-programming-cpp-01,claude_code_profile,0,1,anthropic,12.8009,0.1186,0.02253,44.059,598.8,71,564,0,,,,ok,"thinking budget 4000, streaming"
+V012,single,json-structured-01,warmup,0,1,openai,3.5781,,,71.547,,97,256,0,256,,,ok,warmup escluso
+V012,single,json-structured-01,greedy,0,1,openai,2.8927,,,72.943,,97,211,0,160,3.967,0.4239,ok,
+V012,single,json-structured-01,greedy,1,1,openai,3.8118,,,67.16,,97,256,0,256,3.578,0.3683,ok,
+V012,single,json-structured-01,greedy,2,1,openai,3.5522,,,72.067,,97,256,0,256,3.657,0.3796,ok,
+V012,single,json-structured-01,stochastic,0,1,openai,3.3195,,,77.12,,97,256,0,205,4.301,0.4716,ok,temperature=0.7 seed=1234
+V012,single,json-structured-01,stochastic,1,1,openai,3.4646,,,73.891,,97,256,0,204,3.711,0.3873,ok,temperature=0.7 seed=1234
+V012,single,json-structured-01,stochastic,2,1,openai,2.7913,,,91.356,,97,255,0,204,3.227,0.3181,ok,temperature=0.7 seed=1234
+V012,single,json-structured-01,ttft,0,1,openai,2.8326,0.1015,,,,,0,,,,,ok,deltas=257 (solo timing)
+V012,single,json-structured-01,claude_code_profile,0,1,anthropic,10.4186,0.094,0.01248,79.473,755.1,71,828,0,,,,ok,"thinking budget 4000, streaming"
+V012,single,text-prose-it-01,warmup,0,1,openai,4.7743,,,107.242,,76,512,0,513,,,ok,warmup escluso
+V012,single,text-prose-it-01,greedy,0,1,openai,4.6228,,,110.755,,76,512,0,513,2.462,0.2088,ok,
+V012,single,text-prose-it-01,greedy,1,1,openai,4.6043,,,111.201,,76,512,0,513,2.462,0.2088,ok,
+V012,single,text-prose-it-01,greedy,2,1,openai,4.6088,,,111.093,,76,512,0,513,2.462,0.2088,ok,
+V012,single,text-prose-it-01,stochastic,0,1,openai,4.0142,,,127.546,,76,512,0,409,3.084,0.2978,ok,temperature=0.7 seed=1234
+V012,single,text-prose-it-01,stochastic,1,1,openai,3.9237,,,130.488,,76,512,0,409,3.084,0.2978,ok,temperature=0.7 seed=1234
+V012,single,text-prose-it-01,stochastic,2,1,openai,3.9276,,,130.36,,76,512,0,409,3.084,0.2978,ok,temperature=0.7 seed=1234
+V012,single,text-prose-it-01,ttft,0,1,openai,4.6064,0.0637,,,,,0,,,,,ok,deltas=513 (solo timing)
+V012,single,text-prose-it-01,claude_code_profile,0,1,anthropic,10.5702,0.0648,0.01067,93.281,1095.7,71,986,0,,,,ok,"thinking budget 4000, streaming"
+V012,single,reasoning-it-01,warmup,0,1,openai,6.5872,,,155.453,,106,1024,0,1024,,,ok,warmup escluso
+V012,single,reasoning-it-01,greedy,0,1,openai,6.4137,,,159.659,,106,1024,0,1024,3.697,0.3853,ok,
+V012,single,reasoning-it-01,greedy,1,1,openai,6.4153,,,159.617,,106,1024,0,1024,3.697,0.3853,ok,
+V012,single,reasoning-it-01,greedy,2,1,openai,6.4116,,,159.711,,106,1024,0,1024,3.697,0.3853,ok,
+V012,single,reasoning-it-01,stochastic,0,1,openai,9.43,,,108.59,,106,1024,0,820,3.556,0.3651,ok,temperature=0.7 seed=1234
+V012,single,reasoning-it-01,stochastic,1,1,openai,10.4038,,,98.425,,106,1024,0,820,3.724,0.3891,ok,temperature=0.7 seed=1234
+V012,single,reasoning-it-01,stochastic,2,1,openai,11.1442,,,91.886,,106,1024,0,819,3.505,0.3579,ok,temperature=0.7 seed=1234
+V012,single,reasoning-it-01,ttft,0,1,openai,11.7479,0.0994,,,,,0,,,,,ok,deltas=1025 (solo timing)
+V012,single,reasoning-it-01,claude_code_profile,0,1,anthropic,13.0248,0.0954,0.0175,56.815,744.1,71,740,0,,,,ok,"thinking budget 4000, streaming"
+V012,single,tool-calling-single-01,measure,0,1,openai,,,,,,,0,,,5.211,0.6015,ok,"multi-turno 2 turni, tool_calls=2"
+V012,single,tool-calling-single-01,measure,1,1,openai,,,,,,,0,,,5.0,0.5714,ok,"multi-turno 2 turni, tool_calls=2"
+V012,single,tool-calling-single-01,measure,2,1,openai,,,,,,,0,,,5.312,0.6161,ok,"multi-turno 2 turni, tool_calls=2"
+V012,single,agentic-multiturn-01,measure,0,1,openai,,,,,,,0,,,3.382,0.3403,ok,"multi-turno 3 turni, tool_calls=3"
+V012,single,agentic-multiturn-01,measure,1,1,openai,,,,,,,0,,,3.806,0.4008,ok,"multi-turno 3 turni, tool_calls=3"
+V012,single,agentic-multiturn-01,measure,2,1,openai,,,,,,,0,,,3.48,0.3543,ok,"multi-turno 3 turni, tool_calls=3"

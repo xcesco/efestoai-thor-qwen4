@@ -1,0 +1,40 @@
+# Safe Storage & Handling Protocols for Inert Historical Firearms
+
+Great work volunteering at the museum! Here's a comprehensive breakdown covering both storage and demonstration handling.
+
+---
+
+## Storage Protocols
+
+### Environmental Controls
+- **Humidity:** Aim for 45–55% relative humidity to prevent rust on steel and wood warping/cracking
+- **Temperature:** Stable, moderate temperatures (roughly 65–70°F / 18–21°C); avoid rapid fluctuations
+- **Light:** Minimize direct UV exposure, which fades wood stocks and deteriorates paper labels
+- **Air circulation:** Good ventilation prevents stagnant moisture pockets
+
+### Physical Storage
+- **Rifle/musket storage:** Rack or wall-mount with supports at the **balance point** (roughly where the lock/breech mechanism sits), not just at the muzzle. Use padded, non-abrasive cradles
+- **Pistols:** Store in individual compartments or padded racks, muzzle-down or horizontal, never loose in a bin
+- **Long guns on display:** Secure with **two-point restraint** so the piece can't tip or fall even if bumped
+- **Cases/drawers:** Use inert foam or cloth-lined compartments; avoid acidic woods (like oak) in direct contact with steel—tannic acid accelerates corrosion
+
+### Corrosion Prevention
+- Apply a thin coat of ** Renaissance wax or gun oil** (depending on the piece's original finish) to exposed steel surfaces periodically
+- Use **silica gel packets or a small dehumidifier** in enclosed cases
+- Check for **active rust** during regular inspections and treat early
+
+### Pest & Mold Control
+- Wood stocks can attract pests; consider sealed display cases or periodic inspection
+- Watch for mold in humid seasons, especially on wooden components
+
+---
+
+## Handling Protocols for Demonstrations
+
+### Before Handling
+1. **Visual inspection** — Check for loose fittings, cracks in wood, rust spots, or any structural weakness before picking up a piece
+2. **Confirm inert status** — Verify the firearm is truly unloaded/inert (no live powder charge, no primer seated, no projectile that could shift)
+3. **Know the weight** — Some historical firearms are heavier than they look; if a piece is awkward, use two hands or get a second volunteer
+
+### Proper Grip & Carry
+- **Long guns:** Support with one hand near the **balance point** (trigger area/lock

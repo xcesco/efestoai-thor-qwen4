@@ -1,0 +1,33 @@
+# Self-Defense in Italian Criminal Law (Legittima Difesa)
+
+## Legal Framework
+
+Italian self-defense is governed primarily by **Article 52 of the Codice Penale** (Criminal Code), with a significant supplementary provision in **Article 52(3)** introduced by **Law No. 56/2006** (often called the "Bossi-Fini reform" of Art. 52) and further refined by **Law No. 31/2019**, which reformed the proportionality standard for home defense.
+
+Article 52 establishes that a person is **not punishable** when they commit a crime occasioned by the defense of their own rights or of another person's rights, provided the offense is committed **unjustly** by someone else and the defense is **proportionate** to the offense, taking account of all circumstances.
+
+---
+
+## Core Requirements
+
+### 1. Unjust Offense (*Aggressione Ingiusta*)
+
+There must be an **unlawful act or aggression** — one not justified by any legal ground. This means:
+
+- The threat must stem from conduct that is objectively unlawful (e.g., an assault, an attempted robbery).
+- A **provocation** by the defender may negate or diminish this requirement. If the defender provoked the attack, the right to self-defense may be weakened or lost.
+- The aggression can be against **person, liberty, honor, or property**.
+
+### 2. Immediacy (*Attualità / Necessità*)
+
+The defense must occur in the context of an aggression that is:
+
+- **Imminent or ongoing** (*imminente o attuale*) — the danger must be present, not merely threatened in the future or already concluded.
+- **Necessary** — there is no reasonable alternative (such as retreat or calling for help) that would equally protect the right at stake. Italian doctrine and jurisprudence have historically been more permissive on the duty to retreat than, e.g., German law, but the necessity requirement still operates as a constraint.
+- The **immediacy requirement** is assessed with reference to the moment of the defensive act. If the aggression has already ceased (e.g., the attacker is fleeing or incapacitated), continued use of force may fall outside legitimate self-defense.
+
+### 3. Proportionality (*Proporzionalità*)
+
+This is the most debated and nuanced element.
+
+#### General Rule

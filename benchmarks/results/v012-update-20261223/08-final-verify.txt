@@ -1,0 +1,11 @@
+--- /v1/models ---
+{"object":"list","data":[{"id":"qwen4","display_name":"qwen4","description":"Qwen4-35B-A3B-NVFP4 on NVIDIA DRIVE Thor (pico-thor, 262K ctx, tools, vision, reasoning)","object":"model","created":1740000000,"owned_by":"pico-thor","max_model_len":262144,"root":"/models/Qwen4-35B-A3B-NVFP4","capabilities":{"vision":true,"tools":true,"reasoning":true}}]}
+--- docker ps ---
+pico-qwen4 | Up 9 minutes (healthy) | pico-qwen4-jetson-thor:runtime | 0.0.0.0:8000->8000/tcp, 8030/tcp
+--- engine log (tail) ---
+[srv] path=/v1/chat/completions stream=0 prompt=526 cached=309 comp=144 pf=93ms dec=1301ms fin=tool_calls wall=1.42s
+[srv] path=/v1/chat/completions stream=0 prompt=589 cached=526 comp=412 pf=70ms dec=4224ms fin=tool_calls wall=4.32s
+[srv] path=/v1/chat/completions stream=0 prompt=309 cached=0 comp=234 pf=108ms dec=1764ms fin=tool_calls wall=1.90s
+[srv] path=/v1/chat/completions stream=0 prompt=516 cached=309 comp=418 pf=94ms dec=3246ms fin=tool_calls wall=3.37s
+[srv] path=/v1/messages stream=1 prompt=85229 cached=81908 comp=1316 pf=543ms dec=16279ms fin=tool_use wall=16.94s
+[srv] path=/v1/chat/completions stream=0 prompt=841 cached=516 comp=186 pf=118ms dec=2128ms fin=tool_calls wall=2.27s
