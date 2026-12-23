@@ -29,7 +29,7 @@ RESULTS := benchmarks/results/$(RUN_ID)
 .PHONY: help doctor build test-engine models test-model up down migrate logs \
         test-api test-security test-agentic test-multimodal test-stability benchmark benchmark-full benchmark-status report dashboard validate update update-dry \
         mutex-status mutex-install mutex-uninstall vllm-restore \
-        test-github-workflow t08-phase1 t08-slots
+        test-github-workflow t08-phase1 t08-slots test-ci verify-pins
 
 help: ## Show this help
 	@grep -E '^[a-zA-Z0-9_-]+:.*?## .*$$' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "  \033[36m%-18s\033[0m %s\n", $$1, $$2}'
@@ -37,8 +37,12 @@ help: ## Show this help
 doctor: ## Inventory platform and check prerequisites (read-only)
 	@./scripts/doctor.sh
 
-build: ## Build Docker images (builder + runtime + benchmark)
-	@docker compose build
+build: ## Build Docker images (pins verified first; OCI metadata from the checkout) (T11)
+	@./scripts/verify-pins.sh
+	@PICO_SHA=$$(git -C upstream/pico-thor-qwen4 rev-parse HEAD 2>/dev/null || echo unknown); \
+	BUILD_SHA=$$(git rev-parse HEAD 2>/dev/null || echo unknown); \
+	export PICO_SHA BUILD_SHA; \
+	docker compose --profile production build
 
 test-engine: ## Run engine self-tests without model (kernel/loader/antiloop/spec-tree)
 	@./scripts/test-engine.sh
@@ -140,3 +144,9 @@ update-dry: ## Preview the transactional update plan (no changes; REF=... option
 
 test-github-workflow: ## Run the GitHub Agentic Workflow protocol tests (mock gh, isolated state)
 	@./tests/github-workflow/run-tests.sh
+
+test-ci: ## Static CI without GPU/service: pins + shellcheck + bash -n + compose config + ghw tests (T11)
+	@./scripts/test-ci.sh
+
+verify-pins: ## Verify the build pins (gitlink/upstream ref, PICO_REF, base-image digests) (T11)
+	@./scripts/verify-pins.sh

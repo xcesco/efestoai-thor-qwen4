@@ -25,9 +25,9 @@ The runtime image is built from this repository (multi-stage `Dockerfile`,
 CUDA 13.5.1, engine **v0.12.0**) and tagged with the release name used by the
 *efestoai* stack:
 
-| Tag | Image ID | Engine | Built | Hub status (2026-12-23, T10) |
+| Tag | Image ID | Engine | Built | Hub status (2026-12-23, T10+T11) |
 |---|---|---|---|---|
-| **`xcesco/efestoai-thor-qwen4:1.0.0`** | `51d5b70672bb` | pico-thor-qwen4 v0.12.0 | 2026-12-23 | **publish pending** — the naming was unified 2026-12-23 under Epic #1/T01, but the `docker push` still awaits authorization (AGENTS.md rule 5); the same image ID is published as `xcesco/efestoai-thor:qwen4-v1.0.0` |
+| **`xcesco/efestoai-thor-qwen4:1.0.0`** | `51d5b70672bb` | pico-thor-qwen4 v0.12.0 | 2026-12-23 | **publish pending** — the naming was unified 2026-12-23 under Epic #1/T01, but the `docker push` still awaits authorization (AGENTS.md rule 5); re-checked 2026-12-23/T11: the `xcesco/efestoai-thor-qwen4` Hub repository still returns 404; the same image ID is published as `xcesco/efestoai-thor:qwen4-v1.0.0` |
 
 On Odino the service runs from this repository: container
 `efestoai-thor-qwen4` (migrated 2026-12-23, task T06; the legacy `pico-qwen4`
@@ -36,11 +36,14 @@ container is gone) uses the local tag `efestoai-thor-qwen4:runtime` =
 T06 migration window (unified naming, `EXPOSE 8000`). The release image
 `51d5b70672bb` is kept on the host as
 `efestoai-thor-qwen4:runtime-prev` (rollback, promoted by T05), and the
-retired vLLM `qwen4` container stays stopped as the second rollback path. On
+retired vLLM `qwen4` container stays stopped as the second rollback path.
+Note: the T11 reproducible-build check rebuilt `:runtime` as `931aa9bfa151`
+(same v0.12.0 sources, plus OCI labels); the running container still backs
+the T06 image `d87d8b4b39ba` until the next promotion/restart. On
 any other machine:
 
 ```bash
-docker pull xcesco/efestoai-thor-qwen4:1.0.0
+docker pull xcesco/efestoai-thor:qwen4-v1.0.0
 ```
 
 To (re)build it from this repository instead:
@@ -61,6 +64,50 @@ Validation of the v0.12.0 image (evidence in
 `benchmarks/results/v012-update-20261223/`): kernel gate host **PASS=82
 FAIL=0**, kernel gate docker **PASS=79 FAIL=0**, API/agentic/multimodal/
 uncensored suites all green, cut-over to `production` on port 8000 clean.
+
+## Reproducible build & CI
+
+The build is **traceable** (T11, issue #12):
+
+- **Pinned base images** — every `FROM` carries a manifest digest
+  (`nvcr.io/nvidia/cuda:13.5.1-devel-ubuntu24.04@sha256:eb219cfc…`,
+  `ubuntu:24.04@sha256:541f4bc6…`, `python:3.12-slim@sha256:d3483490…`).
+- **Verified upstream pin** — the superproject gitlink of
+  `upstream/pico-thor-qwen4` (`6b747da` = tag **v0.12.0**) is checked
+  against the `Dockerfile` `ARG PICO_REF` default by
+  `scripts/verify-pins.sh`, which `make build` runs *before* building.
+- **OCI metadata** — the runtime image carries
+  `org.opencontainers.image.*` labels (title, source, version `1.0.0`,
+  `revision` = the checkout SHA injected at build time) plus
+  `io.efestoai.pico.upstream-ref` / `upstream-revision`. Inspect with:
+
+  ```bash
+  docker image inspect efestoai-thor-qwen4:runtime \
+    --format '{{json .Config.Labels}}' | python3 -m json.tool
+  ```
+
+- **Remote manifest digest ≠ local image ID** — the published release
+  (`xcesco/efestoai-thor:qwen4-v1.0.0`) has index digest
+  `sha256:51d5b706…` and an arm64 platform manifest
+  `sha256:32eb41bc…`; locally the same release is the image ID
+  `sha256:51d5b706…` (containerd image store: pulled images carry the
+  index digest as ID) while a fresh T11 build gets its own ID
+  (`sha256:931aa9bf…`, 2026-12-23). Evidence:
+  `benchmarks/results/t11-*/remote-vs-local-digest.txt`.
+
+Static CI (no GPU, no service, no model) — `make test-ci`:
+
+1. `scripts/verify-pins.sh` (pins above; `--offline` skips the registry
+   re-resolution);
+2. `bash -n` on every shell script;
+3. `shellcheck -S error` (host binary, else `koalaman/shellcheck:stable`
+   via docker; warning-level findings are informational only);
+4. `docker compose config -q` per profile (standard / uncensored /
+   production);
+5. the GitHub Agentic Workflow protocol tests (`make test-github-workflow`).
+
+`make build` additionally exports the real `PICO_SHA` / `BUILD_SHA` of the
+checkout into the image labels (via docker-compose build args).
 
 ## Model
 
