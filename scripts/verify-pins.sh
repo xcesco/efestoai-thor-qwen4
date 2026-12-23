@@ -16,7 +16,11 @@
 #      digests recorded below;
 #   5. best-effort (docker + network): the pinned digests still resolve
 #      to the same registry tags. Skipped with --offline, or when
-#      docker/buildx is unavailable.
+#      docker/buildx is unavailable. A MISMATCH is a WARNING, not a
+#      failure: the digest pin (check 4) is what makes the build
+#      reproducible; a moved tag only means "re-pin if you want the
+#      newer bytes" (observed 2026-12-23: python:3.12-slim drifted
+#      d3483490 -> df5f432e within the hour; benchmark stage only).
 #
 # Usage: scripts/verify-pins.sh [--offline] [-h|--help]
 set -euo pipefail
@@ -44,10 +48,11 @@ while [ $# -gt 0 ]; do
     shift
 done
 
-PASS=0; FAIL=0; SKIP=0
+PASS=0; FAIL=0; SKIP=0; WARN=0
 ok()   { PASS=$((PASS+1)); printf '  PASS  %s\n' "$1"; }
 bad()  { FAIL=$((FAIL+1)); printf '  FAIL  %s\n' "$1"; }
 skip() { SKIP=$((SKIP+1)); printf '  SKIP  %s\n' "$1"; }
+warn() { WARN=$((WARN+1)); printf '  WARN  %s\n' "$1"; }
 
 echo "verify-pins: checking build pins (offline=$OFFLINE)"
 
@@ -116,11 +121,11 @@ else
         elif [ -z "$remote" ]; then
             skip "registry $image unreachable (network?)"
         else
-            bad "registry $image resolves to $remote (pinned $digest)"
+            warn "registry tag $image moved: now $remote (pinned $digest — re-pin optional)"
         fi
     done
 fi
 
-echo "verify-pins: PASS=$PASS FAIL=$FAIL SKIP=$SKIP"
+echo "verify-pins: PASS=$PASS FAIL=$FAIL SKIP=$SKIP WARN=$WARN"
 [ "$FAIL" -eq 0 ] || exit 1
 exit 0
