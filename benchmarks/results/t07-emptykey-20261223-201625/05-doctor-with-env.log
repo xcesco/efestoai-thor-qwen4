@@ -1,0 +1,6 @@
+--- Security (T07) ---
+[0;32m[OK][0m PICO_API_KEY set (vllm_icp..., len 37) — engine auth ON
+  explicit bind (PICO_BIND in .env): 0.0.0.0
+  live service published on: 0.0.0.0:8000 
+
+--- Models ---

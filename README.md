@@ -258,6 +258,32 @@ PICO_EXTRA_ARGS=
 PICO_API_KEY=<token>
 ```
 
+### Security defaults
+
+- **Safe defaults**: without a local `.env`, compose binds `127.0.0.1:8000`
+  (localhost only) and `PICO_API_KEY` is empty — the engine then disables
+  authentication. Loopback-only by default (AGENTS.md rule 2).
+- **Explicit LAN config**: `PICO_BIND=0.0.0.0` (authorized 2026-12-20) plus
+  `PICO_API_KEY=<token>` in `.env`: API + web console reachable on all
+  interfaces, and every inference/admin endpoint requires `Authorization:
+  Bearer …` or `x-api-key: …`. The container entrypoint warns when the bind
+  is non-loopback and no key is set.
+- **Secrets**: the key lives only in `.env` (never committed); it is never
+  printed in container logs, and (since T07) it is not passed on the engine
+  command line either — the engine reads `PICO_API_KEY` from the container
+  environment when `--api-key` is absent. It remains visible via
+  `docker inspect` (container env), which is host-administrator surface only.
+- **Admin surface**: `/status`, `/slots`, `/get_model_info`,
+  `/get_server_info`, `/api/logs`, `/flush_cache`, `/tokenize`,
+  `/detokenize` require the key; `/health`, `/api/health`, `/metrics`,
+  `/api/hello` are public (liveness/observability). The engine is a
+  single-model dedicated server: there is no `/v1/unload` (or `/v1/load`)
+  route — the model stays resident and the console hides the Unload button.
+- **Reproduce**: `make test-security` runs the auth matrix (positive /
+  negative / wrong key on Bearer and `x-api-key`), streaming SSE, Claude
+  Code compatibility, secrets-in-logs and defaults-vs-LAN checks; evidence
+  lands in `benchmarks/results/t07-security-<ts>/`.
+
 Model directory names default in the compose file
 (`Qwen4-35B-A3B-NVFP4`, `Qwen4-35B-A3B-DFlash2-Agent`,
 `Qwen4-35B-A3B-Uncensored-LoRA` under `./models/`); override with

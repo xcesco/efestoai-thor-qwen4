@@ -1,0 +1,8 @@
+== EMPTY-KEY VERIFY 2026-12-23T20:17:24+01:00 ==
+{"object":"list","data":[{"id":"qwen4","display_name":"qwen4","description":"Qwen4-35B-A3B-NVFP4 on NVIDIA DRIVE Thor (pico-thor, 262K ctx, tools, vision, reasoning)","object":"model","created":1740000000,"owned_by":"pico-thor","max_model_len":262144,"root":"/models/Qwen4-35B-A3B-NVFP4","capabilities":{"vision":true,"tools":true,"reasoning":true}}]}
+no-key /v1/models => HTTP 200
+old-key /v1/models => HTTP 200
+{"id":"msg_c3b986bda977873b","type":"message","role":"assistant","model":"qwen4","content":[{"type":"thinking","thinking":"The"}],"stop_reason":"max_tokens","stop_sequence":null,"usage":{"input_tokens":23,"cache_read_input_tokens":0,"cache_creation_input_tokens":0,"output_tokens":1}}
+no-key /v1/messages (1 token) => HTTP 200
+0.0.0.0:8000 
+/opt/pico/bin/pico-qwen4 --model /models/Qwen4-35B-A3B-NVFP4 --dflash2 /models/Qwen4-35B-A3B-DFlash2-Agent --lora /models/Qwen4-35B-A3B-Uncensored-LoRA --dense-dtype fp8 --kv-dtype fp8 --max-slots 8 --max-context 262144 --serve-http --host 0.0.0.0 --port 8000 --alias qwen4 --web-dir /opt/pico/web 

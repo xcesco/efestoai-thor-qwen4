@@ -1,0 +1,6 @@
+== RESTORE 2026-12-23T20:17:41+01:00 ==
+ Container efestoai-thor-qwen4  Recreate
+ Container efestoai-thor-qwen4  Recreated
+ Container efestoai-thor-qwen4  Starting
+ Container efestoai-thor-qwen4  Started
+READY after 3x3s: {"status":"ok","version":"0.12.0-cpp","model":"qwen4","pp_stage":0,"api_key":true}
