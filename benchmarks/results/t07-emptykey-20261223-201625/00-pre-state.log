@@ -1,0 +1,5 @@
+== PRE-STATE 2026-12-23T20:16:25+01:00 ==
+image=sha256:d87d8b4b39bae8a9be33d6100355d7940003eb11ba8278a92e38a9b8c850ad4e started=2026-12-23T18:59:41.342271382Z restart=unless-stopped
+0.0.0.0:8000 
+{"status":"ok","version":"0.12.0-cpp","model":"qwen4","pp_stage":0,"api_key":true}
+models-with-key=200

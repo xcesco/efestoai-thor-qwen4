@@ -1,0 +1,5 @@
+== POST-RESTORE VERIFY 2026-12-23T20:17:59+01:00 ==
+image=sha256:d87d8b4b39bae8a9be33d6100355d7940003eb11ba8278a92e38a9b8c850ad4e started=2026-12-23T19:17:52.58025708Z health=healthy
+no-key /v1/models => HTTP 401 (expected 401)
+key /v1/models => HTTP 200 (expected 200)
+0.0.0.0:8000 

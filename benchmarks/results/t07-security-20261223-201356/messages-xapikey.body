@@ -1,0 +1,1 @@
+{"id":"msg_c4e7caf1638f127c","type":"message","role":"assistant","model":"qwen4","content":[{"type":"thinking","thinking":"The user wants me to reply with the"}],"stop_reason":"max_tokens","stop_sequence":null,"usage":{"input_tokens":29,"cache_read_input_tokens":0,"cache_creation_input_tokens":0,"output_tokens":8}}
