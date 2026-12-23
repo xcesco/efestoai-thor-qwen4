@@ -1,144 +1,288 @@
 # pico-qwen4-jetson-thor
 
-Porting containerizzato, riproducibile, ottimizzato e validato sperimentalmente di
-[pico-thor-qwen4](https://github.com/tu95/pico-thor-qwen4) (v0.10.0) per
-**NVIDIA Jetson AGX Thor T5000** (Blackwell SM110/SM110a, memoria unificata 128 GB).
+Reproducible, containerized, optimized and experimentally validated port of
+[pico-thor-qwen4](https://github.com/tu95/pico-thor-qwen4) (**v0.12.0**, submodule
+pin `6b747da`) for **NVIDIA Jetson AGX Thor T5000** (Blackwell SM110/SM110a,
+128 GB unified memory, 20 SMs).
 
-Il progetto originale è concepito per NVIDIA DRIVE Thor; questo filone lo adatta a
-Jetson AGX Thor preservandone le ottimizzazioni e verificandone la correttezza
-sperimentalmente. Fa parte del progetto più ampio *Agentic LLM on Thor* ed è
-funzionale al sistema agentico *Tantalo*.
+The upstream engine targets NVIDIA DRIVE Thor; this line adapts it to Jetson AGX
+Thor, preserving its optimizations and validating correctness experimentally. It
+is part of the larger *Agentic LLM on Thor* effort and backs the *Tantalo*
+agentic system. Since the 2026-12-21 switchover, Pico **replaced** the external
+vLLM `qwen4` service on port **8000** (same served-model name, same API token),
+so existing clients — including Claude Code — keep working unchanged.
 
-## Modello
+## Docker image
 
-**Checkpoint principale**: [RadixArk/Qwen4-35B-A3B-NVFP4](https://huggingface.co/RadixArk/Qwen4-35B-A3B-NVFP4)
-(rev `b5e5f103d0413640b83981af5b9cb932fd0e6d53`, 44 GB su 11 shard safetensors,
-licenza Apache 2.0). I safetensors vengono caricati direttamente, senza conversione
-di formato. Quantizzazione **NVFP4**: float a 4 bit con gruppi di 16, applicata agli
-esperti MoE (vedi `quantization_config` nel `config.json` del checkpoint).
+The runtime image is built from this repository (multi-stage `Dockerfile`,
+CUDA 13.5.1, engine **v0.12.0**) and tagged with the release name used by the
+*efestoai* stack:
 
-**Architettura** (verificata dal `config.json` del checkpoint:
-`Qwen4MoeForConditionalGeneration`):
+| Tag | Image ID | Engine | Built |
+|---|---|---|---|
+| **`efestoai-thor:qwen4-v1.0.0`** | `51d5b70672bb` | pico-thor-qwen4 v0.12.0 | 2026-12-23 |
 
-- MoE: 40 layer, hidden 2048, vocabolario 248.320; **256 esperti per layer con
-  routing top-8** + esperto condiviso
-- **Attenzione ibrida**: 30 layer a attenzione lineare (Gated DeltaNet, stato
-  ricorrente) + 10 layer a attenzione piena (QSA, KV cache in FP8 nel profilo production)
-- Limite posizionale nativo: 1.048.576 token; il profilo production usa 262.144
-  (default del motore)
-- **Vision-language nativo**: ViT 27 layer BF16 (temporal patch 2, spatial merge 2),
-  fino a 32 immagini per richiesta; **audio: non supportato** — il checkpoint non
-  contiene una torre audio
-- Modello di tipo *reasoning*: il budget `max_tokens` include i token di reasoning
-
-**Drafter per speculative decoding (DFlash2**, 754 MB ciascuno**)**:
-
-- [RadixArk/Qwen4-35B-A3B-Dflash2](https://huggingface.co/RadixArk/Qwen4-35B-A3B-Dflash2) (rev `162f0a55c9d0649a91eaf7d4514df15f6c5c95c8`)
-- [dari-ai/Qwen4-35B-A3B-DFlash2-Agent](https://huggingface.co/dari-ai/Qwen4-35B-A3B-DFlash2-Agent) (rev `3c4b6387b3e90fd0bf0cf4b1fbb0a6ae4d26d8f9`) — variante agentica
-
-**LoRA uncensored** (profili `uncensored` e `production`):
-[OpenUncensored/Qwen4-35B-A3B-Uncensored-LoRA](https://huggingface.co/OpenUncensored/Qwen4-35B-A3B-Uncensored-LoRA)
-(rev `9ee1c4d4a1857b24a48693361224671d3b54e30c`, 132 MB, Apache 2.0) — abliteration
-rank-2 su 26 layer; il motore applica la proiezione sull'output MoE aggregato, il che
-è **esattamente equivalente** all'applicazione per-esperto (verificato in
-`docs/phase7a-uncensored.md` §3).
-
-**Layout su disco**: `./models/` (~46 GB in totale), montato read-only nel container e
-**non incluso nell'immagine Docker**. Download riprendibile con `make models`;
-inventario di repository, revisione e checksum in `models/MANIFEST.json`.
-
-## Avvio rapido
+On Odino the image is already tagged and running (it backs the `pico-qwen4`
+container). To (re)create it anywhere else:
 
 ```bash
-make doctor          # inventario piattaforma e verifiche prerequisiti
-make build           # build immagine Docker (builder + runtime)
-make test-engine     # test kernel/motore senza modello
-make models          # download checkpoint (riprendibile)
-make test-model      # validazione inferenza (richiede finestra memoria)
-make up              # avvio servizio su 0.0.0.0:8000 (porta da .env; PROFILE di default: standard)
-make test-api        # test API/OpenAI/Anthropic
-make benchmark       # benchmark (background, riprendibile)
-make report          # report HTML
-make validate        # campagna completa
+make build    # builds the runtime image as pico-qwen4-jetson-thor:runtime
+docker tag pico-qwen4-jetson-thor:runtime efestoai-thor:qwen4-v1.0.0
 ```
 
-Vedi anche `make help`.
+The image ships **only the engine** (binary + web console); all configuration
+comes from `docker-compose.yml` + `.env` (next sections). The configuration
+actually in use is the **`production` profile**: uncensored LoRA + U-fp8
+(fp8 dense weights + fp8 KV cache) + **8 slots × 262144 context**, vision on —
+the validated "uncensored & optimized" setup (project record: **324.5 tok/s
+aggregate at 8 concurrent sessions**, campaign 7UB-RIF).
 
-## Configurazioni (profili)
+Validation of the v0.12.0 image (evidence in
+`benchmarks/results/v012-update-20261223/`): kernel gate host **PASS=82
+FAIL=0**, kernel gate docker **PASS=79 FAIL=0**, API/agentic/multimodal/
+uncensored suites all green, cut-over to `production` on port 8000 clean.
 
-Tre profili mutualmente esclusivi (stesso container `pico-qwen4`, stessa porta —
-**8000 dal cut-over del 2026-12-21**, definita in `.env` — stessi pesi — switch con
-`make down` + `make up PROFILE=…`):
+## Model
 
-| Profilo | Comando | Descrizione |
+**Main checkpoint**: [RadixArk/Qwen4-35B-A3B-NVFP4](https://huggingface.co/RadixArk/Qwen4-35B-A3B-NVFP4)
+(rev `b5e5f103d0413640b83981af5b9cb932fd0e6d53`, 44 GB over 11 safetensors
+shards, Apache 2.0). Safetensors are loaded directly, with no format
+conversion. **NVFP4** quantization: 4-bit floats in groups of 16, applied to
+the MoE experts (see `quantization_config` in the checkpoint `config.json`).
+
+**Architecture** (verified from the checkpoint `config.json`,
+`Qwen4MoeForConditionalGeneration`):
+
+- MoE: 40 layers, hidden 2048, vocabulary 248,320; **256 experts per layer
+  with top-8 routing** + shared expert
+- **Hybrid attention**: 30 linear-attention layers (Gated DeltaNet, recurrent
+  state) + 10 full-attention layers (QSA, FP8 KV cache in the production
+  profile)
+- Native positional limit: 1,048,576 tokens; the production profile uses
+  262,144 (engine default)
+- **Native vision-language**: 27-layer BF16 ViT (temporal patch 2, spatial
+  merge 2), up to 32 images per request; **audio: not supported** — the
+  checkpoint ships no audio tower
+- Reasoning-style model: the `max_tokens` budget includes reasoning tokens
+
+**Speculative-decoding drafters (DFlash2**, 754 MB each**)**:
+
+- [RadixArk/Qwen4-35B-A3B-Dflash2](https://huggingface.co/RadixArk/Qwen4-35B-A3B-Dflash2) (rev `162f0a55c9d0649a91eaf7d4514df15f6c5c95c8`)
+- [dari-ai/Qwen4-35B-A3B-DFlash2-Agent](https://huggingface.co/dari-ai/Qwen4-35B-A3B-DFlash2-Agent) (rev `3c4b6387b3e90fd0bf0cf4b1fbb0a6ae4d26d8f9`) — agentic variant
+
+**Uncensored LoRA** (`uncensored` and `production` profiles):
+[OpenUncensored/Qwen4-35B-A3B-Uncensored-LoRA](https://huggingface.co/OpenUncensored/Qwen4-35B-A3B-Uncensored-LoRA)
+(rev `9ee1c4d4a1857b24a48693361224671d3b54e30c`, 132 MB, Apache 2.0) —
+rank-2 abliteration over 26 layers; the engine applies the projection on the
+aggregated MoE output, which is **exactly equivalent** to per-expert
+application (verified in `docs/phase7a-uncensored.md` §3).
+
+**On-disk layout**: `./models/` (~46 GB total), mounted read-only into the
+container and **not included in the Docker image**. Resumable download with
+`make models`; repository/revision/checksum inventory in
+`models/MANIFEST.json`.
+
+## Quick start
+
+```bash
+make doctor          # platform inventory and prerequisite checks
+make build           # build the Docker image (builder + runtime)
+make test-engine     # kernel/engine self-tests without the model
+make models          # download checkpoints (resumable)
+make test-model      # inference validation (needs a dedicated memory window)
+make up PROFILE=production   # start the service (reference profile)
+make test-api        # API / OpenAI / Anthropic tests
+make benchmark       # benchmark campaign (background, resumable)
+make report          # HTML report
+make validate        # full campaign
+```
+
+See also `make help`.
+
+## Profiles
+
+Three mutually exclusive profiles (same container `pico-qwen4`, same port —
+**8000 since the 2026-12-21 switchover**, defined in `.env` — same weights;
+switch with `make down` + `make up PROFILE=…`):
+
+| Profile | Command | Description |
 |---|---|---|
-| `standard` | `make up PROFILE=standard` | Riferimento sperimentale Phase 4–6, senza LoRA |
-| `uncensored` | `make up PROFILE=uncensored` | + LoRA abliteration OpenUncensored (rank-2, 26 layer) |
-| **`production`** | `make up PROFILE=production` | **Versione di riferimento del progetto** — U-fp8 (campagna 7U-B, ripetuta come 7UB-RIF sull'immagine adottata mode 9): fp8 dense + kv-fp8 + LoRA uncensored, **8 slot × 256K contesto**, vision attiva. Record di progetto: **324.5 tok/s aggregati a 8 sessioni** (matrice @64K, campagna 7UB-RIF), 241.6 tok/s code-edit singola sessione, TTFT migliori. Knob fissati nel compose (riproducibile) — dettagli: `docs/config-riferimento-7ub-20261221.md` |
+| `standard` | `make up PROFILE=standard` | Phase 4–6 experimental reference, no LoRA |
+| `uncensored` | `make up PROFILE=uncensored` | + OpenUncensored abliteration LoRA (rank-2, 26 layers) |
+| **`production`** | `make up PROFILE=production` | **Project reference** — U-fp8: fp8 dense + kv-fp8 + uncensored LoRA, **8 slots × 256K context**, vision on. Project record: **324.5 tok/s aggregate at 8 sessions** (64K matrix, campaign 7UB-RIF), 241.6 tok/s single-session code-edit, best TTFT. Knobs pinned in the compose file (reproducible) — details: `docs/config-riferimento-7ub-20261221.md` |
 
-Il profilo `production` supporta: contesto fino a **262144 token**, **immagini**
-(fino a 32 parti/richiesta; base64, data-URL, `http://`, `file://` con
-`PICO_ALLOW_LOCAL_IMAGE_PATHS`), **video come sequenza di frame** inviati come più
-parti `image` (il motore non decodifica file video). **Audio: non supportato** — il
-checkpoint non contiene una torre audio. Dettagli e evidenze:
+The `production` profile supports context up to **262144 tokens**, **images**
+(up to 32 parts/request; base64, data-URL, `http://`, `file://` with
+`PICO_ALLOW_LOCAL_IMAGE_PATHS`), and **video as a frame sequence** sent as
+multiple `image` parts (the engine has no video decoder). **Audio: not
+supported** — the checkpoint ships no audio tower. Details and evidence:
 `docs/config-production-20261221.md`.
 
-Il GPU mutex (`scripts/gpu-mutex.sh`) garantisce che `pico-qwen4` e il servizio
-vLLM `qwen4` non siano mai in esecuzione insieme: `make up` arresta `qwen4`
-prima del bring-up. Il watcher persistente `pico-mutex` (direzione inversa) è
-stato **rimosso post cut-over** su decisione utente (2026-12-21); l'infrastruttura
-resta e si reinstalla con `make mutex-install` (stato: `make mutex-status`).
-Ripristino vLLM: `make vllm-restore` (ferma pico e riavvia `qwen4` — la
-direzione inversa è da allora manuale).
+The GPU mutex (`scripts/gpu-mutex.sh`) guarantees `pico-qwen4` and the vLLM
+`qwen4` service never run together: `make up` stops `qwen4` before bring-up.
+The persistent `pico-mutex` watcher (reverse direction) was **removed post
+switchover** (user decision, 2026-12-21); the infrastructure remains and
+reinstalls with `make mutex-install` (status: `make mutex-status`). Restore
+vLLM with `make vllm-restore` (stops pico and restarts `qwen4` — the reverse
+direction is manual since then).
 
-**Dal 2026-12-21 Pico ha sostituito `qwen4`** (direttiva utente): lo stesso
-servizio vLLM esterno è stato fermato e Pico lavora al suo posto sulla porta
-**8000**, con stesso nome modello servito (`qwen4`) e stesso token API — quindi
-Claude Code (`ANTHROPIC_BASE_URL=http://127.0.0.1:8000/`) e qualsiasi client
-esistente funzionano **senza modifiche**. Pico espone nativamente l'API
-Anthropic Messages (`/v1/messages` con tool e streaming) oltre agli endpoint
-OpenAI-compatible. `qwen4` resta fermo (restart policy `no`, container e
-immagine intatti) come rollback; il cut-over è riproducibile con
-`scripts/switchover-pico.sh` e documentato in
-`docs/switchover-qwen4-pico-20261221.md`. Il watcher `pico-mutex` (rete di
-sicurezza della direzione inversa) è stato rimosso post cut-over su decisione
-utente (2026-12-21 sera); reinstallabile con `make mutex-install`.
+`qwen4` stays stopped (restart policy `no`, container and image intact) as
+rollback; the switchover is reproducible via `scripts/switchover-pico.sh` and
+documented in `docs/switchover-qwen4-pico-20261221.md`.
 
-## Struttura
+## Docker Compose configuration
+
+The authoritative file is `docker-compose.yml` (three profile services sharing
+one base). The essential shape — production profile, image
+`efestoai-thor:qwen4-v1.0.0`:
+
+```yaml
+services:
+  pico-production:
+    image: efestoai-thor:qwen4-v1.0.0     # = ${PICO_IMAGE:-pico-qwen4-jetson-thor:runtime}
+    container_name: pico-qwen4
+    restart: unless-stopped
+    profiles: ["production"]
+    ports:
+      - "${PICO_BIND:-127.0.0.1}:${PICO_PORT:-8030}:${PICO_PORT:-8030}"
+    volumes:
+      - ./models:/models:ro               # checkpoints, read-only
+    environment:
+      PICO_MODEL_DIR: /models/Qwen4-35B-A3B-NVFP4
+      PICO_DFLASH2_DIR: /models/Qwen4-35B-A3B-DFlash2-Agent
+      PICO_ALIAS: qwen4                   # served model name
+      PICO_LORA_DIR: /models/Qwen4-35B-A3B-Uncensored-LoRA   # uncensored LoRA
+      PICO_MAX_SLOTS: 8                   # pinned by the production profile
+      PICO_MAX_CONTEXT: 262144
+      PICO_DENSE_DTYPE: fp8
+      PICO_KV_DTYPE: fp8
+      PICO_API_KEY: ${PICO_API_KEY:-}     # Bearer / x-api-key auth
+      PICO_PLE_CACHE_MB: 512              # host-RAM cache (not VRAM)
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://127.0.0.1:${PICO_PORT}/health || exit 1"]
+      interval: 30s
+      timeout: 5s
+      retries: 5
+      start_period: 120s
+```
+
+Start it with:
+
+```bash
+docker compose --profile production up -d     # or: make up PROFILE=production
+```
+
+The `standard` / `uncensored` profiles differ only in `PICO_LORA_DIR` (empty /
+set) and read the runtime knobs from `.env` instead of pinning them; the
+production profile pins slots/context/dtypes in the compose file so the
+reference configuration is reproducible without `.env`.
+
+## `.env` configuration
+
+Copy `.env.example` to `.env` (local only — **never committed**, it holds the
+API key). Working example on Odino:
+
+```bash
+# --- service exposure ---------------------------------------------------
+PICO_PORT=8000            # client port since the 2026-12-21 switchover
+PICO_BIND=0.0.0.0         # 127.0.0.1 = localhost only; 0.0.0.0 authorized 2026-12-20
+PICO_ALIAS=qwen4          # served model name (same as the retired vLLM service)
+
+# --- image (optional) ----------------------------------------------------
+# PICO_IMAGE=efestoai-thor:qwen4-v1.0.0   # default: pico-qwen4-jetson-thor:runtime
+
+# --- engine knobs (used by standard/uncensored; production pins its own) --
+PICO_MAX_SLOTS=8
+PICO_MAX_CONTEXT=262144
+PICO_DENSE_DTYPE=fp8      # bf16 or fp8 — both validated (fp8: ~1.7-1.9x faster decode)
+PICO_KV_DTYPE=fp8
+PICO_KV_RAM_CACHE_GB=0    # optional GPU-RAM prefix cache; 0 = disabled
+PICO_PLE_CACHE_MB=512     # PLE userspace cache (host RAM, not VRAM)
+PICO_EXTRA_ARGS=
+
+# --- auth -----------------------------------------------------------------
+# Bearer / x-api-key on every endpoint. Same token the retired qwen4 service
+# used, so Claude Code (~/.claude/settings.json -> ANTHROPIC_AUTH_TOKEN)
+# keeps working unchanged. Never commit the value; empty = no auth.
+PICO_API_KEY=<token>
+```
+
+Model directory names default in the compose file
+(`Qwen4-35B-A3B-NVFP4`, `Qwen4-35B-A3B-DFlash2-Agent`,
+`Qwen4-35B-A3B-Uncensored-LoRA` under `./models/`); override with
+`PICO_MODEL_NAME` / `PICO_DFLASH2_NAME` / `PICO_LORA_NAME` only if needed.
+
+## API usage
+
+Pico exposes the **Anthropic Messages API** natively (`/v1/messages`, tools +
+streaming) plus **OpenAI-compatible** endpoints, and a web console on the same
+port. Authentication: `Authorization: Bearer …` or `x-api-key: …`
+(`PICO_API_KEY`).
+
+```bash
+# OpenAI-compatible
+curl -s http://127.0.0.1:8000/v1/chat/completions \
+  -H "Authorization: Bearer $PICO_API_KEY" -H "Content-Type: application/json" \
+  -d '{"model":"qwen4","messages":[{"role":"user","content":"Hello"}],"max_tokens":128}'
+
+# Anthropic Messages
+curl -s http://127.0.0.1:8000/v1/messages \
+  -H "x-api-key: $PICO_API_KEY" -H "Content-Type: application/json" \
+  -d '{"model":"qwen4","max_tokens":128,"messages":[{"role":"user","content":"Hello"}]}'
+```
+
+With Claude Code:
+
+```bash
+export ANTHROPIC_BASE_URL=http://127.0.0.1:8000/
+export ANTHROPIC_AUTH_TOKEN=$PICO_API_KEY
+```
+
+## Layout
 
 ```
 pico-qwen4-jetson-thor/
-├── AGENTS.md              # regole operative per agent
-├── ROADMAP.md             # stato fasi e criteri di completamento
+├── AGENTS.md              # operating rules for agents
+├── ROADMAP.md             # phase status and completion criteria
 ├── CHANGELOG.md
-├── Makefile               # comandi operativi
+├── Makefile               # operational commands
 ├── Dockerfile             # multi-stage: builder / runtime / benchmark
-├── docker-compose.yml     # servizio su porta 8000 dal 2026-12-21 (profili standard/uncensored/production)
-├── .env.example
-├── upstream/              # submodule pico-thor-qwen4 @ v0.10.0 (8368e68)
-├── patches/jetson-thor/   # patch minime specifiche Jetson
-├── configs/               # configurazioni di esecuzione
-├── scripts/               # utility
+├── docker-compose.yml     # service on port 8000 (profiles standard/uncensored/production)
+├── .env.example           # configuration template (.env is local, never committed)
+├── upstream/              # submodule pico-thor-qwen4 @ v0.12.0 (6b747da)
+├── patches/jetson-thor/   # minimal Jetson-specific patches (quilt-style)
+├── configs/               # execution configurations
+├── scripts/               # build/deploy/test/benchmark utilities
 ├── tests/                 # platform/ kernels/ inference/ api/ multimodal/ agentic/ stability/
 ├── benchmarks/            # workloads/ runner/ results/<run-id>/
-└── docs/                  # analisi, inventario, piano, rischi (in italiano)
+└── docs/                  # analysis, inventory, plan, risk register (Italian)
 ```
 
-## Documentazione
+## Documentation
 
-- `docs/platform-inventory.md` — inventario misurato di Odino.
-- `docs/upstream-analysis.md` — analisi del motore upstream v0.10.0.
-- `docs/porting-plan.md` — strategia di porting DRIVE→Jetson.
-- `docs/risk-register.md` — rischi e mitigazioni.
-- `docs/config-production-20261221.md` — definizione completa del profilo `production` (U-fp8).
-- `docs/config-riferimento-7ub-20261221.md` — **versione di riferimento del progetto** (matrice, gate, gap noti).
-- `docs/switchover-qwen4-pico-20261221.md` — cut-over del servizio: Pico sostituisce vLLM `qwen4` sulla porta 8000 (analisi, timeline, rollback).
-- `docs/dashboard.html` — dashboard di consolidamento del progetto (numeri estratti dalle evidenze; rigenerabile con `make dashboard`).
+Most project docs are in Italian:
 
-## Licenza e attribuzioni
+- `docs/platform-inventory.md` — measured inventory of Odino.
+- `docs/upstream-analysis.md` — upstream engine v0.10.0 analysis.
+- `docs/porting-plan.md` — DRIVE→Jetson porting strategy.
+- `docs/risk-register.md` — risks and mitigations.
+- `docs/config-production-20261221.md` — full `production` profile definition (U-fp8).
+- `docs/config-riferimento-7ub-20261221.md` — **project reference version** (matrix, gates, known gaps).
+- `docs/switchover-qwen4-pico-20261221.md` — service switchover: Pico replaces vLLM `qwen4` on port 8000 (analysis, timeline, rollback).
+- `docs/dashboard.html` — project consolidation dashboard (regenerate with `make dashboard`).
 
-Il motore upstream è distribuito con la sua licenza (vedi `upstream/pico-thor-qwen4/LICENSE`
-e `THIRD_PARTY_LICENSES`), conservata integralmente. I checkpoint HF appartengono ai
-rispettivi autori/organizzazioni (vedi le licenze nei repository HF). Questo repository
-di orchestrazione non aggiunge codice proprietario al motore: le modifiche specifiche
-per Jetson sono patch minime tracciate in `patches/jetson-thor/` e in `CHANGELOG.md`.
+## License and attributions
+
+The upstream engine carries its own license (see
+`upstream/pico-thor-qwen4/LICENSE` and `THIRD_PARTY_LICENSES`), preserved
+intact. HF checkpoints belong to their respective authors/organizations (see
+the licenses in the HF repositories). This orchestration repository adds no
+proprietary code to the engine: Jetson-specific changes are minimal patches
+tracked in `patches/jetson-thor/` and in `CHANGELOG.md`.
