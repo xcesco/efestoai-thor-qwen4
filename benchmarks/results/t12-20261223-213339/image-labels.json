@@ -1,0 +1,13 @@
+{
+    "com.docker.compose.project": "efestoai-thor-qwen4",
+    "com.docker.compose.service": "pico-production",
+    "com.docker.compose.version": "2.40.3",
+    "io.efestoai.pico.upstream-ref": "v0.12.0",
+    "io.efestoai.pico.upstream-revision": "6b747da37d307580f82c409b106fa0ce4ee23f9a",
+    "org.opencontainers.image.description": "Pico Qwen4 35B-A3B inference engine \u2014 containerized port for NVIDIA Jetson AGX Thor (upstream pico-thor-qwen4)",
+    "org.opencontainers.image.licenses": "MIT",
+    "org.opencontainers.image.revision": "2b0d0cf03fa84b2066d13ccd13226a7fcd21b716",
+    "org.opencontainers.image.source": "https://github.com/xcesco/efestoai-thor-qwen4",
+    "org.opencontainers.image.title": "efestoai-thor-qwen4",
+    "org.opencontainers.image.version": "1.0.0"
+}
