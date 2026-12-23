@@ -18,6 +18,11 @@ benchmark dimensions and the two API paths the Epic contract names:
                emit valid tool_calls (known function names, parsable JSON
                arguments with the required keys), turn 2 a non-empty final
                answer; per-replicate wall times, median reported.
+  budget       thinking-budget diagnostic for the quality workloads whose
+               criteria failed at the manifest budget: manifest budget
+               (thinking on, the default), the same budget with
+               enable_thinking=false, and an escalated budget (thinking on)
+               — documents when the eval criteria become reachable.
 
 Token counts ALWAYS come from the service usage fields. Every probe writes
 one JSON result file (--out) and prints per-replicate lines.
@@ -401,6 +406,82 @@ def probe_toolquality(a) -> dict:
     return out
 
 
+def probe_budget(a) -> dict:
+    """Thinking-budget diagnostic (T09): quality workloads at the manifest
+    budget (default thinking-on), with thinking off, and at an escalated
+    budget. Documents when the eval criteria become reachable under v0.12's
+    verbose reasoning."""
+    wdir = Path(a.workloads_dir)
+    wls = {w.get("id", w.get("_file")): w
+           for w in load_workloads(wdir) if "prompt" in w}
+    ids = [s.strip() for s in a.only.split(",") if s.strip()]
+    missing = [i for i in ids if i not in wls]
+    if missing:
+        print(f"[error] workloads not found: {missing}", file=sys.stderr)
+        sys.exit(2)
+
+    base, api = a.base_url, a.api_key
+    model = model_id(base, api)
+    results = []
+    for wid in ids:
+        wl = wls[wid]
+        params = wl.get("params") or {}
+        mt = int(params.get("max_tokens", 256))
+        temp = float(params.get("temperature", 0.0))
+        rf = params.get("response_format")
+        esc = min(mt * 4, a.max_escalate)
+        configs = [("manifest", mt, True), ("manifest-thinking-off", mt, False),
+                   (f"escalated-{esc}", esc, True)]
+        rows = []
+        for name, mt_c, thinking in configs:
+            payload = {
+                "model": model,
+                "messages": [{"role": "user", "content": wl["prompt"]}],
+                "max_tokens": mt_c, "temperature": temp,
+            }
+            if rf:
+                payload["response_format"] = rf
+            if not thinking:
+                payload["enable_thinking"] = False
+            t0 = time.perf_counter()
+            status, resp = http_json(base, "/v1/chat/completions", payload, api)
+            wall = time.perf_counter() - t0
+            rec = {"config": name, "max_tokens": mt_c,
+                   "enable_thinking": thinking, "status": status,
+                   "wall_s": round(wall, 4)}
+            if status == 200:
+                ch = (resp.get("choices") or [{}])[0]
+                text = (ch.get("message") or {}).get("content") or ""
+                rec.update(usage_fields(resp))
+                rec["finish_reason"] = ch.get("finish_reason")
+                rec["text_head"] = text[:200]
+                ok, reason = check_quality(wl, text)
+                rec["quality_ok"] = ok
+                rec["quality_reason"] = reason
+                rec["decode_tps"] = round((rec.get("completion_tokens") or 0) / wall, 2) \
+                    if wall else None
+            else:
+                rec["error"] = str(resp)[:200]
+                rec["quality_ok"] = False
+                rec["quality_reason"] = f"HTTP {status}"
+            rows.append(rec)
+            print(f"  [{wid} {name}] comp={rec.get('completion_tokens')} "
+                  f"reasoning={rec.get('reasoning_tokens')} "
+                  f"finish={rec.get('finish_reason')} "
+                  f"quality={'OK' if rec['quality_ok'] else 'FAIL'} "
+                  f"({rec['quality_reason']}) wall={wall:.2f}s")
+        results.append({"workload": wid, "category": wl.get("category"),
+                        "runs": rows})
+
+    out = {"probe": "budget", "model": model, "workloads": results,
+           "finished_utc": now()}
+    out["ok"] = all(any(r.get("quality_ok") for r in w["runs"])
+                    for w in results) if results else False
+    write_out(a.out, out)
+    print(f"budget: ok={out['ok']} (criteria reachable in >=1 config per workload)")
+    return out
+
+
 # ---------------------------------------------------------------- main
 
 def main():
@@ -428,6 +509,13 @@ def main():
     common(sp)
     sp.add_argument("--replicates", type=int, default=3)
 
+    sp = sub.add_parser("budget")
+    common(sp)
+    sp.add_argument("--workloads-dir", default=str(
+        Path(__file__).resolve().parent.parent / "workloads"))
+    sp.add_argument("--only", default="code-programming-cpp-01,json-structured-01")
+    sp.add_argument("--max-escalate", type=int, default=4096)
+
     a = ap.parse_args()
     if a.cmd == "quality":
         probe_quality(a)
@@ -435,6 +523,8 @@ def main():
         probe_claudecode(a)
     elif a.cmd == "toolquality":
         probe_toolquality(a)
+    elif a.cmd == "budget":
+        probe_budget(a)
 
 
 if __name__ == "__main__":

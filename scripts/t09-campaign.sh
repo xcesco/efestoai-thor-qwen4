@@ -164,7 +164,7 @@ python3 -I - "$RESULTS" "$BENCH_RC" "$AGENTIC_RC" "$TS" <<'EOF' | tee -a "$RESUL
 import json, sys
 from pathlib import Path
 res = Path(sys.argv[1]); bench_rc = int(sys.argv[2]); agentic_rc = int(sys.argv[3]); ts = sys.argv[4]
-summary = {"run_id": f"t09-{ts}", "phase": "t09-campaign",
+summary = {"run_id": res.name, "phase": "t09-campaign",
            "bench_rc": bench_rc, "agentic_rc": agentic_rc}
 
 def probe_entry(name, path, keys):
