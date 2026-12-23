@@ -1,0 +1,14 @@
+18:23:17 >>> Checkout verified: HEAD = 6e32cf7b1fd5643f1075daaa96d74fd413c6920d
+18:23:17 >>> Candidate = tag of existing image sha256:51d5b70672bb13486b59469078b3edfd59d057fa82fd2051ec2cd14234febec8 (UPDATE_SKIP_BUILD=1)
+18:23:17 >>> Candidate image ready: efestoai-thor-qwen4:runtime-candidate -> sha256:51d5b70672bb13486b59469078b3edfd59d057fa82fd2051ec2cd14234febec8
+18:23:17 >>> Regression gate: test-engine.sh --docker (PICO_TEST_IMAGE=efestoai-thor-qwen4:runtime-candidate)
+18:23:21 >>> Gate logs: /home/odino/git/wt-consolidation/t05/benchmarks/results/update-20261223-182316/gate/engine-test-20261223-182317
+18:23:21 >>> Regression gate PASSED
+18:23:21 >>> Promoting: previous image preserved, runtime tag -> candidate
+18:23:21 >>> Previous image preserved as efestoai-thor-qwen4:runtime-prev (sha256:51d5b70672bb13486b59469078b3edfd59d057fa82fd2051ec2cd14234febec8)
+18:23:21 >>> Temporary candidate tag removed
+18:23:21 >>> efestoai-thor-qwen4:runtime -> sha256:51d5b70672bb13486b59469078b3edfd59d057fa82fd2051ec2cd14234febec8 (digest: efestoai-thor-qwen4@sha256:51d5b70672bb13486b59469078b3edfd59d057fa82fd2051ec2cd14234febec8)
+18:23:21 >>> Configuration untouched: docker-compose.yml + .env (compose reads the tag)
+18:23:21 >>> Submodule ref bump committed
+18:23:21 >>> UPDATE PROMOTED: v0.11.0 (6e32cf7b1fd5643f1075daaa96d74fd413c6920d), image sha256:51d5b70672bb13486b59469078b3edfd59d057fa82fd2051ec2cd14234febec8
+18:23:21     state: /home/odino/git/wt-consolidation/t05/.update-state — run log: /home/odino/git/wt-consolidation/t05/benchmarks/results/update-20261223-182316/update.log
