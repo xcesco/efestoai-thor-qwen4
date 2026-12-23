@@ -21,3 +21,23 @@ V011CTL health_ok=1 dopo 20s
 [pico-qwen4] Weights loaded directly from safetensors in 4.53s: 21.34 GiB GPU VRAM (dense=fp8, dflash2=on, vision=on, ablate=26L)
 [pico-qwen4] Engine ready: 8 slots x 262144 ctx (kv=fp8, vision=bf16-vit, ckpts=1+1, slots=23.01 GiB, l2_ram=0.00 GiB), GPU free=32.26 / 122.74 GiB
 === BENCH V011CTL 2026-12-23T13:55:47Z ===
+BENCH_RC=0
+=== RESTORE v0.12 2026-12-23T14:01:51Z ===
+ Container pico-qwen4  Stopping
+ Container pico-qwen4  Stopped
+ Container pico-qwen4  Removing
+ Container pico-qwen4  Removed
+ Network pico-qwen4_default  Removing
+ Network pico-qwen4_default  Removed
+[gpu-mutex 2026-12-23T14:01:53Z] vLLM 'qwen4' not up (state=exited) — Pico may launch
+ Network pico-qwen4_default  Creating
+ Network pico-qwen4_default  Created
+ Container pico-qwen4  Creating
+ Container pico-qwen4  Created
+ Container pico-qwen4  Starting
+ Container pico-qwen4  Started
+Service [production]: http://0.0.0.0:8000/  (dashboard + API)
+V012 health_ok=1 dopo 20s
+[pico-qwen4] Weights loaded directly from safetensors in 2.23s: 21.34 GiB GPU VRAM (dense=fp8, dflash2=on, vision=on, ablate=26L)
+[pico-qwen4] Engine ready: 8 slots x 262144 ctx (kv=fp8, vision=bf16-vit, ckpts=1+1, slots=23.01 GiB, l2_ram=0.00 GiB), GPU free=32.25 / 122.74 GiB
+=== A/B DONE 2026-12-23T14:02:04Z ===
