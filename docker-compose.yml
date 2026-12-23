@@ -3,9 +3,10 @@
 # Naming (T01, 2026-12-23): project/container/image unified under
 # efestoai-thor-qwen4 (repo xcesco/efestoai-thor-qwen4). PICO_* env vars,
 # service names (pico-*) and the Pico engine references are upstream names,
-# preserved on purpose. The container currently RUNNING on Odino still has
-# the old name `pico-qwen4` (old compose project); it is recreated with the
-# new name at the next `up` (runtime migration = task T06).
+# preserved on purpose. T06 (2026-12-23): the runtime migration recreated the
+# Odino container under the unified name (scripts/migrate-container.sh,
+# `make migrate`); the legacy `pico-qwen4` compose project is removed and the
+# legacy-name fallbacks in gpu-mutex.sh / the `make up` guard are retired.
 #
 # Three mutually exclusive profiles share the SAME model/drafter weights (single
 # ./models mount, no checkpoint duplication) and the same port/container name:
@@ -112,7 +113,13 @@ x-pico-base: &pico-base
     interval: 30s
     timeout: 5s
     retries: 5
-    start_period: 120s
+    # start_period covers the documented COLD model load (~6 min, single-core
+    # dequant; T04/T05 measurement 2026-12-23): the engine binds the port only
+    # after "Engine ready", so /health fails during load. With the old 120s
+    # start_period a cold start would be flagged (transiently) UNHEALTHY at
+    # ~270s (start_period + 5 retries x 30s) while still loading. T06 raised
+    # it to 480s so the first healthy check lands after a full cold load.
+    start_period: 480s
 
 services:
   # Pico Standard: RadixArk/Qwen4-35B-A3B-NVFP4 + DFlash2-Agent, no LoRA.

@@ -1,0 +1,5 @@
+migration: pico-qwen4/qwen4 -> efestoai-thor-qwen4/efestoai-thor-qwen4
+image: efestoai-thor-qwen4:runtime (sha256:d87d8b4b39bae8a9be33d6100355d7940003eb11ba8278a92e38a9b8c850ad4e)
+downtime_seconds: 22
+downtime_window: 2026-12-23T18:55:12Z .. 2026-12-23T18:55:34Z
+health: {"status":"ok","version":"0.12.0-cpp","model":"qwen4","pp_stage":0,"api_key":true}

@@ -24,12 +24,12 @@ ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$ROOT"
 OUT="${1:-$ROOT/benchmarks/results/phase7bc-$(date +%Y%m%d)}"
 mkdir -p "$OUT"
-BASE="http://127.0.0.1:${PICO_PORT:-8030}"
+BASE="http://127.0.0.1:${PICO_PORT:-8000}"
 QUIET_SECS="${QUIET_SECS:-240}"
 MAX_WAIT_MIN="${MAX_WAIT_MIN:-90}"
 VLLM_CONTAINER="${PICO_CALIB_VLLM_CONTAINER:-qwen4}"
 export BENCH_REPLICATES="${BENCH_REPLICATES:-3}"
-PICO_PORT="${PICO_PORT:-8030}"
+PICO_PORT="${PICO_PORT:-8000}"
 
 # Workload subset for the campaign (small/medium + longctx 8K/32K; the deep
 # 128K-256K campaigns stay separate, already measured in Phase 5/6).

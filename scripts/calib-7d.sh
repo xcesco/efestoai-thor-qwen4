@@ -41,11 +41,11 @@ ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$ROOT"
 OUT="${1:-$ROOT/benchmarks/results/7d-ab-$(date +%Y%m%d)}"
 mkdir -p "$OUT"
-BASE="http://127.0.0.1:${PICO_PORT:-8030}"
+BASE="http://127.0.0.1:${PICO_PORT:-8000}"
 QUIET_SECS="${QUIET_SECS:-240}"
 MAX_WAIT_MIN="${MAX_WAIT_MIN:-90}"
 VLLM_CONTAINER="${PICO_CALIB_VLLM_CONTAINER:-qwen4}"
-PICO_PORT="${PICO_PORT:-8030}"
+PICO_PORT="${PICO_PORT:-8000}"
 
 # Guard: refuse to run while a phase7bc campaign is alive (GPU contention +
 # the campaign recreates this very container).

@@ -1,0 +1,30 @@
+[migrate 2026-12-23T18:56:00Z] === T06 migration start ===
+[migrate 2026-12-23T18:56:00Z] run_repo=/home/odino/git/pico-qwen4 compose_file=/home/odino/git/wt-consolidation/t06/docker-compose.yml legacy=pico-qwen4/qwen4 new=efestoai-thor-qwen4/efestoai-thor-qwen4 image=efestoai-thor-qwen4:runtime port=8000 timeout=60s dry_run=0
+host: Linux odino 6.8.12-1029-tegra #1 SMP PREEMPT Thu Nov 12 22:18:33 PST 2026 aarch64 aarch64 aarch64 GNU/Linux
+pre-state:
+efestoai-thor-qwen4	efestoai-thor-qwen4:runtime	Up 47 seconds (healthy)	0.0.0.0:8000->8000/tcp
+docling-serve	quay.io/docling-project/docling-serve:latest	Exited (0) 3 days ago	
+neon-web	neon-voice-lab-web	Exited (0) 3 days ago	
+neon-tts-qwen3	neon-tts-engine:qwen3	Exited (0) 3 days ago	
+neon-tts-qwen3-customvoice	neon-tts-engine:qwen3-customvoice	Exited (0) 3 days ago	
+neon-tts-qwen3-voicedesign	neon-tts-engine:qwen3-voicedesign	Exited (0) 3 days ago	
+neon-tts-reverb	neon-tts-engine:reverb	Exited (0) 3 days ago	
+neon-orchestrator	neon-voice-lab-orchestrator	Exited (0) 3 days ago	
+neon-backend	neon-voice-lab-backend	Exited (0) 3 days ago	
+neon-asr-engine	vllm/vllm-openai:cohere-asr-v2	Exited (0) 3 days ago	
+swarmui	swarmui	Exited (137) 3 days ago	
+qwen4	xcesco/vllm-qwen4-thor:2026.12	Exited (137) 47 seconds ago	
+llm-open-webui	ghcr.io/open-webui/open-webui:v0.13.5-slim	Exited (0) 2 days ago	
+searxng	searxng/searxng:2026.11.29-254cb8159	Exited (0) 2 days ago	
+buildx_buildkit_arm64-odino	moby/buildkit:v0.35.1	Up 12 hours	
+buildx_buildkit_odino-node	moby/buildkit:buildx-stable-1	Up 12 hours	
+portainer	portainer/portainer-ce:latest	Up 12 hours	8000/tcp, 9443/tcp, 0.0.0.0:59000->9000/tcp, [::]:59000->9000/tcp
+[migrate 2026-12-23T18:56:00Z] container 'efestoai-thor-qwen4' already exists (state=running) — refusing to double-create; remove it first or re-run after cleanup
+[migrate 2026-12-23T18:56:00Z] FAIL: new container already present
+[migrate 2026-12-23T18:56:00Z] AUTO-RESTORE: bringing the legacy project back
+efestoai-thor-qwen4
+[migrate 2026-12-23T18:56:03Z] auto-restore: stopped 'efestoai-thor-qwen4' (port-8000 clash guard)
+qwen4
+[migrate 2026-12-23T18:56:04Z] auto-restore: started 'qwen4' — waiting for /health (timeout 300s)
+[migrate 2026-12-23T18:59:15Z] 'qwen4': running + HTTP 200 on /health after 190s (vLLM-style restore)
+[migrate 2026-12-23T18:59:15Z] AUTO-RESTORE: OK — legacy service healthy again (downtime absorbed by the trap)

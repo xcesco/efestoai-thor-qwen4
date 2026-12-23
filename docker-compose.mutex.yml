@@ -18,6 +18,12 @@
 # watcher. The forward guard (`make up` -> ensure-pico-exclusive) is
 # unaffected; the reverse direction is now manual (see R-16/R-17).
 #
+# Note T06 (2026-12-23): the runtime migration is done — the watcher's
+# GPU_MUTEX_PICO_CONTAINER default (`efestoai-thor-qwen4`) is now the LIVE
+# container name and gpu-mutex.sh no longer falls back to the legacy
+# `pico-qwen4`. Watcher install/uninstall verified during the T06 window
+# (see reports/consolidation-1.0.0/T06.md).
+#
 # Security note: the container mounts /var/run/docker.sock (root-equivalent
 # access to the host Docker daemon). Same pattern already in use on this host
 # by portainer. The watcher only ever stops the Pico container; removal

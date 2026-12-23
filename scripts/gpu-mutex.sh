@@ -1,9 +1,9 @@
 #!/bin/sh
 # gpu-mutex.sh — mutual exclusion between the Pico inference service
-# (container `efestoai-thor-qwen4`; legacy name `pico-qwen4` supported
-# until the T06 runtime migration recreates the container) and the user's
-# vLLM service (container `qwen4`) sharing the single GPU / unified memory
-# of this Jetson AGX Thor host.
+# (container `efestoai-thor-qwen4`) and the user's vLLM service (container
+# `qwen4`) sharing the single GPU / unified memory of this Jetson AGX Thor
+# host. T06 (2026-12-23): the runtime migration recreated the container
+# under the unified name; the legacy `pico-qwen4` fallback is retired.
 #
 # User directive 2026-12-21: "quando lancio Pico, il modello qwen4 sia spento
 # e viceversa" — when Pico is launched, qwen4 must be off, and vice versa.
@@ -28,10 +28,7 @@
 #
 # Env:
 #   GPU_MUTEX_VLLM_CONTAINER (default qwen4)
-#   GPU_MUTEX_PICO_CONTAINER (default efestoai-thor-qwen4; falls back to the
-#                             legacy `pico-qwen4` if the new name is missing
-#                             and the legacy container exists — remove this
-#                             fallback after T06)
+#   GPU_MUTEX_PICO_CONTAINER (default efestoai-thor-qwen4)
 #   GPU_MUTEX_WATCHER_CONTAINER (default pico-mutex)
 #   GPU_MUTEX_STATE_DIR      (default <repo>/.gpu-mutex, gitignored)
 #   MUTEX_WATCH_INTERVAL     (default 5 seconds)
@@ -43,9 +40,6 @@ set -u
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
 VLLM=${GPU_MUTEX_VLLM_CONTAINER:-qwen4}
 PICO=${GPU_MUTEX_PICO_CONTAINER:-efestoai-thor-qwen4}
-# Legacy container name (pre-T01 runtime migration). Used only when the new
-# name does not exist on this host and the legacy one does (T06 note).
-PICO_LEGACY=pico-qwen4
 WATCHER=${GPU_MUTEX_WATCHER_CONTAINER:-pico-mutex}
 STATE_DIR=${GPU_MUTEX_STATE_DIR:-$ROOT/.gpu-mutex}
 LOG=$STATE_DIR/mutex.log
@@ -161,12 +155,6 @@ cmd_watch() {
         sleep "$INTERVAL"
     done
 }
-
-# Legacy-name fallback: if the unified name is missing but the legacy
-# container exists, operate on the legacy container (migration window T01->T06).
-if [ "$(cstate "$PICO")" = "missing" ] && [ "$(cstate "$PICO_LEGACY")" != "missing" ]; then
-    PICO="$PICO_LEGACY"
-fi
 
 case ${1:-status} in
     status) cmd_status ;;
