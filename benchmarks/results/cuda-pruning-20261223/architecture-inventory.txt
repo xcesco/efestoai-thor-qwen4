@@ -1,0 +1,73 @@
+INVENTARIO ARCHITETTURE / TOOLCHAIN — issue #14 (cuda-pruning-20261223)
+ ==========================================================================
+Data: 2026-12-23 · Host: Odino (Jetson AGX Thor T5000, driver 595.113, CUDA host 13.5)
+Baseline B00: xcesco/efestoai-thor-qwen4:1.0.0 (edfc1d670a40), CUDA 13.5.1, cuBLAS 13.11.0.59
+
+1) DEVICE CODE NELLE .so DI PRODUZIONE (cuobjdump --list-elf, immagine devel CUDA 13.5.1)
+ --------------------------------------------------------------------------
+libcublas.so.13 (59,361,560 B) — 1352 ELF:
+    sm_75:190  sm_80:191  sm_86:114  sm_90:192  sm_100:192  sm_110:192  sm_120:193
+libcublasLt.so.13 (619,653,896 B) — 5256 ELF:
+    sm_75:175  sm_80:505  sm_86:124  sm_89:247  sm_90:242  sm_90a:1376
+    sm_100:1044  sm_100a:3  sm_103:64  sm_110:1009  sm_110a:3  sm_120:486  sm_121:4
+    PTX: solo compute_120 (14 file) — JIT inefficace su Thor (CC 11.0 < 12.0)
+libcudart.so.13: device code n/a (runtime host).
+
+2) TARGET REALE Thor
+ --------------------------------------------------------------------------
+Thor T5000 = SM110 (compute capability 11.0). Cubin compatibili: sm_110 / sm_110a
+(stessa family 11x). sm_75..sm_103 NON eseguono su sm_110 (family diverse; le
+varianti 'a' sono family-specific). Il codice dell'engine è compilato solo per
+sm_110a (Makefile upstream: GENCODE := -gencode arch=compute_110a,code=sm_110a).
+ATTENZIONE (criteri issue): conservare ANCHE sm_110 — cuBLASLt ha 1009 cubin
+sm_110 vs 3 sm_110a; l'egestione delle euristiche cuBLASLt può selezionarli.
+Decisione: target nvprune = {sm_110, sm_110a}, PTX compute_120 scartato (inutile
+su Thor; nessun compute_110*.ptx presente nelle .so).
+
+3) LIBRIERIE STATICHE NEL TOOLKIT CUDA 13.5.1 (nvcr.io/nvidia/cuda:13.5.1-devel)
+ --------------------------------------------------------------------------
+/usr/local/cuda/lib64/libcublas_static.a     125,485,776 B
+/usr/local/cuda/lib64/libcublasLt_static.a   929,233,282 B
+Licenza: stessa del toolkit ( NVIDIA CUDA Toolkit EULA — redistribuibili nel
+runtime image come il toolkit; le .so giàShipping in B00 hanno stessa origine).
+
+4) TOOLCHAIN (presenti nell'immagine devel, verificati)
+ --------------------------------------------------------------------------
+nvprune  — input: static library (.a) o relocatable object (NO .so, NO executable);
+           output: nuovo file via -o (mai in-place); target multipli via
+           -gencode arch=...,code=... (solo i valori 'code' sono i target);
+           --force-cubin scarta PTX; --no-relocatable-elf rimuove ELF relocabili.
+           Esempio docs: nvprune -arch sm_120 libcublas_static.a -o out.a
+cuobjdump — --list-elf / --list-ptx per inventario architetture.
+nvlink   — presente (non necessario: nvprune gestisce .a).
+NOTA operativa: l'immagine devel richiede --runtime runc per docker run su Odino
+(NVIDIA_REQUIRE_CUDA=cuda>=13.5 del runtime nvidia non soddisfatto dall'hook
+default; i tool non necessitano di GPU).
+
+5) LINK DELL'ENGINE (Makefile upstream v0.12.0)
+ --------------------------------------------------------------------------
+LDFLAGS := $(EXTRA_LIB) $(RPATH_FLAGS) -lcublas -lcublasLt -lcuda -lcudart -lpthread -lgomp
+→ LDFLAGS sovrascrivibile da linea di comando make (assegnazione semplice :=).
+Oggetti: regole $(BUILD_DIR)/%.o con prerequisito order-only |dirs →
+`make \$(OBJS)` compila tutti gli oggetti in strato cacheabile condivisone
+tra varianti; `make qwen4 LDFLAGS=...` riesegue solo il link.
+-linkcuda: stub toolkit (-L/usr/local/cuda/lib64/stubs), sostituita a runtime da
+libcuda L4T host via nvidia-container-toolkit (invariato).
+Varianti statiche: --start-group libcublasLt[_pruned].a libcublas[_pruned].a
+libculibos.a --end-group + -lcuda -lcudart -lpthread -lgomp.
+NOTA: il link statico di cuBLAS/cuBLASLt riporta undefined
+culibosLoadLibrary/culibosGetProcAddress → libculibos.a (31,322 B nel toolkit,
+/usr/local/cuda/lib64) va linkata DENTRO il gruppo (verificato: primo link
+statico fallito senza, retry con libculibos.a). RPATH $ORIGIN/../cuda13/... OMESO
+nelle varianti statiche (inefficace in immagine: LD_LIBRARY_PATH=/usr/local/cuda/lib64
++ libcuda host; nessun $ORIGIN/../cuda13 presente nel runtime image).
+
+6) ldd ENGINE (B00, container live)
+ --------------------------------------------------------------------------
+libcublas.so.13 => /usr/local/cuda/lib64/libcublas.so.13
+libcublasLt.so.13 => /usr/local/cuda/lib64/libcublasLt.so.13
+libcuda.so.1 => not found (stub link; fornita da host a runtime)
+libcudart.so.13 => /usr/local/cuda/lib64/libcudart.so.13
+libgomp/libstdc++/libm/libgcc_s/libc/librt/libpthread/libdl => system
+→ nelle varianti statiche attese: cublas/cublasLt scompaiono da ldd (dentro il
+binario); cudart + libcuda(host) + system restano. Verifica ldd su ogni candidato.

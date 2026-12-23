@@ -1,0 +1,51 @@
+{
+  "probe": "snapshot",
+  "label": "pre-t09",
+  "finished_utc": "2026-12-23T22:07:42.273415+00:00",
+  "meminfo": {
+    "MemTotal": "128702712 kB",
+    "MemFree": "741516 kB",
+    "MemAvailable": "72751612 kB",
+    "SwapTotal": "33554428 kB",
+    "SwapFree": "33244412 kB",
+    "SwapCached": "65060 kB",
+    "Buffers": "124128 kB",
+    "Cached": "71667164 kB"
+  },
+  "docker_stats": "efestoai-thor-qwen4\t101.08%\t4.176GiB / 122.7GiB\t251",
+  "boot_lines_tail": [
+    "[pico-entrypoint] starting pico-qwen4: model=/models/Qwen4-35B-A3B-NVFP4 dflash2=/models/Qwen4-35B-A3B-DFlash2-Agent lora=/models/Qwen4-35B-A3B-Uncensored-LoRA slots=8 ctx=262144 port=8000",
+    "[pico-qwen4] PLE 2-way cache: 512 MiB (2097152 sets x 2 ways, 4 KiB page backfill)",
+    "[pico-qwen4] Loading native Qwen4-VL Vision Encoder (27L ViT + 2x2 Merger, BF16)...",
+    "[pico-qwen4] Loaded Vision Encoder: 27L ViT + Merger (851.8 MiB BF16 VRAM)",
+    "[pico-qwen4] Loaded abliteration LoRA (exact FP32 rank-2 subspace projection) for 26 layers (416.0 KiB VRAM)",
+    "[pico-qwen4] Weights loaded directly from safetensors in 4.03s: 21.34 GiB GPU VRAM (dense=fp8, dflash2=on, vision=on, ablate=26L)",
+    "[pico-qwen4] Engine ready: 8 slots x 262144 ctx (kv=fp8, vision=bf16-vit, ckpts=1+1, slots=23.01 GiB, l2_ram=0.00 GiB), GPU free=1.59 / 122.74 GiB",
+    "[srv] Serving 'qwen4' on http://0.0.0.0:8000 (pure C++20 in-process, max_slots=8, max_context=262144, web_dir=/opt/pico/web)"
+  ],
+  "metrics": {
+    "pico_qwen4_max_slots": 8.0,
+    "pico_qwen4_max_context_tokens": 262144.0,
+    "kv_cache_size_tokens": 2097152.0,
+    "pico_qwen4_prefix_cache_hit_ratio": 0.927593,
+    "pico_qwen4_prompt_tokens_cached_total": 686850.0,
+    "pico_qwen4_prompt_tokens_computed_total": 53615.0,
+    "pico_qwen4_uptime_seconds": 65.370163
+  },
+  "metrics_raw_kv_line": [
+    "vllm:cache_config_info{model_name=\"qwen4\",kv_cache_size_tokens=\"2097152\"} 1"
+  ],
+  "tegrastats_tail": [
+    "12-23-2026 23:07:44 RAM 54870/125686MB (lfb 19x4MB) SWAP 303/32768MB (cached 64MB) CPU [2%@972,5%@972,3%@972,3%@972,2%@2601,100%@2601,5%@972,5%@972,4%@972,3%@972,3%@1566,4%@1566,2%@972,3%@972] cpu@51.312C/51.312C tj@54.062C/54.062C soc012@48.156C/48.156C gpu@54.062C/54.062C soc345@52.125C/52.125C VDD_GPU 50278mW/50278mW/50278mW VDD_CPU_SOC_MSS 18454mW/18454mW/18454mW VIN_SYS_5V0 14942mW/14942mW/14942mW VIN 100832mW/50416mW/100832mW oc1_event_cnt 0 oc2_event_cnt 314 oc3_event_cnt 62884",
+    "12-23-2026 23:07:45 RAM 54872/125686MB (lfb 19x4MB) SWAP 303/32768MB (cached 64MB) CPU [1%@972,0%@972,0%@972,0%@972,4%@2601,100%@2601,1%@972,1%@972,0%@1458,1%@1458,1%@972,2%@972,2%@972,0%@972] cpu@51.718C/51.718C tj@54.656C/54.656C soc012@48.281C/48.281C gpu@54.656C/54.656C soc345@52.406C/52.406C VDD_GPU 51849mW/50802mW/51849mW VDD_CPU_SOC_MSS 17276mW/18061mW/18454mW VIN_SYS_5V0 14639mW/14841mW/14942mW VIN 87208mW/59614mW/100832mW oc1_event_cnt 0 oc2_event_cnt 314 oc3_event_cnt 62916",
+    "12-23-2026 23:07:46 RAM 54872/125686MB (lfb 19x4MB) SWAP 303/32768MB (cached 64MB) CPU [2%@972,0%@972,1%@972,0%@972,2%@2601,96%@2601,2%@972,2%@972,0%@972,1%@972,1%@972,0%@972,0%@972,0%@972] cpu@51.875C/51.875C tj@57.187C/57.187C soc012@48.593C/48.593C gpu@57.187C/57.187C soc345@52.812C/52.812C VDD_GPU 51064mW/50854mW/51849mW VDD_CPU_SOC_MSS 17276mW/17904mW/18454mW VIN_SYS_5V0 14639mW/14801mW/14942mW VIN 90350mW/64737mW/100832mW oc1_event_cnt 0 oc2_event_cnt 314 oc3_event_cnt 62940",
+    "12-23-2026 23:07:47 RAM 54875/125686MB (lfb 19x4MB) SWAP 303/32768MB (cached 64MB) CPU [3%@972,0%@972,1%@972,1%@972,1%@1782,94%@1782,3%@972,0%@972,1%@972,0%@972,0%@972,2%@972,2%@972,1%@972] cpu@51.562C/51.875C tj@52.843C/57.187C soc012@48.843C/48.843C gpu@52.843C/57.187C soc345@51.5C/52.812C VDD_GPU 48314mW/50491mW/51849mW VDD_CPU_SOC_MSS 17283mW/17816mW/18454mW VIN_SYS_5V0 14841mW/14806mW/14942mW VIN 66480mW/64955mW/100832mW oc1_event_cnt 0 oc2_event_cnt 314 oc3_event_cnt 62960",
+    "12-23-2026 23:07:48 RAM 54880/125686MB (lfb 19x4MB) SWAP 303/32768MB (cached 64MB) CPU [3%@972,0%@972,3%@972,3%@972,0%@972,4%@972,8%@972,2%@972,3%@972,1%@972,2%@972,1%@972,3%@972,1%@972] cpu@50.343C/51.875C tj@52.468C/57.187C soc012@48.75C/48.843C gpu@52.468C/57.187C soc345@50.468C/52.812C VDD_GPU 27507mW/47937mW/51849mW VDD_CPU_SOC_MSS 16897mW/17713mW/18454mW VIN_SYS_5V0 16759mW/15023mW/16759mW VIN 72106mW/65670mW/100832mW oc1_event_cnt 0 oc2_event_cnt 314 oc3_event_cnt 62960"
+  ],
+  "nvidia_smi": "memory.total [MiB], memory.used [MiB], memory.free [MiB]\n[N/A], [N/A], [N/A]",
+  "ok": true,
+  "_summary_keys": [
+    "probe",
+    "label"
+  ]
+}

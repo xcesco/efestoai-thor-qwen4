@@ -1,0 +1,10 @@
+[t09 2026-12-23T22:07:42Z] === T09 campaign start (8-slot production config, live service) ===
+[t09 2026-12-23T22:07:42Z] base=http://127.0.0.1:8000 run_repo=/home/odino/git/pico-qwen4-exp-cuda replicates=3 results=/home/odino/git/pico-qwen4-exp-cuda/benchmarks/results/cuda-pruning-20261223/c04-campaign
+host: Linux odino 6.8.12-1029-tegra #1 SMP PREEMPT Thu Nov 12 22:18:33 PST 2026 aarch64 aarch64 aarch64 GNU/Linux
+git: 7ab635edd7f3d5e35545855b4561a726fb2b572b branch=experiment/thor-cuda-library-pruning
+container: efestoai-thor-qwen4:exp-c04 running
+{"status":"ok","version":"0.12.0-cpp","model":"qwen4","pp_stage":0,"api_key":true}[t09 2026-12-23T22:07:42Z] preflight: /health OK; max_slots=8 max_context=262144 AL_gauge=3.424044 (DFlash2 acceptance length)
+[t09 2026-12-23T22:07:42Z] noise annotation written (loadavg + docker ps)
+[t09 2026-12-23T22:07:42Z] probe: t08_probe.py snapshot
+[t09 2026-12-23T22:07:49Z] probe: t08_probe.py rc=0
+[t09 2026-12-23T22:07:49Z] bench workloads: text_prose code_programming code_edit json_structured reasoning_puzzle_seed7 longctx_8192 longctx_32768 tool_calling agentic_multiturn

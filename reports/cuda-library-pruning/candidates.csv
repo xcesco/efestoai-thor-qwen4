@@ -1,0 +1,6 @@
+variant,link_mode,prune_cublas,prune_lt,image_id,image_tag,build_sha,note
+B00,dynamic,none,none,edfc1d670a40,efestoai-thor-qwen4:runtime (=exp-b00),7ab635e,baseline pubblicata 1.0.0 (Dockerfile originale; libcublas/libcublasLt dinamiche nel layer runtime)
+C01,static,none,none,5492a1d5ddcd,efestoai-thor-qwen4:exp-c01,7ab635e,static link cublas+cublasLt senza pruning (controllo isolato del solo static-link)
+C02,static,sm110,none,53818a66d908,efestoai-thor-qwen4:exp-c02,7ab635e,static; libcublas pruned (sm_110+sm_110a); cublasLt unpruned
+C03,static,none,sm110,bd64bb3925ab,efestoai-thor-qwen4:exp-c03,7ab635e,static; cublasLt pruned; libcublas unpruned
+C04,static,sm110,sm110,b0243b93c7c7,efestoai-thor-qwen4:exp-c04,7ab635e,static; entrambi pruned (sm_110+sm_110a); strip --strip-all del binario engine

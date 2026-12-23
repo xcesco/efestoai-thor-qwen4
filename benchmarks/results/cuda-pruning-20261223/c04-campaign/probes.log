@@ -1,0 +1,2 @@
+{"probe": "snapshot", "label": "pre-t09"}
+  [snapshot pre-t09] MemAvailable=72751612 kB SwapFree=33244412 kB slots=8.0 kv_tokens=2097152.0

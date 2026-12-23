@@ -1,0 +1,7 @@
+824299520	/
+679817552	/usr/local/cuda/lib64
+24239462	/opt/pico
+total 663892
+-rw-r--r-- 1 root root  59361560 Dec 23 02:57 libcublas.so.13
+-rw-r--r-- 1 root root 619653896 Dec 23 02:57 libcublasLt.so.13
+-rw-r--r-- 1 root root    802096 Dec 23 02:57 libcudart.so.13

@@ -1,0 +1,8 @@
+models/
+.env
+.ghw/
+.claude/
+benchmarks/results/
+docs/
+reports/
+tests/

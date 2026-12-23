@@ -20,6 +20,14 @@
 # Pass --build-arg CUDA_VERSION=13.2.0 to rebuild the previous behavior.
 ARG CUDA_VERSION=13.5.1
 ARG UBUNTU_TAG=24.04
+
+# --- EXPERIMENT #14: cuBLAS/cuBLASLt specialization -----------------------
+# LINK_MODE=dynamic (default — production B00 layout) | static
+# PRUNE_CUBLAS / PRUNE_LT = none | sm110 (nvprune -> sm_110 + sm_110a cubins;
+# only meaningful in static mode: nvprune accepts static libs, not .so).
+ARG LINK_MODE=dynamic
+ARG PRUNE_CUBLAS=none
+ARG PRUNE_LT=none
 # Pinned base-image digests (T11, verified 2026-12-23 by scripts/verify-pins.sh:
 # multi-arch manifest digests resolved with `docker buildx imagetools inspect`).
 # NOTE: when overriding CUDA_VERSION, also override CUDA_IMAGE_DIGEST /
@@ -32,6 +40,13 @@ ARG BASE_IMAGE=nvcr.io/nvidia/cuda:${CUDA_VERSION}-devel-ubuntu${UBUNTU_TAG}@${C
 
 # ---------------------------------------------------------------- builder
 FROM ${BASE_IMAGE} AS builder
+
+# Re-declare the #14 experiment ARGs INSIDE the stage (global ARGs declared
+# before FROM are not visible to RUN shells unless re-declared here; the
+# re-declaration without value inherits the global default / build-arg).
+ARG LINK_MODE
+ARG PRUNE_CUBLAS
+ARG PRUNE_LT
 
 ARG PICO_REF=v0.12.0
 
@@ -59,18 +74,93 @@ RUN cd upstream/pico-thor-qwen4 \
 # `qwen4` target because the runtime image ships only build/pico-qwen4 + web/
 # (the Muse engine is not used on this machine). v0.12.0 keeps the same default
 # (`all: qwen4 muse`): the pin remains valid.
+# --- #14: compile/link split ----------------------------------------------
+# Object compilation is identical across every variant (same sources +
+# GENCODE sm_110a): ONE cacheable layer shared by all candidate builds.
+# Object list enumerated explicitly = upstream OBJS (CU_SRCS + CPP_SRCS of
+# v0.12.0; the Makefile pattern rules compile them, order-only `dirs` included).
+# Explicit instead of `make $(OBJS)` because the Dockerfile parser/shell escape
+# chain eats make-variable expansion in RUN lines (verified empirically twice).
 RUN cd upstream/pico-thor-qwen4 \
-    && make qwen4 -j"$(nproc)" EXTRA_LIB="-L/usr/local/cuda/lib64/stubs"
+    && make build/weights.o build/kernels/dense.o build/kernels/hc4.o \
+         build/kernels/ple.o build/kernels/gdn.o build/kernels/qsa.o \
+         build/kernels/moe_nvfp4.o build/kernels/dflash2.o build/kernels/vision.o \
+         build/kv_l2_cache.o build/engine.o build/pp_pipeline.o \
+         build/http/pico_engine_runner.o build/main.o \
+         build/safetensors.o build/http/tokenizer.o build/http/qwen4_chat.o \
+         build/http/vision_prep.o build/http/metrics_store.o build/http/http_server.o \
+         -j"$(nproc)"
+
+# Static cuBLAS/cuBLASLt libraries from the toolkit (staged once, shared by
+# every static variant via the BuildKit cache).
+RUN if [ "$LINK_MODE" = "static" ]; then \
+        mkdir -p /static \
+        && cp /usr/local/cuda/lib64/libcublas_static.a /static/libcublas.a \
+        && cp /usr/local/cuda/lib64/libcublasLt_static.a /static/libcublasLt.a \
+        && ls -l /static; \
+    fi
+
+# Optional nvprune (static libs only — never .so): keep sm_110 + sm_110a
+# cubins (Thor T5000 = SM110; cuBLASLt ships 1009 sm_110 + 3 sm_110a cubins,
+# so sm_110a alone is NOT sufficient). compute_120 PTX is dropped: useless on
+# a CC 11.0 device and no compute_110*.ptx exists in the libraries.
+RUN if [ "$LINK_MODE" = "static" ] && [ "$PRUNE_CUBLAS" != "none" ]; then \
+        nvprune -gencode arch=compute_110,code=sm_110 \
+                -gencode arch=compute_110a,code=sm_110a \
+                /static/libcublas.a -o /static/libcublas-pruned.a \
+        && ls -l /static; \
+    fi
+RUN if [ "$LINK_MODE" = "static" ] && [ "$PRUNE_LT" != "none" ]; then \
+        nvprune -gencode arch=compute_110,code=sm_110 \
+                -gencode arch=compute_110a,code=sm_110a \
+                /static/libcublasLt.a -o /static/libcublasLt-pruned.a \
+        && ls -l /static; \
+    fi
+
+# Link. dynamic = production link line (make qwen4 default LDFLAGS, objects
+# already built above). static = group-link the (optionally pruned) static
+# libs; only the link runs (objects are up to date in the cached layer).
+# RPATH $ORIGIN/../cuda13/... intentionally omitted in the static variant:
+# no such path exists in the runtime image — LD_LIBRARY_PATH=/usr/local/cuda/
+# lib64 + host libcuda (nvidia-container-toolkit) cover every dependency.
+RUN cd upstream/pico-thor-qwen4 \
+    && if [ "$LINK_MODE" = "static" ]; then \
+        CU=/static/libcublas.a; \
+        if [ -f /static/libcublas-pruned.a ]; then CU=/static/libcublas-pruned.a; fi; \
+        LT=/static/libcublasLt.a; \
+        if [ -f /static/libcublasLt-pruned.a ]; then LT=/static/libcublasLt-pruned.a; fi; \
+        echo "LINK static: LT=$LT CU=$CU"; \
+        make qwen4 LDFLAGS="-L/usr/local/cuda/lib64/stubs -Xlinker --start-group $LT $CU /usr/local/cuda/lib64/libculibos.a -Xlinker --end-group -lcuda -lcudart -lpthread -lgomp"; \
+    else \
+        make qwen4 -j"$(nproc)" EXTRA_LIB="-L/usr/local/cuda/lib64/stubs"; \
+    fi
+
+# Strip the statically-linked binary (the runtime image keeps no symbols; the
+# dynamic .so baseline is stripped by NVIDIA). Section profile BEFORE strip =
+# evidence of where the bytes were (size -A on the linked binary).
+RUN if [ "$LINK_MODE" = "static" ]; then \
+        cd upstream/pico-thor-qwen4 \
+        && echo "--- section profile (pre-strip) ---" \
+        && size -A build/pico-qwen4 | sort -k2 -nr | head -12 \
+        && strip --strip-all build/pico-qwen4 \
+        && ls -l build/pico-qwen4; \
+    fi
 
 RUN cd upstream/pico-thor-qwen4 \
-    && ldd build/pico-qwen4 > /tmp/ldd.txt || true
+    && ldd build/pico-qwen4 > /tmp/ldd.txt || true \
+    && cat /tmp/ldd.txt
 
 # Stage runtime libraries with symlinks dereferenced (cp -L): BuildKit COPY of
 # a symlink can resolve stale targets across cached layers; staging avoids that.
+# dynamic: cudart + cublas + cublasLt (production B00 layout, unchanged).
+# static:  cudart ONLY — cublas/cuBLASLt live inside the binary (no .so copies,
+# no duplicates; the ldd above is the evidence).
 RUN mkdir -p /stage \
     && cp -L /usr/local/cuda/lib64/libcudart.so.13 /stage/ \
-    && cp -L /usr/local/cuda/lib64/libcublas.so.13 /stage/ \
-    && cp -L /usr/local/cuda/lib64/libcublasLt.so.13 /stage/ \
+    && if [ "$LINK_MODE" = "dynamic" ]; then \
+        cp -L /usr/local/cuda/lib64/libcublas.so.13 /stage/ \
+        && cp -L /usr/local/cuda/lib64/libcublasLt.so.13 /stage/; \
+    fi \
     && ls -la /stage/
 
 # ---------------------------------------------------------------- runtime

@@ -1,0 +1,136 @@
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 11.87kB done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for nvcr.io/nvidia/cuda:13.5.1-devel-ubuntu24.04@sha256:eb219cfc50a7073426a21de46fdd8756394ca71ed115b6a33963536ceb199971
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/ubuntu:24.04@sha256:541f4bc68ba6724c7bbf055e3f8e9fd1be134f690a5521a22e7904249ed82f09
+#3 DONE 0.0s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 110B done
+#4 DONE 0.0s
+
+#5 [runtime  1/10] FROM docker.io/library/ubuntu:24.04@sha256:541f4bc68ba6724c7bbf055e3f8e9fd1be134f690a5521a22e7904249ed82f09
+#5 resolve docker.io/library/ubuntu:24.04@sha256:541f4bc68ba6724c7bbf055e3f8e9fd1be134f690a5521a22e7904249ed82f09 0.0s done
+#5 DONE 0.0s
+
+#6 [builder  1/14] FROM nvcr.io/nvidia/cuda:13.5.1-devel-ubuntu24.04@sha256:eb219cfc50a7073426a21de46fdd8756394ca71ed115b6a33963536ceb199971
+#6 resolve nvcr.io/nvidia/cuda:13.5.1-devel-ubuntu24.04@sha256:eb219cfc50a7073426a21de46fdd8756394ca71ed115b6a33963536ceb199971 0.0s done
+#6 DONE 0.0s
+
+#7 [internal] load build context
+#7 transferring context: 7.98kB done
+#7 DONE 0.0s
+
+#8 [builder  5/14] COPY patches/jetson-thor patches/jetson-thor
+#8 CACHED
+
+#9 [builder  3/14] WORKDIR /src
+#9 CACHED
+
+#10 [builder  2/14] RUN apt-get update && apt-get install -y --no-install-recommends         git ca-certificates patch     && rm -rf /var/lib/apt/lists/*
+#10 CACHED
+
+#11 [builder  7/14] RUN cd upstream/pico-thor-qwen4     && make build/weights.o build/kernels/dense.o build/kernels/hc4.o          build/kernels/ple.o build/kernels/gdn.o build/kernels/qsa.o          build/kernels/moe_nvfp4.o build/kernels/dflash2.o build/kernels/vision.o          build/kv_l2_cache.o build/engine.o build/pp_pipeline.o          build/http/pico_engine_runner.o build/main.o          build/safetensors.o build/http/tokenizer.o build/http/qwen4_chat.o          build/http/vision_prep.o build/http/metrics_store.o build/http/http_server.o          -j"$(nproc)"
+#11 CACHED
+
+#12 [builder  8/14] RUN if [ "static" = "static" ]; then         mkdir -p /static         && cp /usr/local/cuda/lib64/libcublas_static.a /static/libcublas.a         && cp /usr/local/cuda/lib64/libcublasLt_static.a /static/libcublasLt.a         && ls -l /static;     fi
+#12 CACHED
+
+#13 [builder 10/14] RUN if [ "static" = "static" ] && [ "none" != "none" ]; then         nvprune -gencode arch=compute_110,code=sm_110                 -gencode arch=compute_110a,code=sm_110a                 /static/libcublasLt.a -o /static/libcublasLt-pruned.a         && ls -l /static;     fi
+#13 CACHED
+
+#14 [builder  4/14] COPY upstream/pico-thor-qwen4 upstream/pico-thor-qwen4
+#14 CACHED
+
+#15 [builder  6/14] RUN cd upstream/pico-thor-qwen4     && for p in /src/patches/jetson-thor/*.patch; do          [ -e "$p" ] || continue;          echo "Applying patch: $p";          git apply --verbose "$p" || patch -p1 < "$p";        done
+#15 CACHED
+
+#16 [builder  9/14] RUN if [ "static" = "static" ] && [ "sm110" != "none" ]; then         nvprune -gencode arch=compute_110,code=sm_110                 -gencode arch=compute_110a,code=sm_110a                 /static/libcublas.a -o /static/libcublas-pruned.a         && ls -l /static;     fi
+#16 CACHED
+
+#17 [builder 11/14] RUN cd upstream/pico-thor-qwen4     && if [ "static" = "static" ]; then         CU=/static/libcublas.a;         if [ -f /static/libcublas-pruned.a ]; then CU=/static/libcublas-pruned.a; fi;         LT=/static/libcublasLt.a;         if [ -f /static/libcublasLt-pruned.a ]; then LT=/static/libcublasLt-pruned.a; fi;         echo "LINK static: LT=$LT CU=$CU";         make qwen4 LDFLAGS="-L/usr/local/cuda/lib64/stubs -Xlinker --start-group $LT $CU /usr/local/cuda/lib64/libculibos.a -Xlinker --end-group -lcuda -lcudart -lpthread -lgomp";     else         make qwen4 -j"$(nproc)" EXTRA_LIB="-L/usr/local/cuda/lib64/stubs";     fi
+#17 CACHED
+
+#18 [builder 12/14] RUN if [ "static" = "static" ]; then         cd upstream/pico-thor-qwen4         && echo "--- section profile (pre-strip) ---"         && size -A build/pico-qwen4 | sort -k2 -nr | head -12         && strip --strip-all build/pico-qwen4         && ls -l build/pico-qwen4;     fi
+#18 0.205 --- section profile (pre-strip) ---
+#18 0.209 Total                730069399
+#18 0.209 .nv_fatbin           171540048   172150784
+#18 0.209 .data                139690184   489291776
+#18 0.209 .cask_resource       133388296   343690832
+#18 0.209 .bss                 101105088   629018304
+#18 0.209 .text                 95959228    12130944
+#18 0.209 .rodata               64060496   108090192
+#18 0.209 .rela.dyn             12082152       29160
+#18 0.209 .eh_frame              9543228   478548608
+#18 0.209 .eh_frame_hdr          1469476   477079128
+#18 0.209 .gcc_except_table       748044   488091836
+#18 0.209 .got                    263608   489028168
+#18 1.838 -rwxr-xr-x 1 root root 629020816 Dec 23 22:01 build/pico-qwen4
+#18 DONE 2.1s
+
+#19 [builder 13/14] RUN cd upstream/pico-thor-qwen4     && ldd build/pico-qwen4 > /tmp/ldd.txt || true     && cat /tmp/ldd.txt
+#19 0.340 	linux-vdso.so.1 (0x0000ffffa1cef000)
+#19 0.340 	libcuda.so.1 => not found
+#19 0.340 	libcudart.so.13 => /usr/local/cuda/lib64/libcudart.so.13 (0x0000ffff76370000)
+#19 0.340 	libgomp.so.1 => /lib/aarch64-linux-gnu/libgomp.so.1 (0x0000ffff762f0000)
+#19 0.340 	libstdc++.so.6 => /lib/aarch64-linux-gnu/libstdc++.so.6 (0x0000ffff76060000)
+#19 0.340 	libm.so.6 => /lib/aarch64-linux-gnu/libm.so.6 (0x0000ffff75fb0000)
+#19 0.340 	libgcc_s.so.1 => /lib/aarch64-linux-gnu/libgcc_s.so.1 (0x0000ffff75f70000)
+#19 0.340 	libc.so.6 => /lib/aarch64-linux-gnu/libc.so.6 (0x0000ffff75db0000)
+#19 0.340 	/lib/ld-linux-aarch64.so.1 (0x0000ffffa1ca0000)
+#19 0.340 	libdl.so.2 => /lib/aarch64-linux-gnu/libdl.so.2 (0x0000ffff75d80000)
+#19 0.340 	libpthread.so.0 => /lib/aarch64-linux-gnu/libpthread.so.0 (0x0000ffff75d50000)
+#19 0.340 	librt.so.1 => /lib/aarch64-linux-gnu/librt.so.1 (0x0000ffff75d20000)
+#19 DONE 0.3s
+
+#20 [builder 14/14] RUN mkdir -p /stage     && cp -L /usr/local/cuda/lib64/libcudart.so.13 /stage/     && if [ "static" = "dynamic" ]; then         cp -L /usr/local/cuda/lib64/libcublas.so.13 /stage/         && cp -L /usr/local/cuda/lib64/libcublasLt.so.13 /stage/;     fi     && ls -la /stage/
+#20 0.425 total 792
+#20 0.425 drwxr-xr-x 2 root root   4096 Dec 23 22:01 .
+#20 0.425 drwxr-xr-x 1 root root   4096 Dec 23 22:01 ..
+#20 0.425 -rw-r--r-- 1 root root 802096 Dec 23 22:01 libcudart.so.13
+#20 DONE 0.4s
+
+#21 [runtime  2/10] RUN apt-get update && apt-get install -y --no-install-recommends         ca-certificates curl libgomp1 libstdc++6     && rm -rf /var/lib/apt/lists/*
+#21 CACHED
+
+#22 [runtime  3/10] COPY --from=builder /stage/ /usr/local/cuda/lib64/
+#22 CACHED
+
+#23 [runtime  4/10] COPY --from=builder /src/upstream/pico-thor-qwen4/build/pico-qwen4 /opt/pico/bin/pico-qwen4
+#23 DONE 0.8s
+
+#24 [runtime  5/10] COPY --from=builder /src/upstream/pico-thor-qwen4/web /opt/pico/web
+#24 DONE 0.0s
+
+#25 [runtime  6/10] COPY --from=builder /src/upstream/pico-thor-qwen4/LICENSE /opt/pico/LICENSE
+#25 DONE 0.0s
+
+#26 [runtime  7/10] COPY --from=builder /src/upstream/pico-thor-qwen4/THIRD_PARTY_LICENSES /opt/pico/THIRD_PARTY_LICENSES
+#26 DONE 0.0s
+
+#27 [runtime  8/10] WORKDIR /opt/pico
+#27 DONE 0.0s
+
+#28 [runtime  9/10] COPY scripts/container-entrypoint.sh /usr/local/bin/container-entrypoint.sh
+#28 DONE 0.0s
+
+#29 [runtime 10/10] RUN chmod +x /usr/local/bin/container-entrypoint.sh
+#29 DONE 0.6s
+
+#30 exporting to image
+#30 exporting layers
+#30 exporting layers 35.9s done
+#30 exporting manifest sha256:b879a5e2564f7be291d6b5bc066c2500a39b5a3e6a090b36683b0c067ffa802c done
+#30 exporting config sha256:68bc16885e95f9d67a5cae19f023623d9812bf438d76657f5668c9766808da39 done
+#30 exporting attestation manifest sha256:ebf62d2392027c209963e43f51ec064abd0a82c9c2cbb1ea757693b6583f7699 done
+#30 exporting manifest list sha256:53818a66d908b5481eb5f7eb8ed6a5730b356915ebcfa0a0e8018175f3b4a57f done
+#30 naming to docker.io/library/efestoai-thor-qwen4:exp-c02 done
+#30 unpacking to docker.io/library/efestoai-thor-qwen4:exp-c02
+#30 unpacking to docker.io/library/efestoai-thor-qwen4:exp-c02 2.4s done
+#30 DONE 38.3s
+EXIT=0

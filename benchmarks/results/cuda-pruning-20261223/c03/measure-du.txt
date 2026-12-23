@@ -1,0 +1,5 @@
+630652928	/
+802096	/usr/local/cuda/lib64
+509613446	/opt/pico
+total 784
+-rw-r--r-- 1 root root 802096 Dec 23 21:45 libcudart.so.13

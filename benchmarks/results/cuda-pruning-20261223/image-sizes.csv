@@ -1,0 +1,6 @@
+variant,image_id,tag,engine_binary_bytes_stripped,compressed_contentstore_bytes,disk_usage,extracted_rootfs_du_bytes,cuda_lib64_du_bytes,opt_pico_du_bytes,pct_reduction_extracted_vs_B00,pct_reduction_compressed_vs_B00,note
+B00,edfc1d670a40,efestoai-thor-qwen4:runtime (=exp-b00),23847024,555590776,1.38GB,824299520,679817552,24239462,0.00%,0.00%,baseline pubblicata 1.0.0; libcublasLt.so.13=619653896 libcublas.so.13=59361560 libcudart.so.13=802096
+C01,5492a1d5ddcd,efestoai-thor-qwen4:exp-c01,633411728,511585005,1.27GB,754843648,802096,633804166,8.43%,7.92%,static link cublas+cublasLt SENZA pruning; nv_fatbin=175928400
+C02,53818a66d908,efestoai-thor-qwen4:exp-c02,629020816,507229471,1.26GB,750452736,802096,629413254,8.96%,8.70%,static; cublas pruned sm_110+sm_110a; cublasLt unpruned; nv_fatbin=171540048
+C03,bd64bb3925ab,efestoai-thor-qwen4:exp-c03,509221008,388240542,1.02GB,630652928,802096,509613446,23.49%,30.12%,static; cublasLt pruned; cublas unpruned; nv_fatbin=51798192
+C04,b0243b93c7c7,efestoai-thor-qwen4:exp-c04,504830096,383883039,1.01GB,626262016,802096,505222534,24.02%,30.91%,static; entrambi pruned sm_110+sm_110a; nv_fatbin=47409840

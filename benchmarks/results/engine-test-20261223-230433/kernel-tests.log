@@ -1,0 +1,80 @@
+[pico-qwen4] Running sm_110a PTX kernel self-tests...
+  [PASS] sm_110a cvt.rn.f16x2.e2m1x2 + ue4m3_to_f16x2 exact!
+  [PASS] bf16_mma_smallm (7x128x128) exact (max_err=0)!
+  [PASS] bf16_mma_splitk8 (7x256x2048) exact (max_err=0)!
+  [PASS] bf16_mma_batch (24x256x2048) exact (max_err=0)!
+  [PASS] fp8_m1_splitk (1x256x8192) exact (max_err=0)!
+  [PASS] fp8_m1_sub16 (1x1024x256) exact (max_err=0)!
+  [PASS] fp8_mma_f16_smallm (8x1024x2048) exact (max_err=0)!
+  [PASS] fp8_mma_f16_gridsk16 (8x256x8192) exact (max_err=0)!
+  [PASS] fp8_mma_f16_gridsk4 (8x512x2048) exact (max_err=0)!
+  [PASS] fp8_mma_f16_gridsk2 (8x2048x4096) exact (max_err=0)!
+  [PASS] fp8_mma_f16_batch (24x2048x4096) exact (max_err=0)!
+  [PASS] fp8_mma_f16_batch_sk16 (24x256x8192) exact (max_err=0)!
+  [PASS] gdn_chunk64 Tensor Core WY (T=256) exact vs serial (out_err=3.05176e-05, S_err=0.000194497)!
+  [PASS] gdn_chunk64 Tensor Core WY (T=100) exact vs serial (out_err=3.05176e-05, S_err=0.000207652)!
+  [PASS] gdn_wy8_f32_v8 (T=8) exact vs serial (out_err=3.8147e-06)!
+  [PASS] gdn_wy8_f32_v8 (T=5) exact vs serial (out_err=0)!
+  [PASS] gdn_wy16_tree (N=16 branching, 6 leaf paths) exact vs serial (out_err=9.53674e-07)!
+  [PASS] qsa_dense_tcgen05 (T=64) exact vs FP32 ref (max_err=0.000488281)!
+  [PASS] qsa_sparse_union32 tcgen05 (T=64, pos0=2301) exact vs FP32 ref (max_err=0.000732422)!
+  [PASS] qsa_small_sharedkv (T=1 dense, pos0=500) exact vs FP32 ref (max_err=0.00012207)!
+  [PASS] qsa_small_sharedkv (T=1 sparse, pos0=2301) exact vs FP32 ref (max_err=0.00012207)!
+  [PASS] qsa_small_sharedkv (T=8 dense, pos0=500) exact vs FP32 ref (max_err=0.000244141)!
+  [PASS] qsa_small_sharedkv (T=8 mixed-boundary, pos0=2049) exact vs FP32 ref (max_err=0.00012207)!
+  [PASS] qsa_small_sharedkv (T=8 sparse, pos0=2301) exact vs FP32 ref (max_err=0.00012207)!
+  [PASS] qsa_tree_vs_linear (pos0=  37, blk=8) exact (max_err=0, tk_diff=0)!
+  [PASS] qsa_tree_vs_linear (pos0=2049, blk=8) exact (max_err=0.00012207, tk_diff=0)!
+  [PASS] qsa_tree_vs_linear (pos0=2500, blk=8) exact (max_err=0, tk_diff=0)!
+  [PASS] qsa_tree_vs_linear (pos0=2501, blk=8) exact (max_err=0, tk_diff=0)!
+  [PASS] qsa_tree_branch16 + commit (pos0=  37, N=16, 6 leaves, qblk=0..1) exact (max_err=0.000976562, commit=0-bit-diff)!
+  [PASS] qsa_tree_branch16 + commit (pos0=2501, N=16, 6 leaves, qblk=0..1) exact (max_err=0.00012207, commit=0-bit-diff)!
+  [PASS] qsa_long_idx_131k (B=4 blk=8 g=32769): mismatch=0 tie_ovf=0 | 10L score=1.43ms topk_v2=1.27ms (vs 5pass=5.74ms)
+  [PASS] lt_fp8_dense tcgen05 (128x2048x2048) exact vs CPU ref (max_err=0.224998, max_rel=0.00447981, got=-50 ref=-50.225)!
+  [PASS] moe_tcgen05_nvfp4 (T=128) exact vs mma_f16 ref (rel_l2=0, max_err=0)!
+  [PASS] moe_nosmem_u4 (T=1) exact vs mma_f16 ref (rel_l2=0, max_err=0)!
+  [PASS] moe_nosmem_u4 (T=8) exact vs mma_f16 ref (rel_l2=0, max_err=0)!
+  [PASS] moe_nosmem_u4 (T=16) exact vs mma_f16 ref (rel_l2=0, max_err=0)!
+  [PASS] moe_nosmem_u4 (T=32) exact vs mma_f16 ref (rel_l2=0, max_err=0)!
+  [PASS] moe_nosmem_u4 (T=50) exact vs mma_f16 ref (rel_l2=0, max_err=0)!
+  [PASS] moe_nosmem_u4 (T=64) exact vs mma_f16 ref (rel_l2=0, max_err=0)!
+  [PASS] hc4_ablate_subspace (T=16, rank=2, alpha=1.5) exact vs FP64 ref (max_err=4.76837e-07)!
+  [PASS] dflash2_sliding_attn_mma (pa=100) exact vs FP32 ref (max_err=0.000976562)!
+  [PASS] dflash2_sliding_attn_mma (pa=2048) exact vs FP32 ref (max_err=0.000244141)!
+  [PASS] dflash2_sliding_attn_mma (pa=5000) exact vs FP32 ref (max_err=0.00012207)!
+  [PASS] topk_rows_f32_f4 (7x248320, K=16, w/ ties) bit-exact vs CPU sort!
+  [PASS] lm_head_n128 persistent (WRITE+ARGMAX+TOP16+TOP32, M=1..48, w/ ties) bit-exact!
+  [PASS] dense_n64 (single+2way+silu_gate_up, N=2048, M=16..48) exact vs CPU ref!
+  [PASS] fp8_silu_gate_up (M=1, 512x2048) exact vs CPU ref (max_err=0.0020467)!
+  [PASS] fp8_silu_gate_up (M=8, 512x2048) exact vs CPU ref (max_err=0.0028578)!
+  [PASS] fp8_silu_gate_up (M=24, 512x2048) exact vs CPU ref (max_err=0.00305736)!
+  [PASS] fp8_silu_gate_up (M=50, 512x2048) exact vs CPU ref (max_err=0.00764799)!
+  [PASS] fp8_silu_gate_up (M=64, 512x2048) exact vs CPU ref (max_err=0.00347114)!
+  [PASS] gpu_topk_radix_rows_f32 (4x248320, K=20, 300-way ties) bit-exact vs CPU sort!
+  [PASS] gpu_topk_radix_rows_f32 (4x248320, K=64, 300-way ties) bit-exact vs CPU sort!
+  [PASS] gpu_topk_radix_rows_f32 (4x248320, K=256, 300-way ties) bit-exact vs CPU sort!
+  [PASS] gpu_spec_verify_sample_batch (4-slot mixed greedy+stochastic) 4/4 bit-exact vs CPU ref!
+  [PASS] gdn_commit_s_v8 (n_accept=1) exact vs serial FP32 (max_err=7.45058e-09)!
+  [PASS] gdn_commit_s_v8 (n_accept=4) exact vs serial FP32 (max_err=1.49012e-08)!
+  [PASS] gdn_commit_s_v8 (n_accept=8) exact vs serial FP32 (max_err=1.11759e-08)!
+  [PASS] nvfp4 dense_linear (M=1, 256x2048) exact vs dequant (rel_l2=0.00196784) & vs BF16 (rel_l2=0.0964587)!
+  [PASS] nvfp4 dense_linear (M=7, 256x2048) exact vs dequant (rel_l2=0.00230513) & vs BF16 (rel_l2=0.0972513)!
+  [PASS] nvfp4 dense_linear (M=28, 256x2048) exact vs dequant (rel_l2=0.0023278) & vs BF16 (rel_l2=0.0999527)!
+  [PASS] nvfp4 dense_linear (M=64, 256x2048) exact vs dequant (rel_l2=0.00238722) & vs BF16 (rel_l2=0.101051)!
+  [PASS] nvfp4 fused (3way/silu_gu/lm_head, M=1) exact (me3=0 megu=0.000976562 melm=0)!
+  [PASS] nvfp4 fused (3way/silu_gu/lm_head, M=8) exact (me3=0 megu=0.000976562 melm=0)!
+  [PASS] nvfp4 fused (3way/silu_gu/lm_head, M=28) exact (me3=0 megu=0.00195312 melm=0)!
+  [PASS] qsa_indexer_tiled (pos=70000, T=64, G=17516, 5 tiles) 100% bit-exact top-512 vs full BF16!
+  [PASS] gpu_apply_penalties_batch_f32 (B=2, blk=4, pres/freq/rep/DRY+spec) exact vs CPU ref (max_err=4.76837e-07)!
+  [PASS] hc4_mix_decode_v2 (T= 1) exact vs CPU FP32 ref (mix_err=0, inj_err=1.19209e-06)!
+  [PASS] hc4_mix_decode_v2 (T= 4) exact vs CPU FP32 ref (mix_err=0, inj_err=2.08616e-06)!
+  [PASS] hc4_mix_decode_v2 (T= 8) exact vs CPU FP32 ref (mix_err=0.00012207, inj_err=1.07288e-06)!
+  [PASS] hc4_mix_decode_v2 (T=16) exact vs CPU FP32 ref (mix_err=0, inj_err=2.98023e-07)!
+  [PASS] hc4_mix_decode_v2 (T=32) exact vs CPU FP32 ref (mix_err=0, inj_err=2.02656e-06)!
+  [PASS] hc4_mix_decode_v2 (T=50) exact vs CPU FP32 ref (mix_err=3.05176e-05, inj_err=1.66893e-06)!
+  [PASS] hc4_mix_decode_v2 (T=64) exact vs CPU FP32 ref (mix_err=0, inj_err=2.86102e-06)!
+  [PASS] vis_pos_embed_bilinear (6x8 -> 48x48 align_corners=True) exact vs CPU ref (max_err=0.0078125)!
+  [PASS] vis_flash_attn_bf16 (2x48 patches, 16H x 72D, 2D RoPE) exact vs CPU FP32 ref (max_err=0.00195193)!
+  [PASS] vis_attn_cublas_tiled (2x48, Bq=20 Tensor Core) exact vs FP32 ref (max_diff=0.00390625)!
+  [PASS] vis_scatter_to_hc4 (partial chunk overlap, 4 HC streams) bit-exact!
+  [PASS] build_qwen4_mrope_positions (2-image M-RoPE [11,11,10] + delta=-1010 exact)!

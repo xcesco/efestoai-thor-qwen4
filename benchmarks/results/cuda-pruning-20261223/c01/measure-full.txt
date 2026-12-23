@@ -1,0 +1,28 @@
+WARNING: This output is designed for human readability. For machine-readable output, please use --format.
+=== measure: efestoai-thor-qwen4:exp-c01 (2026-12-23T22:03:47Z) ===
+--- docker image inspect ---
+id=sha256:5492a1d5ddcd7617db7e599340ba952b0d5c400b5abde5674f159a2085d5a2bc
+size_compressed_contentstore=511585005
+created=2026-12-23T23:00:31.646836818+01:00
+--- docker images row ---
+IMAGE                         ID             DISK USAGE   CONTENT SIZE   EXTRA
+efestoai-thor-qwen4:exp-c01   5492a1d5ddcd       1.27GB          512MB        
+--- du estratto (container) ---
+754843648	/
+802096	/usr/local/cuda/lib64
+633804166	/opt/pico
+total 784
+-rw-r--r-- 1 root root 802096 Dec 23 21:45 libcudart.so.13
+--- ldd engine ---
+	linux-vdso.so.1 (0x0000ffff86dcf000)
+	libcuda.so.1 => not found
+	libcudart.so.13 => /usr/local/cuda/lib64/libcudart.so.13 (0x0000ffff5b020000)
+	libgomp.so.1 => /lib/aarch64-linux-gnu/libgomp.so.1 (0x0000ffff5afa0000)
+	libstdc++.so.6 => /lib/aarch64-linux-gnu/libstdc++.so.6 (0x0000ffff5ad10000)
+	libm.so.6 => /lib/aarch64-linux-gnu/libm.so.6 (0x0000ffff5ac60000)
+	libgcc_s.so.1 => /lib/aarch64-linux-gnu/libgcc_s.so.1 (0x0000ffff5ac20000)
+	libc.so.6 => /lib/aarch64-linux-gnu/libc.so.6 (0x0000ffff5aa60000)
+	/lib/ld-linux-aarch64.so.1 (0x0000ffff86d80000)
+	libdl.so.2 => /lib/aarch64-linux-gnu/libdl.so.2 (0x0000ffff5aa30000)
+	libpthread.so.0 => /lib/aarch64-linux-gnu/libpthread.so.0 (0x0000ffff5aa00000)
+	librt.so.1 => /lib/aarch64-linux-gnu/librt.so.1 (0x0000ffff5a9d0000)

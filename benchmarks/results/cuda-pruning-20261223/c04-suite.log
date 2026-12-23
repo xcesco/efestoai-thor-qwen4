@@ -1,0 +1,155 @@
+== test-api START 2026-12-23T22:07:38Z
+>>> API tests against http://127.0.0.1:8000
+[PASS] health status=200
+Traceback (most recent call last):
+  File "/home/odino/git/pico-qwen4-exp-cuda/tests/api/test_api_suite.py", line 60, in t_models
+    s, b = self._get("/v1/models")
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/odino/git/pico-qwen4-exp-cuda/tests/api/test_api_suite.py", line 43, in _get
+    with urllib.request.urlopen(req, timeout=timeout) as r:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/urllib/request.py", line 215, in urlopen
+    return opener.open(url, data, timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/urllib/request.py", line 521, in open
+    response = meth(req, response)
+               ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/urllib/request.py", line 630, in http_response
+    response = self.parent.error(
+               ^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/urllib/request.py", line 559, in error
+    return self._call_chain(*args)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/urllib/request.py", line 492, in _call_chain
+    result = func(*args)
+             ^^^^^^^^^^^
+  File "/usr/lib/python3.12/urllib/request.py", line 639, in http_error_default
+    raise HTTPError(req.full_url, code, msg, hdrs, fp)
+urllib.error.HTTPError: HTTP Error 401: Unauthorized
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/odino/git/pico-qwen4-exp-cuda/tests/api/test_api_suite.py", line 198, in <module>
+    main()
+  File "/home/odino/git/pico-qwen4-exp-cuda/tests/api/test_api_suite.py", line 185, in main
+    results = suite.run_all()
+              ^^^^^^^^^^^^^^^
+  File "/home/odino/git/pico-qwen4-exp-cuda/tests/api/test_api_suite.py", line 170, in run_all
+    model = self.t_models()
+            ^^^^^^^^^^^^^^^
+  File "/home/odino/git/pico-qwen4-exp-cuda/tests/api/test_api_suite.py", line 66, in t_models
+    self.record("models_list", False, e)
+  File "/home/odino/git/pico-qwen4-exp-cuda/tests/api/test_api_suite.py", line 48, in record
+    print(f"[{'PASS' if ok else 'FAIL'}] {name} {detail[:120]}")
+                                                 ~~~~~~^^^^^^
+TypeError: 'HTTPError' object is not subscriptable
+== test-api rc=1 END 2026-12-23T22:07:38Z
+== test-security START 2026-12-23T22:07:38Z
+=== T07 security validation against http://127.0.0.1:8000 (container efestoai-thor-qwen4) ===
+API key: vllm_icp...(len 37)
+
+--- 1. Authentication: /v1/models (positive + negative) ---
+[PASS] models-bearer -> HTTP 200
+[PASS] models-xapikey -> HTTP 200
+[PASS] models-nokey -> HTTP 401
+[PASS] models-wrongkey -> HTTP 401
+[PASS] models-nokey-body -> HTTP 401
+[PASS] models-nokey-body body contains 'invalid_api_key'
+--- 2. Authentication: /v1/chat/completions (OpenAI-compatible) ---
+[PASS] chat-bearer -> HTTP 200
+[PASS] chat-xapikey -> HTTP 200
+[PASS] chat-nokey -> HTTP 401
+[PASS] chat-wrongkey -> HTTP 401
+--- 3. Authentication: /v1/messages (Anthropic, Claude Code path) ---
+[PASS] messages-bearer -> HTTP 200
+[PASS] messages-xapikey -> HTTP 200
+[PASS] messages-nokey -> HTTP 401
+[PASS] messages-wrongkey -> HTTP 401
+[PASS] messages-nokey-body -> HTTP 401
+[PASS] messages-nokey-body body contains 'authentication_error'
+--- 4. Streaming SSE (/v1/messages, Claude Code style) ---
+[PASS] messages-stream -> HTTP 200
+[PASS] messages-stream body contains SSE event 'message_start'
+--- 5. Admin endpoints (auth required) ---
+[PASS] admin_status-nokey -> HTTP 401
+[PASS] admin_status-key -> HTTP 200
+[PASS] admin_slots-nokey -> HTTP 401
+[PASS] admin_slots-key -> HTTP 200
+[PASS] admin_get_model_info-nokey -> HTTP 401
+[PASS] admin_get_model_info-key -> HTTP 200
+[PASS] admin_get_server_info-nokey -> HTTP 401
+[PASS] admin_get_server_info-key -> HTTP 200
+[PASS] admin_api_logs-nokey -> HTTP 401
+[PASS] admin_api_logs-key -> HTTP 200
+[PASS] admin-flush_cache-nokey -> HTTP 401
+[PASS] admin-flush_cache-key -> HTTP 200
+--- 6. Public endpoints (no auth required) ---
+[PASS] public_health -> HTTP 200
+[PASS] public_api_health -> HTTP 200
+[PASS] public_metrics -> HTTP 200
+[PASS] public_api_hello -> HTTP 200
+--- 7. Unload endpoint (admin) ---
+[PASS] unload-get -> HTTP 404
+[PASS] unload-post -> HTTP 404
+[WARN] /v1/unload: not implemented by the engine (404) — model is always resident; the web console hides the Unload button on the single-model server. No cold re-load cost to pay during T07.
+--- 8. Claude Code compatibility (client configuration) ---
+settings.json: ANTHROPIC_BASE_URL=http://127.0.0.1:8000/ ANTHROPIC_MODEL=qwen4 ANTHROPIC_AUTH_TOKEN=vllm_icp...(len 37)
+[PASS] ANTHROPIC_BASE_URL points at the service port (8000)
+[PASS] ANTHROPIC_MODEL matches served alias 'qwen4'
+[PASS] ANTHROPIC_AUTH_TOKEN matches PICO_API_KEY
+--- 9. Secrets in logs / process surface ---
+[PASS] container log: key occurrences = 0
+inspect surface (masked): env -> PICO_API_KEY=vllm_icp...(len 37)
+entrypoint/cmd (masked): /usr/local/bin/container-entrypoint.sh 
+PID1 argv (masked): /opt/pico/bin/pico-qwen4 --model /models/Qwen4-35B-A3B-NVFP4 --dflash2 /models/Qwen4-35B-A3B-DFlash2-Agent --lora /models/Qwen4-35B-A3B-Uncensored-LoRA --dense-dtype fp8 --kv-dtype fp8 --max-slots 8 --max-context 262144 --serve-http --host 0.0.0.0 --port 8000 --alias qwen4 --web-dir /opt/pico/web 
+[PASS] no raw key literal in scripts/*.sh (key flows via .env/env only)
+--- 10. Defaults vs explicit LAN config ---
+compose config (this checkout): port mapping = 0.0.0.0:8000:8000; PICO_API_KEY = vllm_icpN0pGgXWt7mH57mlO4X4OzJdWn4Cxl
+note: a local .env IS present — the values above come from it (explicit config)
+live container efestoai-thor-qwen4 published on: 0.0.0.0:8000 
+[PASS] live bind = 0.0.0.0:8000 (explicit LAN config)
+
+=== Summary: 42 pass, 0 fail, 1 warn — evidence: benchmarks/results/t07-security-20261223-230738 ===
+== test-security rc=0 END 2026-12-23T22:07:41Z
+== test-multimodal START 2026-12-23T22:07:41Z
+>>> Multimodal tests against http://127.0.0.1:8000
+Traceback (most recent call last):
+  File "/home/odino/git/pico-qwen4-exp-cuda/tests/multimodal/test_vision_suite.py", line 154, in <module>
+    main()
+  File "/home/odino/git/pico-qwen4-exp-cuda/tests/multimodal/test_vision_suite.py", line 144, in main
+    ok, elapsed = suite.run()
+                  ^^^^^^^^^^^
+  File "/home/odino/git/pico-qwen4-exp-cuda/tests/multimodal/test_vision_suite.py", line 130, in run
+    model = self._model()
+            ^^^^^^^^^^^^^
+  File "/home/odino/git/pico-qwen4-exp-cuda/tests/multimodal/test_vision_suite.py", line 70, in _model
+    with urllib.request.urlopen(req, timeout=30) as r:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/urllib/request.py", line 215, in urlopen
+    return opener.open(url, data, timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/urllib/request.py", line 521, in open
+    response = meth(req, response)
+               ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/urllib/request.py", line 630, in http_response
+    response = self.parent.error(
+               ^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/urllib/request.py", line 559, in error
+    return self._call_chain(*args)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/urllib/request.py", line 492, in _call_chain
+    result = func(*args)
+             ^^^^^^^^^^^
+  File "/usr/lib/python3.12/urllib/request.py", line 639, in http_error_default
+    raise HTTPError(req.full_url, code, msg, hdrs, fp)
+urllib.error.HTTPError: HTTP Error 401: Unauthorized
+== test-multimodal rc=1 END 2026-12-23T22:07:42Z
+== t09-campaign START 2026-12-23T22:07:42Z
+[t09 2026-12-23T22:07:42Z] === T09 campaign start (8-slot production config, live service) ===
+[t09 2026-12-23T22:07:42Z] base=http://127.0.0.1:8000 run_repo=/home/odino/git/pico-qwen4-exp-cuda replicates=3 results=/home/odino/git/pico-qwen4-exp-cuda/benchmarks/results/cuda-pruning-20261223/c04-campaign
+[t09 2026-12-23T22:07:42Z] preflight: /health OK; max_slots=8 max_context=262144 AL_gauge=3.424044 (DFlash2 acceptance length)
+[t09 2026-12-23T22:07:42Z] noise annotation written (loadavg + docker ps)
+[t09 2026-12-23T22:07:42Z] probe: t08_probe.py snapshot
+[t09 2026-12-23T22:07:49Z] probe: t08_probe.py rc=0
+[t09 2026-12-23T22:07:49Z] bench workloads: text_prose code_programming code_edit json_structured reasoning_puzzle_seed7 longctx_8192 longctx_32768 tool_calling agentic_multiturn

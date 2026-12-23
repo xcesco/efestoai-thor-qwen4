@@ -1,0 +1,1 @@
+{"model_path":"/models/Qwen4-35B-A3B-NVFP4","tokenizer_path":"/models/Qwen4-35B-A3B-NVFP4","served_model_name":"qwen4","is_generation":true,"is_multimodal":true,"max_context_length":262144,"max_slots":8,"vocab_size":248077,"dflash2":true,"lora":true,"kv_dtype":"fp8","dense_dtype":"fp8","pp_stage":0,"pp_split":0}
