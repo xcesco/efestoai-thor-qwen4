@@ -26,7 +26,7 @@ PROFILE ?= production
 RUN_ID ?= $(shell date +%Y%m%d-%H%M%S)
 RESULTS := benchmarks/results/$(RUN_ID)
 
-.PHONY: help doctor build test-engine models test-model up down logs \
+.PHONY: help doctor build test-engine models test-model up down migrate logs \
         test-api test-agentic test-multimodal test-stability benchmark benchmark-full benchmark-status report dashboard validate update update-dry \
         mutex-status mutex-install mutex-uninstall vllm-restore \
         test-github-workflow
@@ -57,10 +57,9 @@ test-model: ## Validate inference with the real model (requires dedicated memory
 
 up: ## Start the inference service (PROFILE=standard|uncensored|production; default production) on $(HOST):$(PORT)
 	@./scripts/gpu-mutex.sh ensure-pico-exclusive
-	@# Container name: efestoai-thor-qwen4 since T01; pico-qwen4 is the legacy
-	@# name of the container still running on Odino until the T06 migration.
-	@cur=$$(docker inspect -f '{{ index .Config.Labels "com.docker.compose.service" }}' efestoai-thor-qwen4 2>/dev/null \
-	   || docker inspect -f '{{ index .Config.Labels "com.docker.compose.service" }}' pico-qwen4 2>/dev/null || true); \
+	@# Container name: efestoai-thor-qwen4 (T06 migration 2026-12-23: the
+	@# legacy pico-qwen4 container is gone — the legacy fallback is retired).
+	@cur=$$(docker inspect -f '{{ index .Config.Labels "com.docker.compose.service" }}' efestoai-thor-qwen4 2>/dev/null || true); \
 	if [ -n "$$cur" ] && [ "$$cur" != "pico-$(PROFILE)" ]; then \
 		echo "Profile switch: stopping service '$$cur' (profiles are mutually exclusive)"; \
 		docker compose --profile standard --profile uncensored --profile production down; \
@@ -70,6 +69,9 @@ up: ## Start the inference service (PROFILE=standard|uncensored|production; defa
 
 down: ## Stop the inference service (any profile)
 	@docker compose --profile standard --profile uncensored --profile production down
+
+migrate: ## T06 runtime migration: legacy project pico-qwen4 -> efestoai-thor-qwen4 (detached; watchdog + trap auto-restore; RUN_REPO/HEALTH_TIMEOUT/DRY_RUN env)
+	@./scripts/migrate-container.sh
 
 mutex-status: ## Show GPU mutex state (pico vs qwen4 + watcher container)
 	@./scripts/gpu-mutex.sh status
