@@ -12,9 +12,11 @@ operativa (dettagli nella skill `.claude/skills/github-workflow/SKILL.md`):
 - Ogni esecuzione di issue è subordinata al gate `ai:ready` (fail-closed):
   stato fresco da GitHub, issue aperta, label unica `ai:*`, dipendenze
   soddisfatte, nessun lock altrui, GitHub raggiungibile.
-- L'agente principale delega al subagente **github-workflow-manager**
-  (`.claude/agents/github-workflow-manager.md`) ogni controllo o aggiornamento
-  di stato; non lo sostituisce con operazioni dirette quando disponibile.
+- L'agente principale **può** delegare a subagenti (incluso il
+  **github-workflow-manager**, `.claude/agents/github-workflow-manager.md`)
+  oppure eseguire direttamente i controlli e gli aggiornamenti di stato con
+  `ghw.sh`: la scelta è a sua valutazione (direttiva utente 2026-12-23).
+  Le garanzie del protocollo restano invariate.
 - Gli agenti esecutori rispettano il protocollo: commentare avvio/completamento
   (agente, data/ora, branch/worktree, epic; sintesi, commit, test, limitazioni,
   report), preservare le label estranee, non chiudere le issue.
