@@ -114,6 +114,33 @@ make validate        # full campaign
 
 See also `make help`.
 
+## Transactional update
+
+`make update` (or `./scripts/update.sh <ref>`) updates the upstream engine
+submodule **transactionally** (T05):
+
+1. **fetch + checkout verified** — the new ref must resolve to a commit and
+   `HEAD` must equal it after checkout;
+2. **candidate image** — built with a temporary tag
+   (`efestoai-thor-qwen4:runtime-candidate`); in worktrees where the Docker
+   build context is incomplete (`patches/jetson-thor` untracked) the
+   candidate can be tagged from the existing image instead
+   (`UPDATE_SKIP_BUILD=1`);
+3. **regression gate** — `test-engine.sh --docker` against the candidate
+   (default; `UPDATE_GATE=engine+model` adds the model test);
+4. **promotion only after PASS** — the previous image is preserved as
+   `efestoai-thor-qwen4:runtime-prev`, the new image takes
+   `efestoai-thor-qwen4:runtime`, and the submodule bump can be committed
+   (`UPDATE_COMMIT=1`). Configuration (`docker-compose.yml` + `.env`) and
+   the image digest are recorded in `.update-state` and never rewritten.
+
+On build or gate failure the submodule is checked out back to the previous
+ref, the candidate tag is removed and the runtime image stays untouched —
+the rollback is verified in the run log (`benchmarks/results/update-*/`).
+`make update-dry` (or `UPDATE_DRY_RUN=1`) prints the plan without changing
+anything; `UPDATE_FAIL_BUILD=1` / `UPDATE_FAIL_TESTS=1` simulate the failure
+paths. Exit codes: 0 promoted, 1 failed with rollback verified, 2 usage.
+
 ## Profiles
 
 Three mutually exclusive profiles (same container `efestoai-thor-qwen4`, same port —
