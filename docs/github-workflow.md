@@ -137,22 +137,25 @@ stop.
 ```bash
 ghw=scripts/github-workflow/ghw.sh
 
+$ghw help                           # aiuto completo del motore
+$ghw repo                           # slug del repository corrente (owner/repo)
 $ghw labels-init                    # crea/allinea le 7 label ai:* (idempotente)
 $ghw gate 12                        # solo controllo: esito OK/NEGATA (rc 0/2)
 $ghw deps 12                        # elenco dipendenze e soddisfazione
 $ghw start 12 --agent agente-x \    # gate → lock → ai:ready→ai:in-progress → commento → verifica
-               --branch feature/x --worktree ~/wt/x
+               --branch feature/x --worktree ~/wt/x [--epic N]
 $ghw complete 12 --agent agente-x \ # test ok + sintesi + commit obbligatori; epic-check se subtask
-               --tests ok --summary "..." --commit abc1234 [--report reports/x.md]
+               --tests ok --summary "..." --commit abc1234 [--report reports/x.md] [--limitations T]
 $ghw verify 12 --agent ver-y --pass # o --fail; agente ≠ implementatore (dal journal)
-$ghw block 12 --agent agente-x --reason "..." [--done "..."] [--resume "..."]
+$ghw block 12 --agent agente-x --reason "..." [--partial "..."] [--resume "..."]
 $ghw approve 12 --by supervisore    # transizione verso ai:ready (da planned/rework/blocked)
 $ghw subtasks 1                     # elenco subtask di un'Epic
 $ghw epic-check 1                   # completamento amministrativo dell'Epic
 $ghw issue 12                       # stato normalizzato (etichette, stato, url)
 $ghw status                         # tutte le issue con label ai:*
+$ghw lock-acquire 12 --agent x      # lock manuale (orchestratore); $ghw lock-release 12
 $ghw reconcile                      # rigira le righe 'pending' del journal
-$ghw journal                        # estratto del journal locale
+$ghw journal [N]                    # estratto del journal locale (ultime N righe)
 ```
 
 Esempio di ciclo completo:
@@ -171,7 +174,7 @@ Esempio di blocco e ripresa:
 
 ```bash
 $ghw block 12 --agent impl-1 --reason "dipendenza #9 in riprova" \
-       --done "API implementata, test pendenti" --resume "quando #9 -> verified"
+       --partial "API implementata, test pendenti" --resume "quando #9 -> verified"
 # ... più tardi, nuova autorizzazione ...
 $ghw approve 12 --by odino          # blocked -> ready
 $ghw start 12 --agent impl-1 --branch feat/12   # il gate richiederà #9 soddisfatta
