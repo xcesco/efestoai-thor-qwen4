@@ -43,8 +43,14 @@ build: ## Build Docker images (builder + runtime + benchmark)
 test-engine: ## Run engine self-tests without model (kernel/loader/antiloop/spec-tree)
 	@./scripts/test-engine.sh
 
-models: ## Download HF checkpoints (resumable; RadixArk NVFP4 + drafters)
-	@./scripts/download-models.sh
+models: ## Download HF checkpoints (pinned revisions; NVFP4 base + drafters + LoRA; idempotent)
+	@./scripts/download-models.sh download
+
+models-check: ## Verify local models against pinned revisions and sha256 (no download)
+	@./scripts/download-models.sh check
+
+models-list: ## Show installed model inventory and revision pins
+	@./scripts/download-models.sh list
 
 test-model: ## Validate inference with the real model (requires dedicated memory window, see R-03)
 	@./scripts/test-model.sh
