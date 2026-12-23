@@ -1,4 +1,4 @@
-# pico-qwen4-jetson-thor — engine configuration defaults
+# efestoai-thor-qwen4 — engine configuration defaults
 # These values are consumed by docker-compose.yml / scripts via environment
 # variables (see .env.example). Kept as documentation of the validated profile.
 

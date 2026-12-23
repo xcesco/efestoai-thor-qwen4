@@ -1,4 +1,11 @@
-# pico-qwen4-jetson-thor — inference service
+# efestoai-thor-qwen4 — inference service
+#
+# Naming (T01, 2026-12-23): project/container/image unified under
+# efestoai-thor-qwen4 (repo xcesco/efestoai-thor-qwen4). PICO_* env vars,
+# service names (pico-*) and the Pico engine references are upstream names,
+# preserved on purpose. The container currently RUNNING on Odino still has
+# the old name `pico-qwen4` (old compose project); it is recreated with the
+# new name at the next `up` (runtime migration = task T06).
 #
 # Three mutually exclusive profiles share the SAME model/drafter weights (single
 # ./models mount, no checkpoint duplication) and the same port/container name:
@@ -9,7 +16,8 @@
 #
 # Selecting one profile and then the other requires recreating the container
 # (down + up); running both at once is impossible by design (same port and
-# container_name pico-qwen4) and is never wanted (two model copies in RAM).
+# container_name efestoai-thor-qwen4) and is never wanted (two model copies
+# in RAM).
 #
 # Service port: PICO_PORT in the local .env — 8000 since the 2026-12-21
 # switchover, when Pico REPLACED the vLLM qwen4 service (same port, same
@@ -25,6 +33,10 @@
 # never committed): Bearer / x-api-key accepted on every endpoint.
 # The retired qwen4 service used port 8000; neon-* containers are untouched.
 
+# Explicit compose project name: stable across checkouts (the directory name
+# would otherwise leak in, e.g. "t01" in a worktree).
+name: efestoai-thor-qwen4
+
 x-pico-base: &pico-base
   build:
     context: .
@@ -33,8 +45,8 @@ x-pico-base: &pico-base
   # mode 9; see docs/report-7e-20261221.md). PICO_IMAGE lets an alternative image
   # (e.g. the previous CUDA 13.2.0/mode-5 build, kept tagged as a rollback) be
   # used without editing this file.
-  image: ${PICO_IMAGE:-pico-qwen4-jetson-thor:runtime}
-  container_name: pico-qwen4
+  image: ${PICO_IMAGE:-efestoai-thor-qwen4:runtime}
+  container_name: efestoai-thor-qwen4
   restart: unless-stopped
   ports:
     - "${PICO_BIND:-127.0.0.1}:${PICO_PORT:-8030}:${PICO_PORT:-8030}"

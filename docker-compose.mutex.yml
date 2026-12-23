@@ -1,11 +1,11 @@
-# pico-qwen4-jetson-thor — GPU mutex watcher ("viceversa" side).
+# efestoai-thor-qwen4 — GPU mutex watcher ("viceversa" side).
 #
 # User directive 2026-12-21: "quando lancio Pico, il modello qwen4 sia spento
 # e viceversa". The pico side is enforced by scripts/gpu-mutex.sh
 # ensure-pico-exclusive (called from `make up` and the calibration scripts
 # before bring-up). This watcher enforces the reverse direction persistently:
 # if the vLLM container `qwen4` comes up (or is restart-looping, cf. risk
-# R-16) while pico-qwen4 is running, the watcher stops pico-qwen4. It NEVER
+# R-16) while the Pico container is running, the watcher stops it. It NEVER
 # stops qwen4.
 #
 # Install:   make mutex-install     (docker compose -f docker-compose.mutex.yml up -d)
@@ -20,7 +20,7 @@
 #
 # Security note: the container mounts /var/run/docker.sock (root-equivalent
 # access to the host Docker daemon). Same pattern already in use on this host
-# by portainer. The watcher only ever runs `docker stop pico-qwen4`; removal
+# by portainer. The watcher only ever stops the Pico container; removal
 # is a single command. A host-level alternative (systemd unit) would require
 # explicit authorization per AGENTS.md rule 3 — the container approach stays
 # within the project's own Docker domain.
@@ -39,7 +39,7 @@ services:
     environment:
       MUTEX_WATCH_INTERVAL: "${MUTEX_WATCH_INTERVAL:-5}"
       GPU_MUTEX_VLLM_CONTAINER: "${GPU_MUTEX_VLLM_CONTAINER:-qwen4}"
-      GPU_MUTEX_PICO_CONTAINER: "${GPU_MUTEX_PICO_CONTAINER:-pico-qwen4}"
+      GPU_MUTEX_PICO_CONTAINER: "${GPU_MUTEX_PICO_CONTAINER:-efestoai-thor-qwen4}"
     logging:
       driver: json-file
       options:

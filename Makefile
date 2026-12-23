@@ -1,4 +1,4 @@
-# pico-qwen4-jetson-thor — operational Makefile
+# efestoai-thor-qwen4 — operational Makefile
 # Run `make help` for the list of targets.
 
 SHELL := /bin/bash
@@ -41,7 +41,10 @@ test-model: ## Validate inference with the real model (requires dedicated memory
 
 up: ## Start the inference service (PROFILE=standard|uncensored|production) on $(HOST):$(PORT)
 	@./scripts/gpu-mutex.sh ensure-pico-exclusive
-	@cur=$$(docker inspect -f '{{ index .Config.Labels "com.docker.compose.service" }}' pico-qwen4 2>/dev/null || true); \
+	@# Container name: efestoai-thor-qwen4 since T01; pico-qwen4 is the legacy
+	@# name of the container still running on Odino until the T06 migration.
+	@cur=$$(docker inspect -f '{{ index .Config.Labels "com.docker.compose.service" }}' efestoai-thor-qwen4 2>/dev/null \
+	   || docker inspect -f '{{ index .Config.Labels "com.docker.compose.service" }}' pico-qwen4 2>/dev/null || true); \
 	if [ -n "$$cur" ] && [ "$$cur" != "pico-$(PROFILE)" ]; then \
 		echo "Profile switch: stopping service '$$cur' (profiles are mutually exclusive)"; \
 		docker compose --profile standard --profile uncensored --profile production down; \

@@ -1,4 +1,4 @@
-# pico-qwen4-jetson-thor — multi-stage Dockerfile (arm64 / Jetson AGX Thor)
+# efestoai-thor-qwen4 — multi-stage Dockerfile (arm64 / Jetson AGX Thor)
 #
 # Targets:
 #   builder   — CUDA toolkit (ARG CUDA_VERSION, default 13.5.1) + g++ C++20, compiles pico-qwen4 for sm_110a
@@ -6,7 +6,7 @@
 #               (NO Python, NO PyTorch; driver libs come from the host via nvidia-container-toolkit)
 #   benchmark — Python + HTTP/bench tooling (Python allowed HERE ONLY, never in engine runtime)
 #
-# Build:  docker build --target runtime -t pico-qwen4:runtime .
+# Build:  docker build --target runtime -t efestoai-thor-qwen4:runtime .
 # Notes:
 #   - We deliberately do NOT bundle the DRIVE-OS compat libcuda (upstream cuda13/compat):
 #     on Jetson the libcuda comes from L4T via the NVIDIA Container Toolkit.
