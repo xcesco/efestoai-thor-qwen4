@@ -44,7 +44,7 @@ if [ "$USE_DOCKER" -eq 1 ]; then
         -v "$ROOT/models:/models:ro" \
         -v "$OUT:/out" \
         --entrypoint /opt/pico/bin/pico-qwen4 \
-        pico-qwen4-jetson-thor:runtime --test-kernels 2>&1 | tee "$LOG"
+        efestoai-thor-qwen4:runtime --test-kernels 2>&1 | tee "$LOG"
     grep -q "\[FAIL\]" "$LOG" && FAILED=1
 else
     run_host

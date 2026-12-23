@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Container entrypoint for the pico-qwen4 runtime image.
+# Container entrypoint for the efestoai-thor-qwen4 runtime image.
 # Builds the engine command line from environment variables.
 set -euo pipefail
 

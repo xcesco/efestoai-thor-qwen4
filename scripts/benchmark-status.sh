@@ -32,4 +32,4 @@ fi
 
 echo
 echo "=== Service ==="
-docker ps --filter name=pico-qwen4 --format '{{.Names}} {{.Status}} {{.Ports}}' 2>/dev/null || echo "(container not running)"
+docker ps --filter name=efestoai-thor-qwen4 --format '{{.Names}} {{.Status}} {{.Ports}}' 2>/dev/null || echo "(container not running)"

@@ -63,7 +63,7 @@ done
 
 # Stop the running service FIRST: a one-shot profile run loads a second engine
 # copy; two engines in unified memory would risk OOM. Restore at the end.
-PREV_PROFILE="$(docker inspect -f '{{ index .Config.Labels "com.docker.compose.service" }}' pico-qwen4 2>/dev/null || true)"
+PREV_PROFILE="$(docker inspect -f '{{ index .Config.Labels "com.docker.compose.service" }}' efestoai-thor-qwen4 2>/dev/null || true)"
 case "$PREV_PROFILE" in
     pico-*) PREV_PROFILE="${PREV_PROFILE#pico-}" ;;
     *)       PREV_PROFILE="" ;;
