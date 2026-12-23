@@ -18,7 +18,8 @@ RESULTS := benchmarks/results/$(RUN_ID)
 
 .PHONY: help doctor build test-engine models test-model up down logs \
         test-api test-agentic test-multimodal test-stability benchmark benchmark-full benchmark-status report dashboard validate update \
-        mutex-status mutex-install mutex-uninstall vllm-restore
+        mutex-status mutex-install mutex-uninstall vllm-restore \
+        test-github-workflow
 
 help: ## Show this help
 	@grep -E '^[a-zA-Z_-]+:.*?## .*$$' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "  \033[36m%-18s\033[0m %s\n", $$1, $$2}'
@@ -103,3 +104,6 @@ validate: ## Full validation campaign (engine + model + api + agentic)
 
 update: ## Update upstream submodule + rebuild + regression tests (never auto-promotes unvalidated)
 	@./scripts/update.sh
+
+test-github-workflow: ## Run the GitHub Agentic Workflow protocol tests (mock gh, isolated state)
+	@./tests/github-workflow/run-tests.sh

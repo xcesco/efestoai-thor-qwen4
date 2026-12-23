@@ -1,0 +1,125 @@
+#!/usr/bin/env bash
+# mock-gh — sostituto minimale di `gh` per i test del workflow GitHub.
+#
+# Stato in $GHW_MOCK_DIR:
+#   state.json      {repo, labels[], issues[{number,title,state,labels[],body,url}], subissues[]}
+#   comments.jsonl  una riga per commento {issue, body, ts}
+#   fail            (opzionale) token per riga: unreachable|view|list|edit|comment|label|api|repo
+#
+# Copre le invocazioni usate da ghw.sh: repo view, issue view/list/edit/comment,
+# label list/create/edit, api …/sub_issues.
+set -euo pipefail
+
+D="${GHW_MOCK_DIR:?GHW_MOCK_DIR non impostato}"
+ST="$D/state.json"
+CM="$D/comments.jsonl"
+FAILF="$D/fail"
+
+_f() { [ -f "$FAILF" ] && grep -qx "$1" "$FAILF"; }
+_fail_if() { if _f unreachable || _f "$1"; then echo "mock-gh: fallimento iniettato ($1)" >&2; exit 1; fi; }
+
+cmd="${1:-}"; shift || true
+case "$cmd" in
+repo)
+  _fail_if repo
+  jq '{nameWithOwner: .repo}' "$ST"
+  ;;
+issue)
+  sub="${1:-}"; shift || true
+  case "$sub" in
+  view)
+    n="${1:?mock-gh: issue view richiede il numero}"; shift || true
+    _fail_if view
+    cnt=$(jq --argjson n "$n" '[.issues[] | select(.number==$n)] | length' "$ST")
+    if [ "$cnt" -eq 0 ]; then echo "mock-gh: issue #$n non trovata" >&2; exit 1; fi
+    jq --argjson n "$n" '.issues[] | select(.number==$n) | {number,title,state,labels,body,url}' "$ST"
+    ;;
+  list)
+    _fail_if list
+    state=all; limit=300
+    while [ $# -gt 0 ]; do case "$1" in
+      --state) state="$2"; shift 2 ;;
+      --limit) limit="$2"; shift 2 ;;
+      *) shift ;;
+    esac; done
+    jq --arg s "$state" --argjson l "$limit" \
+      '[.issues[] | select($s=="all" or .state==$s)] | .[:$l]' "$ST"
+    ;;
+  edit)
+    n="${1:?mock-gh: issue edit richiede il numero}"; shift || true
+    _fail_if edit
+    add=""; rem=""
+    while [ $# -gt 0 ]; do case "$1" in
+      --add-label) add="$2"; shift 2 ;;
+      --remove-label) rem="$2"; shift 2 ;;
+      *) shift ;;
+    esac; done
+    jq --argjson n "$n" --arg add "$add" --arg rem "$rem" \
+      '(.issues[] | select(.number==$n) | .labels) |=
+        ((map(select(.name != $rem))) + (if $add != "" then [{name:$add}] else [] end))' \
+      "$ST" > "$D/.state.tmp" && mv "$D/.state.tmp" "$ST"
+    ;;
+  comment)
+    n="${1:?mock-gh: issue comment richiede il numero}"; shift || true
+    _fail_if comment
+    body=""
+    while [ $# -gt 0 ]; do case "$1" in
+      -b|--body) body="$2"; shift 2 ;;
+      *) shift ;;
+    esac; done
+    jq -n --argjson n "$n" --arg b "$body" --arg ts "$(date -u +%Y-%m-%dT%H:%M:%SZ)" \
+      '{issue:$n, body:$b, ts:$ts}' >> "$CM"
+    ;;
+  *) echo "mock-gh: issue $sub non supportato" >&2; exit 1 ;;
+  esac
+  ;;
+label)
+  sub="${1:-}"; shift || true
+  case "$sub" in
+  list)
+    _fail_if label
+    jq '.labels' "$ST"
+    ;;
+  create)
+    name="${1:?mock-gh: label create richiede il nome}"; shift || true
+    _fail_if label
+    color=""; desc=""
+    while [ $# -gt 0 ]; do case "$1" in
+      --color) color="$2"; shift 2 ;;
+      --description) desc="$2"; shift 2 ;;
+      *) shift ;;
+    esac; done
+    jq --arg n "$name" --arg c "$color" --arg d "$desc" \
+      '.labels += [{name:$n, color:$c, description:$d}]' "$ST" > "$D/.state.tmp" && mv "$D/.state.tmp" "$ST"
+    ;;
+  edit)
+    _fail_if label
+    name="${1:?mock-gh: label edit richiede il nome}"; shift || true
+    color=""
+    while [ $# -gt 0 ]; do case "$1" in
+      --color) color="$2"; shift 2 ;;
+      --name|--description) shift 2 ;;
+      *) shift ;;
+    esac; done
+    jq --arg n "$name" --arg c "$color" \
+      '(.labels[] | select(.name==$n) | .color) = $c' "$ST" > "$D/.state.tmp" && mv "$D/.state.tmp" "$ST"
+    ;;
+  *) echo "mock-gh: label $sub non supportato" >&2; exit 1 ;;
+  esac
+  ;;
+api)
+  path="${1:?mock-gh: api richiede il path}"; shift || true
+  _fail_if api
+  filter=""
+  while [ $# -gt 0 ]; do case "$1" in
+    --jq) filter="$2"; shift 2 ;;
+    *) shift ;;
+  esac; done
+  data=$(jq '.subissues // []' "$ST")
+  if [ -n "$filter" ]; then jq -r "$filter" <<<"$data"; else jq . <<<"$data"; fi
+  ;;
+*)
+  echo "mock-gh: comando non supportato: $cmd $*" >&2
+  exit 1
+  ;;
+esac
