@@ -1,0 +1,36 @@
+{
+  "run_id": "t08-20261223-202939-8slot",
+  "phase": "phase1-8slot",
+  "ladder_rc": 0,
+  "bound": {
+    "ok": true,
+    "case_a_ok": true,
+    "case_b_ok": true,
+    "case_c_ok": true
+  },
+  "coldwarm": {
+    "ok": true
+  },
+  "needle-260k": {
+    "ok": true
+  },
+  "vision-qa": {
+    "ok": true
+  },
+  "vision-longctx": {
+    "ok": true
+  },
+  "concurrency-8": {
+    "ok": true,
+    "aggregate_tps": 20.81,
+    "max_requests_running_observed": 8.0,
+    "max_requests_waiting_observed": 1.0
+  },
+  "ladder": {
+    "n_measured": 12,
+    "n_failures": 0,
+    "n_skips": 0,
+    "aggregate_decode_tps_median": 36.4955
+  },
+  "ok": true
+}

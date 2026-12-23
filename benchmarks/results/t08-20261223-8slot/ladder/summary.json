@@ -1,0 +1,21 @@
+{
+  "run_id": "t08-ladder-20261223-202939",
+  "finished_utc": "2026-12-23T19:34:12.530039+00:00",
+  "n_workloads": 6,
+  "n_measured": 12,
+  "n_skips": 0,
+  "n_failures": 0,
+  "aggregate_decode_tps_median": 36.4955,
+  "power": {
+    "available": true,
+    "n_samples": 264,
+    "vdd_gpu_mw_avg": 34285.5,
+    "vdd_gpu_mw_max": 44760,
+    "vin_mw_avg": 79287.7,
+    "vin_mw_max": 103284,
+    "gpu_c_avg": 60.82,
+    "gpu_c_max": 64.187
+  },
+  "skips": [],
+  "failures": []
+}

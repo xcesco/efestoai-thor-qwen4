@@ -1,0 +1,34 @@
+[run ] longctx-128k-seed7 (est ~131667 tok, max_tokens=64, replicates=2, warmup=1)
+        rep0: 36 tok in 0.97s (37.0 tok/s, cached=103680, AL=3.479)
+        rep1: 36 tok in 0.98s (36.8 tok/s, cached=103680, AL=3.48)
+[run ] longctx-256k-seed7 (est ~212945 tok, max_tokens=64, replicates=2, warmup=1)
+        rep0: 36 tok in 1.11s (32.5 tok/s, cached=210316, AL=3.474)
+        rep1: 36 tok in 1.12s (32.2 tok/s, cached=210316, AL=3.474)
+[run ] longctx-32k-seed7 (est ~33129 tok, max_tokens=64, replicates=2, warmup=1)
+        rep0: 36 tok in 0.94s (38.1 tok/s, cached=23808, AL=3.475)
+        rep1: 36 tok in 0.97s (36.9 tok/s, cached=23808, AL=3.475)
+[run ] longctx-8k-seed7 (est ~8295 tok, max_tokens=64, replicates=2, warmup=1)
+        rep0: 36 tok in 1.07s (33.5 tok/s, cached=3328, AL=3.475)
+        rep1: 36 tok in 0.81s (44.2 tok/s, cached=4608, AL=3.476)
+[run ] longctx-253k-seed7 (est ~260384 tok, max_tokens=64, replicates=2, warmup=1)
+        rep0: 36 tok in 1.06s (34.0 tok/s, cached=257999, AL=3.477)
+        rep1: 36 tok in 0.99s (36.2 tok/s, cached=257999, AL=3.477)
+[run ] text-prose-it-01 (est ~41 tok, max_tokens=512, replicates=2, warmup=1)
+        rep0: 512 tok in 10.26s (49.9 tok/s, cached=0, AL=3.439)
+        rep1: 512 tok in 15.69s (32.6 tok/s, cached=0, AL=3.432)
+[conc] text-prose-it-01 @ concurrency=1
+[conc] text-prose-it-01 @ concurrency=2
+[conc] text-prose-it-01 @ concurrency=3
+[conc] text-prose-it-01 @ concurrency=4
+[conc] text-prose-it-01 @ concurrency=5
+[conc] text-prose-it-01 @ concurrency=6
+[conc] text-prose-it-01 @ concurrency=7
+[conc] text-prose-it-01 @ concurrency=8
+{
+  "run_id": "t08-ladder-20261223-202939",
+  "n_workloads": 6,
+  "n_measured": 12,
+  "n_skips": 0,
+  "n_failures": 0,
+  "aggregate_decode_tps_median": 36.4955
+}
