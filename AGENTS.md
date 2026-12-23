@@ -29,3 +29,24 @@ Progetto: porting containerizzato e validato di pico-thor-qwen4 v0.10.0 su NVIDI
 ## Comandi principali
 
 Vedi `make help`. Flusso tipico: `make doctor` → `make build` → `make test-engine` → `make up` → `make test-api` → `make benchmark`.
+
+## GitHub Agentic Workflow
+
+Le issue affidate ad agenti AI seguono il protocollo descritto in
+`docs/github-workflow.md` (skill: `.claude/skills/github-workflow/`, motore:
+`scripts/github-workflow/ghw.sh`, gestore: `.claude/agents/github-workflow-manager.md`).
+
+1. Ogni esecuzione di issue è subordinata al gate `ai:ready` (fail-closed: 6
+   condizioni verificate su GitHub; su qualunque fallimento si ferma).
+2. L'agente principale usa il **github-workflow manager** (subagente) per ogni
+   controllo o aggiornamento dello stato.
+3. Gli agenti esecutori rispettano il protocollo (commenti di avvio e
+   completamento, branch/worktree isolati, nessuna chiusura).
+4. Nessun agente bypassa il gate; le transizioni verso `ai:ready` richiedono
+   approvazione esplicita di utente/supervisore (nessuna autoapprovazione).
+5. Completamento e verifica sono operazioni distinte: la verifica è indipendente
+   (agente differente dall'implementatore).
+6. Le issue non si chiudono prematuramente: chiusura = operazione separata e
+   autorizzata.
+7. **GitHub è la fonte autorevole di stato** (label `ai:*` + commenti); il
+   journal locale serve solo per la riconciliazione.

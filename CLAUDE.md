@@ -1,0 +1,27 @@
+# CLAUDE.md — note operative per l'agente principale
+
+Questo file completa `AGENTS.md` (regole vincolanti del progetto: leggilo per
+per primo). Documentazione e report in **italiano**, README in **inglese**,
+nessun token nel repository, nessun push senza autorizzazione, commit piccoli.
+
+## GitHub Agentic Workflow
+
+Le issue AI seguono il protocollo in `docs/github-workflow.md`. Sintesi
+operativa (dettagli nella skill `.claude/skills/github-workflow/SKILL.md`):
+
+- Ogni esecuzione di issue è subordinata al gate `ai:ready` (fail-closed):
+  stato fresco da GitHub, issue aperta, label unica `ai:*`, dipendenze
+  soddisfatte, nessun lock altrui, GitHub raggiungibile.
+- L'agente principale delega al subagente **github-workflow-manager**
+  (`.claude/agents/github-workflow-manager.md`) ogni controllo o aggiornamento
+  di stato; non lo sostituisce con operazioni dirette quando disponibile.
+- Gli agenti esecutori rispettano il protocollo: commentare avvio/completamento
+  (agente, data/ora, branch/worktree, epic; sintesi, commit, test, limitazioni,
+  report), preservare le label estranee, non chiudere le issue.
+- Nessun agente bypassa il gate; verso `ai:ready` serve approvazione esplicita
+  di utente/supervisore (nessuna autoapprovazione).
+- **Completamento e verifica sono distinti**: verifica indipendente da un
+  agente differente (`ai:verified` / `ai:rework`).
+- Le issue non si chiudono prematuramente: chiusura separata e autorizzata.
+- **GitHub è la fonte autorevole di stato**; motore `scripts/github-workflow/ghw.sh`,
+  test `make test-github-workflow`.
