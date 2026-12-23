@@ -6,7 +6,7 @@
 # Usage: ./tests/platform/test_platform.sh [container-image]
 set -uo pipefail
 
-IMG="${1:-pico-qwen4-jetson-thor:runtime}"
+IMG="${1:-efestoai-thor-qwen4:runtime}"
 PASS=0; FAIL=0
 
 t() { # t <name> <cmd...>

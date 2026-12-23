@@ -1,4 +1,4 @@
-# pico-qwen4-jetson-thor
+# efestoai-thor-qwen4
 
 Reproducible, containerized, optimized and experimentally validated port of
 [pico-thor-qwen4](https://github.com/tu95/pico-thor-qwen4) (**v0.12.0**, submodule
@@ -20,20 +20,25 @@ CUDA 13.5.1, engine **v0.12.0**) and tagged with the release name used by the
 
 | Tag | Image ID | Engine | Built |
 |---|---|---|---|
-| **`xcesco/efestoai-thor:qwen4-v1.0.0`** | `51d5b70672bb` | pico-thor-qwen4 v0.12.0 | 2026-12-23 |
+| **`xcesco/efestoai-thor-qwen4:1.0.0`** | `51d5b70672bb` | pico-thor-qwen4 v0.12.0 | 2026-12-23 |
 
-Published on Docker Hub. On Odino the image is already tagged and running (it
-backs the `pico-qwen4` container). On any other machine:
+Published on Docker Hub as `xcesco/efestoai-thor-qwen4:1.0.0` (the naming
+unified 2026-12-23 under Epic #1/T01; the previously published tag
+`xcesco/efestoai-thor:qwen4-v1.0.0` is the same image ID and will be
+republished as `1.0.0` when the host migration runs — task T06). On Odino the
+image is already present and running (it backs the service container; the
+container is renamed `pico-qwen4` → `efestoai-thor-qwen4` at the same
+migration). On any other machine:
 
 ```bash
-docker pull xcesco/efestoai-thor:qwen4-v1.0.0
+docker pull xcesco/efestoai-thor-qwen4:1.0.0
 ```
 
 To (re)build it from this repository instead:
 
 ```bash
-make build    # builds the runtime image as pico-qwen4-jetson-thor:runtime
-docker tag pico-qwen4-jetson-thor:runtime xcesco/efestoai-thor:qwen4-v1.0.0
+make build    # builds the runtime image as efestoai-thor-qwen4:runtime
+docker tag efestoai-thor-qwen4:runtime xcesco/efestoai-thor-qwen4:1.0.0
 ```
 
 The image ships **only the engine** (binary + web console); all configuration
@@ -107,7 +112,7 @@ See also `make help`.
 
 ## Profiles
 
-Three mutually exclusive profiles (same container `pico-qwen4`, same port —
+Three mutually exclusive profiles (same container `efestoai-thor-qwen4`, same port —
 **8000 since the 2026-12-21 switchover**, defined in `.env` — same weights;
 switch with `make down` + `make up PROFILE=…`):
 
@@ -124,7 +129,7 @@ multiple `image` parts (the engine has no video decoder). **Audio: not
 supported** — the checkpoint ships no audio tower. Details and evidence:
 `docs/config-production-20261221.md`.
 
-The GPU mutex (`scripts/gpu-mutex.sh`) guarantees `pico-qwen4` and the vLLM
+The GPU mutex (`scripts/gpu-mutex.sh`) guarantees `efestoai-thor-qwen4` and the vLLM
 `qwen4` service never run together: `make up` stops `qwen4` before bring-up.
 The persistent `pico-mutex` watcher (reverse direction) was **removed post
 switchover** (user decision, 2026-12-21); the infrastructure remains and
@@ -139,14 +144,15 @@ documented in `docs/switchover-qwen4-pico-20261221.md`.
 ## Docker Compose configuration
 
 The authoritative file is `docker-compose.yml` (three profile services sharing
-one base). The essential shape — production profile, image
-`efestoai-thor:qwen4-v1.0.0`:
+one base; compose project name `efestoai-thor-qwen4`). The essential shape —
+production profile, image `xcesco/efestoai-thor-qwen4:1.0.0`:
 
 ```yaml
+name: efestoai-thor-qwen4
 services:
   pico-production:
-    image: xcesco/efestoai-thor:qwen4-v1.0.0   # = ${PICO_IMAGE:-pico-qwen4-jetson-thor:runtime}
-    container_name: pico-qwen4
+    image: xcesco/efestoai-thor-qwen4:1.0.0   # = ${PICO_IMAGE:-efestoai-thor-qwen4:runtime}
+    container_name: efestoai-thor-qwen4
     restart: unless-stopped
     profiles: ["production"]
     ports:
@@ -202,7 +208,7 @@ PICO_BIND=0.0.0.0         # 127.0.0.1 = localhost only; 0.0.0.0 authorized 2026-
 PICO_ALIAS=qwen4          # served model name (same as the retired vLLM service)
 
 # --- image (optional) ----------------------------------------------------
-# PICO_IMAGE=xcesco/efestoai-thor:qwen4-v1.0.0   # default: pico-qwen4-jetson-thor:runtime
+# PICO_IMAGE=xcesco/efestoai-thor-qwen4:1.0.0   # default: efestoai-thor-qwen4:runtime
 
 # --- engine knobs (used by standard/uncensored; production pins its own) --
 PICO_MAX_SLOTS=8
@@ -254,7 +260,7 @@ export ANTHROPIC_AUTH_TOKEN=$PICO_API_KEY
 ## Layout
 
 ```
-pico-qwen4-jetson-thor/
+efestoai-thor-qwen4/
 ├── AGENTS.md              # operating rules for agents
 ├── ROADMAP.md             # phase status and completion criteria
 ├── CHANGELOG.md

@@ -1,4 +1,4 @@
-# ROADMAP — pico-qwen4-jetson-thor
+# ROADMAP — efestoai-thor-qwen4
 
 Porting di [pico-thor-qwen4](https://github.com/tu95/pico-thor-qwen4) v0.10.0 (commit `8368e68`) su NVIDIA Jetson AGX Thor T5000 ("Odino").
 
