@@ -20,18 +20,18 @@ CUDA 13.5.1, engine **v0.12.0**) and tagged with the release name used by the
 
 | Tag | Image ID | Engine | Built |
 |---|---|---|---|
-| **`xcesco/efestoai-thor-qwen4:1.0.0`** | `51d5b70672bb` | pico-thor-qwen4 v0.12.0 | 2026-12-23 |
+| **`xcesco/efestoai-thor:qwen4-v1.0.0`** | `51d5b70672bb` | pico-thor-qwen4 v0.12.0 | 2026-12-23 |
 
-Published on Docker Hub as `xcesco/efestoai-thor-qwen4:1.0.0` (the naming
-unified 2026-12-23 under Epic #1/T01; the previously published tag
-`xcesco/efestoai-thor:qwen4-v1.0.0` is the same image ID and will be
-republished as `1.0.0` when the host migration runs — task T06). On Odino the
-image is already present and running (it backs the service container; the
-container is renamed `pico-qwen4` → `efestoai-thor-qwen4` at the same
-migration). On any other machine:
+Published on Docker Hub as `xcesco/efestoai-thor:qwen4-v1.0.0` (the naming
+was unified 2026-12-23 under Epic #1/T01; the `xcesco/efestoai-thor-qwen4`
+Hub repository — and the `1.0.0` tag under it — is still pending a push,
+checked 2026-12-23/T11: the Hub repo returned 404). On Odino the image is
+already present and running (it backs the service container; the container
+was renamed `pico-qwen4` → `efestoai-thor-qwen4` at the T06 migration). On
+any other machine:
 
 ```bash
-docker pull xcesco/efestoai-thor-qwen4:1.0.0
+docker pull xcesco/efestoai-thor:qwen4-v1.0.0
 ```
 
 To (re)build it from this repository instead:
@@ -52,6 +52,50 @@ Validation of the v0.12.0 image (evidence in
 `benchmarks/results/v012-update-20261223/`): kernel gate host **PASS=82
 FAIL=0**, kernel gate docker **PASS=79 FAIL=0**, API/agentic/multimodal/
 uncensored suites all green, cut-over to `production` on port 8000 clean.
+
+## Reproducible build & CI
+
+The build is **traceable** (T11, issue #12):
+
+- **Pinned base images** — every `FROM` carries a manifest digest
+  (`nvcr.io/nvidia/cuda:13.5.1-devel-ubuntu24.04@sha256:eb219cfc…`,
+  `ubuntu:24.04@sha256:541f4bc6…`, `python:3.12-slim@sha256:d3483490…`).
+- **Verified upstream pin** — the superproject gitlink of
+  `upstream/pico-thor-qwen4` (`6b747da` = tag **v0.12.0**) is checked
+  against the `Dockerfile` `ARG PICO_REF` default by
+  `scripts/verify-pins.sh`, which `make build` runs *before* building.
+- **OCI metadata** — the runtime image carries
+  `org.opencontainers.image.*` labels (title, source, version `1.0.0`,
+  `revision` = the checkout SHA injected at build time) plus
+  `io.efestoai.pico.upstream-ref` / `upstream-revision`. Inspect with:
+
+  ```bash
+  docker image inspect efestoai-thor-qwen4:runtime \
+    --format '{{json .Config.Labels}}' | python3 -m json.tool
+  ```
+
+- **Remote manifest digest ≠ local image ID** — the published release
+  (`xcesco/efestoai-thor:qwen4-v1.0.0`) has index digest
+  `sha256:51d5b706…` and an arm64 platform manifest
+  `sha256:32eb41bc…`; locally the same release is the image ID
+  `sha256:51d5b706…` (containerd image store: pulled images carry the
+  index digest as ID) while a fresh T11 build gets its own ID
+  (`sha256:931aa9bf…`, 2026-12-23). Evidence:
+  `benchmarks/results/t11-*/remote-vs-local-digest.txt`.
+
+Static CI (no GPU, no service, no model) — `make test-ci`:
+
+1. `scripts/verify-pins.sh` (pins above; `--offline` skips the registry
+   re-resolution);
+2. `bash -n` on every shell script;
+3. `shellcheck -S error` (host binary, else `koalaman/shellcheck:stable`
+   via docker; warning-level findings are informational only);
+4. `docker compose config -q` per profile (standard / uncensored /
+   production);
+5. the GitHub Agentic Workflow protocol tests (`make test-github-workflow`).
+
+`make build` additionally exports the real `PICO_SHA` / `BUILD_SHA` of the
+checkout into the image labels (via docker-compose build args).
 
 ## Model
 
