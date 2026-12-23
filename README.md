@@ -1,9 +1,14 @@
-# efestoai-thor-qwen4
+# EfestoAI — Thor Qwen4
 
-Reproducible, containerized, optimized and experimentally validated port of
-[pico-thor-qwen4](https://github.com/tu95/pico-thor-qwen4) (**v0.12.0**, submodule
-pin `6b747da`) for **NVIDIA Jetson AGX Thor T5000** (Blackwell SM110/SM110a,
-128 GB unified memory, 20 SMs).
+**EfestoAI** is the family of hardware-specific local AI inference deployments.
+**Thor Qwen4** is its NVIDIA Jetson AGX Thor T5000 implementation for Qwen4-35B-A3B
+(repository, Docker image and default container identifier: `efestoai-thor-qwen4`).
+
+This project is a reproducible, containerized, optimized and experimentally validated
+port of the Qwen4 inference engine from [Pico Thor](https://github.com/tu95/pico-thor)
+(formerly `pico-thor-qwen4`), pinned to **v0.12.0** (submodule commit `6b747da`),
+for **NVIDIA Jetson AGX Thor T5000** (Blackwell SM110/SM110a, 128 GB unified memory,
+20 SMs).
 
 The upstream engine targets NVIDIA DRIVE Thor; this line adapts it to Jetson AGX
 Thor, preserving its optimizations and validating correctness experimentally. It
@@ -23,7 +28,7 @@ engine v0.10.0–v0.12.0) and are cited with their run-id, not re-run.
 
 The runtime image is built from this repository (multi-stage `Dockerfile`,
 CUDA 13.5.1, engine **v0.12.0**) and tagged with the release name used by the
-*efestoai* stack:
+**EfestoAI** stack:
 
 | Tag | Image ID | Engine | Built | Hub status |
 |---|---|---|---|---|
