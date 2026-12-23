@@ -1,0 +1,2 @@
+# T09 campaign — API key masked (T07/T08 format; full key only in /home/odino/git/pico-qwen4/.env, never in repo)
+PICO_API_KEY=vllm_icp...(len 37)

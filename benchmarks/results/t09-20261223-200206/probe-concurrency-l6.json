@@ -1,0 +1,350 @@
+{
+  "probe": "concurrency",
+  "workload": "text-prose-it-01",
+  "workload_file": "/home/odino/git/wt-consolidation/t09/benchmarks/workloads/text_prose.json",
+  "model": "qwen4",
+  "level": 6,
+  "wall_window_s": 10.38,
+  "total_completion_tokens": 3072,
+  "aggregate_tps": 295.95,
+  "max_requests_running_observed": 7.0,
+  "max_requests_waiting_observed": 0,
+  "records": [
+    {
+      "status": 200,
+      "wall_s": 10.378744996000023,
+      "ttft_s": null,
+      "finish_reason": "length",
+      "text": "",
+      "prompt_tokens": 76,
+      "completion_tokens": 512,
+      "cached_tokens": 0,
+      "reasoning_tokens": 512,
+      "index": 0
+    },
+    {
+      "status": 200,
+      "wall_s": 10.377327188005438,
+      "ttft_s": null,
+      "finish_reason": "length",
+      "text": "",
+      "prompt_tokens": 76,
+      "completion_tokens": 512,
+      "cached_tokens": 0,
+      "reasoning_tokens": 512,
+      "index": 1
+    },
+    {
+      "status": 200,
+      "wall_s": 10.376428894000128,
+      "ttft_s": null,
+      "finish_reason": "length",
+      "text": "",
+      "prompt_tokens": 76,
+      "completion_tokens": 512,
+      "cached_tokens": 0,
+      "reasoning_tokens": 512,
+      "index": 2
+    },
+    {
+      "status": 200,
+      "wall_s": 10.375911224000447,
+      "ttft_s": null,
+      "finish_reason": "length",
+      "text": "",
+      "prompt_tokens": 76,
+      "completion_tokens": 512,
+      "cached_tokens": 0,
+      "reasoning_tokens": 512,
+      "index": 3
+    },
+    {
+      "status": 200,
+      "wall_s": 10.375760695998906,
+      "ttft_s": null,
+      "finish_reason": "length",
+      "text": "",
+      "prompt_tokens": 76,
+      "completion_tokens": 512,
+      "cached_tokens": 0,
+      "reasoning_tokens": 512,
+      "index": 4
+    },
+    {
+      "status": 200,
+      "wall_s": 10.375438923998445,
+      "ttft_s": null,
+      "finish_reason": "length",
+      "text": "",
+      "prompt_tokens": 76,
+      "completion_tokens": 512,
+      "cached_tokens": 0,
+      "reasoning_tokens": 512,
+      "index": 5
+    }
+  ],
+  "metrics_samples": [
+    {
+      "ts": 1798057131.3465295,
+      "running": 1.0,
+      "waiting": 0.0,
+      "in_flight": 1.0
+    },
+    {
+      "ts": 1798057131.5984297,
+      "running": 7.0,
+      "waiting": 0.0,
+      "in_flight": 7.0
+    },
+    {
+      "ts": 1798057131.8504078,
+      "running": 7.0,
+      "waiting": 0.0,
+      "in_flight": 7.0
+    },
+    {
+      "ts": 1798057132.1024985,
+      "running": 7.0,
+      "waiting": 0.0,
+      "in_flight": 7.0
+    },
+    {
+      "ts": 1798057132.3543394,
+      "running": 7.0,
+      "waiting": 0.0,
+      "in_flight": 7.0
+    },
+    {
+      "ts": 1798057132.6064563,
+      "running": 7.0,
+      "waiting": 0.0,
+      "in_flight": 7.0
+    },
+    {
+      "ts": 1798057132.8585072,
+      "running": 7.0,
+      "waiting": 0.0,
+      "in_flight": 7.0
+    },
+    {
+      "ts": 1798057133.110922,
+      "running": 7.0,
+      "waiting": 0.0,
+      "in_flight": 7.0
+    },
+    {
+      "ts": 1798057133.36295,
+      "running": 7.0,
+      "waiting": 0.0,
+      "in_flight": 7.0
+    },
+    {
+      "ts": 1798057133.615252,
+      "running": 7.0,
+      "waiting": 0.0,
+      "in_flight": 7.0
+    },
+    {
+      "ts": 1798057133.8673368,
+      "running": 7.0,
+      "waiting": 0.0,
+      "in_flight": 7.0
+    },
+    {
+      "ts": 1798057134.119336,
+      "running": 7.0,
+      "waiting": 0.0,
+      "in_flight": 7.0
+    },
+    {
+      "ts": 1798057134.371556,
+      "running": 7.0,
+      "waiting": 0.0,
+      "in_flight": 7.0
+    },
+    {
+      "ts": 1798057134.623761,
+      "running": 7.0,
+      "waiting": 0.0,
+      "in_flight": 7.0
+    },
+    {
+      "ts": 1798057134.875867,
+      "running": 7.0,
+      "waiting": 0.0,
+      "in_flight": 7.0
+    },
+    {
+      "ts": 1798057135.1276944,
+      "running": 7.0,
+      "waiting": 0.0,
+      "in_flight": 7.0
+    },
+    {
+      "ts": 1798057135.3799517,
+      "running": 7.0,
+      "waiting": 0.0,
+      "in_flight": 7.0
+    },
+    {
+      "ts": 1798057135.6322215,
+      "running": 7.0,
+      "waiting": 0.0,
+      "in_flight": 7.0
+    },
+    {
+      "ts": 1798057135.8845081,
+      "running": 7.0,
+      "waiting": 0.0,
+      "in_flight": 7.0
+    },
+    {
+      "ts": 1798057136.1367285,
+      "running": 7.0,
+      "waiting": 0.0,
+      "in_flight": 7.0
+    },
+    {
+      "ts": 1798057136.38889,
+      "running": 7.0,
+      "waiting": 0.0,
+      "in_flight": 7.0
+    },
+    {
+      "ts": 1798057136.640734,
+      "running": 7.0,
+      "waiting": 0.0,
+      "in_flight": 7.0
+    },
+    {
+      "ts": 1798057136.892545,
+      "running": 7.0,
+      "waiting": 0.0,
+      "in_flight": 7.0
+    },
+    {
+      "ts": 1798057137.1446803,
+      "running": 7.0,
+      "waiting": 0.0,
+      "in_flight": 7.0
+    },
+    {
+      "ts": 1798057137.3972082,
+      "running": 7.0,
+      "waiting": 0.0,
+      "in_flight": 7.0
+    },
+    {
+      "ts": 1798057137.6495955,
+      "running": 7.0,
+      "waiting": 0.0,
+      "in_flight": 7.0
+    },
+    {
+      "ts": 1798057137.9017677,
+      "running": 7.0,
+      "waiting": 0.0,
+      "in_flight": 7.0
+    },
+    {
+      "ts": 1798057138.1538076,
+      "running": 7.0,
+      "waiting": 0.0,
+      "in_flight": 7.0
+    },
+    {
+      "ts": 1798057138.4058907,
+      "running": 7.0,
+      "waiting": 0.0,
+      "in_flight": 7.0
+    },
+    {
+      "ts": 1798057138.6580083,
+      "running": 7.0,
+      "waiting": 0.0,
+      "in_flight": 7.0
+    },
+    {
+      "ts": 1798057138.9101572,
+      "running": 7.0,
+      "waiting": 0.0,
+      "in_flight": 7.0
+    },
+    {
+      "ts": 1798057139.162223,
+      "running": 7.0,
+      "waiting": 0.0,
+      "in_flight": 7.0
+    },
+    {
+      "ts": 1798057139.4142992,
+      "running": 7.0,
+      "waiting": 0.0,
+      "in_flight": 7.0
+    },
+    {
+      "ts": 1798057139.6664126,
+      "running": 7.0,
+      "waiting": 0.0,
+      "in_flight": 7.0
+    },
+    {
+      "ts": 1798057139.9187558,
+      "running": 7.0,
+      "waiting": 0.0,
+      "in_flight": 7.0
+    },
+    {
+      "ts": 1798057140.1710374,
+      "running": 7.0,
+      "waiting": 0.0,
+      "in_flight": 7.0
+    },
+    {
+      "ts": 1798057140.4229429,
+      "running": 7.0,
+      "waiting": 0.0,
+      "in_flight": 7.0
+    },
+    {
+      "ts": 1798057140.6746387,
+      "running": 7.0,
+      "waiting": 0.0,
+      "in_flight": 7.0
+    },
+    {
+      "ts": 1798057140.9269803,
+      "running": 7.0,
+      "waiting": 0.0,
+      "in_flight": 7.0
+    },
+    {
+      "ts": 1798057141.1790473,
+      "running": 7.0,
+      "waiting": 0.0,
+      "in_flight": 7.0
+    },
+    {
+      "ts": 1798057141.4310603,
+      "running": 7.0,
+      "waiting": 0.0,
+      "in_flight": 7.0
+    },
+    {
+      "ts": 1798057141.683616,
+      "running": 7.0,
+      "waiting": 0.0,
+      "in_flight": 7.0
+    }
+  ],
+  "finished_utc": "2026-12-23T20:19:01.933890+00:00",
+  "_summary_keys": [
+    "probe",
+    "level",
+    "aggregate_tps",
+    "max_requests_running_observed",
+    "max_requests_waiting_observed"
+  ],
+  "ok": true,
+  "expected_max_running": 6
+}

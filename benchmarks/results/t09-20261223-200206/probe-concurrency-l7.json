@@ -1,0 +1,392 @@
+{
+  "probe": "concurrency",
+  "workload": "text-prose-it-01",
+  "workload_file": "/home/odino/git/wt-consolidation/t09/benchmarks/workloads/text_prose.json",
+  "model": "qwen4",
+  "level": 7,
+  "wall_window_s": 11.701,
+  "total_completion_tokens": 3584,
+  "aggregate_tps": 306.31,
+  "max_requests_running_observed": 8.0,
+  "max_requests_waiting_observed": 0,
+  "records": [
+    {
+      "status": 200,
+      "wall_s": 11.267421093005396,
+      "ttft_s": null,
+      "finish_reason": "length",
+      "text": "**La memoria unificata, spiegata semplice**\n\nImmagina un computer come una cucina. Nei PC tradizionali ci sono due dispenserie separate: una accanto al processore (la RAM) e un'altra accanto al chip grafico (la memoria video). Per far lavorare il chip grafico, bisogna spostare la dispensa da una stanza all'altra: e se il modello linguistico che vuoi usare è più grande della dispensa video, o non ci sta dentro, o devi rimandare avanti i piatti a ogni passaggio, perdendo tempo.\n\nUn SoC (*system on chip*, cioè \"tutto in un solo chip\") ribalta lo schema: processore, acceleratore neurale e gestore della memoria stanno sullo stesso pezzo di silicio e condividono **un unico serbatoio di memoria**, la memoria unificata. Nessuna copia, nessun travaso: il chip che fa i calcoli legge il modello direttamente dov'è.\n\nIl vantaggio pratico è doppio. Puoi caricare modelli molto più grandi su un piccolo dispositivo — laptop, telefono, mini-PC",
+      "prompt_tokens": 76,
+      "completion_tokens": 512,
+      "cached_tokens": 0,
+      "reasoning_tokens": 288,
+      "index": 0
+    },
+    {
+      "status": 200,
+      "wall_s": 11.266266047001409,
+      "ttft_s": null,
+      "finish_reason": "length",
+      "text": "**La memoria unificata, spiegata semplice**\n\nImmagina un computer come una cucina. Nei PC tradizionali ci sono due dispenserie separate: una accanto al processore (la RAM) e un'altra accanto al chip grafico (la memoria video). Per far lavorare il chip grafico, bisogna spostare la dispensa da una stanza all'altra: e se il modello linguistico che vuoi usare è più grande della dispensa video, o non ci sta dentro, o devi rimandare avanti i piatti a ogni passaggio, perdendo tempo.\n\nUn SoC (*system on chip*, cioè \"tutto in un solo chip\") ribalta lo schema: processore, acceleratore neurale e gestore della memoria stanno sullo stesso pezzo di silicio e condividono **un unico serbatoio di memoria**, la memoria unificata. Nessuna copia, nessun travaso: il chip che fa i calcoli legge il modello direttamente dov'è.\n\nIl vantaggio pratico è doppio. Puoi caricare modelli molto più grandi su un piccolo dispositivo — laptop, telefono, mini-PC",
+      "prompt_tokens": 76,
+      "completion_tokens": 512,
+      "cached_tokens": 0,
+      "reasoning_tokens": 288,
+      "index": 1
+    },
+    {
+      "status": 200,
+      "wall_s": 11.266632578997815,
+      "ttft_s": null,
+      "finish_reason": "length",
+      "text": "**La memoria unificata, spiegata semplice**\n\nImmagina un computer come una cucina. Nei PC tradizionali ci sono due dispenserie separate: una accanto al processore (la RAM) e un'altra accanto al chip grafico (la memoria video). Per far lavorare il chip grafico, bisogna spostare la dispensa da una stanza all'altra: e se il modello linguistico che vuoi usare è più grande della dispensa video, o non ci sta dentro, o devi rimandare avanti i piatti a ogni passaggio, perdendo tempo.\n\nUn SoC (*system on chip*, cioè \"tutto in un solo chip\") ribalta lo schema: processore, acceleratore neurale e gestore della memoria stanno sullo stesso pezzo di silicio e condividono **un unico serbatoio di memoria**, la memoria unificata. Nessuna copia, nessun travaso: il chip che fa i calcoli legge il modello direttamente dov'è.\n\nIl vantaggio pratico è doppio. Puoi caricare modelli molto più grandi su un piccolo dispositivo — laptop, telefono, mini-PC",
+      "prompt_tokens": 76,
+      "completion_tokens": 512,
+      "cached_tokens": 0,
+      "reasoning_tokens": 288,
+      "index": 2
+    },
+    {
+      "status": 200,
+      "wall_s": 11.265123705001315,
+      "ttft_s": null,
+      "finish_reason": "length",
+      "text": "**La memoria unificata, spiegata semplice**\n\nImmagina un computer come una cucina. Nei PC tradizionali ci sono due dispenserie separate: una accanto al processore (la RAM) e un'altra accanto al chip grafico (la memoria video). Per far lavorare il chip grafico, bisogna spostare la dispensa da una stanza all'altra: e se il modello linguistico che vuoi usare è più grande della dispensa video, o non ci sta dentro, o devi rimandare avanti i piatti a ogni passaggio, perdendo tempo.\n\nUn SoC (*system on chip*, cioè \"tutto in un solo chip\") ribalta lo schema: processore, acceleratore neurale e gestore della memoria stanno sullo stesso pezzo di silicio e condividono **un unico serbatoio di memoria**, la memoria unificata. Nessuna copia, nessun travaso: il chip che fa i calcoli legge il modello direttamente dov'è.\n\nIl vantaggio pratico è doppio. Puoi caricare modelli molto più grandi su un piccolo dispositivo — laptop, telefono, mini-PC",
+      "prompt_tokens": 76,
+      "completion_tokens": 512,
+      "cached_tokens": 0,
+      "reasoning_tokens": 288,
+      "index": 3
+    },
+    {
+      "status": 200,
+      "wall_s": 11.265561375999823,
+      "ttft_s": null,
+      "finish_reason": "length",
+      "text": "**La memoria unificata, spiegata semplice**\n\nImmagina un computer come una cucina. Nei PC tradizionali ci sono due dispenserie separate: una accanto al processore (la RAM) e un'altra accanto al chip grafico (la memoria video). Per far lavorare il chip grafico, bisogna spostare la dispensa da una stanza all'altra: e se il modello linguistico che vuoi usare è più grande della dispensa video, o non ci sta dentro, o devi rimandare avanti i piatti a ogni passaggio, perdendo tempo.\n\nUn SoC (*system on chip*, cioè \"tutto in un solo chip\") ribalta lo schema: processore, acceleratore neurale e gestore della memoria stanno sullo stesso pezzo di silicio e condividono **un unico serbatoio di memoria**, la memoria unificata. Nessuna copia, nessun travaso: il chip che fa i calcoli legge il modello direttamente dov'è.\n\nIl vantaggio pratico è doppio. Puoi caricare modelli molto più grandi su un piccolo dispositivo — laptop, telefono, mini-PC",
+      "prompt_tokens": 76,
+      "completion_tokens": 512,
+      "cached_tokens": 0,
+      "reasoning_tokens": 288,
+      "index": 4
+    },
+    {
+      "status": 200,
+      "wall_s": 11.265075426999829,
+      "ttft_s": null,
+      "finish_reason": "length",
+      "text": "**La memoria unificata, spiegata semplice**\n\nImmagina un computer come una cucina. Nei PC tradizionali ci sono due dispenserie separate: una accanto al processore (la RAM) e un'altra accanto al chip grafico (la memoria video). Per far lavorare il chip grafico, bisogna spostare la dispensa da una stanza all'altra: e se il modello linguistico che vuoi usare è più grande della dispensa video, o non ci sta dentro, o devi rimandare avanti i piatti a ogni passaggio, perdendo tempo.\n\nUn SoC (*system on chip*, cioè \"tutto in un solo chip\") ribalta lo schema: processore, acceleratore neurale e gestore della memoria stanno sullo stesso pezzo di silicio e condividono **un unico serbatoio di memoria**, la memoria unificata. Nessuna copia, nessun travaso: il chip che fa i calcoli legge il modello direttamente dov'è.\n\nIl vantaggio pratico è doppio. Puoi caricare modelli molto più grandi su un piccolo dispositivo — laptop, telefono, mini-PC",
+      "prompt_tokens": 76,
+      "completion_tokens": 512,
+      "cached_tokens": 0,
+      "reasoning_tokens": 288,
+      "index": 5
+    },
+    {
+      "status": 200,
+      "wall_s": 11.695782560003863,
+      "ttft_s": null,
+      "finish_reason": "length",
+      "text": "",
+      "prompt_tokens": 76,
+      "completion_tokens": 512,
+      "cached_tokens": 0,
+      "reasoning_tokens": 512,
+      "index": 6
+    }
+  ],
+  "metrics_samples": [
+    {
+      "ts": 1798057142.06587,
+      "running": 1.0,
+      "waiting": 0.0,
+      "in_flight": 1.0
+    },
+    {
+      "ts": 1798057142.3174264,
+      "running": 8.0,
+      "waiting": 0.0,
+      "in_flight": 8.0
+    },
+    {
+      "ts": 1798057142.5699813,
+      "running": 8.0,
+      "waiting": 0.0,
+      "in_flight": 8.0
+    },
+    {
+      "ts": 1798057142.8226845,
+      "running": 8.0,
+      "waiting": 0.0,
+      "in_flight": 8.0
+    },
+    {
+      "ts": 1798057143.0749795,
+      "running": 8.0,
+      "waiting": 0.0,
+      "in_flight": 8.0
+    },
+    {
+      "ts": 1798057143.3271468,
+      "running": 8.0,
+      "waiting": 0.0,
+      "in_flight": 8.0
+    },
+    {
+      "ts": 1798057143.5792558,
+      "running": 8.0,
+      "waiting": 0.0,
+      "in_flight": 8.0
+    },
+    {
+      "ts": 1798057143.831375,
+      "running": 8.0,
+      "waiting": 0.0,
+      "in_flight": 8.0
+    },
+    {
+      "ts": 1798057144.0834625,
+      "running": 8.0,
+      "waiting": 0.0,
+      "in_flight": 8.0
+    },
+    {
+      "ts": 1798057144.3348572,
+      "running": 8.0,
+      "waiting": 0.0,
+      "in_flight": 8.0
+    },
+    {
+      "ts": 1798057144.5868754,
+      "running": 8.0,
+      "waiting": 0.0,
+      "in_flight": 8.0
+    },
+    {
+      "ts": 1798057144.8387911,
+      "running": 8.0,
+      "waiting": 0.0,
+      "in_flight": 8.0
+    },
+    {
+      "ts": 1798057145.090692,
+      "running": 8.0,
+      "waiting": 0.0,
+      "in_flight": 8.0
+    },
+    {
+      "ts": 1798057145.342831,
+      "running": 8.0,
+      "waiting": 0.0,
+      "in_flight": 8.0
+    },
+    {
+      "ts": 1798057145.5945728,
+      "running": 8.0,
+      "waiting": 0.0,
+      "in_flight": 8.0
+    },
+    {
+      "ts": 1798057145.8460164,
+      "running": 8.0,
+      "waiting": 0.0,
+      "in_flight": 8.0
+    },
+    {
+      "ts": 1798057146.0975022,
+      "running": 8.0,
+      "waiting": 0.0,
+      "in_flight": 8.0
+    },
+    {
+      "ts": 1798057146.3493862,
+      "running": 8.0,
+      "waiting": 0.0,
+      "in_flight": 8.0
+    },
+    {
+      "ts": 1798057146.6012266,
+      "running": 8.0,
+      "waiting": 0.0,
+      "in_flight": 8.0
+    },
+    {
+      "ts": 1798057146.8533607,
+      "running": 8.0,
+      "waiting": 0.0,
+      "in_flight": 8.0
+    },
+    {
+      "ts": 1798057147.1053956,
+      "running": 8.0,
+      "waiting": 0.0,
+      "in_flight": 8.0
+    },
+    {
+      "ts": 1798057147.3575346,
+      "running": 8.0,
+      "waiting": 0.0,
+      "in_flight": 8.0
+    },
+    {
+      "ts": 1798057147.6095076,
+      "running": 8.0,
+      "waiting": 0.0,
+      "in_flight": 8.0
+    },
+    {
+      "ts": 1798057147.8611314,
+      "running": 8.0,
+      "waiting": 0.0,
+      "in_flight": 8.0
+    },
+    {
+      "ts": 1798057148.1131973,
+      "running": 8.0,
+      "waiting": 0.0,
+      "in_flight": 8.0
+    },
+    {
+      "ts": 1798057148.3650572,
+      "running": 8.0,
+      "waiting": 0.0,
+      "in_flight": 8.0
+    },
+    {
+      "ts": 1798057148.6166773,
+      "running": 8.0,
+      "waiting": 0.0,
+      "in_flight": 8.0
+    },
+    {
+      "ts": 1798057148.8684876,
+      "running": 8.0,
+      "waiting": 0.0,
+      "in_flight": 8.0
+    },
+    {
+      "ts": 1798057149.1208389,
+      "running": 8.0,
+      "waiting": 0.0,
+      "in_flight": 8.0
+    },
+    {
+      "ts": 1798057149.3730056,
+      "running": 8.0,
+      "waiting": 0.0,
+      "in_flight": 8.0
+    },
+    {
+      "ts": 1798057149.625367,
+      "running": 8.0,
+      "waiting": 0.0,
+      "in_flight": 8.0
+    },
+    {
+      "ts": 1798057149.877548,
+      "running": 8.0,
+      "waiting": 0.0,
+      "in_flight": 8.0
+    },
+    {
+      "ts": 1798057150.129246,
+      "running": 8.0,
+      "waiting": 0.0,
+      "in_flight": 8.0
+    },
+    {
+      "ts": 1798057150.3813617,
+      "running": 8.0,
+      "waiting": 0.0,
+      "in_flight": 8.0
+    },
+    {
+      "ts": 1798057150.6337464,
+      "running": 8.0,
+      "waiting": 0.0,
+      "in_flight": 8.0
+    },
+    {
+      "ts": 1798057150.8861036,
+      "running": 8.0,
+      "waiting": 0.0,
+      "in_flight": 8.0
+    },
+    {
+      "ts": 1798057151.1385844,
+      "running": 8.0,
+      "waiting": 0.0,
+      "in_flight": 8.0
+    },
+    {
+      "ts": 1798057151.3904657,
+      "running": 8.0,
+      "waiting": 0.0,
+      "in_flight": 8.0
+    },
+    {
+      "ts": 1798057151.6428084,
+      "running": 8.0,
+      "waiting": 0.0,
+      "in_flight": 8.0
+    },
+    {
+      "ts": 1798057151.8945365,
+      "running": 8.0,
+      "waiting": 0.0,
+      "in_flight": 8.0
+    },
+    {
+      "ts": 1798057152.146375,
+      "running": 8.0,
+      "waiting": 0.0,
+      "in_flight": 8.0
+    },
+    {
+      "ts": 1798057152.3979661,
+      "running": 8.0,
+      "waiting": 0.0,
+      "in_flight": 8.0
+    },
+    {
+      "ts": 1798057152.649678,
+      "running": 8.0,
+      "waiting": 0.0,
+      "in_flight": 8.0
+    },
+    {
+      "ts": 1798057152.9013312,
+      "running": 8.0,
+      "waiting": 0.0,
+      "in_flight": 8.0
+    },
+    {
+      "ts": 1798057153.1528776,
+      "running": 8.0,
+      "waiting": 0.0,
+      "in_flight": 8.0
+    },
+    {
+      "ts": 1798057153.4046838,
+      "running": 2.0,
+      "waiting": 0.0,
+      "in_flight": 2.0
+    },
+    {
+      "ts": 1798057153.6562805,
+      "running": 2.0,
+      "waiting": 0.0,
+      "in_flight": 2.0
+    }
+  ],
+  "finished_utc": "2026-12-23T20:19:13.906572+00:00",
+  "_summary_keys": [
+    "probe",
+    "level",
+    "aggregate_tps",
+    "max_requests_running_observed",
+    "max_requests_waiting_observed"
+  ],
+  "ok": true,
+  "expected_max_running": 7
+}
