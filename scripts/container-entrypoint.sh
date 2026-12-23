@@ -29,8 +29,15 @@ OPT_ARGS=()
 if [ -n "$DFLASH2_DIR" ] && [ -d "$DFLASH2_DIR" ]; then
     OPT_ARGS+=(--dflash2 "$DFLASH2_DIR")
 fi
-if [ -n "$API_KEY" ]; then
-    OPT_ARGS+=(--api-key "$API_KEY")
+# T07: the API key is NOT passed as --api-key on purpose. The engine falls
+# back to the PICO_API_KEY environment variable when --api-key is absent
+# (upstream src/main.cu: getenv("PICO_API_KEY")), and compose already puts
+# it in the container env — this keeps the secret out of PID1's argv
+# (ps / docker top / /proc/1/cmdline). Empty key = auth disabled (engine
+# check_auth allows every request); warn when the service is exposed on a
+# non-loopback bind without a key.
+if [ -z "$API_KEY" ] && [ "$HOST" != "127.0.0.1" ]; then
+    echo "[pico-entrypoint] WARNING: no PICO_API_KEY set and host bind is $HOST — API exposed WITHOUT auth (default posture: localhost-only bind or explicit PICO_API_KEY in .env)" >&2
 fi
 if [ -n "$LORA_DIR" ]; then
     if [ ! -d "$LORA_DIR" ]; then
