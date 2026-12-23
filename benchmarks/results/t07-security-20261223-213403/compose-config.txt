@@ -20,7 +20,7 @@ x-pico-base:
             driver: nvidia
   environment:
     PICO_ALIAS: qwen4
-    PICO_API_KEY: vllm_icpN0pGgXWt7mH57mlO4X4OzJdWn4Cxl
+    PICO_API_KEY: vllm_icp...(len 37)
     PICO_DDTREE: auto
     PICO_DENSE_DTYPE: fp8
     PICO_DF_SPLITS: "7"

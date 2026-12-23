@@ -57,7 +57,7 @@ entrypoint/cmd (masked): /usr/local/bin/container-entrypoint.sh
 PID1 argv (masked): /opt/pico/bin/pico-qwen4 --model /models/Qwen4-35B-A3B-NVFP4 --dflash2 /models/Qwen4-35B-A3B-DFlash2-Agent --api-key vllm_icp...(len 37) --lora /models/Qwen4-35B-A3B-Uncensored-LoRA --dense-dtype fp8 --kv-dtype fp8 --max-slots 8 --max-context 262144 --serve-http --host 0.0.0.0 --port 8000 --alias qwen4 --web-dir /opt/pico/web 
 [PASS] no raw key literal in scripts/*.sh (key flows via .env/env only)
 --- 10. Defaults vs explicit LAN config ---
-compose config (this checkout): port mapping = 0.0.0.0:8000:8000; PICO_API_KEY = vllm_icpN0pGgXWt7mH57mlO4X4OzJdWn4Cxl
+compose config (this checkout): port mapping = 0.0.0.0:8000:8000; PICO_API_KEY = vllm_icp...(len 37)
 note: a local .env IS present — the values above come from it (explicit config)
 live container efestoai-thor-qwen4 published on: 0.0.0.0:8000 
 [PASS] live bind = 0.0.0.0:8000 (explicit LAN config)
