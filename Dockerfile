@@ -84,7 +84,11 @@ ENV LD_LIBRARY_PATH=/usr/local/cuda/lib64 \
     PICO_WEB_DIR=/opt/pico/web
 
 WORKDIR /opt/pico
-EXPOSE 8030
+# Project service port (PICO_PORT; 8000 since the 2026-12-21 switchover —
+# see .env.example). Informational only: the compose `ports:` mapping and the
+# engine --port (from PICO_PORT, default 8000 in container-entrypoint.sh)
+# are authoritative.
+EXPOSE 8000
 
 # Entrypoint reads configuration from environment (see .env.example / docker-compose.yml)
 COPY scripts/container-entrypoint.sh /usr/local/bin/container-entrypoint.sh
