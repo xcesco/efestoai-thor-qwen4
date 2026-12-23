@@ -1,0 +1,6 @@
+slots_requested: 2
+profile: uncensored
+max_slots_metric: 2
+max_context_metric: 262144
+kv_cache_size_tokens: kv_cache_size_tokens="524288"
+uptime: 5.670869

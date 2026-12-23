@@ -1,0 +1,110 @@
+{
+  "probe": "concurrency",
+  "workload": "longctx-8k-seed7",
+  "workload_file": "/home/odino/git/wt-consolidation/t08/benchmarks/workloads/longctx_8192.json",
+  "model": "qwen4",
+  "level": 2,
+  "wall_window_s": 2.34,
+  "total_completion_tokens": 72,
+  "aggregate_tps": 30.77,
+  "max_requests_running_observed": 2.0,
+  "max_requests_waiting_observed": 1.0,
+  "records": [
+    {
+      "status": 200,
+      "wall_s": 1.4692387640025117,
+      "ttft_s": null,
+      "finish_reason": "stop",
+      "text": "ZULU-7-7902699B",
+      "prompt_tokens": 6766,
+      "completion_tokens": 36,
+      "cached_tokens": 0,
+      "reasoning_tokens": 20,
+      "index": 0
+    },
+    {
+      "status": 200,
+      "wall_s": 2.3390674100010074,
+      "ttft_s": null,
+      "finish_reason": "stop",
+      "text": "ZULU-7-7902699B",
+      "prompt_tokens": 6766,
+      "completion_tokens": 36,
+      "cached_tokens": 3328,
+      "reasoning_tokens": 20,
+      "index": 1
+    }
+  ],
+  "metrics_samples": [
+    {
+      "ts": 1798054784.5818346,
+      "running": 1.0,
+      "waiting": 0.0,
+      "in_flight": 1.0
+    },
+    {
+      "ts": 1798054784.834247,
+      "running": 2.0,
+      "waiting": 1.0,
+      "in_flight": 3.0
+    },
+    {
+      "ts": 1798054785.0869231,
+      "running": 2.0,
+      "waiting": 1.0,
+      "in_flight": 3.0
+    },
+    {
+      "ts": 1798054785.339947,
+      "running": 2.0,
+      "waiting": 1.0,
+      "in_flight": 3.0
+    },
+    {
+      "ts": 1798054785.5920715,
+      "running": 2.0,
+      "waiting": 1.0,
+      "in_flight": 3.0
+    },
+    {
+      "ts": 1798054785.8443623,
+      "running": 2.0,
+      "waiting": 1.0,
+      "in_flight": 3.0
+    },
+    {
+      "ts": 1798054786.0968347,
+      "running": 2.0,
+      "waiting": 0.0,
+      "in_flight": 2.0
+    },
+    {
+      "ts": 1798054786.349719,
+      "running": 2.0,
+      "waiting": 0.0,
+      "in_flight": 2.0
+    },
+    {
+      "ts": 1798054786.601941,
+      "running": 2.0,
+      "waiting": 0.0,
+      "in_flight": 2.0
+    },
+    {
+      "ts": 1798054786.853876,
+      "running": 2.0,
+      "waiting": 0.0,
+      "in_flight": 2.0
+    }
+  ],
+  "finished_utc": "2026-12-23T19:39:47.104053+00:00",
+  "_summary_keys": [
+    "probe",
+    "level",
+    "aggregate_tps",
+    "max_requests_running_observed",
+    "max_requests_waiting_observed"
+  ],
+  "ok": true,
+  "expected_max_running": 2
+}

@@ -1,0 +1,200 @@
+{
+  "probe": "concurrency",
+  "workload": "longctx-8k-seed7",
+  "workload_file": "/home/odino/git/wt-consolidation/t08/benchmarks/workloads/longctx_8192.json",
+  "model": "qwen4",
+  "level": 4,
+  "wall_window_s": 5.287,
+  "total_completion_tokens": 144,
+  "aggregate_tps": 27.24,
+  "max_requests_running_observed": 4.0,
+  "max_requests_waiting_observed": 1.0,
+  "records": [
+    {
+      "status": 200,
+      "wall_s": 3.743259504000889,
+      "ttft_s": null,
+      "finish_reason": "stop",
+      "text": "ZULU-7-7902699B",
+      "prompt_tokens": 6766,
+      "completion_tokens": 36,
+      "cached_tokens": 0,
+      "reasoning_tokens": 20,
+      "index": 0
+    },
+    {
+      "status": 200,
+      "wall_s": 4.043634267000016,
+      "ttft_s": null,
+      "finish_reason": "stop",
+      "text": "ZULU-7-7902699B",
+      "prompt_tokens": 6766,
+      "completion_tokens": 36,
+      "cached_tokens": 0,
+      "reasoning_tokens": 20,
+      "index": 1
+    },
+    {
+      "status": 200,
+      "wall_s": 4.6229279289982514,
+      "ttft_s": null,
+      "finish_reason": "stop",
+      "text": "ZULU-7-7902699B",
+      "prompt_tokens": 6766,
+      "completion_tokens": 36,
+      "cached_tokens": 0,
+      "reasoning_tokens": 20,
+      "index": 2
+    },
+    {
+      "status": 200,
+      "wall_s": 5.283582839998417,
+      "ttft_s": null,
+      "finish_reason": "stop",
+      "text": "ZULU-7-7902699B",
+      "prompt_tokens": 6766,
+      "completion_tokens": 36,
+      "cached_tokens": 2852,
+      "reasoning_tokens": 20,
+      "index": 3
+    }
+  ],
+  "metrics_samples": [
+    {
+      "ts": 1798054642.7911282,
+      "running": 1.0,
+      "waiting": 0.0,
+      "in_flight": 1.0
+    },
+    {
+      "ts": 1798054643.0431268,
+      "running": 4.0,
+      "waiting": 1.0,
+      "in_flight": 5.0
+    },
+    {
+      "ts": 1798054643.2944992,
+      "running": 4.0,
+      "waiting": 1.0,
+      "in_flight": 5.0
+    },
+    {
+      "ts": 1798054643.5467346,
+      "running": 4.0,
+      "waiting": 1.0,
+      "in_flight": 5.0
+    },
+    {
+      "ts": 1798054643.7993746,
+      "running": 4.0,
+      "waiting": 1.0,
+      "in_flight": 5.0
+    },
+    {
+      "ts": 1798054644.0517128,
+      "running": 4.0,
+      "waiting": 1.0,
+      "in_flight": 5.0
+    },
+    {
+      "ts": 1798054644.3040621,
+      "running": 4.0,
+      "waiting": 1.0,
+      "in_flight": 5.0
+    },
+    {
+      "ts": 1798054644.5561812,
+      "running": 4.0,
+      "waiting": 1.0,
+      "in_flight": 5.0
+    },
+    {
+      "ts": 1798054644.8081346,
+      "running": 4.0,
+      "waiting": 1.0,
+      "in_flight": 5.0
+    },
+    {
+      "ts": 1798054645.0601153,
+      "running": 4.0,
+      "waiting": 1.0,
+      "in_flight": 5.0
+    },
+    {
+      "ts": 1798054645.3121734,
+      "running": 4.0,
+      "waiting": 1.0,
+      "in_flight": 5.0
+    },
+    {
+      "ts": 1798054645.5641515,
+      "running": 4.0,
+      "waiting": 1.0,
+      "in_flight": 5.0
+    },
+    {
+      "ts": 1798054645.8170822,
+      "running": 4.0,
+      "waiting": 1.0,
+      "in_flight": 5.0
+    },
+    {
+      "ts": 1798054646.070233,
+      "running": 4.0,
+      "waiting": 1.0,
+      "in_flight": 5.0
+    },
+    {
+      "ts": 1798054646.3230178,
+      "running": 4.0,
+      "waiting": 1.0,
+      "in_flight": 5.0
+    },
+    {
+      "ts": 1798054646.5756724,
+      "running": 4.0,
+      "waiting": 0.0,
+      "in_flight": 4.0
+    },
+    {
+      "ts": 1798054646.8281538,
+      "running": 4.0,
+      "waiting": 0.0,
+      "in_flight": 4.0
+    },
+    {
+      "ts": 1798054647.0804973,
+      "running": 3.0,
+      "waiting": 0.0,
+      "in_flight": 3.0
+    },
+    {
+      "ts": 1798054647.333275,
+      "running": 3.0,
+      "waiting": 0.0,
+      "in_flight": 3.0
+    },
+    {
+      "ts": 1798054647.5854728,
+      "running": 2.0,
+      "waiting": 0.0,
+      "in_flight": 2.0
+    },
+    {
+      "ts": 1798054647.8377,
+      "running": 2.0,
+      "waiting": 0.0,
+      "in_flight": 2.0
+    }
+  ],
+  "finished_utc": "2026-12-23T19:37:28.087933+00:00",
+  "_summary_keys": [
+    "probe",
+    "level",
+    "aggregate_tps",
+    "max_requests_running_observed",
+    "max_requests_waiting_observed"
+  ],
+  "ok": true,
+  "expected_max_running": 4
+}

@@ -1,0 +1,33 @@
+[t08-slot 2026-12-23T19:40:11Z] === T08 slot cycle start: slots=1 profile=uncensored ===
+[t08-slot 2026-12-23T19:40:11Z] run_repo=/home/odino/git/pico-qwen4 compose_file=/home/odino/git/wt-consolidation/t08/docker-compose.yml port=8000 timeout=900s out=benchmarks/results/t08-20261223-1slot
+[t08-slot 2026-12-23T19:40:11Z] preflight: OK (compose config resolves efestoai-thor-qwen4, profile uncensored)
+[t08-slot 2026-12-23T19:40:11Z] downtime clock starts: state=running — compose down (all profiles)
+ Container efestoai-thor-qwen4  Stopping
+ Container efestoai-thor-qwen4  Stopped
+ Container efestoai-thor-qwen4  Removing
+ Container efestoai-thor-qwen4  Removed
+ Network efestoai-thor-qwen4_default  Removing
+ Network efestoai-thor-qwen4_default  Removed
+[t08-slot 2026-12-23T19:40:13Z] container removed
+[t08-slot 2026-12-23T19:40:13Z] up: PICO_MAX_SLOTS=1 docker compose --profile uncensored up -d
+ Network efestoai-thor-qwen4_default  Creating
+ Network efestoai-thor-qwen4_default  Created
+ Container efestoai-thor-qwen4  Creating
+ Container efestoai-thor-qwen4  Created
+ Container efestoai-thor-qwen4  Starting
+ Container efestoai-thor-qwen4  Started
+[t08-slot 2026-12-23T19:40:14Z] container created (state=running) — waiting for healthy
+[t08-slot 2026-12-23T19:40:14Z] watchdog: state=running health=starting waited=0s/900s
+[t08-slot 2026-12-23T19:40:24Z] 'efestoai-thor-qwen4': running + /health verified after 10s
+[t08-slot 2026-12-23T19:40:24Z] VERIFIED: /health = {"status":"ok","version":"0.12.0-cpp","model":"qwen4","pp_stage":0,"api_key":true}
+[t08-slot 2026-12-23T19:40:24Z] downtime (stop -> verified /health): 13s
+[t08-slot 2026-12-23T19:40:24Z] slot-check: max_slots_metric=1 kv_cache_size_tokens=kv_cache_size_tokens="262144"
+[t08-slot 2026-12-23T19:40:24Z] probe: snapshot
+[t08-slot 2026-12-23T19:40:32Z] probe: snapshot rc=0
+[t08-slot 2026-12-23T19:40:32Z] probe: concurrency-1
+[t08-slot 2026-12-23T19:40:34Z] probe: concurrency-1 rc=0
+[t08-slot 2026-12-23T19:40:34Z] probe: concurrency-overflow
+[t08-slot 2026-12-23T19:40:36Z] probe: concurrency-overflow rc=0
+[t08-slot 2026-12-23T19:40:36Z] probe: needle-128k
+[t08-slot 2026-12-23T19:40:49Z] probe: needle-128k rc=0
+[t08-slot 2026-12-23T19:40:49Z] === T08 slot cycle done: slots=1 (see benchmarks/results/t08-20261223-1slot/summary.json) ===

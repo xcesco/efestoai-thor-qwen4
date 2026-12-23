@@ -1,0 +1,51 @@
+MemTotal:       128702712 kB
+MemFree:        12060584 kB
+MemAvailable:   84193136 kB
+Buffers:           36580 kB
+Cached:         60857220 kB
+SwapCached:        59696 kB
+Active:         57878504 kB
+Inactive:        5010436 kB
+Active(anon):     234616 kB
+Inactive(anon):  2065096 kB
+Active(file):   57643888 kB
+Inactive(file):  2945340 kB
+Unevictable:       28756 kB
+Mlocked:              64 kB
+SwapTotal:      33554428 kB
+SwapFree:       33242364 kB
+Dirty:               288 kB
+Writeback:             0 kB
+AnonPages:       1925116 kB
+Mapped:           722424 kB
+Shmem:            275880 kB
+KReclaimable:   12689088 kB
+Slab:            1049420 kB
+SReclaimable:     542152 kB
+SUnreclaim:       507268 kB
+KernelStack:       15560 kB
+PageTables:        26752 kB
+SecPageTables:         0 kB
+NFS_Unstable:          0 kB
+Bounce:                0 kB
+WritebackTmp:          0 kB
+CommitLimit:    97905784 kB
+Committed_AS:    8371960 kB
+VmallocTotal:   133141626880 kB
+VmallocUsed:      307140 kB
+VmallocChunk:          0 kB
+Percpu:             8680 kB
+HardwareCorrupted:     0 kB
+AnonHugePages:   1200128 kB
+ShmemHugePages:        0 kB
+ShmemPmdMapped:        0 kB
+FileHugePages:         0 kB
+FilePmdMapped:         0 kB
+CmaTotal:         524288 kB
+CmaFree:            4312 kB
+HugePages_Total:       0
+HugePages_Free:        0
+HugePages_Rsvd:        0
+HugePages_Surp:        0
+Hugepagesize:       2048 kB
+Hugetlb:               0 kB

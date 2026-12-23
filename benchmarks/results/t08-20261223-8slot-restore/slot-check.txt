@@ -1,0 +1,6 @@
+slots_requested: 8
+profile: production
+max_slots_metric: 8
+max_context_metric: 262144
+kv_cache_size_tokens: kv_cache_size_tokens="2097152"
+uptime: 5.535366

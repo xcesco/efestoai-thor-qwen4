@@ -1,0 +1,9 @@
+{"probe": "snapshot", "label": "slots-8"}
+  [snapshot slots-8] MemAvailable=73400324 kB SwapFree=33242108 kB slots=8.0 kv_tokens=2097152.0
+{"probe": "concurrency", "level": 8, "aggregate_tps": 38.61, "max_requests_running_observed": 8.0, "max_requests_waiting_observed": 0}
+{"probe": "concurrency", "level": 9, "aggregate_tps": 84.05, "max_requests_running_observed": 8.0, "max_requests_waiting_observed": 1.0}
+  [warmup] prompt=106959 comp=36 cached=0 fin=stop needle=HIT wall=11.58s text='ZULU-7-7902699B'
+  [measure] prompt=106959 comp=36 cached=104448 fin=stop needle=HIT wall=0.55s text='ZULU-7-7902699B'
+  [ttft0] ttft=0.37113017799856607s wall=0.55s cached=None
+  [ttft1] ttft=0.37339201499707997s wall=0.55s cached=None
+{"probe": "needle", "workload": "longctx-128k-seed7", "needle_code": "ZULU-7-7902699B", "max_tokens": 64}
