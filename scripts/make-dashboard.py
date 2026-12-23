@@ -227,13 +227,18 @@ def main():
     mimg = re.search(r"runtime\t([0-9a-f]{12})", pre)
     img_id = mimg.group(1) if mimg else "n/d"
 
+    # current runtime image id from the T06 migration evidence
+    mig = tload(RES / "migrate-20261223-1855" / "post-migration.txt")
+    mmig = re.search(r"image: efestoai-thor-qwen4:runtime sha256:([0-9a-f]{12})", mig)
+    cur_img = mmig.group(1) if mmig else "n/d"
+
     doc = f"""<!DOCTYPE html>
 <html lang="it"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Pico Qwen4 — dashboard di consolidamento (7G)</title>
 <style>{CSS}</style></head><body><div class="wrap">
 <h1>Pico Qwen4 — dashboard di consolidamento</h1>
-<div class="sub">pico-thor-qwen4 v0.10.0 · Qwen4-35B-A3B-NVFP4 su Jetson AGX Thor T5000 (Odino) ·
+<div class="sub">pico-thor-qwen4 v0.12.0 (submodule <code>6b747da</code>) — release di progetto <b>1.0.0</b> · Qwen4-35B-A3B-NVFP4 su Jetson AGX Thor T5000 (Odino) ·
 generata {esc(now)} da <code>scripts/make-dashboard.py</code> (commit <code>{esc(commit)}</code>) —
 tutti i numeri sono estratti dalle evidenze committate in <code>benchmarks/results/</code> (regola 6 AGENTS.md)</div>
 
@@ -243,7 +248,8 @@ tutti i numeri sono estratti dalle evidenze committate in <code>benchmarks/resul
 <tr><th>voce</th><th>valore</th><th>fonte</th></tr>
 <tr><td>Profilo Compose</td><td><code>production</code> (U-fp8 + LoRA, 8 slot × 256K, KV fp8, vision)</td><td><code>docker-compose.yml</code></td></tr>
 <tr><td>Servizio</td><td><b>dal cut-over 2026-12-21: servizio permanente</b> su <code>0.0.0.0:8000</code> (porta da <code>.env</code>; alias e API key del <code>qwen4</code> ritirato; API Anthropic nativa <code>/v1/messages</code>); <code>qwen4</code> vLLM fermo, restart <code>no</code> = rollback</td><td><code>docs/switchover-qwen4-pico-20261221.md</code></td></tr>
-<tr><td>Immagine runtime</td><td><code>efestoai-thor-qwen4:runtime</code> = <code>{esc(img_id)}</code> (CUDA 13.5.1, cuBLASLt 131100, MoE prefill mode 9)</td><td><code>7e-20261221/16-adoption.txt</code>, <code>7g-20261221/00-pre.txt</code></td></tr>
+<tr><td>Immagine runtime (adozione 7E)</td><td><code>efestoai-thor-qwen4:runtime</code> = <code>{esc(img_id)}</code> (CUDA 13.5.1, cuBLASLt 131100, MoE prefill mode 9)</td><td><code>7e-20261221/16-adoption.txt</code>, <code>7g-20261221/00-pre.txt</code></td></tr>
+<tr><td>Immagine runtime corrente (T06)</td><td>container <code>efestoai-thor-qwen4</code> su <code>efestoai-thor-qwen4:runtime</code> = <code>{esc(cur_img)}</code> — rebuild degli stessi sorgenti v0.12.0 durante la migrazione T06 (naming unificato, EXPOSE 8000); rollback: <code>:runtime-prev</code> = <code>51d5b70672bb</code> (immagine release 1.0.0) e vLLM <code>qwen4</code> fermo</td><td><code>migrate-20261223-1855/post-migration.txt</code>, <code>reports/consolidation-1.0.0/T06.md</code></td></tr>
 <tr><td>Rollback</td><td>immagine mode-5 CUDA 13.2.0 <code>6c68290a6c59</code> (dangling, conservata)</td><td><code>docs/report-7e-20261221.md</code></td></tr>
 <tr><td>Mutex GPU</td><td>guard <code>make up</code>: <code>qwen4</code> fermato prima del bring-up pico; watcher <code>pico-mutex</code> <b>rimosso post cut-over</b> (decisione utente 2026-12-21) — reinstallabile <code>make mutex-install</code></td><td>R-16/R-17, <code>scripts/gpu-mutex.sh</code></td></tr>
 </table>

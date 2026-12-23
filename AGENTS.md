@@ -1,34 +1,54 @@
 # AGENTS.md — Operating rules for efestoai-thor-qwen4
 
-Progetto: porting containerizzato e validato di pico-thor-qwen4 v0.10.0 su NVIDIA Jetson AGX Thor T5000 (machine "Odino").
+Progetto: porting containerizzato e validato di **pico-thor-qwen4 v0.12.0**
+(submodule pinnato `6b747da`) su NVIDIA Jetson AGX Thor T5000 (machine
+"Odino"). La **release di progetto è 1.0.0** (tag immagine/Docker Hub
+`xcesco/efestoai-thor-qwen4:1.0.0`); la versione del motore upstream
+(`v0.12.0`) è un numero diverso e va citata separatamente nei documenti.
 
 ## Regole operative (vincolanti)
 
-1. **Non toccare i servizi vLLM esistenti** (container `qwen4` porta 8000, `neon-*`, ecc.). Nessun arresto, restart o riconfigurazione di container estranei al progetto.
-2. **Porta progetto: 8030**, esposizione iniziale solo su `127.0.0.1`. *Override 2026-12-21 (direttiva utente): Pico ha sostituito il servizio vLLM `qwen4` e lavora sulla porta **8000** (bind `0.0.0.0` già autorizzato 2026-12-20; token identico a quello di `qwen4`, custodito in `.env` locale — mai nel repository). Cut-over e rollback: `scripts/switchover-pico.sh`, `docs/switchover-qwen4-pico-20261221.md`.*
+1. **Non toccare i servizi esterni al progetto.** Il servizio di progetto è il
+   container `efestoai-thor-qwen4` (motore Pico, profilo `production`, porta
+   8000): arresti/riavvii solo pianificati e con procedura di ripristino
+   documentata. Il servizio vLLM `qwen4` (ex servizio sostituito al
+   cut-over 2026-12-21) resta **fermo come rollback** (restart `no`, container
+   e immagine intatti); gli altri container (`neon-*`, `portainer`, ecc.) non
+   si toccano.
+2. **Porta progetto: 8000** (dal cut-over 2026-12-21; la porta pre-switchover
+   8030 è ritirata da T02, 2026-12-23). **Bind (T07)**: default `127.0.0.1`
+   (solo localhost, `PICO_BIND` assente nel compose); posture LAN **esplicita**
+   = `PICO_BIND=0.0.0.0` (autorizzato 2026-12-20) **più** `PICO_API_KEY` nel
+   `.env` locale (mai nel repository). Il token è identico a quello del
+   ritirato `qwen4`, così i client esistenti (Claude Code) funzionano
+   invariati. Cut-over e rollback: `scripts/switchover-pico.sh`,
+   `docs/switchover-qwen4-pico-20261221.md`; sicurezza API:
+   `scripts/test-security.sh`, `reports/consolidation-1.0.0/T07.md`.
 3. **Nessuna modifica globale dell'host** senza autorizzazione esplicita: driver NVIDIA, CUDA di sistema, JetPack/L4T, hugepages, kernel, systemd, configurazioni Docker globali, profilo energetico, reboot, cancellazione modelli.
 4. **Nessun token/credenziale nel repository.** I repo HF target sono pubblici; non copiare `HF_TOKEN` da altri container.
 5. **Nessun push/pubblicazione su remoti** senza autorizzazione.
 6. **Nessun risultato sintetico o inventato**: ogni affermazione di test/benchmark deve derivare da output reali salvati in `benchmarks/results/<run-id>/`.
-7. Modifiche al motore upstream solo tramite **patch minime** in `patches/jetson-thor/`, applicate al submodule; identificatori e commenti del codice in **inglese**.
-8. Documentazione (README, docs, report) in **italiano**.
+7. Modifiche al motore upstream solo tramite **patch minime** in `patches/jetson-thor/`, applicate al submodule; identificatori e commenti del codice in **inglese**. Directory `patches/jetson-thor/` **vuota** dallo sviluppo v0.12.0 (zero patch da rebase; cfr. CHANGELOG).
+8. Documentazione e report in **italiano**; **README in inglese** (direttiva utente 2026-12-23, vedi `CLAUDE.md`); commenti e identificatori in inglese; nessun termine cinese.
 9. Commit git piccoli e descrittivi; baseline prima di ogni modifica significativa.
 10. Se una fase è bloccata, procedere con le fasi indipendenti e documentare il blocco (vedi `docs/risk-register.md`).
 
 ## Layout
 
-- `upstream/pico-thor-qwen4/` — submodule git pinnato a v0.10.0 (`8368e68`).
-- `patches/jetson-thor/` — patch specifiche Jetson (quilt-style).
-- `configs/` — configurazioni di execution (slot, contesto, dtype).
-- `scripts/` — utility di build/deploy/test/benchmark.
-- `tests/` — test di piattaforma, kernel, inferenza, API, multimodali, agentici, stabilità.
+- `upstream/pico-thor-qwen4/` — submodule git pinnato a v0.12.0 (`6b747da`).
+- `patches/jetson-thor/` — patch specifiche Jetson (quilt-style); vuote dal v0.12.0.
+- `configs/engine-defaults.yaml` — documentazione del profilo production validato.
+- `scripts/` — utility di build/deploy/test/benchmark/aggiornamento (`update.sh`, `migrate-container.sh`, `gpu-mutex.sh`, `doctor.sh`, `test-security.sh`, `github-workflow/ghw.sh`).
+- `tests/` — test di piattaforma, kernel, inferenza, API, multimodali, agentici, stabilità, workflow GitHub.
 - `benchmarks/` — workload versionati, runner, risultati (`results/<run-id>/`).
-- `docs/` — analisi, inventario, piano di porting, registro rischi.
-- `models/` — checkpoint (NON committare; vedi `.gitignore`).
+- `docs/` — analisi, inventario, piano di porting, registro rischi, guida GitHub workflow.
+- `reports/consolidation-1.0.0/` — report di consolidamento Epic #1 (T01…T10 + verifiche).
+- `.env.example` — template di configurazione; `.env` locale (segreti) NON committato.
+- `models/` — checkpoint (NON committare; vedi `.gitignore`; solo nel checkout principale, i worktree non li hanno).
 
 ## Comandi principali
 
-Vedi `make help`. Flusso tipico: `make doctor` → `make build` → `make test-engine` → `make up` → `make test-api` → `make benchmark`.
+Vedi `make help`. Flusso tipico: `make doctor` → `make build` → `make test-engine` → `make models` → `make up` (profilo `production`, default da T02) → `make test-api` → `make benchmark`. Sicurezza API: `make test-security` (T07). Aggiornamento upstream transazionale: `make update-dry` / `make update REF=…` (T05). Protocollo issue: `make test-github-workflow`.
 
 ## GitHub Agentic Workflow
 
@@ -38,8 +58,10 @@ Le issue affidate ad agenti AI seguono il protocollo descritto in
 
 1. Ogni esecuzione di issue è subordinata al gate `ai:ready` (fail-closed: 6
    condizioni verificate su GitHub; su qualunque fallimento si ferma).
-2. L'agente principale usa il **github-workflow manager** (subagente) per ogni
-   controllo o aggiornamento dello stato.
+2. L'agente principale **può** delegare al **github-workflow manager**
+   (subagente) oppure eseguire direttamente i controlli e gli aggiornamenti di
+   stato con `ghw.sh` (direttiva utente 2026-12-23, vedi `CLAUDE.md`): la
+   scelta è a sua valutazione. Le garanzie del protocollo restano invariate.
 3. Gli agenti esecutori rispettano il protocollo (commenti di avvio e
    completamento, branch/worktree isolati, nessuna chiusura).
 4. Nessun agente bypassa il gate; le transizioni verso `ai:ready` richiedono

@@ -2,6 +2,16 @@
 
 Porting di [pico-thor-qwen4](https://github.com/tu95/pico-thor-qwen4) v0.10.0 (commit `8368e68`) su NVIDIA Jetson AGX Thor T5000 ("Odino").
 
+> **Nota 2026-12-23 (Epic #1, T10)** — la tabella sottostante è la *storia*
+> delle fasi (convenzione: note datate senza riscritture). Assetto corrente:
+> motore upstream **v0.12.0** (submodule `6b747da`), release di progetto
+> **1.0.0** (immagine `xcesco/efestoai-thor-qwen4:1.0.0`, engine v0.12.0 —
+> numerazioni indipendenti); servizio container `efestoai-thor-qwen4`
+> (profilo `production`, porta **8000**, alias `qwen4`, 8 slot × 262144 ctx,
+> U-fp8 + LoRA uncensored, vision on); la porta 8030 delle fasi 4–6 è ritirata
+> (T02); il vLLM `qwen4` resta fermo come rollback. Dettagli: `README.md`,
+> `CHANGELOG.md`, `reports/consolidation-1.0.0/`.
+
 ## Stato
 
 | Fase | Descrizione | Stato |

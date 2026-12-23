@@ -1,0 +1,89 @@
+== docker compose config — worktree SENZA .env (default repo) ==
+--- profile standard ---
+rc=0
+    container_name: efestoai-thor-qwen4
+  container_name: efestoai-thor-qwen4
+    image: efestoai-thor-qwen4:runtime
+  image: efestoai-thor-qwen4:runtime
+      PICO_ALIAS: qwen4
+    PICO_ALIAS: qwen4
+      PICO_DENSE_DTYPE: fp8
+    PICO_DENSE_DTYPE: fp8
+      PICO_KV_DTYPE: fp8
+    PICO_KV_DTYPE: fp8
+      PICO_LORA_DIR: ""
+      PICO_MAX_CONTEXT: "262144"
+    PICO_MAX_CONTEXT: "262144"
+      PICO_MAX_SLOTS: "8"
+    PICO_MAX_SLOTS: "8"
+      PICO_PLE_CACHE_MB: "2048"
+    PICO_PLE_CACHE_MB: "2048"
+        published: "8000"
+    start_period: 480s
+      start_period: 8m0s
+        target: 8000
+        target: /models
+      target: runtime
+    target: runtime
+--- profile uncensored ---
+rc=0
+    container_name: efestoai-thor-qwen4
+  container_name: efestoai-thor-qwen4
+    image: efestoai-thor-qwen4:runtime
+  image: efestoai-thor-qwen4:runtime
+      PICO_ALIAS: qwen4
+    PICO_ALIAS: qwen4
+      PICO_DENSE_DTYPE: fp8
+    PICO_DENSE_DTYPE: fp8
+      PICO_KV_DTYPE: fp8
+    PICO_KV_DTYPE: fp8
+      PICO_LORA_DIR: /models/Qwen4-35B-A3B-Uncensored-LoRA
+      PICO_MAX_CONTEXT: "262144"
+    PICO_MAX_CONTEXT: "262144"
+      PICO_MAX_SLOTS: "8"
+    PICO_MAX_SLOTS: "8"
+      PICO_PLE_CACHE_MB: "2048"
+    PICO_PLE_CACHE_MB: "2048"
+        published: "8000"
+    start_period: 480s
+      start_period: 8m0s
+        target: 8000
+        target: /models
+      target: runtime
+    target: runtime
+--- profile production ---
+rc=0
+    container_name: efestoai-thor-qwen4
+  container_name: efestoai-thor-qwen4
+    image: efestoai-thor-qwen4:runtime
+  image: efestoai-thor-qwen4:runtime
+      PICO_ALIAS: qwen4
+    PICO_ALIAS: qwen4
+      PICO_DENSE_DTYPE: fp8
+    PICO_DENSE_DTYPE: fp8
+      PICO_KV_DTYPE: fp8
+    PICO_KV_DTYPE: fp8
+      PICO_LORA_DIR: /models/Qwen4-35B-A3B-Uncensored-LoRA
+      PICO_MAX_CONTEXT: "262144"
+    PICO_MAX_CONTEXT: "262144"
+      PICO_MAX_SLOTS: "8"
+    PICO_MAX_SLOTS: "8"
+      PICO_PLE_CACHE_MB: "2048"
+    PICO_PLE_CACHE_MB: "2048"
+        published: "8000"
+    start_period: 480s
+      start_period: 8m0s
+        target: 8000
+        target: /models
+      target: runtime
+    target: runtime
+--- mutex ---
+rc=0
+    container_name: pico-mutex
+      GPU_MUTEX_PICO_CONTAINER: efestoai-thor-qwen4
+
+== compose config con .env Odino simulato (PICO_PORT=8000 PICO_BIND=0.0.0.0) ==
+        host_ip: 0.0.0.0
+      PICO_PORT: "8000"
+    PICO_PORT: "8000"
+        published: "8000"

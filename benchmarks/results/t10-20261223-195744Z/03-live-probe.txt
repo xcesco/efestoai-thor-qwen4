@@ -1,0 +1,22 @@
+== live probes (servizio NON toccato; chiave letta da <checkout principale>/.env, mai echoed) ==
+key length: 37
+
+--- GET /health ---
+{"status":"ok","version":"0.12.0-cpp","model":"qwen4","pp_stage":0,"api_key":true}
+
+--- GET /metrics (config) ---
+pico_qwen4_info{model="qwen4",max_context="262144",max_slots="8"} 1
+pico_qwen4_max_slots 8
+pico_qwen4_max_context_tokens 262144
+# HELP vllm:cache_config_info Information of the KV cache configuration.
+# TYPE vllm:cache_config_info gauge
+vllm:cache_config_info{model_name="qwen4",kv_cache_size_tokens="2097152"} 1
+
+--- GET /v1/models senza chiave (atteso 401) ---
+401
+--- GET /v1/models con chiave (atteso 200 + alias qwen4) ---
+{"object":"list","data":[{"id":"qwen4","display_name":"qwen4","description":"Qwen4-35B-A3B-NVFP4 on NVIDIA DRIVE Thor (pico-thor, 262K ctx, tools, vision, reasoning)","object":"model","created":1740000000,"owned_by":"pico-thor","max_model_len":262144,"root":"/models/Qwen4-35B-A3B-NVFP4","capabilitie
+--- GET /status con chiave (atteso 200) ---
+200
+--- GET /health_generate (admin, con chiave) ---
+200

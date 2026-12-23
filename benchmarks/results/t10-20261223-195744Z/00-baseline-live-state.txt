@@ -1,0 +1,25 @@
+== T10 evidence run t10-20261223-195744Z (UTC 2026-12-23T19:57:44Z) ==
+
+== git state ==
+f8d4ccb merge: T07 sicurezza API (Epic #1, subtask #8)
+f465cbe docs(consolidation): verifica indipendente T07 — criteri, comandi, esito
+7bd2abc docs(consolidation): report T07 — sicurezza API, auth matrix, Unload, default LAN (T07)
+ M .env.example
+ M AGENTS.md
+ M CHANGELOG.md
+ M README.md
+ M ROADMAP.md
+ M docs/dashboard.html
+ M docs/github-workflow.md
+ M scripts/make-dashboard.py
+?? benchmarks/results/t10-20261223-195744Z/
+
+== live service (read-only probes) ==
+efestoai-thor-qwen4	efestoai-thor-qwen4:runtime	Up 16 minutes (healthy)	0.0.0.0:8000->8000/tcp
+image=efestoai-thor-qwen4:runtime imageid=sha256:d87d8b4b39bae8a9be33d6100355d7940003eb11ba8278a92e38a9b8c850ad4e restart=unless-stopped
+efestoai-thor-qwen4:runtime d87d8b4b39ba
+efestoai-thor-qwen4:runtime-prev 51d5b70672bb
+
+== Docker Hub tags (curl) ==
+{"message":"object not found","errinfo":{}}
+qwen4-v1.0.0
