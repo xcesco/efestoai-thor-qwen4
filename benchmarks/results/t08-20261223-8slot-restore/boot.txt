@@ -1,0 +1,35 @@
+== container env (PICO_*) ==
+PICO_ALIAS=qwen4
+PICO_API_KEY=vllm_icp...(len 37)
+PICO_DDTREE=auto
+PICO_DENSE_DTYPE=fp8
+PICO_DF2_NVFP4=
+PICO_DFLASH2_DIR=/models/Qwen4-35B-A3B-DFlash2-Agent
+PICO_DF_SPLITS=7
+PICO_EXTRA_ARGS=
+PICO_GDN_DEFER_M=4
+PICO_GDN_L2_OUTFP8=1
+PICO_HOST=0.0.0.0
+PICO_KV_DTYPE=fp8
+PICO_KV_RAM_CACHE_GB=0
+PICO_L2_PIN_GDN=
+PICO_LORA_DIR=/models/Qwen4-35B-A3B-Uncensored-LoRA
+PICO_MAX_CONTEXT=262144
+PICO_MAX_SLOTS=8
+PICO_MODEL_DIR=/models/Qwen4-35B-A3B-NVFP4
+PICO_MOE_FUSE_HC4=0
+PICO_PLE_CACHE_MB=512
+PICO_PORT=8000
+PICO_QSA_BSPLITS=7
+PICO_QSA_VER_SPLITS=7
+PICO_WEB_DIR=/opt/pico/web
+
+== boot log lines ==
+[pico-entrypoint] starting pico-qwen4: model=/models/Qwen4-35B-A3B-NVFP4 dflash2=/models/Qwen4-35B-A3B-DFlash2-Agent lora=/models/Qwen4-35B-A3B-Uncensored-LoRA slots=8 ctx=262144 port=8000
+[pico-qwen4] PLE 2-way cache: 512 MiB (2097152 sets x 2 ways, 4 KiB page backfill)
+[pico-qwen4] Loading native Qwen4-VL Vision Encoder (27L ViT + 2x2 Merger, BF16)...
+[pico-qwen4] Loaded Vision Encoder: 27L ViT + Merger (851.8 MiB BF16 VRAM)
+[pico-qwen4] Loaded abliteration LoRA (exact FP32 rank-2 subspace projection) for 26 layers (416.0 KiB VRAM)
+[pico-qwen4] Weights loaded directly from safetensors in 2.61s: 21.34 GiB GPU VRAM (dense=fp8, dflash2=on, vision=on, ablate=26L)
+[pico-qwen4] Engine ready: 8 slots x 262144 ctx (kv=fp8, vision=bf16-vit, ckpts=1+1, slots=23.01 GiB, l2_ram=0.00 GiB), GPU free=12.88 / 122.74 GiB
+[srv] Serving 'qwen4' on http://0.0.0.0:8000 (pure C++20 in-process, max_slots=8, max_context=262144, web_dir=/opt/pico/web)

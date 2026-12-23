@@ -1,0 +1,452 @@
+{
+  "probe": "concurrency",
+  "workload": "longctx-8k-seed7",
+  "workload_file": "/home/odino/git/wt-consolidation/t08/benchmarks/workloads/longctx_8192.json",
+  "model": "qwen4",
+  "level": 8,
+  "wall_window_s": 13.842,
+  "total_completion_tokens": 288,
+  "aggregate_tps": 20.81,
+  "max_requests_running_observed": 8.0,
+  "max_requests_waiting_observed": 1.0,
+  "records": [
+    {
+      "status": 200,
+      "wall_s": 4.0762530520005384,
+      "ttft_s": null,
+      "finish_reason": "stop",
+      "text": "ZULU-7-7902699B",
+      "prompt_tokens": 6766,
+      "completion_tokens": 36,
+      "cached_tokens": 0,
+      "reasoning_tokens": 20,
+      "index": 0
+    },
+    {
+      "status": 200,
+      "wall_s": 7.94334771099966,
+      "ttft_s": null,
+      "finish_reason": "stop",
+      "text": "ZULU-7-7902699B",
+      "prompt_tokens": 6766,
+      "completion_tokens": 36,
+      "cached_tokens": 0,
+      "reasoning_tokens": 20,
+      "index": 1
+    },
+    {
+      "status": 200,
+      "wall_s": 5.168243182997685,
+      "ttft_s": null,
+      "finish_reason": "stop",
+      "text": "ZULU-7-7902699B",
+      "prompt_tokens": 6766,
+      "completion_tokens": 36,
+      "cached_tokens": 0,
+      "reasoning_tokens": 20,
+      "index": 2
+    },
+    {
+      "status": 200,
+      "wall_s": 11.695473826002853,
+      "ttft_s": null,
+      "finish_reason": "stop",
+      "text": "ZULU-7-7902699B",
+      "prompt_tokens": 6766,
+      "completion_tokens": 36,
+      "cached_tokens": 0,
+      "reasoning_tokens": 20,
+      "index": 3
+    },
+    {
+      "status": 200,
+      "wall_s": 10.05285033200198,
+      "ttft_s": null,
+      "finish_reason": "stop",
+      "text": "ZULU-7-7902699B",
+      "prompt_tokens": 6766,
+      "completion_tokens": 36,
+      "cached_tokens": 0,
+      "reasoning_tokens": 20,
+      "index": 4
+    },
+    {
+      "status": 200,
+      "wall_s": 13.31923263399949,
+      "ttft_s": null,
+      "finish_reason": "stop",
+      "text": "ZULU-7-7902699B",
+      "prompt_tokens": 6766,
+      "completion_tokens": 36,
+      "cached_tokens": 0,
+      "reasoning_tokens": 20,
+      "index": 5
+    },
+    {
+      "status": 200,
+      "wall_s": 13.837021223000193,
+      "ttft_s": null,
+      "finish_reason": "stop",
+      "text": "ZULU-7-7902699B",
+      "prompt_tokens": 6766,
+      "completion_tokens": 36,
+      "cached_tokens": 0,
+      "reasoning_tokens": 20,
+      "index": 6
+    },
+    {
+      "status": 200,
+      "wall_s": 6.856347872999322,
+      "ttft_s": null,
+      "finish_reason": "stop",
+      "text": "ZULU-7-7902699B",
+      "prompt_tokens": 6766,
+      "completion_tokens": 36,
+      "cached_tokens": 3328,
+      "reasoning_tokens": 20,
+      "index": 7
+    }
+  ],
+  "metrics_samples": [
+    {
+      "ts": 1798054572.8313193,
+      "running": 1.0,
+      "waiting": 0.0,
+      "in_flight": 1.0
+    },
+    {
+      "ts": 1798054573.0837755,
+      "running": 8.0,
+      "waiting": 1.0,
+      "in_flight": 9.0
+    },
+    {
+      "ts": 1798054573.3362377,
+      "running": 8.0,
+      "waiting": 1.0,
+      "in_flight": 9.0
+    },
+    {
+      "ts": 1798054573.589028,
+      "running": 8.0,
+      "waiting": 1.0,
+      "in_flight": 9.0
+    },
+    {
+      "ts": 1798054573.8416266,
+      "running": 8.0,
+      "waiting": 1.0,
+      "in_flight": 9.0
+    },
+    {
+      "ts": 1798054574.0938182,
+      "running": 8.0,
+      "waiting": 1.0,
+      "in_flight": 9.0
+    },
+    {
+      "ts": 1798054574.3465142,
+      "running": 8.0,
+      "waiting": 1.0,
+      "in_flight": 9.0
+    },
+    {
+      "ts": 1798054574.5991786,
+      "running": 8.0,
+      "waiting": 1.0,
+      "in_flight": 9.0
+    },
+    {
+      "ts": 1798054574.851462,
+      "running": 8.0,
+      "waiting": 1.0,
+      "in_flight": 9.0
+    },
+    {
+      "ts": 1798054575.1038928,
+      "running": 8.0,
+      "waiting": 1.0,
+      "in_flight": 9.0
+    },
+    {
+      "ts": 1798054575.3558471,
+      "running": 8.0,
+      "waiting": 1.0,
+      "in_flight": 9.0
+    },
+    {
+      "ts": 1798054575.6079838,
+      "running": 8.0,
+      "waiting": 1.0,
+      "in_flight": 9.0
+    },
+    {
+      "ts": 1798054575.8606186,
+      "running": 8.0,
+      "waiting": 1.0,
+      "in_flight": 9.0
+    },
+    {
+      "ts": 1798054576.1132762,
+      "running": 8.0,
+      "waiting": 1.0,
+      "in_flight": 9.0
+    },
+    {
+      "ts": 1798054576.3654892,
+      "running": 8.0,
+      "waiting": 1.0,
+      "in_flight": 9.0
+    },
+    {
+      "ts": 1798054576.6180513,
+      "running": 8.0,
+      "waiting": 1.0,
+      "in_flight": 9.0
+    },
+    {
+      "ts": 1798054576.8707545,
+      "running": 8.0,
+      "waiting": 1.0,
+      "in_flight": 9.0
+    },
+    {
+      "ts": 1798054577.1229818,
+      "running": 8.0,
+      "waiting": 0.0,
+      "in_flight": 8.0
+    },
+    {
+      "ts": 1798054577.3755832,
+      "running": 8.0,
+      "waiting": 0.0,
+      "in_flight": 8.0
+    },
+    {
+      "ts": 1798054577.6281598,
+      "running": 8.0,
+      "waiting": 0.0,
+      "in_flight": 8.0
+    },
+    {
+      "ts": 1798054577.880744,
+      "running": 8.0,
+      "waiting": 0.0,
+      "in_flight": 8.0
+    },
+    {
+      "ts": 1798054578.1327183,
+      "running": 7.0,
+      "waiting": 0.0,
+      "in_flight": 7.0
+    },
+    {
+      "ts": 1798054578.3850224,
+      "running": 7.0,
+      "waiting": 0.0,
+      "in_flight": 7.0
+    },
+    {
+      "ts": 1798054578.6370032,
+      "running": 7.0,
+      "waiting": 0.0,
+      "in_flight": 7.0
+    },
+    {
+      "ts": 1798054578.8895903,
+      "running": 7.0,
+      "waiting": 0.0,
+      "in_flight": 7.0
+    },
+    {
+      "ts": 1798054579.1422498,
+      "running": 7.0,
+      "waiting": 0.0,
+      "in_flight": 7.0
+    },
+    {
+      "ts": 1798054579.3947878,
+      "running": 7.0,
+      "waiting": 0.0,
+      "in_flight": 7.0
+    },
+    {
+      "ts": 1798054579.6469111,
+      "running": 7.0,
+      "waiting": 0.0,
+      "in_flight": 7.0
+    },
+    {
+      "ts": 1798054579.8994064,
+      "running": 6.0,
+      "waiting": 0.0,
+      "in_flight": 6.0
+    },
+    {
+      "ts": 1798054580.1517003,
+      "running": 6.0,
+      "waiting": 0.0,
+      "in_flight": 6.0
+    },
+    {
+      "ts": 1798054580.4042685,
+      "running": 6.0,
+      "waiting": 0.0,
+      "in_flight": 6.0
+    },
+    {
+      "ts": 1798054580.6567793,
+      "running": 6.0,
+      "waiting": 0.0,
+      "in_flight": 6.0
+    },
+    {
+      "ts": 1798054580.9091556,
+      "running": 5.0,
+      "waiting": 0.0,
+      "in_flight": 5.0
+    },
+    {
+      "ts": 1798054581.1615605,
+      "running": 5.0,
+      "waiting": 0.0,
+      "in_flight": 5.0
+    },
+    {
+      "ts": 1798054581.4141018,
+      "running": 5.0,
+      "waiting": 0.0,
+      "in_flight": 5.0
+    },
+    {
+      "ts": 1798054581.6664493,
+      "running": 5.0,
+      "waiting": 0.0,
+      "in_flight": 5.0
+    },
+    {
+      "ts": 1798054581.9192019,
+      "running": 5.0,
+      "waiting": 0.0,
+      "in_flight": 5.0
+    },
+    {
+      "ts": 1798054582.1718009,
+      "running": 5.0,
+      "waiting": 0.0,
+      "in_flight": 5.0
+    },
+    {
+      "ts": 1798054582.423875,
+      "running": 5.0,
+      "waiting": 0.0,
+      "in_flight": 5.0
+    },
+    {
+      "ts": 1798054582.675971,
+      "running": 5.0,
+      "waiting": 0.0,
+      "in_flight": 5.0
+    },
+    {
+      "ts": 1798054582.9281962,
+      "running": 4.0,
+      "waiting": 0.0,
+      "in_flight": 4.0
+    },
+    {
+      "ts": 1798054583.1803699,
+      "running": 4.0,
+      "waiting": 0.0,
+      "in_flight": 4.0
+    },
+    {
+      "ts": 1798054583.4326339,
+      "running": 4.0,
+      "waiting": 0.0,
+      "in_flight": 4.0
+    },
+    {
+      "ts": 1798054583.6852381,
+      "running": 4.0,
+      "waiting": 0.0,
+      "in_flight": 4.0
+    },
+    {
+      "ts": 1798054583.937112,
+      "running": 4.0,
+      "waiting": 0.0,
+      "in_flight": 4.0
+    },
+    {
+      "ts": 1798054584.189233,
+      "running": 4.0,
+      "waiting": 0.0,
+      "in_flight": 4.0
+    },
+    {
+      "ts": 1798054584.4411142,
+      "running": 4.0,
+      "waiting": 0.0,
+      "in_flight": 4.0
+    },
+    {
+      "ts": 1798054584.6934676,
+      "running": 3.0,
+      "waiting": 0.0,
+      "in_flight": 3.0
+    },
+    {
+      "ts": 1798054584.9459074,
+      "running": 3.0,
+      "waiting": 0.0,
+      "in_flight": 3.0
+    },
+    {
+      "ts": 1798054585.1985867,
+      "running": 3.0,
+      "waiting": 0.0,
+      "in_flight": 3.0
+    },
+    {
+      "ts": 1798054585.4510736,
+      "running": 3.0,
+      "waiting": 0.0,
+      "in_flight": 3.0
+    },
+    {
+      "ts": 1798054585.7035985,
+      "running": 3.0,
+      "waiting": 0.0,
+      "in_flight": 3.0
+    },
+    {
+      "ts": 1798054585.956269,
+      "running": 3.0,
+      "waiting": 0.0,
+      "in_flight": 3.0
+    },
+    {
+      "ts": 1798054586.208323,
+      "running": 2.0,
+      "waiting": 0.0,
+      "in_flight": 2.0
+    },
+    {
+      "ts": 1798054586.4606638,
+      "running": 2.0,
+      "waiting": 0.0,
+      "in_flight": 2.0
+    }
+  ],
+  "finished_utc": "2026-12-23T19:36:26.710886+00:00",
+  "_summary_keys": [
+    "probe",
+    "level",
+    "aggregate_tps",
+    "max_requests_running_observed",
+    "max_requests_waiting_observed"
+  ],
+  "ok": true,
+  "expected_max_running": 8
+}

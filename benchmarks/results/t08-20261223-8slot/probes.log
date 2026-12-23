@@ -1,0 +1,22 @@
+{"probe": "snapshot", "label": "pre-phase1"}
+  [snapshot pre-phase1] MemAvailable=72428560 kB SwapFree=33242364 kB slots=8.0 kv_tokens=2097152.0
+  [a] prompt=260786 comp=36 fin=stop status=200
+  [b] requested=4096 prompt=260785 comp=1358 total=262143 fin=length clamped=True (clamp expected: total <= 262144)
+  [c] status=400 error={"error": {"message": "prompt length (262787 tokens) exceeds max_context limit (262136 tokens)", "type": "invalid_request_error", "code": "context_length_exceeded"}}
+{"probe": "bound", "workload": "longctx-253k-seed7"}
+  [same-prompt] cold: cached=0 wall=16.76s ttft=16.530804713998805s | warm: cached=103680 wall=0.87s ttft=0.5844460340013029s
+  [shared-prefix] q1 prompt=106959 cached=0 | q2 prompt=106965 cached=103859 (hit expected ~ q1 prompt tokens)
+{"probe": "coldwarm", "workload": "longctx-128k-seed7"}
+  [warmup] prompt=260786 comp=36 cached=257958 fin=stop needle=HIT wall=0.89s text='ZULU-7-7902699B'
+  [measure] prompt=260786 comp=36 cached=257958 fin=stop needle=HIT wall=0.91s text='ZULU-7-7902699B'
+  [measure] prompt=260786 comp=36 cached=257958 fin=stop needle=HIT wall=0.87s text='ZULU-7-7902699B'
+  [ttft0] ttft=0.59272491500451s wall=0.93s cached=None
+  [ttft1] ttft=0.6189156949985772s wall=0.92s cached=None
+{"probe": "needle", "workload": "longctx-253k-seed7", "needle_code": "ZULU-7-7902699B", "max_tokens": 64}
+{"probe": "vision", "mode": "qa"}
+  [qa] status=200 ok=True prompt=241 text='The object in the center is a red circle.'
+{"probe": "vision", "mode": "longctx"}
+  [longctx] status=200 prompt=261008 (image cost 222) needle=HIT image=OK fin=stop text='1. **ZULU-7-7902699B**\n2. A **red circle** (with a black outline).'
+{"probe": "concurrency", "level": 8, "aggregate_tps": 20.81, "max_requests_running_observed": 8.0, "max_requests_waiting_observed": 1.0}
+{"probe": "snapshot", "label": "post-phase1"}
+  [snapshot post-phase1] MemAvailable=72087164 kB SwapFree=33242364 kB slots=8.0 kv_tokens=2097152.0

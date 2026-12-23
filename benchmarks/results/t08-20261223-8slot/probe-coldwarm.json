@@ -1,0 +1,84 @@
+{
+  "probe": "coldwarm",
+  "workload": "longctx-128k-seed7",
+  "workload_file": "/home/odino/git/wt-consolidation/t08/benchmarks/workloads/longctx_131072.json",
+  "model": "qwen4",
+  "max_tokens": 256,
+  "unique_tag": "",
+  "results": {
+    "same_prompt": {
+      "cold_nonstream": {
+        "status": 200,
+        "wall_s": 16.760506828999496,
+        "ttft_s": null,
+        "finish_reason": "stop",
+        "text": "ZULU-7-7902699B",
+        "prompt_tokens": 106979,
+        "completion_tokens": 36,
+        "cached_tokens": 0,
+        "reasoning_tokens": 20
+      },
+      "warm_nonstream": {
+        "status": 200,
+        "wall_s": 0.8691575709963217,
+        "ttft_s": null,
+        "finish_reason": "stop",
+        "text": "ZULU-7-7902699B",
+        "prompt_tokens": 106979,
+        "completion_tokens": 36,
+        "cached_tokens": 103680,
+        "reasoning_tokens": 20
+      },
+      "cold_stream_ttft": {
+        "status": 200,
+        "wall_s": 16.81417708799563,
+        "ttft_s": 16.530804713998805,
+        "finish_reason": "stop"
+      },
+      "warm_stream_ttft": {
+        "status": 200,
+        "wall_s": 0.8731441959971562,
+        "ttft_s": 0.5844460340013029,
+        "finish_reason": "stop"
+      },
+      "unique_tag": "1798054511"
+    },
+    "shared_prefix": {
+      "q1": {
+        "status": 200,
+        "wall_s": 15.818683673998748,
+        "ttft_s": null,
+        "finish_reason": "stop",
+        "text": "ZULU-7-7902699B",
+        "prompt_tokens": 106959,
+        "completion_tokens": 36,
+        "cached_tokens": 0,
+        "reasoning_tokens": 20
+      },
+      "q2": {
+        "status": 200,
+        "wall_s": 1.646484001998033,
+        "ttft_s": null,
+        "finish_reason": "stop",
+        "text": "The scheduler dispatches work items to worker pools based on priority classes and locality hints. (ref 39)\n\n**What prefix caching reuses:** Prefix caching reuses the computed key-value state of identical prompt prefixes across sessions.",
+        "prompt_tokens": 106965,
+        "completion_tokens": 123,
+        "cached_tokens": 103859,
+        "reasoning_tokens": 74
+      },
+      "q2_cached_tokens": 103859,
+      "q1_prompt_tokens": 106959
+    },
+    "shared_prefix_ok": true
+  },
+  "metrics_after": {
+    "pico_qwen4_prompt_tokens_cached_total": 17223716.0,
+    "pico_qwen4_prefix_cache_hit_ratio": 0.845509
+  },
+  "finished_utc": "2026-12-23T19:36:03.851827+00:00",
+  "_summary_keys": [
+    "probe",
+    "workload"
+  ],
+  "ok": true
+}

@@ -1,0 +1,128 @@
+{
+  "probe": "concurrency",
+  "workload": "longctx-8k-seed7",
+  "workload_file": "/home/odino/git/wt-consolidation/t08/benchmarks/workloads/longctx_8192.json",
+  "model": "qwen4",
+  "level": 3,
+  "wall_window_s": 2.561,
+  "total_completion_tokens": 108,
+  "aggregate_tps": 42.17,
+  "max_requests_running_observed": 2.0,
+  "max_requests_waiting_observed": 2.0,
+  "records": [
+    {
+      "status": 200,
+      "wall_s": 2.5603850740008056,
+      "ttft_s": null,
+      "finish_reason": "stop",
+      "text": "ZULU-7-7902699B",
+      "prompt_tokens": 6766,
+      "completion_tokens": 36,
+      "cached_tokens": 4608,
+      "reasoning_tokens": 20,
+      "index": 0
+    },
+    {
+      "status": 200,
+      "wall_s": 0.8418272150011035,
+      "ttft_s": null,
+      "finish_reason": "stop",
+      "text": "ZULU-7-7902699B",
+      "prompt_tokens": 6766,
+      "completion_tokens": 36,
+      "cached_tokens": 4608,
+      "reasoning_tokens": 20,
+      "index": 1
+    },
+    {
+      "status": 200,
+      "wall_s": 0.8413157679970027,
+      "ttft_s": null,
+      "finish_reason": "stop",
+      "text": "ZULU-7-7902699B",
+      "prompt_tokens": 6766,
+      "completion_tokens": 36,
+      "cached_tokens": 4608,
+      "reasoning_tokens": 20,
+      "index": 2
+    }
+  ],
+  "metrics_samples": [
+    {
+      "ts": 1798054787.2171395,
+      "running": 1.0,
+      "waiting": 0.0,
+      "in_flight": 1.0
+    },
+    {
+      "ts": 1798054787.469004,
+      "running": 2.0,
+      "waiting": 2.0,
+      "in_flight": 4.0
+    },
+    {
+      "ts": 1798054787.7215867,
+      "running": 2.0,
+      "waiting": 2.0,
+      "in_flight": 4.0
+    },
+    {
+      "ts": 1798054787.9744413,
+      "running": 2.0,
+      "waiting": 2.0,
+      "in_flight": 4.0
+    },
+    {
+      "ts": 1798054788.2268755,
+      "running": 2.0,
+      "waiting": 0.0,
+      "in_flight": 2.0
+    },
+    {
+      "ts": 1798054788.4789937,
+      "running": 2.0,
+      "waiting": 0.0,
+      "in_flight": 2.0
+    },
+    {
+      "ts": 1798054788.7307305,
+      "running": 2.0,
+      "waiting": 0.0,
+      "in_flight": 2.0
+    },
+    {
+      "ts": 1798054788.9835355,
+      "running": 2.0,
+      "waiting": 0.0,
+      "in_flight": 2.0
+    },
+    {
+      "ts": 1798054789.2357152,
+      "running": 2.0,
+      "waiting": 0.0,
+      "in_flight": 2.0
+    },
+    {
+      "ts": 1798054789.487432,
+      "running": 2.0,
+      "waiting": 0.0,
+      "in_flight": 2.0
+    },
+    {
+      "ts": 1798054789.7394857,
+      "running": 2.0,
+      "waiting": 0.0,
+      "in_flight": 2.0
+    }
+  ],
+  "finished_utc": "2026-12-23T19:39:49.989781+00:00",
+  "_summary_keys": [
+    "probe",
+    "level",
+    "aggregate_tps",
+    "max_requests_running_observed",
+    "max_requests_waiting_observed"
+  ],
+  "ok": true,
+  "expected_max_running": 2
+}

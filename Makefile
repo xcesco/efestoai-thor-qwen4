@@ -29,10 +29,10 @@ RESULTS := benchmarks/results/$(RUN_ID)
 .PHONY: help doctor build test-engine models test-model up down migrate logs \
         test-api test-security test-agentic test-multimodal test-stability benchmark benchmark-full benchmark-status report dashboard validate update update-dry \
         mutex-status mutex-install mutex-uninstall vllm-restore \
-        test-github-workflow
+        test-github-workflow t08-phase1 t08-slots
 
 help: ## Show this help
-	@grep -E '^[a-zA-Z_-]+:.*?## .*$$' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "  \033[36m%-18s\033[0m %s\n", $$1, $$2}'
+	@grep -E '^[a-zA-Z0-9_-]+:.*?## .*$$' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "  \033[36m%-18s\033[0m %s\n", $$1, $$2}'
 
 doctor: ## Inventory platform and check prerequisites (read-only)
 	@./scripts/doctor.sh
@@ -116,6 +116,12 @@ benchmark-full: ## Launch full benchmark campaign (contexts 8K..256K, concurrenc
 
 benchmark-status: ## Show status of running/last benchmark campaign
 	@./scripts/benchmark-status.sh
+
+t08-phase1: ## T08 phase 1 — 8-slot context ladder + multimodal + prefix-cache probes (T08, issue #9)
+	@./scripts/t08-phase1.sh $(abspath $(RESULTS))-8slot
+
+t08-slots: ## T08 phase 2 — slot cycle: one detached restart per configuration (SLOTS=1|2|4|8, T08)
+	@./scripts/t08-slot-cycle.sh $(SLOTS) $(abspath $(RESULTS))-$(SLOTS)slot
 
 report: ## Generate HTML report from latest benchmark results
 	@./scripts/make-report.sh $(RESULTS)

@@ -1,0 +1,42 @@
+{
+  "slots_requested": 8,
+  "profile": "production",
+  "downtime_seconds": 12,
+  "health_wait_seconds": 10,
+  "max_slots_metric": "8",
+  "kv_cache_size_tokens": "kv_cache_size_tokens=\"2097152\"",
+  "expected_kv_tokens": 2097152,
+  "kv_ok": true,
+  "slots_metric_ok": true,
+  "concurrency-8": {
+    "ok": true,
+    "aggregate_tps": 38.61,
+    "wall_window_s": 7.458,
+    "max_requests_running_observed": 8.0,
+    "max_requests_waiting_observed": 0
+  },
+  "concurrency-9": {
+    "ok": true,
+    "aggregate_tps": 84.05,
+    "wall_window_s": 3.855,
+    "max_requests_running_observed": 8.0,
+    "max_requests_waiting_observed": 1.0
+  },
+  "needle-128k": {
+    "ok": true,
+    "n_needle_hit": 1,
+    "n_measured": 1
+  },
+  "memory": {
+    "MemTotal": "128702712 kB",
+    "MemFree": "12133288 kB",
+    "MemAvailable": "73400324 kB",
+    "SwapTotal": "33554428 kB",
+    "SwapFree": "33242108 kB",
+    "SwapCached": "59712 kB",
+    "Buffers": "38040 kB",
+    "Cached": "60811712 kB"
+  },
+  "docker_stats": "efestoai-thor-qwen4\t0.24%\t1.232GiB / 122.7GiB\t68",
+  "ok": true
+}

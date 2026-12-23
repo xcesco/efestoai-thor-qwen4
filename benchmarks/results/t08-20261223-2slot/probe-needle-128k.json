@@ -1,0 +1,69 @@
+{
+  "probe": "needle",
+  "workload": "longctx-128k-seed7",
+  "workload_file": "/home/odino/git/wt-consolidation/t08/benchmarks/workloads/longctx_131072.json",
+  "model": "qwen4",
+  "max_tokens": 64,
+  "needle_code": "ZULU-7-7902699B",
+  "context_limit": 262144,
+  "records": [
+    {
+      "status": 200,
+      "wall_s": 18.978393716002756,
+      "ttft_s": null,
+      "finish_reason": "stop",
+      "text": "ZULU-7-7902699B",
+      "prompt_tokens": 106959,
+      "completion_tokens": 36,
+      "cached_tokens": 0,
+      "reasoning_tokens": 20,
+      "phase": "warmup",
+      "needle_code": "ZULU-7-7902699B",
+      "needle_hit": true,
+      "ts": "2026-12-23T19:40:09.082656+00:00"
+    },
+    {
+      "status": 200,
+      "wall_s": 0.7830021650006529,
+      "ttft_s": null,
+      "finish_reason": "stop",
+      "text": "ZULU-7-7902699B",
+      "prompt_tokens": 106959,
+      "completion_tokens": 36,
+      "cached_tokens": 104448,
+      "reasoning_tokens": 20,
+      "phase": "measure",
+      "needle_code": "ZULU-7-7902699B",
+      "needle_hit": true,
+      "ts": "2026-12-23T19:40:09.865717+00:00"
+    }
+  ],
+  "ttft_passes": [
+    {
+      "status": 200,
+      "wall_s": 0.7794762659978005,
+      "ttft_s": 0.49601201999757905,
+      "finish_reason": "stop",
+      "pass": 0,
+      "cached_tokens_note": "usage from final SSE chunk when present"
+    },
+    {
+      "status": 200,
+      "wall_s": 0.7956266799956211,
+      "ttft_s": 0.5186385170018184,
+      "finish_reason": "stop",
+      "pass": 1,
+      "cached_tokens_note": "usage from final SSE chunk when present"
+    }
+  ],
+  "finished_utc": "2026-12-23T19:40:11.441013+00:00",
+  "_summary_keys": [
+    "probe",
+    "workload",
+    "needle_code",
+    "max_tokens"
+  ],
+  "ok": true,
+  "n_measured": 1,
+  "n_needle_hit": 1
+}

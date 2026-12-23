@@ -1,0 +1,84 @@
+{
+  "probe": "needle",
+  "workload": "longctx-253k-seed7",
+  "workload_file": "/home/odino/git/wt-consolidation/t08/benchmarks/workloads/t08_262144full_seed7.json",
+  "model": "qwen4",
+  "max_tokens": 64,
+  "needle_code": "ZULU-7-7902699B",
+  "context_limit": 262144,
+  "records": [
+    {
+      "status": 200,
+      "wall_s": 0.8929785060026916,
+      "ttft_s": null,
+      "finish_reason": "stop",
+      "text": "ZULU-7-7902699B",
+      "prompt_tokens": 260786,
+      "completion_tokens": 36,
+      "cached_tokens": 257958,
+      "reasoning_tokens": 20,
+      "phase": "warmup",
+      "needle_code": "ZULU-7-7902699B",
+      "needle_hit": true,
+      "ts": "2026-12-23T19:36:04.874091+00:00"
+    },
+    {
+      "status": 200,
+      "wall_s": 0.9109439010062488,
+      "ttft_s": null,
+      "finish_reason": "stop",
+      "text": "ZULU-7-7902699B",
+      "prompt_tokens": 260786,
+      "completion_tokens": 36,
+      "cached_tokens": 257958,
+      "reasoning_tokens": 20,
+      "phase": "measure",
+      "needle_code": "ZULU-7-7902699B",
+      "needle_hit": true,
+      "ts": "2026-12-23T19:36:05.785108+00:00"
+    },
+    {
+      "status": 200,
+      "wall_s": 0.8738846459964407,
+      "ttft_s": null,
+      "finish_reason": "stop",
+      "text": "ZULU-7-7902699B",
+      "prompt_tokens": 260786,
+      "completion_tokens": 36,
+      "cached_tokens": 257958,
+      "reasoning_tokens": 20,
+      "phase": "measure",
+      "needle_code": "ZULU-7-7902699B",
+      "needle_hit": true,
+      "ts": "2026-12-23T19:36:06.659046+00:00"
+    }
+  ],
+  "ttft_passes": [
+    {
+      "status": 200,
+      "wall_s": 0.9254721110046376,
+      "ttft_s": 0.59272491500451,
+      "finish_reason": "stop",
+      "pass": 0,
+      "cached_tokens_note": "usage from final SSE chunk when present"
+    },
+    {
+      "status": 200,
+      "wall_s": 0.9168985829965095,
+      "ttft_s": 0.6189156949985772,
+      "finish_reason": "stop",
+      "pass": 1,
+      "cached_tokens_note": "usage from final SSE chunk when present"
+    }
+  ],
+  "finished_utc": "2026-12-23T19:36:08.501624+00:00",
+  "_summary_keys": [
+    "probe",
+    "workload",
+    "needle_code",
+    "max_tokens"
+  ],
+  "ok": true,
+  "n_measured": 2,
+  "n_needle_hit": 2
+}
