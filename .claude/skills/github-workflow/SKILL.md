@@ -100,6 +100,16 @@ propria issue, i criteri di accettazione, le istruzioni operative comuni, i
 file pertinenti e i risultati sintetici delle dipendenze — mai l'intero
 contesto dell'Epic. Branch/worktree isolati quando opportuno.
 
+## Subagenti a valutazione dell'orchestratore
+
+L'orchestratore **può** delegare a subagenti specializzati (manager di stato,
+implementer, verificatore) oppure agire **direttamente** nel contesto
+principale con `ghw.sh`, in base alla propria valutazione (costo, latenza,
+sensibilità dello stato, fallimenti di subagent). Le garanzie del protocollo
+non cambiano in nessun caso: gate fail-closed, approvazione esplicita verso
+`ai:ready`, verifica indipendente (verificatore ≠ implementatore, controllato
+dal journal), lock esplicita, journal, riverifica post-scrittura su GitHub.
+
 Dipendenze: sezioni `## Dipendenze` (o `Dependencies`/`Depends on`) con token
 `#N`, `Tnn` o intervalli (`T02–T04`); i `Tnn` sono risolti dai titoli `[Tnn]`
 delle issue e dalla checklist dell'Epic (`#N … Tnn`).
