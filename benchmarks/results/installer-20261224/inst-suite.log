@@ -1,0 +1,184 @@
+
+== S1 static checks ==
+  PASS  bash -n install.sh
+  PASS  bash -n tests/installer/run-tests.sh
+  PASS  shellcheck -S error (install.sh + run-tests.sh, koalaman image)
+  PASS  S1 --help exits 0 (rc=0)
+  PASS  S1 --help documents --drafter
+
+== S2 fresh install (mocked docker/curl/ss) ==
+  PASS  S2 fresh install rc=0 (rc=0)
+  PASS  S2 summary printed
+  PASS  S2 .env is 0600
+  PASS  S2 .installer-state is 0600
+  PASS  S2 state RELEASE=1.0.1 (stable)
+  PASS  S2 state DRAFTER=agentic-fp8 (default)
+  PASS  S2 state SLOTS=4 (default)
+  PASS  S2 state CONTAINER_NAME=efestoai-qwen4
+  PASS  S2 state PORT=8000
+  PASS  S2 state BIND=127.0.0.1
+  PASS  S2 state TOKEN_PRESENT=yes
+  PASS  S2 token is 64 hex chars (openssl rand -hex 32)
+  PASS  S2 token absent from mock calls.log (argv)
+  PASS  S2 token absent from stdout/stderr
+  PASS  S2 .env health interval 60s
+  PASS  S2 .env PICO_DF2_NVFP4=0 (agentic-fp8)
+  PASS  S2 .env PICO_DFLASH2_DIR=agent checkpoint
+  PASS  S2 .env PICO_MODEL_DIR=base
+  PASS  S2 .env PICO_LORA_DIR=lora
+  PASS  S2 .env PICO_MAX_SLOTS=4
+  PASS  S2 download selectivity: 7 hf fetches (no standard drafter)
+  PASS  S2 no standard drafter downloaded
+  PASS  S2 revision marker written
+  PASS  S2 sha256 cache written
+  PASS  S2 deploy compose copied verbatim
+  PASS  S2 manifest copied
+  PASS  S2 health wait ok
+  PASS  S2 smoke /health ok
+  PASS  S2 smoke /v1/messages ok
+  PASS  S2 resync rc=0 (rc=0)
+  PASS  S2 resync detected
+  PASS  S2 resync preserves the token
+  PASS  S2 resync re-downloads nothing (sha cache hit)
+
+== S3 update: no-op, version change, rollback ==
+  PASS  S3 install ran compose up exactly once
+  PASS  S3 update no-op rc=0 (rc=0)
+  PASS  S3 update no-op message
+  PASS  S3 no-op did NOT restart the service
+  PASS  S3 install 1.0.0 rc=0 (rc=0)
+  PASS  S3 state RELEASE=1.0.0
+  PASS  S3 state SLOTS=2
+  PASS  S3 state DRAFTER=standard-fp8
+  PASS  S3 update 1.0.0->1.0.1 rc=0 (rc=0)
+  PASS  S3 state RELEASE=1.0.1 after update
+  PASS  S3 update preserves SLOTS=2
+  PASS  S3 update preserves DRAFTER
+  PASS  S3 update preserves the token
+  PASS  S3 backup directory created
+  PASS  S3 backup contains .env
+  PASS  S3 update keeps EFESTOAI_PORT=8123
+  PASS  S3 rollback run rc=1 (rc=1)
+  PASS  S3 rollback message
+  PASS  S3 rollback restored RELEASE=1.0.0
+  PASS  S3 rollback retry rc=0 (rc=0)
+  PASS  S3 retry reaches 1.0.1
+
+== S4 downloads: failure + resume ==
+  PASS  S4 interrupted download rc=1 (partial removed, clear message) (rc=1)
+  PASS  S4 interrupted download message
+  PASS  S4 re-run completes rc=0 (rc=0)
+  PASS  S4 resumed file complete (4096 bytes, sha verified)
+  PASS  S4 truncated-file resync rc=0 (rc=0)
+  PASS  S4 truncated file resumes (curl -C -)
+  PASS  S4 truncated file restored to full size
+
+== S5 drafter menu + variants ==
+  PASS  S5 menu choice 4 -> standard-nvfp4 rc=0 (rc=0)
+  PASS  S5 menu selects standard-nvfp4
+  PASS  S5 standard-nvfp4 sets PICO_DF2_NVFP4=1
+  PASS  S5 standard-nvfp4 uses Dflash2 ckpt
+  PASS  S5 standard-nvfp4 lm_head nvfp4=1
+  PASS  S5 invalid-then-valid menu rc=0 (rc=0)
+  PASS  S5 menu 9=invalid then 2=standard-fp8
+  PASS  S5 invalid choice reported on the tty
+  PASS  S5 menu Enter=default rc=0 (rc=0)
+  PASS  S5 menu Enter selects the default
+  PASS  S5 --drafter agentic-fp8 rc=0 (rc=0)
+  PASS  S5 agentic-fp8 -> agent ckpt
+  PASS  S5 agentic-fp8 knobs 0/0
+  PASS  S5 --drafter standard-fp8 rc=0 (rc=0)
+  PASS  S5 standard-fp8 -> standard ckpt
+  PASS  S5 standard-fp8 knobs 0/0
+  PASS  S5 --drafter agentic-nvfp4 rc=0 (rc=0)
+  PASS  S5 agentic-nvfp4 -> agent ckpt
+  PASS  S5 agentic-nvfp4 knobs 1/1
+  PASS  S5 --drafter standard-nvfp4 rc=0 (rc=0)
+  PASS  S5 standard-nvfp4 -> standard ckpt
+  PASS  S5 standard-nvfp4 knobs 1/1
+  PASS  S5 --drafter bogus rc=1 (rc=1)
+  PASS  S5 bogus variant message
+
+== S6 tty handling ==
+  PASS  S6 no-tty interactive rc=1 (rc=1)
+  PASS  S6 no-tty message
+  PASS  S6 no-tty remediation mentions --non-interactive
+  PASS  S6 /dev/null tty (EOF) completes with defaults rc=0 (rc=0)
+  PASS  S6 EOF defaults to agentic-fp8
+  PASS  S6 LAN bind with generated token rc=0 (rc=0)
+  PASS  S6 LAN bind recorded
+  PASS  S6 empty --api-key-file rc=1 (rc=1)
+  PASS  S6 empty key file message
+
+== S7 usage errors + malicious inputs ==
+  PASS  S7 --port 99999 rejected (rc=1)
+  PASS  S7 --port abc rejected (rc=1)
+  PASS  S7 --slots 0 rejected (rc=1)
+  PASS  S7 --container-name ../evil rejected (rc=1)
+  PASS  S7 --bind 'a b' rejected (rc=1)
+  PASS  S7 unknown option rejected (rc=1)
+  PASS  S7 --version without value rc=2 (rc=2)
+  PASS  S7 --drafter without value rc=2 (rc=2)
+
+== S8 collisions, disk, versions ==
+  PASS  S8 busy port (foreign) rc=1 (rc=1)
+  PASS  S8 busy port message
+  PASS  S8 busy port (owned) proceeds rc=0 (rc=0)
+  PASS  S8 owned-port message
+  PASS  S8 foreign container name rc=1 (rc=1)
+  PASS  S8 foreign name message
+  PASS  S8 insufficient disk rc=1 (rc=1)
+  PASS  S8 insufficient disk message
+  PASS  S8 --version 9.9.9 rejected (rc=1)
+  PASS  S8 unknown version lists known releases
+  PASS  S8 --version 2.0.0-rc1 rejected (rc=1)
+
+== S9 configure: change, rollback, no-change ==
+  PASS  S9 configure rollback rc=1 (rc=1)
+  PASS  S9 configure rollback message
+  PASS  S9 rollback restored SLOTS=4
+  PASS  S9 configure rc=0 (rc=0)
+  PASS  S9 configure applied SLOTS=2
+  PASS  S9 configure wrote PICO_MAX_SLOTS=2
+  PASS  S9 configure no-change rc=0 (rc=0)
+  PASS  S9 configure no-change message
+
+== S10 --no-start, --check, --dry-run ==
+  PASS  S10 --no-start rc=0 (rc=0)
+  PASS  S10 --no-start message
+  PASS  S10 --no-start never runs compose up
+  PASS  S10 --no-start still saves state
+  PASS  S10 --check rc=0 (rc=0)
+  PASS  S10 --check does not create the install dir
+  PASS  S10 --check reports fresh
+  PASS  S10 --dry-run (fresh) rc=0 (rc=0)
+  PASS  S10 --dry-run (fresh) creates nothing
+  PASS  S10 --dry-run on existing install is non-mutating (dir identical)
+
+== S11 user values win; python3 backend ==
+  PASS  S11 custom port/alias/slots rc=0 (rc=0)
+  PASS  S11 state PORT=8123
+  PASS  S11 state ALIAS=mymodel
+  PASS  S11 state SLOTS=2
+  PASS  S11 .env EFESTOAI_PORT=8123
+  PASS  S11 .env PICO_ALIAS=mymodel
+  PASS  S11 smoke serves the custom alias
+  PASS  S11 jq-less PATH hides jq
+  PASS  S11 fresh install with python3 backend (no jq) rc=0 (rc=0)
+  PASS  S11 python backend state ok
+  PASS  S11 python backend ran
+
+== G compose gates (real docker) ==
+  PASS  G repo compose config -q (--env-file .env.example)
+  PASS  G historical --profile calls still resolve (informational)
+  PASS  G installer gate run rc=0 (rc=0)
+  PASS  G deploy compose config (installer-generated .env)
+  PASS  G single service efestoai-qwen4
+  PASS  G no profiles in the resolved config
+  PASS  G healthcheck interval 60s
+  PASS  G host port 8123 -> internal 8000 (user value precedence)
+  PASS  G deploy compose fails closed (EFESTOAI_IMAGE missing)
+
+==============================================
+PASS=156 FAIL=0 SKIP=0
+==============================================
