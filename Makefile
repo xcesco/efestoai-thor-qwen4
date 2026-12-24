@@ -4,32 +4,33 @@
 SHELL := /bin/bash
 .DEFAULT_GOAL := help
 
-# Service port: single source of truth is the local .env (PICO_PORT). Since the
-# 2026-12-21 switchover Pico replaced the vLLM qwen4 service on port 8000.
-# Empty result (no .env) degrades gracefully to the project defaults below,
-# which match the compose :- default (8000 since T02); CLI/env override still
-# wins (PORT=… make up).
-PORT ?= $(shell sed -n 's/^PICO_PORT=//p' .env 2>/dev/null | head -1)
+# Service port: single source of truth is the local .env — installer-managed
+# EFESTOAI_PORT first, then the legacy PICO_PORT (compose simplification,
+# issue #15). Since the 2026-12-21 switchover Pico replaced the vLLM qwen4
+# service on port 8000. Empty result (no .env) degrades gracefully to the
+# project defaults below, which match the compose :- default (8000 since T02);
+# CLI/env override still wins (PORT=… make up).
+PORT ?= $(shell for k in EFESTOAI_PORT PICO_PORT; do v=$$(sed -n "s/^$$k=//p" .env 2>/dev/null | head -1); if [ -n "$$v" ]; then echo "$$v"; break; fi; done)
 PORT := $(if $(strip $(PORT)),$(strip $(PORT)),8000)
 # Host bind address for the client-facing URL: same source of truth as the
-# compose `ports:` mapping (PICO_BIND in .env). Fallback 127.0.0.1 =
-# localhost-only (AGENTS.md rule 2); 0.0.0.0 authorized 2026-12-20.
-HOST ?= $(shell sed -n 's/^PICO_BIND=//p' .env 2>/dev/null | head -1)
+# compose `ports:` mapping (EFESTOAI_BIND, then legacy PICO_BIND in .env).
+# Fallback 127.0.0.1 = localhost-only (AGENTS.md rule 2); 0.0.0.0 authorized
+# 2026-12-20.
+HOST ?= $(shell for k in EFESTOAI_BIND PICO_BIND; do v=$$(sed -n "s/^$$k=//p" .env 2>/dev/null | head -1); if [ -n "$$v" ]; then echo "$$v"; break; fi; done)
 HOST := $(if $(strip $(HOST)),$(strip $(HOST)),127.0.0.1)
-# Compose profile selection: standard | uncensored | production (Phase 7A).
-# The three profiles are mutually exclusive (same port + container name).
-# DEFAULT since T02 (2026-12-23): production — the validated U-fp8 reference
-# preset (fp8 dense/KV, 8 slots x 262144 ctx, uncensored LoRA, vision on;
-# docs/config-production-20261221.md). Override per invocation:
-#   make up PROFILE=standard
-PROFILE ?= production
+# Compose profiles RETIRED (issue #15, 2026-12-24): the standard/uncensored/
+# production profiles are now ONE service whose defaults ARE the validated
+# production preset (docs/config-production-20261221.md). `make up PROFILE=x`
+# still parses (PROFILE is ignored); historical campaign scripts that call it
+# keep working, direct `--profile` compose calls need adapting (see
+# reports/one-command-installer/REPORT.md).
 RUN_ID ?= $(shell date +%Y%m%d-%H%M%S)
 RESULTS := benchmarks/results/$(RUN_ID)
 
 .PHONY: help doctor build test-engine models test-model up down migrate logs \
         test-api test-security test-agentic test-multimodal test-stability benchmark benchmark-full benchmark-status report dashboard validate update update-dry \
         mutex-status mutex-install mutex-uninstall vllm-restore \
-        test-github-workflow t08-phase1 t08-slots test-ci verify-pins t09
+        test-github-workflow test-installer t08-phase1 t08-slots test-ci verify-pins t09
 
 help: ## Show this help
 	@grep -E '^[a-zA-Z0-9_-]+:.*?## .*$$' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "  \033[36m%-18s\033[0m %s\n", $$1, $$2}'
@@ -42,7 +43,7 @@ build: ## Build Docker images (pins verified first; OCI metadata from the checko
 	@PICO_SHA=$$(git -C upstream/pico-thor-qwen4 rev-parse HEAD 2>/dev/null || echo unknown); \
 	BUILD_SHA=$$(git rev-parse HEAD 2>/dev/null || echo unknown); \
 	export PICO_SHA BUILD_SHA; \
-	docker compose --profile production build
+	docker compose build
 
 test-engine: ## Run engine self-tests without model (kernel/loader/antiloop/spec-tree)
 	@./scripts/test-engine.sh
@@ -59,20 +60,17 @@ models-list: ## Show installed model inventory and revision pins
 test-model: ## Validate inference with the real model (requires dedicated memory window, see R-03)
 	@./scripts/test-model.sh
 
-up: ## Start the inference service (PROFILE=standard|uncensored|production; default production) on $(HOST):$(PORT)
+up: ## Start the inference service (single service; profiles retired, issue #15) on $(HOST):$(PORT)
 	@./scripts/gpu-mutex.sh ensure-pico-exclusive
 	@# Container name: efestoai-thor-qwen4 (T06 migration 2026-12-23: the
 	@# legacy pico-qwen4 container is gone — the legacy fallback is retired).
-	@cur=$$(docker inspect -f '{{ index .Config.Labels "com.docker.compose.service" }}' efestoai-thor-qwen4 2>/dev/null || true); \
-	if [ -n "$$cur" ] && [ "$$cur" != "pico-$(PROFILE)" ]; then \
-		echo "Profile switch: stopping service '$$cur' (profiles are mutually exclusive)"; \
-		docker compose --profile standard --profile uncensored --profile production down; \
-	fi; \
-	PICO_PORT=$(PORT) PICO_HOST=$(HOST) docker compose --profile $(PROFILE) up -d
-	@echo "Service [$(PROFILE)]: http://$(HOST):$(PORT)/  (dashboard + API)"
+	@# Profiles retired (issue #15): the compose defaults ARE the production
+	@# preset; the old profile-switch guard is gone with them.
+	docker compose up -d
+	@echo "Service: http://$(HOST):$(PORT)/  (dashboard + API)"
 
-down: ## Stop the inference service (any profile)
-	@docker compose --profile standard --profile uncensored --profile production down
+down: ## Stop the inference service
+	@docker compose down
 
 migrate: ## T06 runtime migration: legacy project pico-qwen4 -> efestoai-thor-qwen4 (detached; watchdog + trap auto-restore; RUN_REPO/HEALTH_TIMEOUT/DRY_RUN env)
 	@./scripts/migrate-container.sh
@@ -147,6 +145,9 @@ update-dry: ## Preview the transactional update plan (no changes; REF=... option
 
 test-github-workflow: ## Run the GitHub Agentic Workflow protocol tests (mock gh, isolated state)
 	@./tests/github-workflow/run-tests.sh
+
+test-installer: ## Run the install.sh automated test suite (mocks + compose gates, no GPU)
+	@./tests/installer/run-tests.sh
 
 test-ci: ## Static CI without GPU/service: pins + shellcheck + bash -n + compose config + ghw tests (T11)
 	@./scripts/test-ci.sh

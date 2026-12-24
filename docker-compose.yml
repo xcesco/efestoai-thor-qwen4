@@ -1,173 +1,139 @@
-# efestoai-thor-qwen4 — inference service
+# efestoai-thor-qwen4 — inference service (repo checkout: dev + production)
 #
-# Naming (T01, 2026-12-23): project/container/image unified under
-# efestoai-thor-qwen4 (repo xcesco/efestoai-thor-qwen4). PICO_* env vars,
-# service names (pico-*) and the Pico engine references are upstream names,
-# preserved on purpose. T06 (2026-12-23): the runtime migration recreated the
-# Odino container under the unified name (scripts/migrate-container.sh,
-# `make migrate`); the legacy `pico-qwen4` compose project is removed and the
-# legacy-name fallbacks in gpu-mutex.sh / the `make up` guard are retired.
+# COMPOSE SIMPLIFICATION (issue #15, 2026-12-24): the three profiles
+# (pico-standard / pico-uncensored / pico-production), their mutual-exclusion
+# guards and the x-pico-base anchor are RETIRED — one service. The defaults
+# ARE the validated production preset (campaign 7U, 2026-12-21: fp8 dense/kv,
+# abliteration LoRA, 8 slots x 262144 ctx, vision on; 322.0 tok/s aggregate at
+# 8 concurrent sessions) and every knob stays env-overridable from the local
+# .env, so the retired profiles are now plain variable combinations:
 #
-# Three mutually exclusive profiles share the SAME model/drafter weights (single
-# ./models mount, no checkpoint duplication) and the same port/container name:
+#   standard   -> PICO_LORA_DIR="" PICO_MAX_SLOTS=4 ... (no LoRA)
+#   uncensored -> PICO_LORA_DIR=/models/<lora> (the default below)
+#   production -> the defaults as written (8 slots, fp8/fp8)
 #
-#   docker compose --profile standard    up -d   # Pico Standard (no LoRA)
-#   docker compose --profile uncensored up -d   # Pico Uncensored (+ abliteration LoRA)
-#   docker compose --profile production  up -d   # U-fp8 production (uncensored, 8 slots x 256K)
+# DEPLOYMENT VARS: EFESTOAI_* (written by install.sh, issue #15) win over the
+# legacy PICO_* deployment vars; the nested `EFESTOAI_* :- PICO_* :- default`
+# fallbacks migrate old .env files without edits. The deploy-only compose
+# (release artifact: no build context, no profiles, no defaults) lives in
+# deploy/docker-compose.yml and is installed next to each .env.
 #
-# `make up` (Makefile) DEFAULTS TO the production profile since T02
-# (2026-12-23); the other two remain one flag away (PROFILE=standard|uncensored).
+# `make up` / `make down` / `make build` operate on the single service.
+# HISTORICAL SCRIPTS (phase7bc.sh, calib-7d*.sh, t08-slot-cycle.sh,
+# switchover-pico.sh, migrate-container.sh) still reference the retired
+# profiles / service names — they are kept as evidence; adapt before re-run
+# (see reports/one-command-installer/REPORT.md).
 #
-# Selecting one profile and then the other requires recreating the container
-# (down + up); running both at once is impossible by design (same port and
-# container_name efestoai-thor-qwen4) and is never wanted (two model copies
-# in RAM).
+# Service port: 8000 since the 2026-12-21 switchover, when Pico REPLACED the
+# vLLM qwen4 service (same port, same served-model name 'qwen4', same API
+# token) so Claude Code keeps working unchanged. See
+# docs/switchover-qwen4-pico-20261221.md.
 #
-# Service port: PICO_PORT in the local .env — 8000 since the 2026-12-21
-# switchover, when Pico REPLACED the vLLM qwen4 service (same port, same
-# served-model name 'qwen4', same API token) so Claude Code keeps working
-# unchanged. The qwen4 container is kept stopped (restart=no) as rollback;
-# the gpu-mutex watcher remains as a safety net. See
-# docs/switchover-qwen4-pico-20261221.md. The no-.env fallback default is
-# PICO_PORT=8000 (T02, 2026-12-23: the pre-switchover 8030 fallback is retired;
-# the service lives on 8000 permanently).
-#
-# Host bind address is configurable via PICO_BIND (.env); default 127.0.0.1
-# (localhost-only, AGENTS.md rule 2). Setting PICO_BIND=0.0.0.0 exposes the
-# API + web console on all interfaces — explicitly authorized by the user on
-# 2026-12-20. Since the switchover an API key IS set (PICO_API_KEY in .env,
-# never committed): Bearer / x-api-key accepted on every endpoint.
-# The retired qwen4 service used port 8000; neon-* containers are untouched.
+# Host bind: default 127.0.0.1 (localhost-only, AGENTS.md rule 2); 0.0.0.0
+# exposes the API + web console on all interfaces (authorized 2026-12-20)
+# TOGETHER WITH PICO_API_KEY (the entrypoint warns on a non-loopback bind
+# without a key). The local .env on Odino uses 0.0.0.0 + key.
 
 # Explicit compose project name: stable across checkouts (the directory name
 # would otherwise leak in, e.g. "t01" in a worktree).
-name: efestoai-thor-qwen4
-
-x-pico-base: &pico-base
-  build:
-    context: .
-    target: runtime
-    # Traceable build (T11): pins verified by scripts/verify-pins.sh;
-    # `make build` exports the actual PICO_SHA/BUILD_SHA of the checkout.
-    # The defaults below match the Dockerfile ARG defaults.
-    args:
-      PICO_REF: ${PICO_REF:-v0.12.0}
-      PICO_SHA: ${PICO_SHA:-6b747da37d307580f82c409b106fa0ce4ee23f9a}
-      BUILD_SHA: ${BUILD_SHA:-unknown}
-      IMAGE_VERSION: ${IMAGE_VERSION:-1.0.0}
-  # The default :runtime image is the 7E-validated CUDA 13.5.1 build (MoE prefill
-  # mode 9; see docs/report-7e-20261221.md). PICO_IMAGE lets an alternative image
-  # (e.g. the previous CUDA 13.2.0/mode-5 build, kept tagged as a rollback) be
-  # used without editing this file.
-  image: ${PICO_IMAGE:-efestoai-thor-qwen4:runtime}
-  container_name: efestoai-thor-qwen4
-  restart: unless-stopped
-  ports:
-    - "${PICO_BIND:-127.0.0.1}:${PICO_PORT:-8000}:${PICO_PORT:-8000}"
-  volumes:
-    - ./models:/models:ro
-  environment: &pico-env
-    PICO_MODEL_DIR: /models/${PICO_MODEL_NAME:-Qwen4-35B-A3B-NVFP4}
-    PICO_DFLASH2_DIR: /models/${PICO_DFLASH2_NAME:-Qwen4-35B-A3B-DFlash2-Agent}
-    # Served model name: 'qwen4' by default — the name the retired vLLM
-    # service used, preserved since the 2026-12-21 switchover (.env.example).
-    PICO_ALIAS: ${PICO_ALIAS:-qwen4}
-    # Defaults = production preset (8 slots × 262144 ctx, dense/kv fp8);
-    # env-overridable — pico-production re-pins them to 8/fp8 (see below).
-    PICO_MAX_SLOTS: ${PICO_MAX_SLOTS:-8}
-    PICO_MAX_CONTEXT: ${PICO_MAX_CONTEXT:-262144}
-    PICO_DENSE_DTYPE: ${PICO_DENSE_DTYPE:-fp8}
-    PICO_KV_DTYPE: ${PICO_KV_DTYPE:-fp8}
-    PICO_KV_RAM_CACHE_GB: ${PICO_KV_RAM_CACHE_GB:-0}
-    PICO_API_KEY: ${PICO_API_KEY:-}
-    # Memory-tight shared mode knobs (risk R-03): PLE userspace cache is
-    # host RAM (safetensors.cpp, 0..8192 MiB, default 2048) — it does NOT
-    # consume GPU VRAM; use PICO_EXTRA_ARGS (e.g. --no-vision) for VRAM.
-    PICO_PLE_CACHE_MB: ${PICO_PLE_CACHE_MB:-2048}
-    PICO_EXTRA_ARGS: ${PICO_EXTRA_ARGS:-}
-    # Phase 6 SM-calibration knobs (defaults = upstream values tuned for
-    # 14-SM DRIVE Thor; allowed values: 1,2,3,4,7,14 — see pick_df_batch_splits
-    # in kernels/dflash2.cu and PICO_QSA_VER_SPLITS/BSPLITS in kernels/qsa.cu).
-    PICO_DF_SPLITS: ${PICO_DF_SPLITS:-7}
-    PICO_QSA_VER_SPLITS: ${PICO_QSA_VER_SPLITS:-7}
-    PICO_QSA_BSPLITS: ${PICO_QSA_BSPLITS:-7}
-    # Phase 6c runtime knobs (empty/unset = upstream defaults):
-    #   PICO_DDTREE: auto (default) | 0 (linear DFlash2) | 4..16 fixed tree budget
-    #   PICO_DF2_NVFP4: empty (default, FP8 drafter) | 1 (NVFP4 drafter + lm_head)
-    #   PICO_MOE_FUSE_HC4: 0 (default) | 1 (MoE HC4 fusion on decode path)
-    PICO_DDTREE: ${PICO_DDTREE:-auto}
-    PICO_DF2_NVFP4: ${PICO_DF2_NVFP4:-}
-    PICO_MOE_FUSE_HC4: ${PICO_MOE_FUSE_HC4:-0}
-    # Phase 6d GDN/L2 knobs. Careful with empty-vs-unset semantics:
-    #   PICO_L2_PIN_GDN: empty = off (default); positive MiB pins GDN state
-    #     into persisting L2 (clamped to device max); negative = streaming
-    #   PICO_GDN_L2_OUTFP8: upstream default is ON -> pass 1 (empty would
-    #     mean atoi("")=0 = OFF, flipping the default!)
-    #   PICO_GDN_DEFER_M: upstream default 4 -> pass 4 (empty clamps to 1)
-    PICO_L2_PIN_GDN: ${PICO_L2_PIN_GDN:-}
-    PICO_GDN_L2_OUTFP8: ${PICO_GDN_L2_OUTFP8:-1}
-    PICO_GDN_DEFER_M: ${PICO_GDN_DEFER_M:-4}
-    PICO_HOST: 0.0.0.0   # server bind inside container; host exposure is PICO_BIND (ports:)
-    PICO_PORT: ${PICO_PORT:-8000}
-  deploy:
-    resources:
-      reservations:
-        devices:
-          - driver: nvidia
-            count: all
-            capabilities: [gpu]
-  healthcheck:
-    test: ["CMD-SHELL", "curl -fsS http://127.0.0.1:${PICO_PORT:-8000}/health || exit 1"]
-    interval: 30s
-    timeout: 5s
-    retries: 5
-    # start_period covers the documented COLD model load (~6 min, single-core
-    # dequant; T04/T05 measurement 2026-12-23): the engine binds the port only
-    # after "Engine ready", so /health fails during load. With the old 120s
-    # start_period a cold start would be flagged (transiently) UNHEALTHY at
-    # ~270s (start_period + 5 retries x 30s) while still loading. T06 raised
-    # it to 480s so the first healthy check lands after a full cold load.
-    start_period: 480s
+name: ${EFESTOAI_PROJECT_NAME:-efestoai-thor-qwen4}
 
 services:
-  # Pico Standard: RadixArk/Qwen4-35B-A3B-NVFP4 + DFlash2-Agent, no LoRA.
-  # Experimental reference configuration (Phase 4-6 baseline).
-  pico-standard:
-    <<: *pico-base
-    profiles: ["standard"]
+  efestoai-thor-qwen4:
+    build:
+      context: .
+      target: runtime
+      # Traceable build (T11): pins verified by scripts/verify-pins.sh;
+      # `make build` exports the actual PICO_SHA/BUILD_SHA of the checkout.
+      # The defaults below match the Dockerfile ARG defaults.
+      args:
+        PICO_REF: ${PICO_REF:-v0.12.0}
+        PICO_SHA: ${PICO_SHA:-6b747da37d307580f82c409b106fa0ce4ee23f9a}
+        BUILD_SHA: ${BUILD_SHA:-unknown}
+        IMAGE_VERSION: ${IMAGE_VERSION:-1.0.0}
+    # The default :runtime image is the 7E-validated CUDA 13.5.1 build (MoE
+    # prefill mode 9; docs/report-7e-20261221.md). EFESTOAI_IMAGE / PICO_IMAGE
+    # select an alternative image (e.g. a rollback tag) without editing this
+    # file. Install.sh-generated installs pin repo@digest instead.
+    image: ${EFESTOAI_IMAGE:-${PICO_IMAGE:-efestoai-thor-qwen4:runtime}}
+    container_name: ${EFESTOAI_CONTAINER_NAME:-${PICO_CONTAINER_NAME:-efestoai-thor-qwen4}}
+    restart: unless-stopped
+    ports:
+      # host bind : host port : container-internal port. The internal port is
+      # the SAME knob as the engine's PICO_PORT (one port on both sides, as
+      # before); the deploy-only compose splits host EFESTOAI_PORT from
+      # internal PICO_PORT explicitly.
+      - "${EFESTOAI_BIND:-${PICO_BIND:-127.0.0.1}}:${EFESTOAI_PORT:-${PICO_PORT:-8000}}:${EFESTOAI_PORT:-${PICO_PORT:-8000}}"
+    volumes:
+      # Repo checkout: ./models (download-models.sh layout). Installer-managed
+      # installs set EFESTOAI_MODELS_DIR to their absolute models directory.
+      - ${EFESTOAI_MODELS_DIR:-./models}:/models:ro
     environment:
-      <<: *pico-env
-      # No LoRA adapter: abliteration subspace projection disabled.
-      PICO_LORA_DIR: ""
-
-  # Pico Uncensored: same weights + OpenUncensored abliteration LoRA
-  # (rank-2 orthogonal subspace projection, 26 layers 8-33, loaded natively
-  # by the engine's --lora path; see docs/phase7a-uncensored.md).
-  pico-uncensored:
-    <<: *pico-base
-    profiles: ["uncensored"]
-    environment:
-      <<: *pico-env
+      # Checkpoint directories (container-internal /models paths; basenames
+      # under the host models mount). Defaults = production preset.
+      PICO_MODEL_DIR: /models/${PICO_MODEL_NAME:-Qwen4-35B-A3B-NVFP4}
+      PICO_DFLASH2_DIR: /models/${PICO_DFLASH2_NAME:-Qwen4-35B-A3B-DFlash2-Agent}
+      # Abliteration LoRA (rank-2 orthogonal subspace projection, 26 layers
+      # 8-33; docs/phase7a-uncensored.md). The retired `standard` profile set
+      # this to "" — now a plain .env override (PICO_LORA_DIR=).
       PICO_LORA_DIR: /models/${PICO_LORA_NAME:-Qwen4-35B-A3B-Uncensored-LoRA}
-
-  # Pico Production: the validated U-fp8 configuration (campaign 7U, 2026-12-21;
-  # benchmarks/results/7u-20261221/u-fp8-8slot/) — fp8 dense + kv-fp8 +
-  # abliteration LoRA, 8 slots x 262144 context, vision tower on.
-  # Performance (8 slots @64K measured): 322.0 tok/s aggregate at 8 concurrent
-  # sessions (project max), 234.7 tok/s single-session code-edit, best TTFT of
-  # all campaigns. The knobs below are DELIBERATELY pinned (not env-overridable):
-  # this profile is the reproducible "production" preset.
-  # Multimodal: images fully supported (<=32 parts/req; base64, data: URL,
-  # http:// fetch, file:// with PICO_ALLOW_LOCAL_IMAGE_PATHS); "video" = send
-  # frames as multiple image parts (engine has no video decoder); NO audio
-  # (the checkpoint ships no audio tower). See docs/config-production-20261221.md.
-  pico-production:
-    <<: *pico-base
-    profiles: ["production"]
-    environment:
-      <<: *pico-env
-      PICO_LORA_DIR: /models/${PICO_LORA_NAME:-Qwen4-35B-A3B-Uncensored-LoRA}
-      PICO_MAX_SLOTS: 8
-      PICO_MAX_CONTEXT: 262144
-      PICO_DENSE_DTYPE: fp8
-      PICO_KV_DTYPE: fp8
+      # Served model name: 'qwen4' by default — the name the retired vLLM
+      # service used, preserved since the 2026-12-21 switchover.
+      PICO_ALIAS: ${PICO_ALIAS:-qwen4}
+      # Engine configuration: defaults = production preset (campaign 7U:
+      # 322.0 tok/s aggregate at 8 slots). Env-overridable — the retired
+      # production profile pinned these; they are now the defaults.
+      PICO_MAX_SLOTS: ${PICO_MAX_SLOTS:-8}
+      PICO_MAX_CONTEXT: ${PICO_MAX_CONTEXT:-262144}
+      PICO_DENSE_DTYPE: ${PICO_DENSE_DTYPE:-fp8}
+      PICO_KV_DTYPE: ${PICO_KV_DTYPE:-fp8}
+      PICO_KV_RAM_CACHE_GB: ${PICO_KV_RAM_CACHE_GB:-0}
+      PICO_API_KEY: ${PICO_API_KEY:-}
+      # Memory-tight shared mode knobs (risk R-03): PLE userspace cache is
+      # host RAM (safetensors.cpp, 0..8192 MiB, default 2048) — it does NOT
+      # consume GPU VRAM; use PICO_EXTRA_ARGS (e.g. --no-vision) for VRAM.
+      PICO_PLE_CACHE_MB: ${PICO_PLE_CACHE_MB:-2048}
+      PICO_EXTRA_ARGS: ${PICO_EXTRA_ARGS:-}
+      # Phase 6 SM-calibration knobs (defaults = upstream values tuned for
+      # 14-SM DRIVE Thor; allowed values: 1,2,3,4,7,14 — see pick_df_batch_splits
+      # in kernels/dflash2.cu and PICO_QSA_VER_SPLITS/BSPLITS in kernels/qsa.cu).
+      PICO_DF_SPLITS: ${PICO_DF_SPLITS:-7}
+      PICO_QSA_VER_SPLITS: ${PICO_QSA_VER_SPLITS:-7}
+      PICO_QSA_BSPLITS: ${PICO_QSA_BSPLITS:-7}
+      # Phase 6c runtime knobs (empty/unset = upstream defaults):
+      #   PICO_DDTREE: auto (default) | 0 (linear DFlash2) | 4..16 fixed tree budget
+      #   PICO_DF2_NVFP4: empty (default, FP8 drafter) | 1 (NVFP4 drafter + lm_head)
+      #   PICO_MOE_FUSE_HC4: 0 (default) | 1 (MoE HC4 fusion on decode path)
+      PICO_DDTREE: ${PICO_DDTREE:-auto}
+      PICO_DF2_NVFP4: ${PICO_DF2_NVFP4:-}
+      PICO_MOE_FUSE_HC4: ${PICO_MOE_FUSE_HC4:-0}
+      # Phase 6d GDN/L2 knobs. Careful with empty-vs-unset semantics:
+      #   PICO_L2_PIN_GDN: empty = off (default); positive MiB pins GDN state
+      #     into persisting L2 (clamped to device max); negative = streaming
+      #   PICO_GDN_L2_OUTFP8: upstream default is ON -> pass 1 (empty would
+      #     mean atoi("")=0 = OFF, flipping the default!)
+      #   PICO_GDN_DEFER_M: upstream default 4 -> pass 4 (empty clamps to 1)
+      PICO_L2_PIN_GDN: ${PICO_L2_PIN_GDN:-}
+      PICO_GDN_L2_OUTFP8: ${PICO_GDN_L2_OUTFP8:-1}
+      PICO_GDN_DEFER_M: ${PICO_GDN_DEFER_M:-4}
+      PICO_HOST: 0.0.0.0   # server bind inside container; host exposure is EFESTOAI_BIND/PICO_BIND (ports:)
+      PICO_PORT: ${EFESTOAI_PORT:-${PICO_PORT:-8000}}
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://127.0.0.1:${EFESTOAI_PORT:-${PICO_PORT:-8000}}/health || exit 1"]
+      # 60s cadence (compose simplification, issue #15: aligned with the
+      # installer-generated EFESTOAI_HEALTH_* defaults; was 30s).
+      interval: ${EFESTOAI_HEALTH_INTERVAL:-60s}
+      timeout: ${EFESTOAI_HEALTH_TIMEOUT:-5s}
+      retries: ${EFESTOAI_HEALTH_RETRIES:-5}
+      # start_period covers the documented COLD model load (~6 min, single-core
+      # dequant; T04/T05 measurement 2026-12-23): the engine binds the port only
+      # after "Engine ready", so /health fails during load. 480s (T06) so the
+      # first healthy check lands after a full cold load.
+      start_period: ${EFESTOAI_HEALTH_START_PERIOD:-480s}
