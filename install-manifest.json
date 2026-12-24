@@ -1,0 +1,613 @@
+{
+  "schema_version": 1,
+  "product": "efestoai-thor-qwen4",
+  "description": "Versioned release manifest for the one-command installer/updater (issue #15). Authoritative pins: stable release, ARM64 image digest, checkpoint revisions, per-file sha256, prerequisites, per-slot memory. The installer resolves the release from here (GitHub release + Docker Hub coherence checked at generation time); --version selects an entry; an unknown/incomplete release fails explicitly.",
+  "generated_at": "2026-12-24",
+  "generator": "issue #15 (manual, from models/MANIFEST.json + GitHub release 1.0.1 + docker manifest inspect)",
+  "stable": "1.0.1",
+  "compose_file": "deploy/docker-compose.yml",
+  "compose_sha256": "000e399d452c41cdb9425962d26c8bbe8338e08c4170445a189aae2fc54402d6",
+  "prerequisites": {
+    "arch": [
+      "aarch64"
+    ],
+    "os": "linux",
+    "commands": [
+      "docker",
+      "curl",
+      "openssl",
+      "sha256sum",
+      "awk",
+      "sed",
+      "flock"
+    ],
+    "json_tool_one_of": [
+      "jq",
+      "python3"
+    ],
+    "docker_compose": "compose v2 plugin",
+    "gpu": "NVIDIA Jetson AGX Thor (SM110/SM110a); NVIDIA container runtime or --gpus",
+    "notes": "No clone/build, no global Python/PyTorch/HF CLI: weights are fetched with curl from huggingface.co at the pinned revisions."
+  },
+  "releases": {
+    "1.0.1": {
+      "image_repo": "xcesco/efestoai-thor-qwen4",
+      "image_tag": "1.0.1",
+      "image_digest": "sha256:438b0a054e876d32422fcf120bbc0affe338c8a039d1d8e180993379b06ee293",
+      "image_arch": "linux/arm64",
+      "pico_version": "v0.12.0",
+      "released": "2026-12-24",
+      "github_release": "https://github.com/xcesco/efestoai-thor-qwen4/releases/tag/1.0.1",
+      "models": {
+        "Qwen4-35B-A3B-NVFP4": {
+          "repo": "RadixArk/Qwen4-35B-A3B-NVFP4",
+          "revision": "b5e5f103d0413640b83981af5b9cb932fd0e6d53",
+          "role": "base",
+          "total_size_bytes": 46920530524,
+          "files": {
+            "LICENSE": {
+              "size": 11544,
+              "sha256": "bbedc3fda3305820b977265f01b8619d87570a6739de3a5582c3464840f1e57a"
+            },
+            "README-tokenizer.md": {
+              "size": 7431,
+              "sha256": "2470b1f6cfb53ba6315270c97cf290e8cd5458a491cc5cd5a47c64709428df75"
+            },
+            "README.md": {
+              "size": 7099,
+              "sha256": "d0d5ea8db615468f501e86ffd82161b54f0aa2dbccf68913ab9e245abe8bb969"
+            },
+            "config.json": {
+              "size": 26083,
+              "sha256": "a8ef46632c62dbc4a69372d806da844df0a7add1da899a8c9d4b973666f684e7"
+            },
+            "configuration.json": {
+              "size": 29,
+              "sha256": "8fa209ef18ac53dea0c47cf8d6f4e92c907565a4971bee413c1772e314a251fa"
+            },
+            "encoding_qwen4.py": {
+              "size": 32745,
+              "sha256": "65b904c1196040fce39387469b9c94a80d005a031eef441fdcdc282f2ee50ad7"
+            },
+            "generation_config.json": {
+              "size": 201,
+              "sha256": "fd7aeda4b1c5c23c80381ab32a06bde66a1da9a0266a3ae75eff7395c83a09fc"
+            },
+            "hf_quant_config.json": {
+              "size": 19278,
+              "sha256": "dacf3dea8f63a9bc102a4b87368266b19af6a5d1a15284921ce8e1f2902fe228"
+            },
+            "model-00001-of-00011.safetensors": {
+              "size": 4320101152,
+              "sha256": "566336d97ebfd9aeb83093cf024d40a73240790201dc6c4010e3aa442f189f63"
+            },
+            "model-00002-of-00011.safetensors": {
+              "size": 4320101160,
+              "sha256": "8cb0444328c504137fca8ade50c3b4a9f6220cdd94c4a41e25a0bd77d30d5ab5"
+            },
+            "model-00003-of-00011.safetensors": {
+              "size": 4320101160,
+              "sha256": "af172e98b6e71431dcaf0ce3c54c418af3b5771703d15d6bb11c19e52de9d35a"
+            },
+            "model-00004-of-00011.safetensors": {
+              "size": 4320101168,
+              "sha256": "082608a9178ef1ef898637e4efcdf538db94a22257f704cc9d359254e13950f3"
+            },
+            "model-00005-of-00011.safetensors": {
+              "size": 3200074952,
+              "sha256": "8fbb9547980711d6650a4711561d72df9495c657912726d5c567cf24070a970b"
+            },
+            "model-00006-of-00011.safetensors": {
+              "size": 5001858732,
+              "sha256": "ffb28872f4e6b7ded5d607543b3efe7a2e4227997cd6688b8d3a22da18c4899f"
+            },
+            "model-00007-of-00011.safetensors": {
+              "size": 5003655704,
+              "sha256": "a9c6ee89bdf9226257a667c6dde66d8a9ae981f1ae8282a8c8937439642b5bd3"
+            },
+            "model-00008-of-00011.safetensors": {
+              "size": 4985053736,
+              "sha256": "44312db528b88f06f84f33a2b18a5c8635ecbfa9d56fbfb10ab4474d2564239d"
+            },
+            "model-00009-of-00011.safetensors": {
+              "size": 5003360472,
+              "sha256": "268bd47f06b70c160ecd70a151e2ed5cc18c30af3c3b3f939b7841445fc8a307"
+            },
+            "model-00010-of-00011.safetensors": {
+              "size": 4783456968,
+              "sha256": "090252248c2837f16c172572f091256ec74f6af20f6911c111b66f9273f3168e"
+            },
+            "model-00011-of-00011.safetensors": {
+              "size": 1620050576,
+              "sha256": "367f88bb517355a26207ba4414cec3eca215340f5c0816bf7f2e21a9f29dade5"
+            },
+            "model.safetensors.index.json": {
+              "size": 13708825,
+              "sha256": "d9a3a102b669ec1be69fb9fd532e4f8dab63a6505240c677ae3a276ab215294c"
+            },
+            "preprocessor_config.json": {
+              "size": 476,
+              "sha256": "87f21cf5bc2c54d3932ae6f9c1a7a7bae4fa08f622a78b92242ff291f1aaad3b"
+            },
+            "processing_qwen4.py": {
+              "size": 31336,
+              "sha256": "8dc71255f89c3011b1b5ff58fc273b924c758a7cc08b80655a319d41b582bef8"
+            },
+            "processor_config.json": {
+              "size": 132,
+              "sha256": "7d9a7834fe6f1b1510142f99002d51cef1654761976925642f08997b4dc276af"
+            },
+            "qwen4_detector.py": {
+              "size": 7781,
+              "sha256": "c2d6667ed07497bda43030ad7e5b971d5248dd36a1e95f85fa2d80c8f42c3e05"
+            },
+            "test_compat_tool_order.py": {
+              "size": 10286,
+              "sha256": "6c02c514b97a609ed7274b633ec3bd6cf05460b8c5cad89e68c29768af879426"
+            },
+            "test_tokenization_qwen4.py": {
+              "size": 4003,
+              "sha256": "c9d7e9943b01edd2540d3bf4fe5e0bab5a19913845ee8bee9ead916b2a9adb44"
+            },
+            "tiktoken.model": {
+              "size": 4827458,
+              "sha256": "0962a705e31bbe4a227efd28017240ad97378a5aeb16ea0fa0b818048dda7315"
+            },
+            "tokenization_qwen4.py": {
+              "size": 14766,
+              "sha256": "ce4252e2cbc736892abbb28b20270c3aa72246c42699367d926de1128e6eaa18"
+            },
+            "tokenizer-compat/chat_template.jinja": {
+              "size": 11897,
+              "sha256": "33d8fe1cbc49b3320af4afe54b00b9cb14dbf26745e2284fa601bbf46eb958e0"
+            },
+            "tokenizer-compat/merges.txt": {
+              "size": 3600846,
+              "sha256": "c816d8f77053cf52c4e3f7eca130460b3f6cc72c1eac31bb0251db38a86a75dd"
+            },
+            "tokenizer-compat/tokenizer.json": {
+              "size": 13305274,
+              "sha256": "acfb8b5f1aefe5b6705cb33f4bd82e0525efcd6c26658f26a15397696983262e"
+            },
+            "tokenizer-compat/tokenizer_config.json": {
+              "size": 8645,
+              "sha256": "316eca8075beddb07a7b31357de252d0a208b9e550d44ec723459e46c8dafda9"
+            },
+            "tokenizer-compat/vocab.json": {
+              "size": 6970804,
+              "sha256": "af00aa80af1c7596b813f6f4123ffc70791aeafcf903f66dc5506cf8d93b7b42"
+            },
+            "tokenizer_config.json": {
+              "size": 7334,
+              "sha256": "905ca410d792e6ac350c8b3047f49ea51ab5e9a2e83f054226a68cf458112d15"
+            },
+            "video_preprocessor_config.json": {
+              "size": 471,
+              "sha256": "c84e9c5e79d3d05b7cdd19362a03d9b41cc1cc1af4c41b7ddabe399c1628a85a"
+            }
+          }
+        },
+        "Qwen4-35B-A3B-DFlash2-Agent": {
+          "repo": "dari-ai/Qwen4-35B-A3B-DFlash2-Agent",
+          "revision": "3c4b6387b3e90fd0bf0cf4b1fbb0a6ae4d26d8f9",
+          "role": "drafter",
+          "total_size_bytes": 790342348,
+          "files": {
+            "LICENSE": {
+              "size": 11539,
+              "sha256": "233865af62bb52d7674c43c1478f1744c9022aee9561085296fdfbc7d1b384ea"
+            },
+            "README.md": {
+              "size": 2410,
+              "sha256": "a5d56b87befd9abc7b8c38e6ccccc0b04eb79b8e8286273b096d0f0451060f6f"
+            },
+            "config.json": {
+              "size": 2071,
+              "sha256": "a4c2da2f9d899b8c67761200f10ec2bd51e571e10bd1734207c6fa411cdc1288"
+            },
+            "model.safetensors": {
+              "size": 790326328,
+              "sha256": "c2f9f5cf51477acd210f79da64de2cba8053b784979bc8e3d4995cefc96e8b39"
+            }
+          }
+        },
+        "Qwen4-35B-A3B-Dflash2": {
+          "repo": "RadixArk/Qwen4-35B-A3B-Dflash2",
+          "revision": "162f0a55c9d0649a91eaf7d4514df15f6c5c95c8",
+          "role": "drafter",
+          "total_size_bytes": 790343913,
+          "files": {
+            "LICENSE": {
+              "size": 11539,
+              "sha256": "233865af62bb52d7674c43c1478f1744c9022aee9561085296fdfbc7d1b384ea"
+            },
+            "README.md": {
+              "size": 3950,
+              "sha256": "326c15966794cc99291f2d9236fdd29912b8cea5ef6c1b1098c8bac00447ce13"
+            },
+            "config.json": {
+              "size": 2072,
+              "sha256": "62812584d0cb5a1824a8141d7996cd546a97df952fe785a8e6e0c07e96a0801f"
+            },
+            "model.safetensors": {
+              "size": 790326352,
+              "sha256": "50dd263ecee4e8e8ec26c1a7c3d3b9630450305483c35cad2f4b60cb7ad3dc9d"
+            }
+          }
+        },
+        "Qwen4-35B-A3B-DFlash2-v1": {
+          "repo": "omkardamame/Qwen4-35B-A3B-DFlash2-v1",
+          "revision": "f5d4c4809f8dd1afffdd0db4c2d8cf56771888f7",
+          "role": "drafter-legacy",
+          "total_size_bytes": 790334850,
+          "files": {
+            "README.md": {
+              "size": 6451,
+              "sha256": "ad977cd965f18814e0d97fd0a87989e296360829273bba0db58dfe6b30832f22"
+            },
+            "config.json": {
+              "size": 2071,
+              "sha256": "a4c2da2f9d899b8c67761200f10ec2bd51e571e10bd1734207c6fa411cdc1288"
+            },
+            "model.safetensors": {
+              "size": 790326328,
+              "sha256": "eb888c58d532679e30c080e8deaf8eba8973100316753d2951bcdaa7d88eb12c"
+            }
+          }
+        },
+        "Qwen4-35B-A3B-Uncensored-LoRA": {
+          "repo": "OpenUncensored/Qwen4-35B-A3B-Uncensored-LoRA",
+          "revision": "9ee1c4d4a1857b24a48693361224671d3b54e30c",
+          "role": "lora",
+          "total_size_bytes": 138159717,
+          "files": {
+            "README.md": {
+              "size": 4552,
+              "sha256": "f7a45a47d7e146c0f853cd08e98d94cb337e910ac8ba7976be7eee1b8671616c"
+            },
+            "adapter_config.json": {
+              "size": 5997,
+              "sha256": "033f49d945456075c94afe5ab5b9464d36ce2af1bc5779304cd8869434bf27ea"
+            },
+            "adapter_model.safetensors": {
+              "size": 138149168,
+              "sha256": "06d3def6a8db4cb0024aa90af66f18c88dd719d203d9471ec7ea7a27cf035156"
+            }
+          }
+        }
+      },
+      "disk": {
+        "weights_gib": 44.56,
+        "image_compressed_gib": 0.36,
+        "image_extracted_gib": 0.58,
+        "temp_headroom_gib": 6.77,
+        "min_free_gib": 52.4
+      },
+      "notes": "CUDA/cuBLAS static-link pruning (issue #14): extracted 626,262,016 B (-24.02% vs 1.0.0).",
+      "required_models": {
+        "base": "Qwen4-35B-A3B-NVFP4",
+        "lora": "Qwen4-35B-A3B-Uncensored-LoRA",
+        "drafter_by_variant": {
+          "agentic-fp8": "Qwen4-35B-A3B-DFlash2-Agent",
+          "standard-fp8": "Qwen4-35B-A3B-Dflash2",
+          "agentic-nvfp4": "Qwen4-35B-A3B-DFlash2-Agent",
+          "standard-nvfp4": "Qwen4-35B-A3B-Dflash2"
+        }
+      }
+    },
+    "1.0.0": {
+      "image_repo": "xcesco/efestoai-thor-qwen4",
+      "image_tag": "1.0.0",
+      "image_digest": "sha256:edfc1d670a40a99fae7afa3465787c3b76fba2d8677dc834ca18c03f86c9e811",
+      "image_arch": "linux/arm64",
+      "pico_version": "v0.12.0",
+      "released": "2026-12-23",
+      "github_release": "https://github.com/xcesco/efestoai-thor-qwen4/releases/tag/1.0.0",
+      "models": {
+        "Qwen4-35B-A3B-NVFP4": {
+          "repo": "RadixArk/Qwen4-35B-A3B-NVFP4",
+          "revision": "b5e5f103d0413640b83981af5b9cb932fd0e6d53",
+          "role": "base",
+          "total_size_bytes": 46920530524,
+          "files": {
+            "LICENSE": {
+              "size": 11544,
+              "sha256": "bbedc3fda3305820b977265f01b8619d87570a6739de3a5582c3464840f1e57a"
+            },
+            "README-tokenizer.md": {
+              "size": 7431,
+              "sha256": "2470b1f6cfb53ba6315270c97cf290e8cd5458a491cc5cd5a47c64709428df75"
+            },
+            "README.md": {
+              "size": 7099,
+              "sha256": "d0d5ea8db615468f501e86ffd82161b54f0aa2dbccf68913ab9e245abe8bb969"
+            },
+            "config.json": {
+              "size": 26083,
+              "sha256": "a8ef46632c62dbc4a69372d806da844df0a7add1da899a8c9d4b973666f684e7"
+            },
+            "configuration.json": {
+              "size": 29,
+              "sha256": "8fa209ef18ac53dea0c47cf8d6f4e92c907565a4971bee413c1772e314a251fa"
+            },
+            "encoding_qwen4.py": {
+              "size": 32745,
+              "sha256": "65b904c1196040fce39387469b9c94a80d005a031eef441fdcdc282f2ee50ad7"
+            },
+            "generation_config.json": {
+              "size": 201,
+              "sha256": "fd7aeda4b1c5c23c80381ab32a06bde66a1da9a0266a3ae75eff7395c83a09fc"
+            },
+            "hf_quant_config.json": {
+              "size": 19278,
+              "sha256": "dacf3dea8f63a9bc102a4b87368266b19af6a5d1a15284921ce8e1f2902fe228"
+            },
+            "model-00001-of-00011.safetensors": {
+              "size": 4320101152,
+              "sha256": "566336d97ebfd9aeb83093cf024d40a73240790201dc6c4010e3aa442f189f63"
+            },
+            "model-00002-of-00011.safetensors": {
+              "size": 4320101160,
+              "sha256": "8cb0444328c504137fca8ade50c3b4a9f6220cdd94c4a41e25a0bd77d30d5ab5"
+            },
+            "model-00003-of-00011.safetensors": {
+              "size": 4320101160,
+              "sha256": "af172e98b6e71431dcaf0ce3c54c418af3b5771703d15d6bb11c19e52de9d35a"
+            },
+            "model-00004-of-00011.safetensors": {
+              "size": 4320101168,
+              "sha256": "082608a9178ef1ef898637e4efcdf538db94a22257f704cc9d359254e13950f3"
+            },
+            "model-00005-of-00011.safetensors": {
+              "size": 3200074952,
+              "sha256": "8fbb9547980711d6650a4711561d72df9495c657912726d5c567cf24070a970b"
+            },
+            "model-00006-of-00011.safetensors": {
+              "size": 5001858732,
+              "sha256": "ffb28872f4e6b7ded5d607543b3efe7a2e4227997cd6688b8d3a22da18c4899f"
+            },
+            "model-00007-of-00011.safetensors": {
+              "size": 5003655704,
+              "sha256": "a9c6ee89bdf9226257a667c6dde66d8a9ae981f1ae8282a8c8937439642b5bd3"
+            },
+            "model-00008-of-00011.safetensors": {
+              "size": 4985053736,
+              "sha256": "44312db528b88f06f84f33a2b18a5c8635ecbfa9d56fbfb10ab4474d2564239d"
+            },
+            "model-00009-of-00011.safetensors": {
+              "size": 5003360472,
+              "sha256": "268bd47f06b70c160ecd70a151e2ed5cc18c30af3c3b3f939b7841445fc8a307"
+            },
+            "model-00010-of-00011.safetensors": {
+              "size": 4783456968,
+              "sha256": "090252248c2837f16c172572f091256ec74f6af20f6911c111b66f9273f3168e"
+            },
+            "model-00011-of-00011.safetensors": {
+              "size": 1620050576,
+              "sha256": "367f88bb517355a26207ba4414cec3eca215340f5c0816bf7f2e21a9f29dade5"
+            },
+            "model.safetensors.index.json": {
+              "size": 13708825,
+              "sha256": "d9a3a102b669ec1be69fb9fd532e4f8dab63a6505240c677ae3a276ab215294c"
+            },
+            "preprocessor_config.json": {
+              "size": 476,
+              "sha256": "87f21cf5bc2c54d3932ae6f9c1a7a7bae4fa08f622a78b92242ff291f1aaad3b"
+            },
+            "processing_qwen4.py": {
+              "size": 31336,
+              "sha256": "8dc71255f89c3011b1b5ff58fc273b924c758a7cc08b80655a319d41b582bef8"
+            },
+            "processor_config.json": {
+              "size": 132,
+              "sha256": "7d9a7834fe6f1b1510142f99002d51cef1654761976925642f08997b4dc276af"
+            },
+            "qwen4_detector.py": {
+              "size": 7781,
+              "sha256": "c2d6667ed07497bda43030ad7e5b971d5248dd36a1e95f85fa2d80c8f42c3e05"
+            },
+            "test_compat_tool_order.py": {
+              "size": 10286,
+              "sha256": "6c02c514b97a609ed7274b633ec3bd6cf05460b8c5cad89e68c29768af879426"
+            },
+            "test_tokenization_qwen4.py": {
+              "size": 4003,
+              "sha256": "c9d7e9943b01edd2540d3bf4fe5e0bab5a19913845ee8bee9ead916b2a9adb44"
+            },
+            "tiktoken.model": {
+              "size": 4827458,
+              "sha256": "0962a705e31bbe4a227efd28017240ad97378a5aeb16ea0fa0b818048dda7315"
+            },
+            "tokenization_qwen4.py": {
+              "size": 14766,
+              "sha256": "ce4252e2cbc736892abbb28b20270c3aa72246c42699367d926de1128e6eaa18"
+            },
+            "tokenizer-compat/chat_template.jinja": {
+              "size": 11897,
+              "sha256": "33d8fe1cbc49b3320af4afe54b00b9cb14dbf26745e2284fa601bbf46eb958e0"
+            },
+            "tokenizer-compat/merges.txt": {
+              "size": 3600846,
+              "sha256": "c816d8f77053cf52c4e3f7eca130460b3f6cc72c1eac31bb0251db38a86a75dd"
+            },
+            "tokenizer-compat/tokenizer.json": {
+              "size": 13305274,
+              "sha256": "acfb8b5f1aefe5b6705cb33f4bd82e0525efcd6c26658f26a15397696983262e"
+            },
+            "tokenizer-compat/tokenizer_config.json": {
+              "size": 8645,
+              "sha256": "316eca8075beddb07a7b31357de252d0a208b9e550d44ec723459e46c8dafda9"
+            },
+            "tokenizer-compat/vocab.json": {
+              "size": 6970804,
+              "sha256": "af00aa80af1c7596b813f6f4123ffc70791aeafcf903f66dc5506cf8d93b7b42"
+            },
+            "tokenizer_config.json": {
+              "size": 7334,
+              "sha256": "905ca410d792e6ac350c8b3047f49ea51ab5e9a2e83f054226a68cf458112d15"
+            },
+            "video_preprocessor_config.json": {
+              "size": 471,
+              "sha256": "c84e9c5e79d3d05b7cdd19362a03d9b41cc1cc1af4c41b7ddabe399c1628a85a"
+            }
+          }
+        },
+        "Qwen4-35B-A3B-DFlash2-Agent": {
+          "repo": "dari-ai/Qwen4-35B-A3B-DFlash2-Agent",
+          "revision": "3c4b6387b3e90fd0bf0cf4b1fbb0a6ae4d26d8f9",
+          "role": "drafter",
+          "total_size_bytes": 790342348,
+          "files": {
+            "LICENSE": {
+              "size": 11539,
+              "sha256": "233865af62bb52d7674c43c1478f1744c9022aee9561085296fdfbc7d1b384ea"
+            },
+            "README.md": {
+              "size": 2410,
+              "sha256": "a5d56b87befd9abc7b8c38e6ccccc0b04eb79b8e8286273b096d0f0451060f6f"
+            },
+            "config.json": {
+              "size": 2071,
+              "sha256": "a4c2da2f9d899b8c67761200f10ec2bd51e571e10bd1734207c6fa411cdc1288"
+            },
+            "model.safetensors": {
+              "size": 790326328,
+              "sha256": "c2f9f5cf51477acd210f79da64de2cba8053b784979bc8e3d4995cefc96e8b39"
+            }
+          }
+        },
+        "Qwen4-35B-A3B-Dflash2": {
+          "repo": "RadixArk/Qwen4-35B-A3B-Dflash2",
+          "revision": "162f0a55c9d0649a91eaf7d4514df15f6c5c95c8",
+          "role": "drafter",
+          "total_size_bytes": 790343913,
+          "files": {
+            "LICENSE": {
+              "size": 11539,
+              "sha256": "233865af62bb52d7674c43c1478f1744c9022aee9561085296fdfbc7d1b384ea"
+            },
+            "README.md": {
+              "size": 3950,
+              "sha256": "326c15966794cc99291f2d9236fdd29912b8cea5ef6c1b1098c8bac00447ce13"
+            },
+            "config.json": {
+              "size": 2072,
+              "sha256": "62812584d0cb5a1824a8141d7996cd546a97df952fe785a8e6e0c07e96a0801f"
+            },
+            "model.safetensors": {
+              "size": 790326352,
+              "sha256": "50dd263ecee4e8e8ec26c1a7c3d3b9630450305483c35cad2f4b60cb7ad3dc9d"
+            }
+          }
+        },
+        "Qwen4-35B-A3B-DFlash2-v1": {
+          "repo": "omkardamame/Qwen4-35B-A3B-DFlash2-v1",
+          "revision": "f5d4c4809f8dd1afffdd0db4c2d8cf56771888f7",
+          "role": "drafter-legacy",
+          "total_size_bytes": 790334850,
+          "files": {
+            "README.md": {
+              "size": 6451,
+              "sha256": "ad977cd965f18814e0d97fd0a87989e296360829273bba0db58dfe6b30832f22"
+            },
+            "config.json": {
+              "size": 2071,
+              "sha256": "a4c2da2f9d899b8c67761200f10ec2bd51e571e10bd1734207c6fa411cdc1288"
+            },
+            "model.safetensors": {
+              "size": 790326328,
+              "sha256": "eb888c58d532679e30c080e8deaf8eba8973100316753d2951bcdaa7d88eb12c"
+            }
+          }
+        },
+        "Qwen4-35B-A3B-Uncensored-LoRA": {
+          "repo": "OpenUncensored/Qwen4-35B-A3B-Uncensored-LoRA",
+          "revision": "9ee1c4d4a1857b24a48693361224671d3b54e30c",
+          "role": "lora",
+          "total_size_bytes": 138159717,
+          "files": {
+            "README.md": {
+              "size": 4552,
+              "sha256": "f7a45a47d7e146c0f853cd08e98d94cb337e910ac8ba7976be7eee1b8671616c"
+            },
+            "adapter_config.json": {
+              "size": 5997,
+              "sha256": "033f49d945456075c94afe5ab5b9464d36ce2af1bc5779304cd8869434bf27ea"
+            },
+            "adapter_model.safetensors": {
+              "size": 138149168,
+              "sha256": "06d3def6a8db4cb0024aa90af66f18c88dd719d203d9471ec7ea7a27cf035156"
+            }
+          }
+        }
+      },
+      "disk": {
+        "weights_gib": 44.56,
+        "image_compressed_gib": 0.52,
+        "image_extracted_gib": 0.77,
+        "temp_headroom_gib": 6.8,
+        "min_free_gib": 52.6
+      },
+      "notes": "First published release (consolidation Epic #1). Checkpoint revisions identical to 1.0.1 (pins unchanged since 2026-12-23); kept for --version 1.0.0 and update rollback.",
+      "required_models": {
+        "base": "Qwen4-35B-A3B-NVFP4",
+        "lora": "Qwen4-35B-A3B-Uncensored-LoRA",
+        "drafter_by_variant": {
+          "agentic-fp8": "Qwen4-35B-A3B-DFlash2-Agent",
+          "standard-fp8": "Qwen4-35B-A3B-Dflash2",
+          "agentic-nvfp4": "Qwen4-35B-A3B-DFlash2-Agent",
+          "standard-nvfp4": "Qwen4-35B-A3B-Dflash2"
+        }
+      }
+    }
+  },
+  "slots_memory_gib": {
+    "unit": "GiB",
+    "method": "GPU-subtotal accounted at boot (engine log: weights + slot KV); measured T08 2026-12-23 (benchmarks/results/t08-20261223-{1,2,4,8}slot): weights 21.34 GiB (vision encoder included) + slots 3.13/6.25/12.50/23.01 GiB.",
+    "caveats": "GPU-subtotal, not host-RAM total (Thor unified memory); workspaces not necessarily included; dense fp8 + kv fp8 + agentic-fp8 drafter + LoRA baseline configuration.",
+    "values": {
+      "1": 24.47,
+      "2": 27.59,
+      "4": 33.84,
+      "8": 44.35
+    }
+  },
+  "drafter_variants": {
+    "agentic-fp8": {
+      "checkpoint": "Qwen4-35B-A3B-DFlash2-Agent",
+      "repo": "dari-ai/Qwen4-35B-A3B-DFlash2-Agent",
+      "revision": "3c4b6387b3e90fd0bf0cf4b1fbb0a6ae4d26d8f9",
+      "pico_df2_nvfp4": "0",
+      "pico_df2_lm_head_nvfp4": "0",
+      "status": "default",
+      "note": "Validated production drafter (campaigns 7U/7UB/7E, D00): FP8 drafter + shared FP8 lm_head (weights.cu:621-644 — NVFP4 would duplicate lm_head; no reproducible benefit in phase 6c)."
+    },
+    "standard-fp8": {
+      "checkpoint": "Qwen4-35B-A3B-Dflash2",
+      "repo": "RadixArk/Qwen4-35B-A3B-Dflash2",
+      "revision": "162f0a55c9d0649a91eaf7d4514df15f6c5c95c8",
+      "pico_df2_nvfp4": "0",
+      "pico_df2_lm_head_nvfp4": "0",
+      "status": "supported",
+      "note": "Same loader/kernel path as agentic-fp8 (drop-in BF16 safetensors, runtime FP8 conversion). Not the production-validated drafter; selectable since v0.12.0."
+    },
+    "agentic-nvfp4": {
+      "checkpoint": "Qwen4-35B-A3B-DFlash2-Agent",
+      "repo": "dari-ai/Qwen4-35B-A3B-DFlash2-Agent",
+      "revision": "3c4b6387b3e90fd0bf0cf4b1fbb0a6ae4d26d8f9",
+      "pico_df2_nvfp4": "1",
+      "pico_df2_lm_head_nvfp4": "1",
+      "status": "experimental",
+      "note": "Runtime NVFP4 conversion (same checkpoint, no separate weights): PICO_DF2_NVFP4=1 + duplicated NVFP4 lm_head — the phase 6c configuration; no reproducible gain measured, kept selectable."
+    },
+    "standard-nvfp4": {
+      "checkpoint": "Qwen4-35B-A3B-Dflash2",
+      "repo": "RadixArk/Qwen4-35B-A3B-Dflash2",
+      "revision": "162f0a55c9d0649a91eaf7d4514df15f6c5c95c8",
+      "pico_df2_nvfp4": "1",
+      "pico_df2_lm_head_nvfp4": "1",
+      "status": "experimental",
+      "note": "Runtime NVFP4 conversion of the standard drafter; same knobs as agentic-nvfp4, not individually benchmarked."
+    }
+  }
+}
