@@ -1,0 +1,130 @@
+[t09 2026-12-23T22:18:41Z] === T09 campaign start (8-slot production config, live service) ===
+[t09 2026-12-23T22:18:41Z] base=http://127.0.0.1:8000 run_repo=/home/odino/git/pico-qwen4-exp-cuda replicates=3 results=/home/odino/git/pico-qwen4-exp-cuda/benchmarks/results/cuda-pruning-20261223/c03-campaign
+[t09 2026-12-23T22:18:41Z] preflight: /health OK; max_slots=8 max_context=262144 AL_gauge=3.402597 (DFlash2 acceptance length)
+[t09 2026-12-23T22:18:41Z] noise annotation written (loadavg + docker ps)
+[t09 2026-12-23T22:18:41Z] probe: t08_probe.py snapshot
+[t09 2026-12-23T22:18:48Z] probe: t08_probe.py rc=0
+[t09 2026-12-23T22:18:48Z] bench workloads: text_prose code_programming code_edit json_structured reasoning_puzzle_seed7 longctx_8192 longctx_32768 tool_calling agentic_multiturn
+[skip] agentic-multiturn-01: workload multi-turno (turns/tools): copertura funzionale in tests/agentic; profiling multi-turno rinviato (profili eterogenei Fase 5)
+[run ] code-edit-python-01 (est ~93 tok, max_tokens=512, replicates=3, warmup=1)
+        rep0: 131 tok in 0.54s (243.0 tok/s, cached=0, AL=4.721)
+        rep1: 131 tok in 0.55s (240.0 tok/s, cached=0, AL=5.117)
+        rep2: 131 tok in 0.55s (239.2 tok/s, cached=0, AL=5.421)
+[run ] code-programming-cpp-01 (est ~44 tok, max_tokens=1024, replicates=3, warmup=1)
+        rep0: 1024 tok in 4.98s (205.6 tok/s, cached=0, AL=5.184)
+        rep1: 1024 tok in 4.92s (208.3 tok/s, cached=0, AL=5.134)
+        rep2: 1024 tok in 4.91s (208.6 tok/s, cached=0, AL=5.105)
+[run ] json-structured-01 (est ~56 tok, max_tokens=256, replicates=3, warmup=1)
+        rep0: 256 tok in 1.61s (158.6 tok/s, cached=0, AL=4.98)
+        rep1: 256 tok in 1.61s (158.8 tok/s, cached=0, AL=4.935)
+        rep2: 256 tok in 1.61s (158.9 tok/s, cached=0, AL=4.893)
+[run ] longctx-32k-seed7 (est ~33129 tok, max_tokens=64, replicates=3, warmup=1)
+        rep0: 36 tok in 0.69s (52.0 tok/s, cached=22528, AL=4.858)
+        rep1: 36 tok in 0.69s (52.2 tok/s, cached=22528, AL=4.859)
+        rep2: 36 tok in 0.69s (52.1 tok/s, cached=22528, AL=4.861)
+[run ] longctx-8k-seed7 (est ~8295 tok, max_tokens=64, replicates=3, warmup=1)
+        rep0: 36 tok in 0.69s (51.9 tok/s, cached=2048, AL=4.864)
+        rep1: 36 tok in 0.69s (52.2 tok/s, cached=2048, AL=4.866)
+        rep2: 36 tok in 0.69s (51.9 tok/s, cached=2048, AL=4.867)
+[run ] reasoning-puzzle-01 (est ~47 tok, max_tokens=1024, replicates=3, warmup=1)
+        rep0: 48 tok in 0.29s (165.9 tok/s, cached=0, AL=4.867)
+        rep1: 48 tok in 0.29s (164.8 tok/s, cached=0, AL=4.867)
+        rep2: 48 tok in 0.29s (164.6 tok/s, cached=0, AL=4.866)
+[run ] text-prose-it-01 (est ~41 tok, max_tokens=512, replicates=3, warmup=1)
+        rep0: 512 tok in 4.81s (106.5 tok/s, cached=0, AL=4.407)
+        rep1: 512 tok in 4.82s (106.2 tok/s, cached=0, AL=4.231)
+        rep2: 512 tok in 5.03s (101.9 tok/s, cached=0, AL=4.079)
+[skip] tool-calling-single-01: workload multi-turno (turns/tools): copertura funzionale in tests/agentic; profiling multi-turno rinviato (profili eterogenei Fase 5)
+[conc] text-prose-it-01 @ concurrency=1
+[conc] text-prose-it-01 @ concurrency=2
+[conc] text-prose-it-01 @ concurrency=3
+[conc] text-prose-it-01 @ concurrency=4
+[conc] text-prose-it-01 @ concurrency=5
+[conc] text-prose-it-01 @ concurrency=6
+[conc] text-prose-it-01 @ concurrency=7
+[conc] text-prose-it-01 @ concurrency=8
+{
+  "run_id": "t09-bench-20261223-231841",
+  "n_workloads": 9,
+  "n_measured": 21,
+  "n_skips": 2,
+  "n_failures": 0,
+  "aggregate_decode_tps_median": 158.843
+}
+[t09 2026-12-23T22:21:12Z] bench (bench_runner) rc=0
+[t09 2026-12-23T22:21:12Z] probe: t09_probe.py quality
+[t09 2026-12-23T22:21:41Z] probe: t09_probe.py rc=0
+[t09 2026-12-23T22:21:41Z] probe: t09_probe.py claudecode
+[t09 2026-12-23T22:21:57Z] probe: t09_probe.py rc=0
+[t09 2026-12-23T22:21:57Z] probe: t09_probe.py toolquality
+[t09 2026-12-23T22:22:00Z] probe: t09_probe.py rc=0
+[t09 2026-12-23T22:22:00Z] probe: t08_probe.py needle
+[t09 2026-12-23T22:22:37Z] probe: t08_probe.py rc=0
+[t09 2026-12-23T22:22:37Z] probe: t08_probe.py vision
+[t09 2026-12-23T22:22:37Z] probe: t08_probe.py rc=0
+[t09 2026-12-23T22:22:37Z] probe: t08_probe.py vision
+[t09 2026-12-23T22:22:43Z] probe: t08_probe.py rc=0
+[t09 2026-12-23T22:22:43Z] agentic suite (tests/agentic)
+[PASS] multi_turn_tool_loop turn1_tools=2 final_len=501 w1=0.45s w2=1.03s
+[PASS] session_isolation A='BANANA' B='ORANGE'
+[PASS] history_retention reply='ZERCONI'
+[PASS] prefix_cache_ttft w1=0.22s w2=0.21s w3=0.21s
+[t09 2026-12-23T22:22:47Z] agentic suite rc=0
+[t09 2026-12-23T22:22:47Z] probe: t08_probe.py snapshot
+[t09 2026-12-23T22:22:54Z] probe: t08_probe.py rc=0
+[t09 2026-12-23T22:22:54Z] noise annotation (end) appended
+{
+  "run_id": "c03-campaign",
+  "phase": "t09-campaign",
+  "bench_rc": 0,
+  "agentic_rc": 0,
+  "quality": {
+    "ok": false,
+    "n_workloads": 6,
+    "n_failed": 2
+  },
+  "claudecode": {
+    "ok": true,
+    "stream_ttft_s_median": 0.0638,
+    "stream_decode_tps_median": 100.99
+  },
+  "toolquality": {
+    "ok": true,
+    "w1_s_median": 0.4482,
+    "w2_s_median": 0.5558
+  },
+  "needle-260k": {
+    "ok": true,
+    "needle_code": "ZULU-7-7902699B",
+    "n_measured": 2,
+    "n_needle_hit": 2
+  },
+  "vision-qa": {
+    "ok": true
+  },
+  "vision-longctx": {
+    "ok": true
+  },
+  "bench": {
+    "n_measured": 21,
+    "n_skips": 2,
+    "n_failures": 0,
+    "aggregate_decode_tps_median": 158.843,
+    "power": {
+      "available": true,
+      "n_samples": 143,
+      "vdd_gpu_mw_avg": 28776.8,
+      "vdd_gpu_mw_max": 51849,
+      "vin_mw_avg": 75047.5,
+      "vin_mw_max": 97148,
+      "gpu_c_avg": 55.92,
+      "gpu_c_max": 59.968
+    }
+  },
+  "agentic": {
+    "n_tests": 4,
+    "n_pass": 4
+  },
+  "ok": false
+}
+[t09 2026-12-23T22:22:54Z] === T09 campaign done ===

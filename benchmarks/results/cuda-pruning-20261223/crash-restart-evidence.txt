@@ -1,0 +1,19 @@
+CRASH/RESTART EVIDENCE — issue #14 (2026-12-23/24)
+===================================================
+1) docker kill efestoai-thor-qwen4 (SIGKILL su PID1 = engine, verificato via
+   docker top: PID namespace 1 = /opt/pico/bin/pico-qwen4):
+   - state: exited, exitcode=137 (atteso SIGKILL), FinishedAt 2026-12-24T06:00:37Z
+   - restart policy compose "unless-stopped": NON scattata automaticamente
+     (osservato >7 min exited, RestartCount=0). Anomalia da segnalare:
+     il ripristino richiesto è `docker compose up -d` / `docker start`,
+     non un restart automatico del policy.
+   - NOTA: un primo tentativo con `docker exec ... kill -9 1` non produceva
+     exit (exec rc=0 ma container running, uptime invariato) — il kill
+     affidabile è `docker kill` (host-side).
+2) Rollback finestra (c03c04.log): recreate su runtime (edfc1d670a40) →
+   healthy ~20s (cache calda) → smoke chat rc=0 (rollback-smoke.json;
+   finish_reason=length con max_tokens=8: il modello è reasoning-first,
+   max_tokens insufficienti per PONG — la copertura PONG resta nelle suite).
+3) Stato finale richiesto dall'utente (2026-12-24): servizio vLLM utente
+   (container qwen4, xcesco/vllm-qwen4-thor:2026.12, porta 8000) fermato su
+   richiesta esplicita; efestoai-thor-qwen4:runtime ripristinato via compose.

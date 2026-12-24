@@ -1,0 +1,52 @@
+{
+  "probe": "toolquality",
+  "model": "qwen4",
+  "replicates": [
+    {
+      "replicate": 0,
+      "turn1_status": 200,
+      "tool_calls": [
+        "read_file",
+        "run_tests"
+      ],
+      "args_ok": true,
+      "turn2_status": 200,
+      "final_head": "Here are the results:\n\n**`src/main.cu` contents:**\n```c\nint main() { return 0; }\n```\n\n**Test suite `unit`:** ✅ 3 passed,",
+      "w1_s": 0.7686,
+      "w2_s": 0.7517,
+      "ok": true
+    },
+    {
+      "replicate": 1,
+      "turn1_status": 200,
+      "tool_calls": [
+        "read_file",
+        "run_tests"
+      ],
+      "args_ok": true,
+      "turn2_status": 200,
+      "final_head": "Done! Here are the results:\n\n**`src/main.cu` contents:**\n```c\nint main() { return 0; }\n```\nIt's a minimal CUDA entry poi",
+      "w1_s": 0.4273,
+      "w2_s": 0.983,
+      "ok": true
+    },
+    {
+      "replicate": 2,
+      "turn1_status": 200,
+      "tool_calls": [
+        "read_file",
+        "run_tests"
+      ],
+      "args_ok": true,
+      "turn2_status": 200,
+      "final_head": "Here are the results:\n\n**src/main.cu:**\n```c\nint main() { return 0; }\n```\n\n**Test suite 'unit':** ✅ 3 passed, 0 failed\n\n",
+      "w1_s": 0.6408,
+      "w2_s": 0.5687,
+      "ok": true
+    }
+  ],
+  "finished_utc": "2026-12-23T22:12:16.833684+00:00",
+  "ok": true,
+  "w1_s_median": 0.6408,
+  "w2_s_median": 0.7517
+}

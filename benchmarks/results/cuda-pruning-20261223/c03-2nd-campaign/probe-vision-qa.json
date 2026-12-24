@@ -1,0 +1,24 @@
+{
+  "probe": "vision",
+  "mode": "qa",
+  "model": "qwen4",
+  "finished_utc": "2026-12-23T22:39:15.259513+00:00",
+  "record": {
+    "status": 200,
+    "wall_s": 0.661188835001667,
+    "ttft_s": null,
+    "finish_reason": "stop",
+    "text": "The object in the center is a red circle.",
+    "prompt_tokens": 241,
+    "completion_tokens": 65,
+    "cached_tokens": 0,
+    "reasoning_tokens": 53,
+    "image_qa_ok": true
+  },
+  "ok": true,
+  "_summary_keys": [
+    "probe",
+    "mode",
+    "image_qa_ok"
+  ]
+}

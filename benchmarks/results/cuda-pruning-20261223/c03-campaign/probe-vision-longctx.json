@@ -1,0 +1,42 @@
+{
+  "probe": "vision",
+  "mode": "longctx",
+  "model": "qwen4",
+  "finished_utc": "2026-12-23T22:22:37.888270+00:00",
+  "records": {
+    "baseline_no_image": {
+      "status": 200,
+      "wall_s": 1.8416907229984645,
+      "ttft_s": null,
+      "finish_reason": "stop",
+      "text": "ZULU-7-7902699B",
+      "prompt_tokens": 260786,
+      "completion_tokens": 36,
+      "cached_tokens": 247808,
+      "reasoning_tokens": 20
+    },
+    "image_plus_longctx": {
+      "status": 200,
+      "wall_s": 3.795965643003001,
+      "ttft_s": null,
+      "finish_reason": "stop",
+      "text": "1. **ZULU-7-7902699B**\n2. A **red circle** (with a black outline).",
+      "prompt_tokens": 261008,
+      "completion_tokens": 124,
+      "cached_tokens": 247808,
+      "reasoning_tokens": 90,
+      "needle_hit": true,
+      "image_ok": true,
+      "image_token_cost": 222
+    }
+  },
+  "needle_code": "ZULU-7-7902699B",
+  "ok": true,
+  "_summary_keys": [
+    "probe",
+    "mode",
+    "needle_hit",
+    "image_ok",
+    "image_token_cost"
+  ]
+}

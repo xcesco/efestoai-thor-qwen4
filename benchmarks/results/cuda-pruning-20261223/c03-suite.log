@@ -1,0 +1,79 @@
+>>> API tests against http://127.0.0.1:8000
+[PASS] health status=200
+[PASS] models_list models=['qwen4']
+[PASS] chat_completions reply='PONG' usage={'prompt_tokens': 28, 'completion_tokens': 16, 'total_tokens': 44, 'prompt_tokens_details': {'cached_
+[PASS] sse_streaming chunks=30 finish=stop
+[PASS] anthropic_messages text='PONG'
+[PASS] tool_calling tool_calls=[{"id": "call_9a998aa4", "type": "function", "function": {"name": "get_weather", "arguments": "{\"city\":\"Pa
+[PASS] structured_output_json content='{"name": "Mario Rossi", "age": 42}'
+=== T07 security validation against http://127.0.0.1:8000 (container efestoai-thor-qwen4) ===
+API key: vllm_icp...(len 37)
+
+--- 1. Authentication: /v1/models (positive + negative) ---
+[PASS] models-bearer -> HTTP 200
+[PASS] models-xapikey -> HTTP 200
+[PASS] models-nokey -> HTTP 401
+[PASS] models-wrongkey -> HTTP 401
+[PASS] models-nokey-body -> HTTP 401
+[PASS] models-nokey-body body contains 'invalid_api_key'
+--- 2. Authentication: /v1/chat/completions (OpenAI-compatible) ---
+[PASS] chat-bearer -> HTTP 200
+[PASS] chat-xapikey -> HTTP 200
+[PASS] chat-nokey -> HTTP 401
+[PASS] chat-wrongkey -> HTTP 401
+--- 3. Authentication: /v1/messages (Anthropic, Claude Code path) ---
+[PASS] messages-bearer -> HTTP 200
+[PASS] messages-xapikey -> HTTP 200
+[PASS] messages-nokey -> HTTP 401
+[PASS] messages-wrongkey -> HTTP 401
+[PASS] messages-nokey-body -> HTTP 401
+[PASS] messages-nokey-body body contains 'authentication_error'
+--- 4. Streaming SSE (/v1/messages, Claude Code style) ---
+[PASS] messages-stream -> HTTP 200
+[PASS] messages-stream body contains SSE event 'message_start'
+--- 5. Admin endpoints (auth required) ---
+[PASS] admin_status-nokey -> HTTP 401
+[PASS] admin_status-key -> HTTP 200
+[PASS] admin_slots-nokey -> HTTP 401
+[PASS] admin_slots-key -> HTTP 200
+[PASS] admin_get_model_info-nokey -> HTTP 401
+[PASS] admin_get_model_info-key -> HTTP 200
+[PASS] admin_get_server_info-nokey -> HTTP 401
+[PASS] admin_get_server_info-key -> HTTP 200
+[PASS] admin_api_logs-nokey -> HTTP 401
+[PASS] admin_api_logs-key -> HTTP 200
+[PASS] admin-flush_cache-nokey -> HTTP 401
+[PASS] admin-flush_cache-key -> HTTP 200
+--- 6. Public endpoints (no auth required) ---
+[PASS] public_health -> HTTP 200
+[PASS] public_api_health -> HTTP 200
+[PASS] public_metrics -> HTTP 200
+[PASS] public_api_hello -> HTTP 200
+--- 7. Unload endpoint (admin) ---
+[PASS] unload-get -> HTTP 404
+[PASS] unload-post -> HTTP 404
+[WARN] /v1/unload: not implemented by the engine (404) — model is always resident; the web console hides the Unload button on the single-model server. No cold re-load cost to pay during T07.
+--- 8. Claude Code compatibility (client configuration) ---
+settings.json: ANTHROPIC_BASE_URL=http://127.0.0.1:8000/ ANTHROPIC_MODEL=qwen4 ANTHROPIC_AUTH_TOKEN=vllm_icp...(len 37)
+[PASS] ANTHROPIC_BASE_URL points at the service port (8000)
+[PASS] ANTHROPIC_MODEL matches served alias 'qwen4'
+[PASS] ANTHROPIC_AUTH_TOKEN matches PICO_API_KEY
+--- 9. Secrets in logs / process surface ---
+[PASS] container log: key occurrences = 0
+inspect surface (masked): env -> PICO_API_KEY=vllm_icp...(len 37)
+entrypoint/cmd (masked): /usr/local/bin/container-entrypoint.sh 
+PID1 argv (masked): /opt/pico/bin/pico-qwen4 --model /models/Qwen4-35B-A3B-NVFP4 --dflash2 /models/Qwen4-35B-A3B-DFlash2-Agent --lora /models/Qwen4-35B-A3B-Uncensored-LoRA --dense-dtype fp8 --kv-dtype fp8 --max-slots 8 --max-context 262144 --serve-http --host 0.0.0.0 --port 8000 --alias qwen4 --web-dir /opt/pico/web 
+[PASS] no raw key literal in scripts/*.sh (key flows via .env/env only)
+--- 10. Defaults vs explicit LAN config ---
+compose config (this checkout): port mapping = 0.0.0.0:8000:8000; PICO_API_KEY = vllm_icpN0pGgXWt7mH57mlO4X4OzJdWn4Cxl
+note: a local .env IS present — the values above come from it (explicit config)
+live container efestoai-thor-qwen4 published on: 0.0.0.0:8000 
+[PASS] live bind = 0.0.0.0:8000 (explicit LAN config)
+
+=== Summary: 42 pass, 0 fail, 1 warn — evidence: benchmarks/results/t07-security-20261223-231839 ===
+>>> Multimodal tests against http://127.0.0.1:8000
+[PASS] image_qa status=200 reply='The object in the center is a red circle.'
+[PASS] image_two_turn status=200 reply='blue'
+[PASS] image_bad_input bad_status=400 health_after=200
+
+=== 3/3 passed in 1.1s ===

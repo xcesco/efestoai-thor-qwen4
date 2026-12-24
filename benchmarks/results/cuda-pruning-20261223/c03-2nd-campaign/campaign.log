@@ -1,0 +1,83 @@
+[t09 2026-12-23T22:35:09Z] === T09 campaign start (8-slot production config, live service) ===
+[t09 2026-12-23T22:35:09Z] base=http://127.0.0.1:8000 run_repo=/home/odino/git/pico-qwen4-exp-cuda replicates=3 results=/home/odino/git/pico-qwen4-exp-cuda/benchmarks/results/cuda-pruning-20261223/c03-2nd-campaign
+host: Linux odino 6.8.12-1029-tegra #1 SMP PREEMPT Thu Nov 12 22:18:33 PST 2026 aarch64 aarch64 aarch64 GNU/Linux
+git: 4094466bb0cc9b018eac3e906fc7a64acb3328b7 branch=experiment/thor-cuda-library-pruning
+container: efestoai-thor-qwen4:exp-c03 running
+{"status":"ok","version":"0.12.0-cpp","model":"qwen4","pp_stage":0,"api_key":true}[t09 2026-12-23T22:35:09Z] preflight: /health OK; max_slots=8 max_context=262144 AL_gauge=0.000000 (DFlash2 acceptance length)
+[t09 2026-12-23T22:35:09Z] noise annotation written (loadavg + docker ps)
+[t09 2026-12-23T22:35:09Z] probe: t08_probe.py snapshot
+[t09 2026-12-23T22:35:16Z] probe: t08_probe.py rc=0
+[t09 2026-12-23T22:35:16Z] bench workloads: text_prose code_programming code_edit json_structured reasoning_puzzle_seed7 longctx_8192 longctx_32768 tool_calling agentic_multiturn
+[t09 2026-12-23T22:37:51Z] bench (bench_runner) rc=0
+[t09 2026-12-23T22:37:51Z] probe: t09_probe.py quality
+[t09 2026-12-23T22:38:20Z] probe: t09_probe.py rc=0
+[t09 2026-12-23T22:38:20Z] probe: t09_probe.py claudecode
+[t09 2026-12-23T22:38:35Z] probe: t09_probe.py rc=0
+[t09 2026-12-23T22:38:35Z] probe: t09_probe.py toolquality
+[t09 2026-12-23T22:38:38Z] probe: t09_probe.py rc=0
+[t09 2026-12-23T22:38:38Z] probe: t08_probe.py needle
+[t09 2026-12-23T22:39:15Z] probe: t08_probe.py rc=0
+[t09 2026-12-23T22:39:15Z] probe: t08_probe.py vision
+[t09 2026-12-23T22:39:15Z] probe: t08_probe.py rc=0
+[t09 2026-12-23T22:39:15Z] probe: t08_probe.py vision
+[t09 2026-12-23T22:39:21Z] probe: t08_probe.py rc=0
+[t09 2026-12-23T22:39:21Z] agentic suite (tests/agentic)
+[t09 2026-12-23T22:39:25Z] agentic suite rc=0
+[t09 2026-12-23T22:39:25Z] probe: t08_probe.py snapshot
+[t09 2026-12-23T22:39:32Z] probe: t08_probe.py rc=0
+[t09 2026-12-23T22:39:32Z] noise annotation (end) appended
+{
+  "run_id": "c03-2nd-campaign",
+  "phase": "t09-campaign",
+  "bench_rc": 0,
+  "agentic_rc": 0,
+  "quality": {
+    "ok": false,
+    "n_workloads": 6,
+    "n_failed": 2
+  },
+  "claudecode": {
+    "ok": true,
+    "stream_ttft_s_median": 0.0639,
+    "stream_decode_tps_median": 109.9
+  },
+  "toolquality": {
+    "ok": true,
+    "w1_s_median": 0.4519,
+    "w2_s_median": 0.5607
+  },
+  "needle-260k": {
+    "ok": true,
+    "needle_code": "ZULU-7-7902699B",
+    "n_measured": 2,
+    "n_needle_hit": 2
+  },
+  "vision-qa": {
+    "ok": true
+  },
+  "vision-longctx": {
+    "ok": true
+  },
+  "bench": {
+    "n_measured": 21,
+    "n_skips": 2,
+    "n_failures": 0,
+    "aggregate_decode_tps_median": 141.178,
+    "power": {
+      "available": true,
+      "n_samples": 154,
+      "vdd_gpu_mw_avg": 29437.2,
+      "vdd_gpu_mw_max": 51043,
+      "vin_mw_avg": 76961.8,
+      "vin_mw_max": 147042,
+      "gpu_c_avg": 58.7,
+      "gpu_c_max": 61.937
+    }
+  },
+  "agentic": {
+    "n_tests": 4,
+    "n_pass": 4
+  },
+  "ok": false
+}
+[t09 2026-12-23T22:39:32Z] === T09 campaign done ===

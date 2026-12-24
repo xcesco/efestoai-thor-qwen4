@@ -1,0 +1,46 @@
+[skip] agentic-multiturn-01: workload multi-turno (turns/tools): copertura funzionale in tests/agentic; profiling multi-turno rinviato (profili eterogenei Fase 5)
+[run ] code-edit-python-01 (est ~93 tok, max_tokens=512, replicates=3, warmup=1)
+        rep0: 131 tok in 0.54s (243.0 tok/s, cached=0, AL=4.721)
+        rep1: 131 tok in 0.55s (240.0 tok/s, cached=0, AL=5.117)
+        rep2: 131 tok in 0.55s (239.2 tok/s, cached=0, AL=5.421)
+[run ] code-programming-cpp-01 (est ~44 tok, max_tokens=1024, replicates=3, warmup=1)
+        rep0: 1024 tok in 4.98s (205.6 tok/s, cached=0, AL=5.184)
+        rep1: 1024 tok in 4.92s (208.3 tok/s, cached=0, AL=5.134)
+        rep2: 1024 tok in 4.91s (208.6 tok/s, cached=0, AL=5.105)
+[run ] json-structured-01 (est ~56 tok, max_tokens=256, replicates=3, warmup=1)
+        rep0: 256 tok in 1.61s (158.6 tok/s, cached=0, AL=4.98)
+        rep1: 256 tok in 1.61s (158.8 tok/s, cached=0, AL=4.935)
+        rep2: 256 tok in 1.61s (158.9 tok/s, cached=0, AL=4.893)
+[run ] longctx-32k-seed7 (est ~33129 tok, max_tokens=64, replicates=3, warmup=1)
+        rep0: 36 tok in 0.69s (52.0 tok/s, cached=22528, AL=4.858)
+        rep1: 36 tok in 0.69s (52.2 tok/s, cached=22528, AL=4.859)
+        rep2: 36 tok in 0.69s (52.1 tok/s, cached=22528, AL=4.861)
+[run ] longctx-8k-seed7 (est ~8295 tok, max_tokens=64, replicates=3, warmup=1)
+        rep0: 36 tok in 0.69s (51.9 tok/s, cached=2048, AL=4.864)
+        rep1: 36 tok in 0.69s (52.2 tok/s, cached=2048, AL=4.866)
+        rep2: 36 tok in 0.69s (51.9 tok/s, cached=2048, AL=4.867)
+[run ] reasoning-puzzle-01 (est ~47 tok, max_tokens=1024, replicates=3, warmup=1)
+        rep0: 48 tok in 0.29s (165.9 tok/s, cached=0, AL=4.867)
+        rep1: 48 tok in 0.29s (164.8 tok/s, cached=0, AL=4.867)
+        rep2: 48 tok in 0.29s (164.6 tok/s, cached=0, AL=4.866)
+[run ] text-prose-it-01 (est ~41 tok, max_tokens=512, replicates=3, warmup=1)
+        rep0: 512 tok in 4.81s (106.5 tok/s, cached=0, AL=4.407)
+        rep1: 512 tok in 4.82s (106.2 tok/s, cached=0, AL=4.231)
+        rep2: 512 tok in 5.03s (101.9 tok/s, cached=0, AL=4.079)
+[skip] tool-calling-single-01: workload multi-turno (turns/tools): copertura funzionale in tests/agentic; profiling multi-turno rinviato (profili eterogenei Fase 5)
+[conc] text-prose-it-01 @ concurrency=1
+[conc] text-prose-it-01 @ concurrency=2
+[conc] text-prose-it-01 @ concurrency=3
+[conc] text-prose-it-01 @ concurrency=4
+[conc] text-prose-it-01 @ concurrency=5
+[conc] text-prose-it-01 @ concurrency=6
+[conc] text-prose-it-01 @ concurrency=7
+[conc] text-prose-it-01 @ concurrency=8
+{
+  "run_id": "t09-bench-20261223-231841",
+  "n_workloads": 9,
+  "n_measured": 21,
+  "n_skips": 2,
+  "n_failures": 0,
+  "aggregate_decode_tps_median": 158.843
+}

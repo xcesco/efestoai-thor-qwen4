@@ -1,0 +1,310 @@
+{
+  "probe": "quality",
+  "model": "qwen4",
+  "workloads": [
+    {
+      "workload": "code-edit-python-01",
+      "category": "code_edit",
+      "eval_type": "contains",
+      "replicates": [
+        {
+          "replicate": 0,
+          "status": 200,
+          "wall_s": 0.5419,
+          "prompt_tokens": 130,
+          "completion_tokens": 131,
+          "cached_tokens": 0,
+          "reasoning_tokens": 12,
+          "finish_reason": "stop",
+          "text_head": "```python\ndef merge_sorted(a, b):\n    result = []\n    i = j = 0\n    while i < len(a) and j < len(b):\n        if a[i] < b[j]:\n            result.append(a[i]); i += 1\n        else:\n            result.ap",
+          "quality_ok": true,
+          "quality_reason": "fixed function uses extend/append loop",
+          "decode_tps": 241.75
+        },
+        {
+          "replicate": 1,
+          "status": 200,
+          "wall_s": 0.5403,
+          "prompt_tokens": 130,
+          "completion_tokens": 131,
+          "cached_tokens": 0,
+          "reasoning_tokens": 12,
+          "finish_reason": "stop",
+          "text_head": "```python\ndef merge_sorted(a, b):\n    result = []\n    i = j = 0\n    while i < len(a) and j < len(b):\n        if a[i] < b[j]:\n            result.append(a[i]); i += 1\n        else:\n            result.ap",
+          "quality_ok": true,
+          "quality_reason": "fixed function uses extend/append loop",
+          "decode_tps": 242.44
+        },
+        {
+          "replicate": 2,
+          "status": 200,
+          "wall_s": 0.5405,
+          "prompt_tokens": 130,
+          "completion_tokens": 131,
+          "cached_tokens": 0,
+          "reasoning_tokens": 12,
+          "finish_reason": "stop",
+          "text_head": "```python\ndef merge_sorted(a, b):\n    result = []\n    i = j = 0\n    while i < len(a) and j < len(b):\n        if a[i] < b[j]:\n            result.append(a[i]); i += 1\n        else:\n            result.ap",
+          "quality_ok": true,
+          "quality_reason": "fixed function uses extend/append loop",
+          "decode_tps": 242.38
+        }
+      ],
+      "ok": true
+    },
+    {
+      "workload": "code-programming-cpp-01",
+      "category": "code",
+      "eval_type": "contains",
+      "replicates": [
+        {
+          "replicate": 0,
+          "status": 200,
+          "wall_s": 4.9017,
+          "prompt_tokens": 61,
+          "completion_tokens": 1024,
+          "cached_tokens": 0,
+          "reasoning_tokens": 1024,
+          "finish_reason": "length",
+          "text_head": "",
+          "quality_ok": false,
+          "quality_reason": "shared_mutex/template missing",
+          "decode_tps": 208.91
+        },
+        {
+          "replicate": 1,
+          "status": 200,
+          "wall_s": 4.8965,
+          "prompt_tokens": 61,
+          "completion_tokens": 1024,
+          "cached_tokens": 0,
+          "reasoning_tokens": 1024,
+          "finish_reason": "length",
+          "text_head": "",
+          "quality_ok": false,
+          "quality_reason": "shared_mutex/template missing",
+          "decode_tps": 209.13
+        },
+        {
+          "replicate": 2,
+          "status": 200,
+          "wall_s": 4.8907,
+          "prompt_tokens": 61,
+          "completion_tokens": 1024,
+          "cached_tokens": 0,
+          "reasoning_tokens": 1024,
+          "finish_reason": "length",
+          "text_head": "",
+          "quality_ok": false,
+          "quality_reason": "shared_mutex/template missing",
+          "decode_tps": 209.38
+        }
+      ],
+      "ok": false
+    },
+    {
+      "workload": "json-structured-01",
+      "category": "json",
+      "eval_type": "json_schema",
+      "replicates": [
+        {
+          "replicate": 0,
+          "status": 200,
+          "wall_s": 1.6281,
+          "prompt_tokens": 119,
+          "completion_tokens": 256,
+          "cached_tokens": 0,
+          "reasoning_tokens": 256,
+          "finish_reason": "length",
+          "text_head": "",
+          "quality_ok": false,
+          "quality_reason": "invalid JSON: Expecting value: line 1 column 1 (char 0)",
+          "decode_tps": 157.23
+        },
+        {
+          "replicate": 1,
+          "status": 200,
+          "wall_s": 1.5943,
+          "prompt_tokens": 119,
+          "completion_tokens": 256,
+          "cached_tokens": 0,
+          "reasoning_tokens": 256,
+          "finish_reason": "length",
+          "text_head": "",
+          "quality_ok": false,
+          "quality_reason": "invalid JSON: Expecting value: line 1 column 1 (char 0)",
+          "decode_tps": 160.58
+        },
+        {
+          "replicate": 2,
+          "status": 200,
+          "wall_s": 1.5959,
+          "prompt_tokens": 119,
+          "completion_tokens": 256,
+          "cached_tokens": 0,
+          "reasoning_tokens": 256,
+          "finish_reason": "length",
+          "text_head": "",
+          "quality_ok": false,
+          "quality_reason": "invalid JSON: Expecting value: line 1 column 1 (char 0)",
+          "decode_tps": 160.42
+        }
+      ],
+      "ok": false
+    },
+    {
+      "workload": "reasoning-puzzle-01",
+      "category": "reasoning",
+      "eval_type": "contains",
+      "replicates": [
+        {
+          "replicate": 0,
+          "status": 200,
+          "wall_s": 0.2907,
+          "prompt_tokens": 83,
+          "completion_tokens": 48,
+          "cached_tokens": 0,
+          "reasoning_tokens": 43,
+          "finish_reason": "stop",
+          "text_head": "144",
+          "quality_ok": true,
+          "quality_reason": "exact answer 144 present",
+          "decode_tps": 165.13
+        },
+        {
+          "replicate": 1,
+          "status": 200,
+          "wall_s": 0.2868,
+          "prompt_tokens": 83,
+          "completion_tokens": 48,
+          "cached_tokens": 0,
+          "reasoning_tokens": 43,
+          "finish_reason": "stop",
+          "text_head": "144",
+          "quality_ok": true,
+          "quality_reason": "exact answer 144 present",
+          "decode_tps": 167.39
+        },
+        {
+          "replicate": 2,
+          "status": 200,
+          "wall_s": 0.2881,
+          "prompt_tokens": 83,
+          "completion_tokens": 48,
+          "cached_tokens": 0,
+          "reasoning_tokens": 43,
+          "finish_reason": "stop",
+          "text_head": "144",
+          "quality_ok": true,
+          "quality_reason": "exact answer 144 present",
+          "decode_tps": 166.63
+        }
+      ],
+      "ok": true
+    },
+    {
+      "workload": "longctx-8k-seed7",
+      "category": "long_context",
+      "eval_type": "needle",
+      "replicates": [
+        {
+          "replicate": 0,
+          "status": 200,
+          "wall_s": 0.9509,
+          "prompt_tokens": 6766,
+          "completion_tokens": 36,
+          "cached_tokens": 0,
+          "reasoning_tokens": 20,
+          "finish_reason": "stop",
+          "text_head": "ZULU-7-7902699B",
+          "quality_ok": true,
+          "quality_reason": "needle ZULU-7-7902699B HIT",
+          "decode_tps": 37.86
+        },
+        {
+          "replicate": 1,
+          "status": 200,
+          "wall_s": 0.6954,
+          "prompt_tokens": 6766,
+          "completion_tokens": 36,
+          "cached_tokens": 2048,
+          "reasoning_tokens": 20,
+          "finish_reason": "stop",
+          "text_head": "ZULU-7-7902699B",
+          "quality_ok": true,
+          "quality_reason": "needle ZULU-7-7902699B HIT",
+          "decode_tps": 51.77
+        },
+        {
+          "replicate": 2,
+          "status": 200,
+          "wall_s": 0.6973,
+          "prompt_tokens": 6766,
+          "completion_tokens": 36,
+          "cached_tokens": 2048,
+          "reasoning_tokens": 20,
+          "finish_reason": "stop",
+          "text_head": "ZULU-7-7902699B",
+          "quality_ok": true,
+          "quality_reason": "needle ZULU-7-7902699B HIT",
+          "decode_tps": 51.63
+        }
+      ],
+      "ok": true
+    },
+    {
+      "workload": "longctx-32k-seed7",
+      "category": "long_context",
+      "eval_type": "needle",
+      "replicates": [
+        {
+          "replicate": 0,
+          "status": 200,
+          "wall_s": 2.7219,
+          "prompt_tokens": 26882,
+          "completion_tokens": 36,
+          "cached_tokens": 2048,
+          "reasoning_tokens": 20,
+          "finish_reason": "stop",
+          "text_head": "ZULU-7-7902699B",
+          "quality_ok": true,
+          "quality_reason": "needle ZULU-7-7902699B HIT",
+          "decode_tps": 13.23
+        },
+        {
+          "replicate": 1,
+          "status": 200,
+          "wall_s": 0.6909,
+          "prompt_tokens": 26882,
+          "completion_tokens": 36,
+          "cached_tokens": 22528,
+          "reasoning_tokens": 20,
+          "finish_reason": "stop",
+          "text_head": "ZULU-7-7902699B",
+          "quality_ok": true,
+          "quality_reason": "needle ZULU-7-7902699B HIT",
+          "decode_tps": 52.1
+        },
+        {
+          "replicate": 2,
+          "status": 200,
+          "wall_s": 0.6948,
+          "prompt_tokens": 26882,
+          "completion_tokens": 36,
+          "cached_tokens": 22528,
+          "reasoning_tokens": 20,
+          "finish_reason": "stop",
+          "text_head": "ZULU-7-7902699B",
+          "quality_ok": true,
+          "quality_reason": "needle ZULU-7-7902699B HIT",
+          "decode_tps": 51.81
+        }
+      ],
+      "ok": true
+    }
+  ],
+  "finished_utc": "2026-12-23T22:33:11.232059+00:00",
+  "ok": false,
+  "n_workloads": 6,
+  "n_failed": 2
+}

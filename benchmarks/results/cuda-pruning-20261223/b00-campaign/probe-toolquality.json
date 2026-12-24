@@ -1,0 +1,52 @@
+{
+  "probe": "toolquality",
+  "model": "qwen4",
+  "replicates": [
+    {
+      "replicate": 0,
+      "turn1_status": 200,
+      "tool_calls": [
+        "read_file",
+        "run_tests"
+      ],
+      "args_ok": true,
+      "turn2_status": 200,
+      "final_head": "Here are the results:\n\n**`src/main.cu` contents:**\n```c\nint main() { return 0; }\n```\nIt's a minimal CUDA entry point — j",
+      "w1_s": 0.4712,
+      "w2_s": 0.5779,
+      "ok": true
+    },
+    {
+      "replicate": 1,
+      "turn1_status": 200,
+      "tool_calls": [
+        "read_file",
+        "run_tests"
+      ],
+      "args_ok": true,
+      "turn2_status": 200,
+      "final_head": "Here are the results:\n\n**`src/main.cu` contents:**\n```c\nint main() { return 0; }\n```\nIt's a minimal CUDA entry point — j",
+      "w1_s": 0.4517,
+      "w2_s": 0.5629,
+      "ok": true
+    },
+    {
+      "replicate": 2,
+      "turn1_status": 200,
+      "tool_calls": [
+        "read_file",
+        "run_tests"
+      ],
+      "args_ok": true,
+      "turn2_status": 200,
+      "final_head": "Here are the results:\n\n**`src/main.cu` contents:**\n```c\nint main() { return 0; }\n```\nIt's a minimal CUDA entry point — j",
+      "w1_s": 0.4535,
+      "w2_s": 0.561,
+      "ok": true
+    }
+  ],
+  "finished_utc": "2026-12-23T22:17:21.625919+00:00",
+  "ok": true,
+  "w1_s_median": 0.4535,
+  "w2_s_median": 0.5629
+}

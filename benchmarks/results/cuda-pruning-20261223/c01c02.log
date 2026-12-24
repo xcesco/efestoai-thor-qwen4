@@ -1,0 +1,15 @@
+ Container efestoai-thor-qwen4  Stopping
+ Container efestoai-thor-qwen4  Stopped
+ Container efestoai-thor-qwen4  Removing
+ Container efestoai-thor-qwen4  Removed
+ Network efestoai-thor-qwen4_default  Removing
+ Network efestoai-thor-qwen4_default  Removed
+== service down 2026-12-23T22:39:55Z
+== c01 test-parity START 2026-12-23T22:39:55Z
+== c01 test-parity rc=0 2026-12-23T22:40:01Z
+== c01 test-prefix-cache START 2026-12-23T22:40:01Z
+== c01 test-prefix-cache rc=2 2026-12-23T22:40:22Z
+== c02 test-parity START 2026-12-23T22:40:22Z
+== c02 test-parity rc=0 2026-12-23T22:40:28Z
+== c02 test-prefix-cache START 2026-12-23T22:40:28Z
+== c02 test-prefix-cache rc=2 2026-12-23T22:40:49Z

@@ -1,0 +1,17 @@
+{
+  "id": "tool-calling-single-01",
+  "category": "tool_calling",
+  "description": "Chiamata tool singola e multi-tool multi-turno",
+  "tools": [
+    {"type": "function", "function": {"name": "read_file", "description": "Read a file", "parameters": {"type": "object", "properties": {"path": {"type": "string"}}, "required": ["path"]}}},
+    {"type": "function", "function": {"name": "run_tests", "description": "Run tests", "parameters": {"type": "object", "properties": {"suite": {"type": "string"}}, "required": ["suite"]}}}
+  ],
+  "turns": [
+    {"role": "user", "content": "Read src/main.cu and then run the 'unit' test suite. Use the tools."},
+    {"role": "assistant", "tool_results": [{"read_file": "int main(){return 0;}"}, {"run_tests": "3 passed"}]},
+    {"role": "user", "content": "Summarize in one sentence what you did."}
+  ],
+  "params": {"max_tokens": 512, "temperature": 0.0, "seed": 42},
+  "eval": {"type": "none", "criteria": "almeno un tool_call valido al turno 1; risposta finale non vuota"},
+  "context_target_tokens": 8192
+}

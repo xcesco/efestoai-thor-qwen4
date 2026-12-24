@@ -1,0 +1,84 @@
+{
+  "probe": "needle",
+  "workload": "longctx-253k-seed7",
+  "workload_file": "/home/odino/git/pico-qwen4-exp-cuda/benchmarks/workloads/t08_262144full_seed7.json",
+  "model": "qwen4",
+  "max_tokens": 64,
+  "needle_code": "ZULU-7-7902699B",
+  "context_limit": 262144,
+  "records": [
+    {
+      "status": 200,
+      "wall_s": 29.116615065999213,
+      "ttft_s": null,
+      "finish_reason": "stop",
+      "text": "ZULU-7-7902699B",
+      "prompt_tokens": 260786,
+      "completion_tokens": 36,
+      "cached_tokens": 0,
+      "reasoning_tokens": 20,
+      "phase": "warmup",
+      "needle_code": "ZULU-7-7902699B",
+      "needle_hit": true,
+      "ts": "2026-12-23T22:33:56.011356+00:00"
+    },
+    {
+      "status": 200,
+      "wall_s": 1.8413133380017825,
+      "ttft_s": null,
+      "finish_reason": "stop",
+      "text": "ZULU-7-7902699B",
+      "prompt_tokens": 260786,
+      "completion_tokens": 36,
+      "cached_tokens": 247808,
+      "reasoning_tokens": 20,
+      "phase": "measure",
+      "needle_code": "ZULU-7-7902699B",
+      "needle_hit": true,
+      "ts": "2026-12-23T22:33:57.852736+00:00"
+    },
+    {
+      "status": 200,
+      "wall_s": 1.833807061004336,
+      "ttft_s": null,
+      "finish_reason": "stop",
+      "text": "ZULU-7-7902699B",
+      "prompt_tokens": 260786,
+      "completion_tokens": 36,
+      "cached_tokens": 247808,
+      "reasoning_tokens": 20,
+      "phase": "measure",
+      "needle_code": "ZULU-7-7902699B",
+      "needle_hit": true,
+      "ts": "2026-12-23T22:33:59.686591+00:00"
+    }
+  ],
+  "ttft_passes": [
+    {
+      "status": 200,
+      "wall_s": 1.8396325259964215,
+      "ttft_s": 1.6422652260007453,
+      "finish_reason": "stop",
+      "pass": 0,
+      "cached_tokens_note": "usage from final SSE chunk when present"
+    },
+    {
+      "status": 200,
+      "wall_s": 1.8434295280021615,
+      "ttft_s": 1.6467373710038373,
+      "finish_reason": "stop",
+      "pass": 1,
+      "cached_tokens_note": "usage from final SSE chunk when present"
+    }
+  ],
+  "finished_utc": "2026-12-23T22:34:03.369802+00:00",
+  "_summary_keys": [
+    "probe",
+    "workload",
+    "needle_code",
+    "max_tokens"
+  ],
+  "ok": true,
+  "n_measured": 2,
+  "n_needle_hit": 2
+}

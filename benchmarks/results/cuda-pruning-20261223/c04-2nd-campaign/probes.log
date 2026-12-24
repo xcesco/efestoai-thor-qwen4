@@ -1,0 +1,44 @@
+{"probe": "snapshot", "label": "pre-t09"}
+  [snapshot pre-t09] MemAvailable=73164856 kB SwapFree=33244412 kB slots=8.0 kv_tokens=2097152.0
+  [code-edit-python-01 rep0] status=200 comp=131 reasoning=12 quality=OK (fixed function uses extend/append loop) wall=0.54s
+  [code-edit-python-01 rep1] status=200 comp=131 reasoning=12 quality=OK (fixed function uses extend/append loop) wall=0.54s
+  [code-edit-python-01 rep2] status=200 comp=131 reasoning=12 quality=OK (fixed function uses extend/append loop) wall=0.54s
+  [code-programming-cpp-01 rep0] status=200 comp=1024 reasoning=1024 quality=FAIL (shared_mutex/template missing) wall=4.90s
+  [code-programming-cpp-01 rep1] status=200 comp=1024 reasoning=1024 quality=FAIL (shared_mutex/template missing) wall=4.90s
+  [code-programming-cpp-01 rep2] status=200 comp=1024 reasoning=1024 quality=FAIL (shared_mutex/template missing) wall=4.89s
+  [json-structured-01 rep0] status=200 comp=256 reasoning=256 quality=FAIL (invalid JSON: Expecting value: line 1 column 1 (char 0)) wall=1.63s
+  [json-structured-01 rep1] status=200 comp=256 reasoning=256 quality=FAIL (invalid JSON: Expecting value: line 1 column 1 (char 0)) wall=1.59s
+  [json-structured-01 rep2] status=200 comp=256 reasoning=256 quality=FAIL (invalid JSON: Expecting value: line 1 column 1 (char 0)) wall=1.60s
+  [reasoning-puzzle-01 rep0] status=200 comp=48 reasoning=43 quality=OK (exact answer 144 present) wall=0.29s
+  [reasoning-puzzle-01 rep1] status=200 comp=48 reasoning=43 quality=OK (exact answer 144 present) wall=0.29s
+  [reasoning-puzzle-01 rep2] status=200 comp=48 reasoning=43 quality=OK (exact answer 144 present) wall=0.29s
+  [longctx-8k-seed7 rep0] status=200 comp=36 reasoning=20 quality=OK (needle ZULU-7-7902699B HIT) wall=0.95s
+  [longctx-8k-seed7 rep1] status=200 comp=36 reasoning=20 quality=OK (needle ZULU-7-7902699B HIT) wall=0.70s
+  [longctx-8k-seed7 rep2] status=200 comp=36 reasoning=20 quality=OK (needle ZULU-7-7902699B HIT) wall=0.70s
+  [longctx-32k-seed7 rep0] status=200 comp=36 reasoning=20 quality=OK (needle ZULU-7-7902699B HIT) wall=2.72s
+  [longctx-32k-seed7 rep1] status=200 comp=36 reasoning=20 quality=OK (needle ZULU-7-7902699B HIT) wall=0.69s
+  [longctx-32k-seed7 rep2] status=200 comp=36 reasoning=20 quality=OK (needle ZULU-7-7902699B HIT) wall=0.69s
+quality: 6 workloads, 2 failed -> ok=False
+  [pong rep0] status=200 text='PONG' ok=True
+  [pong rep1] status=200 text='PONG' ok=True
+  [pong rep2] status=200 text='PONG' ok=True
+  [stream rep0] ttft=0.0702s wall=4.77s out_tokens=512 tok/s=107.34 ok=True
+  [stream rep1] ttft=0.0638s wall=1.99s out_tokens=173 tok/s=86.72 ok=True
+  [stream rep2] ttft=0.064s wall=5.02s out_tokens=512 tok/s=101.98 ok=True
+claudecode: ok=True ttft_med=0.064 tok/s_med=101.98
+  [tool rep0] tools=['read_file', 'run_tests'] args_ok=True final='Here are the results:\n\n**`src/main.cu` contents:**\n```c\nint ' w1=0.49s w2=0.58s ok=True
+  [tool rep1] tools=['read_file', 'run_tests'] args_ok=True final='Here are the results:\n\n**`src/main.cu` contents:**\n```c\nint ' w1=0.45s w2=0.56s ok=True
+  [tool rep2] tools=['read_file', 'run_tests'] args_ok=True final='Here are the results:\n\n**`src/main.cu` contents:**\n```c\nint ' w1=0.45s w2=0.56s ok=True
+toolquality: ok=True w1_med=0.4507 w2_med=0.5628
+  [warmup] prompt=260786 comp=36 cached=0 fin=stop needle=HIT wall=29.12s text='ZULU-7-7902699B'
+  [measure] prompt=260786 comp=36 cached=247808 fin=stop needle=HIT wall=1.84s text='ZULU-7-7902699B'
+  [measure] prompt=260786 comp=36 cached=247808 fin=stop needle=HIT wall=1.83s text='ZULU-7-7902699B'
+  [ttft0] ttft=1.6422652260007453s wall=1.84s cached=None
+  [ttft1] ttft=1.6467373710038373s wall=1.84s cached=None
+{"probe": "needle", "workload": "longctx-253k-seed7", "needle_code": "ZULU-7-7902699B", "max_tokens": 64}
+{"probe": "vision", "mode": "qa"}
+  [qa] status=200 ok=True prompt=241 text='The object in the center is a red circle.'
+{"probe": "vision", "mode": "longctx"}
+  [longctx] status=200 prompt=261008 (image cost 222) needle=HIT image=OK fin=stop text='1. **ZULU-7-7902699B**\n2. A **red circle** (with a black outline).'
+{"probe": "snapshot", "label": "post-t09"}
+  [snapshot post-t09] MemAvailable=72276828 kB SwapFree=33244412 kB slots=8.0 kv_tokens=2097152.0

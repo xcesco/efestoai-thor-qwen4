@@ -8,3 +8,76 @@ container: efestoai-thor-qwen4:exp-c04 running
 [t09 2026-12-23T22:07:42Z] probe: t08_probe.py snapshot
 [t09 2026-12-23T22:07:49Z] probe: t08_probe.py rc=0
 [t09 2026-12-23T22:07:49Z] bench workloads: text_prose code_programming code_edit json_structured reasoning_puzzle_seed7 longctx_8192 longctx_32768 tool_calling agentic_multiturn
+[t09 2026-12-23T22:11:19Z] bench (bench_runner) rc=0
+[t09 2026-12-23T22:11:19Z] probe: t09_probe.py quality
+[t09 2026-12-23T22:11:48Z] probe: t09_probe.py rc=0
+[t09 2026-12-23T22:11:48Z] probe: t09_probe.py claudecode
+[t09 2026-12-23T22:12:12Z] probe: t09_probe.py rc=0
+[t09 2026-12-23T22:12:12Z] probe: t09_probe.py toolquality
+[t09 2026-12-23T22:12:16Z] probe: t09_probe.py rc=0
+[t09 2026-12-23T22:12:16Z] probe: t08_probe.py needle
+[t09 2026-12-23T22:12:53Z] probe: t08_probe.py rc=0
+[t09 2026-12-23T22:12:53Z] probe: t08_probe.py vision
+[t09 2026-12-23T22:12:54Z] probe: t08_probe.py rc=0
+[t09 2026-12-23T22:12:54Z] probe: t08_probe.py vision
+[t09 2026-12-23T22:13:01Z] probe: t08_probe.py rc=0
+[t09 2026-12-23T22:13:01Z] agentic suite (tests/agentic)
+[t09 2026-12-23T22:13:06Z] agentic suite rc=0
+[t09 2026-12-23T22:13:06Z] probe: t08_probe.py snapshot
+[t09 2026-12-23T22:13:13Z] probe: t08_probe.py rc=0
+[t09 2026-12-23T22:13:13Z] noise annotation (end) appended
+{
+  "run_id": "c04-campaign",
+  "phase": "t09-campaign",
+  "bench_rc": 0,
+  "agentic_rc": 0,
+  "quality": {
+    "ok": false,
+    "n_workloads": 6,
+    "n_failed": 2
+  },
+  "claudecode": {
+    "ok": true,
+    "stream_ttft_s_median": 0.0645,
+    "stream_decode_tps_median": 102.37
+  },
+  "toolquality": {
+    "ok": true,
+    "w1_s_median": 0.6408,
+    "w2_s_median": 0.7517
+  },
+  "needle-260k": {
+    "ok": true,
+    "needle_code": "ZULU-7-7902699B",
+    "n_measured": 2,
+    "n_needle_hit": 2
+  },
+  "vision-qa": {
+    "ok": true
+  },
+  "vision-longctx": {
+    "ok": true
+  },
+  "bench": {
+    "n_measured": 21,
+    "n_skips": 2,
+    "n_failures": 0,
+    "aggregate_decode_tps_median": 88.83,
+    "power": {
+      "available": true,
+      "n_samples": 209,
+      "vdd_gpu_mw_avg": 27061.4,
+      "vdd_gpu_mw_max": 41636,
+      "vin_mw_avg": 72586.8,
+      "vin_mw_max": 99658,
+      "gpu_c_avg": 53.05,
+      "gpu_c_max": 54.843
+    }
+  },
+  "agentic": {
+    "n_tests": 4,
+    "n_pass": 4
+  },
+  "ok": false
+}
+[t09 2026-12-23T22:13:13Z] === T09 campaign done ===

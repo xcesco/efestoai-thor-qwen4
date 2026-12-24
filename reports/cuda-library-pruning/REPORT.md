@@ -140,17 +140,48 @@ container pulito (824,299,520 B) per tutte e cinque le immagini.
 
 ## 6. Finestre di test GPU (evidence)
 
-_Pianificate: C04 full, B00 paired re-run, C03 full, C01/C02 reduced
-(parity + prefix-cache), rollback finale su `runtime`._
+Tutte le finestre eseguite 2026-12-23 22:06–23:17 UTC (+ crash/restart
+2026-12-24), servizio ricreato tra le varianti (mai due engine in
+competizione; downtime per recreate ~20 s con cache calda).
 
 | Finestra | Image | Esito | Evidence |
 |---|---|---|---|
 | gate kernel ×4 | c01–c04 | 79 PASS / 0 FAIL | `gate-c0*.log` |
-| C04 full (suite + t09 campaign) | exp-c04 | _in corso_ | `c04-suite.log`, `c04-campaign/` |
-| B00 paired re-run | runtime | _da eseguire_ | |
-| C03 full | exp-c03 | _da eseguire_ | |
-| C01/C02 reduced | exp-c01/c02 | _da eseguire_ | |
-| rollback + health/smoke | runtime | _da eseguire_ | |
+| C04 full (suite + t09 campaign) | exp-c04 | api 7/7, security 42/0/1w, multimodal 3/3, campaign rc=0 (21 measured/0 fail, agentic 4/4) | `c04-suite*.log`, `c04-campaign/` |
+| B00 paired re-run #1 | runtime | campaign rc=0 (21/0, agentic 4/4) | `b00-campaign/` |
+| B00 paired re-run #2 | runtime | campaign rc=0 | `b00-2nd-campaign/` |
+| C03 full + re-run #2 | exp-c03 | suite rc=0, campaign ×2 rc=0 | `c03-suite.log`, `c03-campaign/`, `c03-2nd-campaign/` |
+| C04 re-run #2 | exp-c04 | campaign rc=0 | `c04-2nd-campaign/` |
+| C01/C02/C03/C04 reduced | tutti | parity PASS 100% bit-exact ×4; prefix-cache FAIL **preesistente** (stessa firma B00 storico T04, PREFIX_EXIT=2) | `reduced-*.log`, `c01c02.log`, `c03c04.log` |
+| rollback + health/smoke | runtime | healthy ~20 s, smoke rc=0 | `c03c04.log`, `rollback-smoke*.json` |
+| crash/restart | runtime | `docker kill` → exited(137); policy `unless-stopped` **non** scattata (RestartCount=0) → ripristino via compose; anomalia documentata | `crash-restart-evidence.txt` |
+
+### 6.1 Analisi accoppiata prestazioni (il punto delicato)
+
+La prima campagna C04 (22:07Z) mostrava −38…−46% decode vs B00 su
+json/reasoning/text-prose. Investigazione con re-run accoppiati
+(B00×2, C04×2, C03×2, stessa sera, host state stabile — B00#1 ≈ B00#2):
+
+- il riferimento T09 (20:02Z, stessa immagine B00) aveva AL (acceptance
+  length DFlash2) 3.40 su tutti i workload; le campagne serali 3.7–7.7 →
+  cambio di **stato host** fra 20:11 e 22:07 (adattamento DDTREE), non
+  effetto immagine;
+- il workload `code-edit` è **bimodale in tutte le varianti** (~150 tok/s
+  con AL~3.5 vs ~243 tok/s con AL~7.7, a seconda del run);
+- a parità di stato host: **C04#2 ≈ B00#2 ≈ C03 su 6/7 workload entro
+  ±4%** (json 159.3/158.1/158.8, longctx-32k 51.8/52.0/52.1, reasoning
+  166.2/164.5/164.8, …) → **nessuna regressione prestazionale**.
+
+I 2 fail quality (code-programming-cpp-01, json-structured-01, entrambi
+troncati a max_tokens: reasoning=1024/256) sono identici su B00/C03/C04 e
+sul riferimento T09 → preesistenti, non regressione.
+
+### 6.2 Cold/warm start
+
+Recreate con cache file calda: healthy ~20 s (boot log: weights 4.03 s).
+Il cold load del container completo (~6 min, dequant single-core) non è stato
+rimisurato: invariato per costruzione (stessi safetensors, stesso
+entrypoint).
 
 ## 7. Limitazioni e rischi
 
@@ -163,13 +194,34 @@ _Pianificate: C04 full, B00 paired re-run, C03 full, C01/C02 reduced
   (conservati); nessun altro target è raggiungibile da Thor.
 - `libculibos.a` va linkato esplicitamente (dipendenza non ovvia del
   link statico).
+- **Prefix-cache self-test**: FAIL "Aligned Tip continuation" identico su
+  C01–C04 e sul B00 storico (T04, PREFIX_EXIT=2) → preesistente, non
+  regressione del pruning; da triare a parte.
+- **Crash/restart**: `docker kill` → exited(137) ma la policy compose
+  `unless-stopped` non ha riavviato il container (RestartCount=0,
+  osservato >7 min); il ripristino avviene via `docker compose up -d`.
+  Anomalia della policy da investigate separatamente (non introdotta da
+  questo esperimento: stessa compose di B00/1.0.0).
+- **Variabilità harness**: decode tps e AL (DFlash2 acceptance) variano
+  fra campagne anche a parità di immagine (stato host/adattamento DDTREE
+  bimodale): confrontare solo run accoppiati nella stessa finestra
+  (metodo §6.1).
 
 ## 8. Raccomandazione
 
-_C04 (static + entrambi pruned sm_110+sm_110a + strip): −24.02% estratta
-/ −30.91% compressa, criterio ≥20% soddisfatto, gate 79/79, parità
-funzionale da completare con le finestre GPU._ Promozione a `runtime`
-soggetta a esito delle finestre + verifica indipendente + approvazione.
+**C04** (static + entrambi pruned sm_110+sm_110a + strip): −24.02%
+estratta / −30.91% compressa — criterio ≥20% soddisfatto, gate 79/79,
+parity 100% bit-exact, suite complete, prestazioni ≡ B00 nel confronto
+accoppiato (§6.1). **C03** è virtualmente equivalente (−23.49%, perf
+identiche) e più semplice (una sola lib pruning): opzione conservativa.
+C01/C02 **non** raggiungono il criterio (−8.4/−9.0%): risultato negativo
+documentato — il pruning di cublasLt è il fattore decisivo, lo static
+link da solo non basta.
+
+Promozione a `runtime`: **nessuna auto-promozione eseguita** — lo stato
+finale del servizio è il rollback su `runtime` (1.0.0, edfc1d670a40),
+come da criteri della issue. Eventuale adozione richiede verifica
+indipendente + approvazione esplicita.
 
 ## 9. Riproduzione
 

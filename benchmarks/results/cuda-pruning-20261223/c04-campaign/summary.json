@@ -1,0 +1,54 @@
+{
+  "run_id": "c04-campaign",
+  "phase": "t09-campaign",
+  "bench_rc": 0,
+  "agentic_rc": 0,
+  "quality": {
+    "ok": false,
+    "n_workloads": 6,
+    "n_failed": 2
+  },
+  "claudecode": {
+    "ok": true,
+    "stream_ttft_s_median": 0.0645,
+    "stream_decode_tps_median": 102.37
+  },
+  "toolquality": {
+    "ok": true,
+    "w1_s_median": 0.6408,
+    "w2_s_median": 0.7517
+  },
+  "needle-260k": {
+    "ok": true,
+    "needle_code": "ZULU-7-7902699B",
+    "n_measured": 2,
+    "n_needle_hit": 2
+  },
+  "vision-qa": {
+    "ok": true
+  },
+  "vision-longctx": {
+    "ok": true
+  },
+  "bench": {
+    "n_measured": 21,
+    "n_skips": 2,
+    "n_failures": 0,
+    "aggregate_decode_tps_median": 88.83,
+    "power": {
+      "available": true,
+      "n_samples": 209,
+      "vdd_gpu_mw_avg": 27061.4,
+      "vdd_gpu_mw_max": 41636,
+      "vin_mw_avg": 72586.8,
+      "vin_mw_max": 99658,
+      "gpu_c_avg": 53.05,
+      "gpu_c_max": 54.843
+    }
+  },
+  "agentic": {
+    "n_tests": 4,
+    "n_pass": 4
+  },
+  "ok": false
+}

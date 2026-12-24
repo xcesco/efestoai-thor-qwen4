@@ -1,0 +1,9 @@
+ Container efestoai-thor-qwen4  Recreate
+ Container efestoai-thor-qwen4  Recreated
+ Container efestoai-thor-qwen4  Starting
+ Container efestoai-thor-qwen4  Started
+== recreate done 2026-12-23T22:30:03Z
+== healthy ~20s 2026-12-23T22:30:13Z
+[pico-qwen4] Weights loaded directly from safetensors in 2.60s: 21.34 GiB GPU VRAM (dense=fp8, dflash2=on, vision=on, ablate=26L)
+[pico-qwen4] Engine ready: 8 slots x 262144 ctx (kv=fp8, vision=bf16-vit, ckpts=1+1, slots=23.01 GiB, l2_ram=0.00 GiB), GPU free=2.70 / 122.74 GiB
+== campaign rc=0 2026-12-23T22:34:21Z

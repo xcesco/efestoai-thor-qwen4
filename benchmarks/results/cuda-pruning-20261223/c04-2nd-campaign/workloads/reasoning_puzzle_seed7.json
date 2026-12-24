@@ -1,0 +1,10 @@
+{
+  "id": "reasoning-puzzle-01",
+  "category": "reasoning",
+  "description": "Rompicapo aritmetico multi-step (catena di ragionamento); risposta esatta deterministica a temperature 0",
+  "prompt": "Un datacenter ha 12 rack. Ogni rack ospita 8 nodi. Ogni nodo ha 2 GPU. Ogni 4 nodi (1 su 4) è in manutenzione e non conta. Quante GPU sono attive? Rispondi con il solo numero, niente altro.",
+  "images": [],
+  "params": {"max_tokens": 1024, "temperature": 0.0, "seed": 7},
+  "eval": {"type": "contains", "criteria": "l'output deve contenere il numero esatto: 144 (12x8=96 nodi; 96/4=24 in manutenzione; 72 nodi attivi x 2 GPU = 144)"},
+  "context_target_tokens": 8192
+}

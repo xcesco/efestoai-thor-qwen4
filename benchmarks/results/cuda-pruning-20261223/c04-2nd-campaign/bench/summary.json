@@ -1,0 +1,30 @@
+{
+  "run_id": "t09-bench-20261223-233013",
+  "finished_utc": "2026-12-23T22:32:42.668256+00:00",
+  "n_workloads": 9,
+  "n_measured": 21,
+  "n_skips": 2,
+  "n_failures": 0,
+  "aggregate_decode_tps_median": 159.254,
+  "power": {
+    "available": true,
+    "n_samples": 141,
+    "vdd_gpu_mw_avg": 28900.8,
+    "vdd_gpu_mw_max": 51828,
+    "vin_mw_avg": 75950.3,
+    "vin_mw_max": 101874,
+    "gpu_c_avg": 57.63,
+    "gpu_c_max": 60.906
+  },
+  "skips": [
+    {
+      "workload": "agentic-multiturn-01",
+      "reason": "workload multi-turno (turns/tools): copertura funzionale in tests/agentic; profiling multi-turno rinviato (profili eterogenei Fase 5)"
+    },
+    {
+      "workload": "tool-calling-single-01",
+      "reason": "workload multi-turno (turns/tools): copertura funzionale in tests/agentic; profiling multi-turno rinviato (profili eterogenei Fase 5)"
+    }
+  ],
+  "failures": []
+}

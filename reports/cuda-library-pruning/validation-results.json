@@ -1,0 +1,160 @@
+{
+  "run_id": "cuda-pruning-20261223",
+  "issue": 14,
+  "date": "2026-12-23",
+  "kernel_gate": {
+    "method": "scripts/test-engine.sh --docker (self-test kernel senza modello)",
+    "B00": {
+      "pass": 79,
+      "fail": 0,
+      "source": "T12 evidence 03-gate-docker.log"
+    },
+    "C01": {
+      "pass": 79,
+      "fail": 0,
+      "evidence": "benchmarks/results/cuda-pruning-20261223/gate-c01.log"
+    },
+    "C02": {
+      "pass": 79,
+      "fail": 0,
+      "evidence": "gate-c02.log"
+    },
+    "C03": {
+      "pass": 79,
+      "fail": 0,
+      "evidence": "gate-c03.log"
+    },
+    "C04": {
+      "pass": 79,
+      "fail": 0,
+      "evidence": "gate-c04.log"
+    }
+  },
+  "size_criterion": {
+    "threshold": ">=20% extracted vs B00",
+    "C01": "8.43% FAIL",
+    "C02": "8.96% FAIL",
+    "C03": "23.49% PASS",
+    "C04": "24.02% PASS",
+    "compressed_reported_separately": {
+      "C03": "30.12%",
+      "C04": "30.91%"
+    }
+  },
+  "suites": {
+    "C04": {
+      "security": "42 pass / 0 fail / 1 warn (t07-security-20261223-230738)",
+      "api": "7/7 PASS (c04-suite2.log)",
+      "multimodal": "3/3 PASS image_qa/image_two_turn/image_bad_input (c04-suite2.log)",
+      "agentic": "4/4 PASS (c04-campaign step 10)"
+    },
+    "C03": {
+      "security": "42 pass / 0 fail / 1 warn (t07-security-20261223-231839)",
+      "api": "7/7 PASS (c03-suite.log)",
+      "multimodal": "3/3 PASS (c03-suite.log)",
+      "agentic": "4/4 PASS (c03-campaign)"
+    },
+    "B00": {
+      "note": "suite complete al T12 (stessa immagine edfc1d670a40); re-run campagna accoppiata qui"
+    }
+  },
+  "campaigns": {
+    "C04": {
+      "bench_rc": 0,
+      "n_measured": 21,
+      "n_failures": 0,
+      "agentic": "4/4",
+      "quality": "4/6 (2 fail preesistenti: cpp reasoning=1024 max-tokens, json reasoning=256 max-tokens)",
+      "claudecode": "ok ttft 0.0645s 102.4 tok/s",
+      "toolquality": "ok",
+      "needle260k": "2/2 HIT ttft 1.45s",
+      "vision": "qa+longctx ok",
+      "aggregate_decode_tps_median": 88.83
+    },
+    "B00": {
+      "bench_rc": 0,
+      "n_measured": 21,
+      "n_failures": 0,
+      "agentic": "4/4",
+      "quality": "4/6 (stessi 2 fail → preesistente)",
+      "claudecode": "ok",
+      "toolquality": "ok",
+      "needle260k": "ok",
+      "vision": "ok",
+      "aggregate_decode_tps_median": 106.729
+    },
+    "C03": {
+      "bench_rc": 0,
+      "n_measured": 21,
+      "n_failures": 0,
+      "agentic": "4/4",
+      "quality": "4/6 (stessi 2 fail)",
+      "claudecode": "ok",
+      "toolquality": "ok",
+      "needle260k": "ok",
+      "vision": "ok",
+      "aggregate_decode_tps_median": 158.843
+    },
+    "C01_reduced": {
+      "parity": "PASS 100% BIT-EXACT (rc=0)",
+      "prefix_cache": "rc=2 FAIL firma preesistente (identica B00 T04)"
+    },
+    "C02_reduced": {
+      "parity": "PASS 100% BIT-EXACT (rc=0)",
+      "prefix_cache": "rc=2 FAIL firma preesistente"
+    },
+    "B00-2nd": {
+      "bench_rc": 0,
+      "n_measured": 21,
+      "n_failures": 0,
+      "agentic": "4/4",
+      "quality": "4/6 (stessi 2 fail preesistenti)"
+    },
+    "C04-2nd": {
+      "bench_rc": 0,
+      "n_measured": 21,
+      "n_failures": 0,
+      "agentic": "4/4",
+      "note": "stesso host state di B00#2 → parità"
+    },
+    "C03-2nd": {
+      "bench_rc": 0,
+      "n_measured": 21,
+      "n_failures": 0,
+      "agentic": "4/4"
+    },
+    "C03_reduced": {
+      "parity": "PASS 100% BIT-EXACT",
+      "prefix_cache": "rc=2 FAIL firma preesistente"
+    },
+    "C04_reduced": {
+      "parity": "PASS 100% BIT-EXACT",
+      "prefix_cache": "rc=2 FAIL firma preesistente"
+    }
+  },
+  "invariants": {
+    "cublasLt_version": "13.11.0.59 (stessa lib statica del toolkit CUDA 13.5.1; cublasLtGetVersion()=131100 >= 130400)",
+    "moe_prefill_mode": "9 (auto-default moe_nvfp4.cu:6828-6840; gate moe_tcgen05_nvfp4 PASS)",
+    "slots_ctx": "8 x 262144 invariati (boot log C04)",
+    "vision": "27L ViT + Merger BF16 851.8 MiB (boot log C04)",
+    "dflash2_lora_checkpoint": "invariati (stessi /models, stesso entrypoint)"
+  },
+  "rollback": {
+    "target": "efestoai-thor-qwen4:runtime (edfc1d670a40)",
+    "status": "eseguito 2026-12-23T23:16Z: recreate → healthy ~20s → smoke rc=0; stato finale 2026-12-24: vLLM utente fermato su richiesta, efesto runtime ripristinato via compose"
+  },
+  "variance_note": "Stessa immagine B00, campagna 20:02Z (t09 riferimento repo main) vs 22:13Z (re-run): decode +35..+139% per workload, AL 3.40 vs 3.7-6.7 → varianza host/termica/stato systemica fra campagne. Delta C03/C04 vs B00 misurati la stessa sera in sequenza: C03 ≈ B00 (tranne code-edit/cpp +62/+112%), C04 < B00 su json/reasoning/text-prose (-38..-42%). Secondo re-run B00 in corso per discriminare.",
+  "paired_analysis": {
+    "design": "2 campagne t09 per C04 e B00 (+1 C03, +1 C03#2 in corso); stessa sera, host state stabile (B00#1≈B00#2).",
+    "finding": "Delta apparenti C04#1 vs B00 (-38..-46% su json/reasoning/text-prose) = artefatto di stato host + adattamento DDTREE bimodale: C04#2 (stesso host state di B00#2) ≈ B00#2 ≈ C03 su 6/7 workload (±4%); code-edit bimodale in TUTTE le varianti (~150 tok/s AL~3.5 vs ~243 tok/s AL~7.7). AL C04#1 3.5-3.7 = stato pre-transition (come riferimento T09 20:02Z AL 3.40).",
+    "verdict": "NESSUNA regressione prestazionale: C03/C04 ≡ B00 entro il rumore harness (mediane 3 rep, 21 measured/campagna).",
+    "evidence": "benchmarks/results/cuda-pruning-20261223/{c04,b00,c03}-campaign + {c04,b00,c03}-2nd-campaign"
+  },
+  "crash_restart": {
+    "method": "docker kill (SIGKILL PID1 engine)",
+    "result": "exited(137); policy unless-stopped NON scattata (RestartCount=0, >7min) → ripristino via compose up -d",
+    "note": "docker exec kill -9 1 inaffidabile (rc=0 ma nessun exit); anomalia policy preesistente (stessa compose di B00/1.0.0)",
+    "evidence": "benchmarks/results/cuda-pruning-20261223/crash-restart-evidence.txt"
+  },
+  "prefix_cache_note": "FAIL \"Aligned Tip continuation\" identico su C01-C04 e B00 storico T04 (PREFIX_EXIT=2) → preesistente, non regressione"
+}
