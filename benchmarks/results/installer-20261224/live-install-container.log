@@ -1,0 +1,17 @@
+2026-12-24T09:29:03.743502448Z [pico-entrypoint] starting pico-qwen4: model=/models/Qwen4-35B-A3B-NVFP4 dflash2=/models/Qwen4-35B-A3B-DFlash2-Agent lora=/models/Qwen4-35B-A3B-Uncensored-LoRA slots=4 ctx=262144 port=8000
+2026-12-24T09:29:04.144449152Z [pico-qwen4] PLE 2-way cache: 512 MiB (2097152 sets x 2 ways, 4 KiB page backfill)
+2026-12-24T09:29:04.169455455Z [pico-qwen4] Loading embed_tokens, lm_head, hyper_connection_mixer...
+2026-12-24T09:29:04.473419326Z [pico-qwen4] Loaded layer  1/40 (VRAM 1.89 GiB)
+2026-12-24T09:29:04.776054579Z [pico-qwen4] Loaded layer 10/40 (VRAM 6.09 GiB)
+2026-12-24T09:29:05.815168542Z [pico-qwen4] Loaded layer 20/40 (VRAM 10.73 GiB)
+2026-12-24T09:29:13.065464121Z [pico-qwen4] Loaded layer 30/40 (VRAM 15.37 GiB)
+2026-12-24T09:29:18.672584269Z [pico-qwen4] Loaded layer 40/40 (VRAM 20.01 GiB)
+2026-12-24T09:29:18.673144447Z [pico-qwen4] Loading native Qwen4-VL Vision Encoder (27L ViT + 2x2 Merger, BF16)...
+2026-12-24T09:29:20.172269660Z [pico-qwen4] Loaded Vision Encoder: 27L ViT + Merger (851.8 MiB BF16 VRAM)
+2026-12-24T09:29:20.190545740Z [pico-qwen4] Loading DFlash2 drafter (FP8, shadow_lm_head=shared) from /models/Qwen4-35B-A3B-DFlash2-Agent...
+2026-12-24T09:29:21.704901511Z [pico-qwen4] Loaded abliteration LoRA (exact FP32 rank-2 subspace projection) for 26 layers (416.0 KiB VRAM)
+2026-12-24T09:29:21.721794421Z [pico-qwen4] Weights loaded directly from safetensors in 17.71s: 21.34 GiB GPU VRAM (dense=fp8, dflash2=on, vision=on, ablate=26L)
+2026-12-24T09:33:03.382810790Z [pico-qwen4] Engine ready: 4 slots x 262144 ctx (kv=fp8, vision=bf16-vit, ckpts=2+4, slots=12.50 GiB, l2_ram=0.00 GiB), GPU free=17.90 / 122.74 GiB
+2026-12-24T09:33:03.425324915Z [srv] Serving 'qwen4' on http://0.0.0.0:8000 (pure C++20 in-process, max_slots=4, max_context=262144, web_dir=/opt/pico/web)
+2026-12-24T09:33:10.180254032Z [srv] path=/v1/chat/completions stream=0 prompt=25 cached=0 comp=8 pf=159ms dec=78ms fin=length wall=0.24s
+2026-12-24T09:33:10.267806065Z [srv] path=/v1/messages stream=0 prompt=25 cached=0 comp=8 pf=44ms dec=29ms fin=max_tokens wall=0.08s

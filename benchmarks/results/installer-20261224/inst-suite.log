@@ -27,7 +27,7 @@
   PASS  S2 .env PICO_MODEL_DIR=base
   PASS  S2 .env PICO_LORA_DIR=lora
   PASS  S2 .env PICO_MAX_SLOTS=4
-  PASS  S2 download selectivity: 7 hf fetches (no standard drafter)
+  PASS  S2 download selectivity: 8 hf fetches (no standard drafter)
   PASS  S2 no standard drafter downloaded
   PASS  S2 revision marker written
   PASS  S2 sha256 cache written

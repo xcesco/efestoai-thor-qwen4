@@ -294,8 +294,9 @@ paths. Exit codes: 0 promoted, 1 failed with rollback verified, 2 usage.
 The historical `standard` / `uncensored` / `production` compose profiles are
 **retired** (2026-12-24): one service `efestoai-thor-qwen4` whose **defaults
 ARE the validated production preset** (campaign 7U: fp8 dense/kv + abliteration
-LoRA, 8 slots × 262144 ctx, vision on; project record **322.0 tok/s aggregate
-at 8 concurrent sessions**, 64K matrix, campaign 7UB-RIF). Every knob stays
+LoRA, 8 slots × 262144 ctx, vision on; campaign 7U-B measured **322.0 tok/s
+aggregate at 8 concurrent sessions** on the 64K matrix, and the reference
+campaign 7UB-RIF measured **324.5 tok/s** — the project record). Every knob stays
 env-overridable from the local `.env`, so the retired profiles are plain
 variable combinations:
 

@@ -1,0 +1,16 @@
+# manual smoke (run 4 container, port 8010) — 2026-12-24T09:33:37Z
+
+$ curl -sf http://127.0.0.1:8010/health
+{"status":"ok","version":"0.12.0-cpp","model":"qwen4","pp_stage":0,"api_key":true} -> OK
+
+$ curl -sf -H "Authorization: Bearer $PICO_API_KEY" http://127.0.0.1:8010/v1/models | head -c 160
+{"object":"list","data":[{"id":"qwen4","display_name":"qwen4","description":"Qwen4-35B-A3B-NVFP4 on NVIDIA DRIVE Thor (pico-thor, 262K ctx, tools, vision, reaso
+
+$ curl -sf -H "Authorization: Bearer $PICO_API_KEY" -d {...chat completion...} /v1/chat/completions
+{"id":"chatcmpl-f803dad75151c119","object":"chat.completion","created":1798104817,"model":"qwen4","choices":[{"index":0,"message":{"role":"assistant","content":"","reasoning_content":"The user just typed \"di: PONG\" — this looks like an echo"},"finish_reaso
+
+$ curl -sf -H "x-api-key: $PICO_API_KEY" -d {...} /v1/messages
+{"id":"msg_24c0e9e55c77ae4e","type":"message","role":"assistant","model":"qwen4","content":[{"type":"thinking","thinking":"The user just said \"di: PONG\". That's cryptic. It"}],"stop_reason":"max_tokens","stop_sequence":null,"usage":{"input_tokens":26,"cache_
+
+$ curl -s -o /dev/null -w "%{http_code}" http://127.0.0.1:8010/v1/models   # no token
+401

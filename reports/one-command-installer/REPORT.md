@@ -39,6 +39,16 @@ Repo: `xcesco/efestoai-thor-qwen4` · Branch: `feature/one-command-installer`
 - **Update transazionale**: backup in `backups/<ts>/`, fetch+verifica degli
   artefatti **prima** di fermare il servizio, recreate, health+smoke,
   rollback automatico su fallimento; stessa release ⇒ no-op (no restart).
+- **Adozione legacy** (run 2, §7.1): `.env` senza `.installer-state` ⇒
+  adopta e migra (nome container, bind, porta, alias, slots, models-dir,
+  variante drafter inferita da `PICO_DFLASH2_DIR`; il project-name resta
+  il default documentato). Il tag
+  `PICO_IMAGE`/`EFESTOAI_IMAGE` catturato è **informativo**: l'immagine è
+  sempre risolta dal manifest (release stable, digest-pin) via
+  `ensure_image_meta`, quindi un pin legacy (es. `:runtime`) migra al
+  digest della release corrente al primo resync — comportamento voluto
+  («le installazioni installer-managed seguono il manifest»); annotato
+  anche come commento in `adopt_legacy_install`.
 - **Token**: mai un'opzione argv — generazione `openssl rand -hex 32`,
   `--api-key-file`, `--api-key-stdin`, prompt tty; bind LAN senza token ⇒
   errore esplicito; smoke via header file `curl -K` (token fuori da argv).
@@ -71,6 +81,15 @@ Repo: `xcesco/efestoai-thor-qwen4` · Branch: `feature/one-command-installer`
 3. `do_configure`: i valori `cur_*` erano catturati **dopo**
    `apply_options_to_config` (flag già mergiati) ⇒ `--configure --slots N`
    sembrava sempre un no-change (S9). Ora letti dallo stato prima del merge.
+
+### Fix trovato dal test live (run 3, §7.1)
+
+4. **Relpath nested nel download modelli**: il modello base del manifest ha
+   5 file sotto `tokenizer-compat/`; `ensure_model` scriveva con `curl -o`
+   senza creare la directory padre ⇒ `curl: (23)` e RC=1. Fix:
+   `mkdir -p "$(dirname "$dest")"` prima del download. Regressione coperta
+   dalla suite: fixture con `tokenizer-compat/chat-template.jinja` nel
+   modello base (selettività S2 ora = 8 fetch: base 4 + lora 2 + agent 2).
 
 ## 3. install-manifest.json — schema
 
@@ -185,8 +204,9 @@ Esiti in §7.1 (evidenze `live-install*.log`).
 
 - **Run 1** (`live-install-run1.log`): preflight ok (warn atteso: container
   di produzione in esecuzione), immagine presente, `.env` 0600 con token
-  generato, **verifica sha256 completa dei 47G superata** (3 modelli:
-  NVFP4 base, LoRA, DFlash2-Agent — marker `.installer-revision` scritti),
+  generato, **verifica sha256 completa dei pesi superata** (44.56 GiB =
+  base NVFP4 43.70 + LoRA 0.13 + DFlash2-Agent 0.74, totali del manifest;
+  marker `.installer-revision` scritti),
   `compose up` ok (network + container `efestoai-qwen4` creati), ma
   health wait ⇒ `unhealthy`: l'entrypoint riportava «model directory not
   found: /models/Qwen4-35B-A3B-NVFP4» — causa: symlink per-singolo-modello
@@ -206,27 +226,58 @@ Esiti in §7.1 (evidenze `live-install*.log`).
   x 262144 ctx (kv=fp8, vision=bf16-vit, ckpts=2+4, slots=12.50 GiB), GPU
   free=16.01 / 122.74 GiB` e health `healthy` a ~9 min 37 s dall'avvio —
   oltre il `start_period` di 480 s ma **assorbito dalla deadline 1025 s** di
-  `wait_healthy` dell'installer (nessun falso negativo).
-- Smoke dell'installer (log run 2): `/health` ok; `/v1/models` serve
+  `wait_healthy` dell'installer (nessun falso negativo). NB: il container
+  del run 2 è stato smontato senza salvare `docker logs`; i numeri di
+  timeline/quota di quel run sono stati catturati al momento (53.55 s,
+  8 min 42 s, `GPU free=16.01`) e **il log container persistito è quello
+  del run 4** (`live-install-container.log`, stessa configurazione).
+- **Run 3** (`live-install-run3.log`, RC=1): fresh install in
+  `/tmp/efestoai-live3` con models come **file reali** (nessun symlink) per
+  esercitare il percorso di download vero: 44.56 GiB da HF a ~106 MB/s
+  (curl `-fL --retry 3 -C -`), poi fallimento sui relpath **nested**:
+  `Qwen4-35B-A3B-NVFP4/tokenizer-compat/chat_template.jinja` — la directory
+  padre non veniva creata ⇒ `curl: (23) Failure writing output` ⇒ die
+  «download failed (partial removed; re-run to resume)». Bug trovato dal
+  test live (fix #4, §2): `mkdir -p "$(dirname "$dest")"` prima del curl;
+  regressione coperta dalla suite (fixture `tokenizer-compat/chat-template.jinja`
+  nel modello base, selettività S2 = 8 fetch).
+- **Run 4** (`live-install-run4.log`, RC=**0**): resume della stessa dir
+  dopo il fix — i 5 file `tokenizer-compat/` scaricati, sha256 **riverificati
+  per intero** sui 3 modelli (la cache `.installer-sha256` non era stata
+  scritta dal run 3 fallito: re-hash completo dei 44 GiB), `compose up` ⇒
+  health. Timeline del container (persistita in `live-install-container.log`,
+  `docker logs --timestamps`): pesi letti in **17.71 s** (NVMe warm dopo il
+  download; 21.34 GiB, dense=fp8, dflash2=on, vision=on, ablate=26L);
+  warmup cuBLASLt **3 min 42 s** (contentione GPU minore del run 2) ⇒
+  `Engine ready: 4 slots x 262144 ctx (kv=fp8, vision=bf16-vit, ckpts=2+4,
+  slots=12.50 GiB, l2_ram=0.00 GiB), GPU free=17.90 / 122.74 GiB` e serving
+  su :8000 (map host 8010), container `healthy`.
+- Smoke dell'installer (run 2 e run 4): `/health` ok; `/v1/models` serve
   `qwen4`; OpenAI `/v1/chat/completions` ok; Anthropic `/v1/messages` ok.
-- Smoke manuale aggiuntivo con il token generato (da `.env` 0600):
-  `/health` 200; `/v1/models` → `qwen4`; chat completion OpenAI ok
-  (superficie `reasoning_content` presente); `/v1/messages` Anthropic ok
-  (blocco `thinking`); **senza token ⇒ 401**.
+- Smoke manuale con il token generato (da `.env` 0600), persistito in
+  `live-smoke.log` (run 4): `/health` → `{"status":"ok","version":"0.12.0-cpp",…,"api_key":true}`;
+  `/v1/models` → `qwen4`; chat completion OpenAI ok (superficie
+  `reasoning_content` presente); `/v1/messages` Anthropic ok (blocco
+  `thinking`); **senza token ⇒ 401**.
 - Gauge verificato: summary dell'installer «slots: 4 x 262144 ctx
   (~33.84 GiB GPU-subtotal, measured)» coerente con la riga «Engine ready»
-  (21.34 pesi + 12.50 slot = 33.84 GiB).
-- Cleanup: `docker compose down` in `/tmp/efestoai-live/install` + rimozione
-  symlink/dir; i marker `.installer-revision`/`.installer-sha256` restano nel
-  checkout principale `models/` (non tracciati; la cache sha256 accelera i
-  run successivi). Container di produzione `efestoai-thor-qwen4` intatto
-  (:8000, 8 slot, healthy per tutta la finestra).
+  persistita (21.34 pesi + 12.50 slot = 33.84 GiB).
+- Cleanup: `docker compose down` + rimozione dir in `/tmp/efestoai-live`
+  (run 1–2) e `/tmp/efestoai-live3` (run 3–4); i marker
+  `.installer-revision`/`.installer-sha256` restano nel checkout principale
+  `models/` (non tracciati; la cache sha256 accelera i run successivi).
+  Container di produzione `efestoai-thor-qwen4` intatto (:8000, 8 slot,
+  healthy per tutta la finestra).
 
 ## 8. Limitazioni
 
 - La suite usa mock: il **pull reale** dell'immagine e la **verifica sha256
-  dei 47G** sono coperti solo dal test live (§7); i tempi di load cold sono
-  coperti da `start_period=480s` (misura T06).
+  dei pesi (44.56 GiB)** sono coperti solo dal test live (§7); i tempi di
+  load cold sono coperti da `start_period=480s` (misura T06).
+- **Slot**: l'install live ha testato **4 × 262144**; gli **8 slot custom**
+  poggiano sulle evidenze storiche T08/T10 (matrice slot e preset di
+  produzione validato, 322.0/324.5 tok/s delle campagne 7U-B/7UB-RIF), non
+  su un install installer live a 8 slot.
 - Un **secondo motore in contention GPU** gonfia il warmup cuBLASLt: 8 min
   42 s misurati col container di produzione attivo (§7.1) — oltre il
   `start_period` di 480 s ma entro la deadline 1025 s di `wait_healthy`.
@@ -257,3 +308,11 @@ Esiti in §7.1 (evidenze `live-install*.log`).
 4. La preservazione dei marker `.pico-revision` (adozione di
    `download-models.sh`) senza riscrittura dei pesi.
 5. I pin del README (tabella immagini 1.0.1/1.0.0) vs CHANGELOG/evidenze.
+6. Il fix dei relpath nested (§2 fix 4): `mkdir -p "$(dirname "$dest")"` in
+   `ensure_model` + fixture `tokenizer-compat/chat-template.jinja` nella
+   suite (selettività S2 = 8 fetch) — il percorso di download vero è
+   coperto dal live run 3/4 (§7.1).
+7. L'adozione legacy (§2 bullet «Adozione legacy»): il tag `PICO_IMAGE`
+   catturato è informativo; l'immagine è sempre risolta dal manifest
+   (digest-pin della release stable) — comportamento voluto, annotato anche
+   come commento in `adopt_legacy_install`.
