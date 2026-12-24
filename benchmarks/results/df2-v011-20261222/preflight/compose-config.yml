@@ -1,0 +1,120 @@
+name: pico-qwen4-exp
+services:
+  pico-production:
+    profiles:
+      - production
+    build:
+      context: /home/odino/git/pico-qwen4-exp
+      dockerfile: Dockerfile
+      target: runtime
+    container_name: pico-qwen4
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - capabilities:
+                - gpu
+              driver: nvidia
+              count: -1
+    environment:
+      PICO_ALIAS: qwen4
+      PICO_API_KEY: ***MASKED***
+      PICO_DDTREE: auto
+      PICO_DENSE_DTYPE: fp8
+      PICO_DF_SPLITS: "7"
+      PICO_DF2_NVFP4: ""
+      PICO_DFLASH2_DIR: /models/Qwen4-35B-A3B-DFlash2-Agent
+      PICO_EXTRA_ARGS: ""
+      PICO_GDN_DEFER_M: "4"
+      PICO_GDN_L2_OUTFP8: "1"
+      PICO_HOST: 0.0.0.0
+      PICO_KV_DTYPE: fp8
+      PICO_KV_RAM_CACHE_GB: "0"
+      PICO_L2_PIN_GDN: ""
+      PICO_LORA_DIR: /models/Qwen4-35B-A3B-Uncensored-LoRA
+      PICO_MAX_CONTEXT: "262144"
+      PICO_MAX_SLOTS: "8"
+      PICO_MODEL_DIR: /models/Qwen4-35B-A3B-NVFP4
+      PICO_MOE_FUSE_HC4: "0"
+      PICO_PLE_CACHE_MB: "512"
+      PICO_PORT: "8000"
+      PICO_QSA_BSPLITS: "7"
+      PICO_QSA_VER_SPLITS: "7"
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - curl -fsS http://127.0.0.1:8000/health || exit 1
+      timeout: 5s
+      interval: 30s
+      retries: 5
+      start_period: 2m0s
+    image: pico-qwen4-jetson-thor:runtime
+    networks:
+      default: null
+    ports:
+      - mode: ingress
+        host_ip: 0.0.0.0
+        target: 8000
+        published: "8000"
+        protocol: tcp
+    restart: unless-stopped
+    volumes:
+      - type: bind
+        source: /home/odino/git/pico-qwen4-exp/models
+        target: /models
+        read_only: true
+        bind:
+          create_host_path: true
+networks:
+  default:
+    name: pico-qwen4-exp_default
+x-pico-base:
+  build:
+    context: .
+    target: runtime
+  container_name: pico-qwen4
+  deploy:
+    resources:
+      reservations:
+        devices:
+          - capabilities:
+              - gpu
+            count: all
+            driver: nvidia
+  environment:
+    PICO_ALIAS: qwen4
+    PICO_API_KEY: ***MASKED***
+    PICO_DDTREE: auto
+    PICO_DENSE_DTYPE: bf16
+    PICO_DF_SPLITS: "7"
+    PICO_DF2_NVFP4: ""
+    PICO_DFLASH2_DIR: /models/Qwen4-35B-A3B-DFlash2-Agent
+    PICO_EXTRA_ARGS: ""
+    PICO_GDN_DEFER_M: "4"
+    PICO_GDN_L2_OUTFP8: "1"
+    PICO_HOST: 0.0.0.0
+    PICO_KV_DTYPE: fp8
+    PICO_KV_RAM_CACHE_GB: "0"
+    PICO_L2_PIN_GDN: ""
+    PICO_MAX_CONTEXT: "262144"
+    PICO_MAX_SLOTS: "1"
+    PICO_MODEL_DIR: /models/Qwen4-35B-A3B-NVFP4
+    PICO_MOE_FUSE_HC4: "0"
+    PICO_PLE_CACHE_MB: "512"
+    PICO_PORT: "8000"
+    PICO_QSA_BSPLITS: "7"
+    PICO_QSA_VER_SPLITS: "7"
+  healthcheck:
+    interval: 30s
+    retries: 5
+    start_period: 120s
+    test:
+      - CMD-SHELL
+      - curl -fsS http://127.0.0.1:8000/health || exit 1
+    timeout: 5s
+  image: pico-qwen4-jetson-thor:runtime
+  ports:
+    - 0.0.0.0:8000:8000
+  restart: unless-stopped
+  volumes:
+    - ./models:/models:ro

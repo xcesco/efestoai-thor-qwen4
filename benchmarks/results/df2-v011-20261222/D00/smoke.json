@@ -1,0 +1,41 @@
+{
+ "status": "ok",
+ "checks": [
+  {
+   "name": "health",
+   "status": "ok",
+   "wall_s": 0.001,
+   "detail": "{\"status\":\"ok\",\"model\":\"qwen4\",\"api_key\":true}"
+  },
+  {
+   "name": "models",
+   "status": "ok",
+   "wall_s": 0.001,
+   "detail": "['qwen4']"
+  },
+  {
+   "name": "openai_completion",
+   "status": "ok",
+   "wall_s": 0.163,
+   "detail": ""
+  },
+  {
+   "name": "anthropic_completion",
+   "status": "ok",
+   "wall_s": 0.161,
+   "detail": "The user asks to respond with a single w"
+  },
+  {
+   "name": "anthropic_stream",
+   "status": "ok",
+   "wall_s": 0.186,
+   "detail": "0.06732329100486822"
+  },
+  {
+   "name": "status_spec_fields",
+   "status": "ok",
+   "wall_s": 0.001,
+   "detail": "{'spec_fields': ['draft_len', 'drafts_accepted', 'drafts_offered']}"
+  }
+ ]
+}

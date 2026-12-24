@@ -1,0 +1,44 @@
+[2026-12-22T06:45:46Z] === rerun agentico n=11 ===
+[2026-12-22T06:45:46Z] stop/rm container
+[2026-12-22T06:45:47Z] compose up (drafter=Qwen4-35B-A3B-DFlash2-Agent)
+[2026-12-22T06:45:48Z] attesa Engine ready
+[2026-12-22T06:45:58Z] drafter -> [pico-qwen4] Weights loaded directly from safetensors in 2.32s: 21.34 GiB GPU VRAM (dense=fp8, dflash2=on, vision=on, ablate=26L)
+[2026-12-22T06:45:58Z] D00: bench_suite --sections agentic --agentic-reps 11
+[2026-12-22T06:58:31Z] D00: rc=0
+[2026-12-22T06:58:32Z] stop/rm container
+[2026-12-22T06:58:32Z] compose up (drafter=Qwen4-35B-A3B-DFlash2-Agent)
+[2026-12-22T06:58:33Z] attesa Engine ready
+[2026-12-22T06:58:43Z] drafter -> [pico-qwen4] Weights loaded directly from safetensors in 2.24s: 21.34 GiB GPU VRAM (dense=fp8, dflash2=on, vision=on, ablate=26L)
+[2026-12-22T06:58:43Z] D01: bench_suite --sections agentic --agentic-reps 11
+[2026-12-22T07:10:49Z] D01: rc=0
+[2026-12-22T07:10:51Z] stop/rm container
+[2026-12-22T07:10:51Z] compose up (drafter=Qwen4-35B-A3B-DFlash2-v1)
+[2026-12-22T07:10:52Z] attesa Engine ready
+[2026-12-22T07:11:02Z] drafter -> [pico-qwen4] Weights loaded directly from safetensors in 2.30s: 21.34 GiB GPU VRAM (dense=fp8, dflash2=on, vision=on, ablate=26L)
+[2026-12-22T07:11:02Z] D02: bench_suite --sections agentic --agentic-reps 11
+[2026-12-22T07:24:56Z] D02: rc=0
+[2026-12-22T07:24:57Z] restore.sh (produzione originale)
+[2026-12-22T07:25:08Z] restore rc=0
+[2026-12-22T07:25:08Z] === n11 completato ===
+[2026-12-22T09:27:29Z] === rerun agentico n=11 ===
+[2026-12-22T09:27:29Z] stop/rm container
+[2026-12-22T09:27:36Z] compose up (drafter=Qwen4-35B-A3B-DFlash2-Agent)
+[2026-12-22T09:27:37Z] attesa Engine ready
+[2026-12-22T09:27:47Z] drafter -> [pico-qwen4] Weights loaded directly from safetensors in 2.34s: 21.34 GiB GPU VRAM (dense=fp8, dflash2=on, vision=on, ablate=26L)
+[2026-12-22T09:27:47Z] D00: bench_suite --sections agentic --agentic-reps 11
+[2026-12-22T09:43:23Z] D00: rc=0
+[2026-12-22T09:43:38Z] stop/rm container
+[2026-12-22T09:43:38Z] compose up (drafter=Qwen4-35B-A3B-DFlash2-Agent)
+[2026-12-22T09:43:39Z] attesa Engine ready
+[2026-12-22T09:43:49Z] drafter -> [pico-qwen4] Weights loaded directly from safetensors in 2.33s: 21.34 GiB GPU VRAM (dense=fp8, dflash2=on, vision=on, ablate=26L)
+[2026-12-22T09:43:49Z] D01: bench_suite --sections agentic --agentic-reps 11
+[2026-12-22T09:56:12Z] D01: rc=0
+[2026-12-22T09:56:13Z] stop/rm container
+[2026-12-22T09:56:13Z] compose up (drafter=Qwen4-35B-A3B-DFlash2-v1)
+[2026-12-22T09:56:14Z] attesa Engine ready
+[2026-12-22T09:56:24Z] drafter -> [pico-qwen4] Weights loaded directly from safetensors in 2.33s: 21.34 GiB GPU VRAM (dense=fp8, dflash2=on, vision=on, ablate=26L)
+[2026-12-22T09:56:24Z] D02: bench_suite --sections agentic --agentic-reps 11
+[2026-12-22T10:09:49Z] D02: rc=0
+[2026-12-22T10:09:50Z] restore.sh (produzione originale)
+[2026-12-22T10:10:01Z] restore rc=0
+[2026-12-22T10:10:01Z] === n11 completato ===

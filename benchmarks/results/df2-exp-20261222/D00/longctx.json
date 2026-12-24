@@ -1,0 +1,320 @@
+{
+ "status": "ok",
+ "prefill_engine": [
+  {
+   "targetTokens": 8192,
+   "promptTokens": 7932,
+   "cachedTokens": 0,
+   "ttftMs": 859.8,
+   "promptMs": 854.9,
+   "prefillTps": 9278.4,
+   "progressPct": 20,
+   "error": null
+  },
+  {
+   "targetTokens": 32768,
+   "promptTokens": 31801,
+   "cachedTokens": 0,
+   "ttftMs": 3265.4,
+   "promptMs": 3260.2,
+   "prefillTps": 9754.2,
+   "progressPct": 40,
+   "error": null
+  },
+  {
+   "targetTokens": 65536,
+   "promptTokens": 63659,
+   "cachedTokens": 0,
+   "ttftMs": 6689.8,
+   "promptMs": 6683.6,
+   "prefillTps": 9524.7,
+   "progressPct": 60,
+   "error": null
+  },
+  {
+   "targetTokens": 131072,
+   "promptTokens": 127308,
+   "cachedTokens": 0,
+   "ttftMs": 13749.4,
+   "promptMs": 13744.4,
+   "prefillTps": 9262.6,
+   "progressPct": 80,
+   "error": null
+  },
+  {
+   "targetTokens": 262144,
+   "promptTokens": 254502,
+   "cachedTokens": 0,
+   "ttftMs": 28560.1,
+   "promptMs": 28554.2,
+   "prefillTps": 8912.9,
+   "progressPct": 100,
+   "error": null
+  }
+ ],
+ "needle": {
+  "longctx-8k-seed7": {
+   "label": "8K",
+   "reps": [
+    {
+     "wall_s": 0.6994809099996928,
+     "prompt_tokens": 6766,
+     "completion_tokens": 36,
+     "cached_tokens": 2048,
+     "reasoning_tokens": 20,
+     "finish_reason": "stop",
+     "text": "ZULU-7-7902699B",
+     "tool_calls": null,
+     "al": 5.143,
+     "acc_rate": 0.5918,
+     "drafts_offered": 49.0,
+     "drafts_accepted": 29.0,
+     "needle_ok": false,
+     "context_occupied_tokens": 6766
+    },
+    {
+     "wall_s": 0.6992121760267764,
+     "prompt_tokens": 6766,
+     "completion_tokens": 36,
+     "cached_tokens": 2048,
+     "reasoning_tokens": 20,
+     "finish_reason": "stop",
+     "text": "ZULU-7-7902699B",
+     "tool_calls": null,
+     "al": 5.143,
+     "acc_rate": 0.5918,
+     "drafts_offered": 49.0,
+     "drafts_accepted": 29.0,
+     "needle_ok": false,
+     "context_occupied_tokens": 6766
+    }
+   ],
+   "needle_ok_all": false,
+   "prompt_tokens": 6766,
+   "decode_tps_stats": {
+    "n": 2,
+    "median": 51.477,
+    "min": 51.467,
+    "max": 51.487,
+    "p50": "",
+    "p95": "",
+    "p99": "",
+    "stdev": 0.01,
+    "cv_pct": 0.02
+   },
+   "ttft_note": "cold prefill misurato dalla sezione engine prefill"
+  },
+  "longctx-32k-seed7": {
+   "label": "32K",
+   "reps": [
+    {
+     "wall_s": 0.6959591199993156,
+     "prompt_tokens": 26882,
+     "completion_tokens": 36,
+     "cached_tokens": 22528,
+     "reasoning_tokens": 20,
+     "finish_reason": "stop",
+     "text": "ZULU-7-7902699B",
+     "tool_calls": null,
+     "al": 5.143,
+     "acc_rate": 0.5918,
+     "drafts_offered": 49.0,
+     "drafts_accepted": 29.0,
+     "needle_ok": false,
+     "context_occupied_tokens": 26882
+    },
+    {
+     "wall_s": 0.6964977179886773,
+     "prompt_tokens": 26882,
+     "completion_tokens": 36,
+     "cached_tokens": 22528,
+     "reasoning_tokens": 20,
+     "finish_reason": "stop",
+     "text": "ZULU-7-7902699B",
+     "tool_calls": null,
+     "al": 5.143,
+     "acc_rate": 0.5918,
+     "drafts_offered": 49.0,
+     "drafts_accepted": 29.0,
+     "needle_ok": false,
+     "context_occupied_tokens": 26882
+    }
+   ],
+   "needle_ok_all": false,
+   "prompt_tokens": 26882,
+   "decode_tps_stats": {
+    "n": 2,
+    "median": 51.707,
+    "min": 51.687,
+    "max": 51.727,
+    "p50": "",
+    "p95": "",
+    "p99": "",
+    "stdev": 0.02,
+    "cv_pct": 0.04
+   },
+   "ttft_note": "cold prefill misurato dalla sezione engine prefill"
+  },
+  "longctx-64k-seed7": {
+   "label": "64K",
+   "reps": [
+    {
+     "wall_s": 1.3618318539811298,
+     "prompt_tokens": 53550,
+     "completion_tokens": 36,
+     "cached_tokens": 43008,
+     "reasoning_tokens": 20,
+     "finish_reason": "stop",
+     "text": "ZULU-7-7902699B",
+     "tool_calls": null,
+     "al": 5.143,
+     "acc_rate": 0.5918,
+     "drafts_offered": 49.0,
+     "drafts_accepted": 29.0,
+     "needle_ok": false,
+     "context_occupied_tokens": 53550
+    },
+    {
+     "wall_s": 1.3622038030007388,
+     "prompt_tokens": 53550,
+     "completion_tokens": 36,
+     "cached_tokens": 43008,
+     "reasoning_tokens": 20,
+     "finish_reason": "stop",
+     "text": "ZULU-7-7902699B",
+     "tool_calls": null,
+     "al": 5.143,
+     "acc_rate": 0.5918,
+     "drafts_offered": 49.0,
+     "drafts_accepted": 29.0,
+     "needle_ok": false,
+     "context_occupied_tokens": 53550
+    }
+   ],
+   "needle_ok_all": false,
+   "prompt_tokens": 53550,
+   "decode_tps_stats": {
+    "n": 2,
+    "median": 26.431,
+    "min": 26.428,
+    "max": 26.435,
+    "p50": "",
+    "p95": "",
+    "p99": "",
+    "stdev": 0.004,
+    "cv_pct": 0.01
+   },
+   "ttft_note": "cold prefill misurato dalla sezione engine prefill"
+  },
+  "longctx-128k-seed7": {
+   "label": "128K",
+   "reps": [
+    {
+     "wall_s": 0.555910783004947,
+     "prompt_tokens": 106959,
+     "completion_tokens": 36,
+     "cached_tokens": 104448,
+     "reasoning_tokens": 20,
+     "finish_reason": "stop",
+     "text": "ZULU-7-7902699B",
+     "tool_calls": null,
+     "al": 5.143,
+     "acc_rate": 0.5918,
+     "drafts_offered": 49.0,
+     "drafts_accepted": 29.0,
+     "needle_ok": false,
+     "context_occupied_tokens": 106959
+    },
+    {
+     "wall_s": 0.5556247839995194,
+     "prompt_tokens": 106959,
+     "completion_tokens": 36,
+     "cached_tokens": 104448,
+     "reasoning_tokens": 20,
+     "finish_reason": "stop",
+     "text": "ZULU-7-7902699B",
+     "tool_calls": null,
+     "al": 5.143,
+     "acc_rate": 0.5918,
+     "drafts_offered": 49.0,
+     "drafts_accepted": 29.0,
+     "needle_ok": false,
+     "context_occupied_tokens": 106959
+    }
+   ],
+   "needle_ok_all": false,
+   "prompt_tokens": 106959,
+   "decode_tps_stats": {
+    "n": 2,
+    "median": 64.775,
+    "min": 64.759,
+    "max": 64.792,
+    "p50": "",
+    "p95": "",
+    "p99": "",
+    "stdev": 0.017,
+    "cv_pct": 0.03
+   },
+   "ttft_note": "cold prefill misurato dalla sezione engine prefill"
+  },
+  "longctx-256k-seed7": {
+   "label": "256K",
+   "reps": [
+    {
+     "wall_s": 1.0529272029816639,
+     "prompt_tokens": 212945,
+     "completion_tokens": 36,
+     "cached_tokens": 206848,
+     "reasoning_tokens": 20,
+     "finish_reason": "stop",
+     "text": "ZULU-7-7902699B",
+     "tool_calls": null,
+     "al": 4.0,
+     "acc_rate": 0.4286,
+     "drafts_offered": 63.0,
+     "drafts_accepted": 27.0,
+     "needle_ok": false,
+     "context_occupied_tokens": 212945
+    },
+    {
+     "wall_s": 1.0499573949782643,
+     "prompt_tokens": 212945,
+     "completion_tokens": 36,
+     "cached_tokens": 206848,
+     "reasoning_tokens": 20,
+     "finish_reason": "stop",
+     "text": "ZULU-7-7902699B",
+     "tool_calls": null,
+     "al": 4.0,
+     "acc_rate": 0.4286,
+     "drafts_offered": 63.0,
+     "drafts_accepted": 27.0,
+     "needle_ok": false,
+     "context_occupied_tokens": 212945
+    }
+   ],
+   "needle_ok_all": false,
+   "prompt_tokens": 212945,
+   "decode_tps_stats": {
+    "n": 2,
+    "median": 34.239,
+    "min": 34.19,
+    "max": 34.287,
+    "p50": "",
+    "p95": "",
+    "p99": "",
+    "stdev": 0.048,
+    "cv_pct": 0.14
+   },
+   "ttft_note": "cold prefill misurato dalla sezione engine prefill"
+  }
+ },
+ "headroom_256k": {
+  "max_tokens": 1024,
+  "prompt_tokens": 212945,
+  "completion_tokens": 36,
+  "reasoning_tokens": 20,
+  "wall_s": 1.052,
+  "finish_reason": "stop"
+ }
+}

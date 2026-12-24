@@ -46,3 +46,8 @@ nohup.out
 
 # Local symlink to models for upstream loader tests
 upstream/qwen4-weights
+
+# Worktree sperimentale: symlink ai modelli del repo principale + runtime
+/models
+exp/state/
+exp/logs/

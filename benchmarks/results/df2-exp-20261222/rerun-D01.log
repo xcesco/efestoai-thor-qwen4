@@ -1,0 +1,51 @@
+ Container pico-qwen4  Creating
+ Container pico-qwen4  Created
+ Container pico-qwen4  Starting
+ Container pico-qwen4  Started
+Traceback (most recent call last):
+  File "/home/odino/git/pico-qwen4-exp/exp/bench_suite.py", line 1439, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/home/odino/git/pico-qwen4-exp/exp/bench_suite.py", line 1387, in main
+    models = json.loads(client.get("/v1/models"))
+                        ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/odino/git/pico-qwen4-exp/exp/bench_suite.py", line 164, in get
+    with urllib.request.urlopen(req, timeout=timeout) as r:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/urllib/request.py", line 215, in urlopen
+    return opener.open(url, data, timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/urllib/request.py", line 521, in open
+    response = meth(req, response)
+               ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/urllib/request.py", line 630, in http_response
+    response = self.parent.error(
+               ^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/urllib/request.py", line 559, in error
+    return self._call_chain(*args)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/urllib/request.py", line 492, in _call_chain
+    result = func(*args)
+             ^^^^^^^^^^^
+  File "/usr/lib/python3.12/urllib/request.py", line 639, in http_error_default
+    raise HTTPError(req.full_url, code, msg, hdrs, fp)
+urllib.error.HTTPError: HTTP Error 401: Unauthorized
+ Container pico-qwen4  Creating
+ Container pico-qwen4  Created
+ Container pico-qwen4  Starting
+ Container pico-qwen4  Started
+[D01] section smoke ...
+[D01] section smoke done in 14.3s
+[D01] section single ...
+[D01] section single done in 367.8s
+[D01] section concurrency ...
+[D01] section concurrency done in 214.9s
+[D01] section longctx ...
+[D01] section longctx done in 154.7s
+[D01] section agentic ...
+[D01] section agentic done in 82.3s
+[D01] section multimodal ...
+[D01] section multimodal done in 3.8s
+[D01] section quality ...
+[D01] section quality done in 73.3s
+[D01] suite complete -> benchmarks/results/df2-exp-20261222/D01

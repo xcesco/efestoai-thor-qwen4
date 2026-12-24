@@ -1,0 +1,404 @@
+{
+ "status": "ok",
+ "workloads": {
+  "code-edit-python-01": {
+   "status": "ok",
+   "greedy": {
+    "texts": [
+     "```python\ndef merge_sorted(a, b):\n    result = []\n    i = j = 0\n    while i < len(a) and j < len(b):\n        if a[i] < b[j]:\n            result.append(a[i]); i += 1\n        else:\n            result.append(b[j]); j += 1\n    while i < len(a):\n        result.append(a[i]); i += 1\n    while j < len(b):\n        result.append(b[j]); j += 1\n    return result\n```"
+    ],
+    "decode_tps_stats": {
+     "n": 1,
+     "median": 146.253,
+     "min": 146.253,
+     "max": 146.253,
+     "p50": "",
+     "p95": "",
+     "p99": "",
+     "stdev": 0.0,
+     "cv_pct": ""
+    },
+    "wall_stats": {
+     "n": 1,
+     "median": 0.903,
+     "min": 0.903,
+     "max": 0.903,
+     "p50": "",
+     "p95": "",
+     "p99": "",
+     "stdev": 0.0,
+     "cv_pct": ""
+    }
+   },
+   "stochastic": {
+    "decode_tps_stats": {
+     "n": 1,
+     "median": 141.871,
+     "min": 141.871,
+     "max": 141.871,
+     "p50": "",
+     "p95": "",
+     "p99": "",
+     "stdev": 0.0,
+     "cv_pct": ""
+    },
+    "finish_reasons": [
+     "stop"
+    ]
+   },
+   "ttft_s": 0.1022010619926732,
+   "claude_code_profile": {
+    "wall_s": 14.255274942988763,
+    "ttft_s": 0.09889996799756773,
+    "output_tokens": 871
+   }
+  },
+  "code-programming-cpp-01": {
+   "status": "ok",
+   "greedy": {
+    "texts": [
+     ""
+    ],
+    "decode_tps_stats": {
+     "n": 1,
+     "median": 102.153,
+     "min": 102.153,
+     "max": 102.153,
+     "p50": "",
+     "p95": "",
+     "p99": "",
+     "stdev": 0.0,
+     "cv_pct": ""
+    },
+    "wall_stats": {
+     "n": 1,
+     "median": 10.024,
+     "min": 10.024,
+     "max": 10.024,
+     "p50": "",
+     "p95": "",
+     "p99": "",
+     "stdev": 0.0,
+     "cv_pct": ""
+    }
+   },
+   "stochastic": {
+    "decode_tps_stats": {
+     "n": 1,
+     "median": 114.77,
+     "min": 114.77,
+     "max": 114.77,
+     "p50": "",
+     "p95": "",
+     "p99": "",
+     "stdev": 0.0,
+     "cv_pct": ""
+    },
+    "finish_reasons": [
+     "length"
+    ]
+   },
+   "ttft_s": 0.12026132000028156,
+   "claude_code_profile": {
+    "wall_s": 13.444074343977263,
+    "ttft_s": 0.0951968869776465,
+    "output_tokens": 807
+   }
+  },
+  "json-structured-01": {
+   "status": "ok",
+   "greedy": {
+    "texts": [
+     ""
+    ],
+    "decode_tps_stats": {
+     "n": 1,
+     "median": 101.306,
+     "min": 101.306,
+     "max": 101.306,
+     "p50": "",
+     "p95": "",
+     "p99": "",
+     "stdev": 0.0,
+     "cv_pct": ""
+    },
+    "wall_stats": {
+     "n": 1,
+     "median": 2.527,
+     "min": 2.527,
+     "max": 2.527,
+     "p50": "",
+     "p95": "",
+     "p99": "",
+     "stdev": 0.0,
+     "cv_pct": ""
+    }
+   },
+   "stochastic": {
+    "decode_tps_stats": {
+     "n": 1,
+     "median": 105.621,
+     "min": 105.621,
+     "max": 105.621,
+     "p50": "",
+     "p95": "",
+     "p99": "",
+     "stdev": 0.0,
+     "cv_pct": ""
+    },
+    "finish_reasons": [
+     "stop"
+    ]
+   },
+   "ttft_s": 0.1115944389894139,
+   "claude_code_profile": {
+    "wall_s": 17.70946726400871,
+    "ttft_s": 0.09220859801280312,
+    "output_tokens": 930
+   }
+  },
+  "text-prose-it-01": {
+   "status": "ok",
+   "greedy": {
+    "texts": [
+     ""
+    ],
+    "decode_tps_stats": {
+     "n": 1,
+     "median": 58.416,
+     "min": 58.416,
+     "max": 58.416,
+     "p50": "",
+     "p95": "",
+     "p99": "",
+     "stdev": 0.0,
+     "cv_pct": ""
+    },
+    "wall_stats": {
+     "n": 1,
+     "median": 8.765,
+     "min": 8.765,
+     "max": 8.765,
+     "p50": "",
+     "p95": "",
+     "p99": "",
+     "stdev": 0.0,
+     "cv_pct": ""
+    }
+   },
+   "stochastic": {
+    "decode_tps_stats": {
+     "n": 1,
+     "median": 64.381,
+     "min": 64.381,
+     "max": 64.381,
+     "p50": "",
+     "p95": "",
+     "p99": "",
+     "stdev": 0.0,
+     "cv_pct": ""
+    },
+    "finish_reasons": [
+     "length"
+    ]
+   },
+   "ttft_s": 0.09200879899435677,
+   "claude_code_profile": {
+    "wall_s": 17.259377506998135,
+    "ttft_s": 0.09254526998847723,
+    "output_tokens": 1008
+   }
+  },
+  "reasoning-it-01": {
+   "status": "ok",
+   "greedy": {
+    "texts": [
+     ""
+    ],
+    "decode_tps_stats": {
+     "n": 1,
+     "median": 85.535,
+     "min": 85.535,
+     "max": 85.535,
+     "p50": "",
+     "p95": "",
+     "p99": "",
+     "stdev": 0.0,
+     "cv_pct": ""
+    },
+    "wall_stats": {
+     "n": 1,
+     "median": 11.972,
+     "min": 11.972,
+     "max": 11.972,
+     "p50": "",
+     "p95": "",
+     "p99": "",
+     "stdev": 0.0,
+     "cv_pct": ""
+    }
+   },
+   "stochastic": {
+    "decode_tps_stats": {
+     "n": 1,
+     "median": 88.751,
+     "min": 88.751,
+     "max": 88.751,
+     "p50": "",
+     "p95": "",
+     "p99": "",
+     "stdev": 0.0,
+     "cv_pct": ""
+    },
+    "finish_reasons": [
+     "length"
+    ]
+   },
+   "ttft_s": 0.11906481298501603,
+   "claude_code_profile": {
+    "wall_s": 8.588640555011807,
+    "ttft_s": 0.09632278702338226,
+    "output_tokens": 484
+   }
+  },
+  "tool-calling-single-01": {
+   "status": "ok",
+   "multiturn": {
+    "reps": [
+     {
+      "per_turn": [
+       {
+        "user": "Read src/main.cu and then run the 'unit' test suite. Use the tools.",
+        "wall_s": 0.701,
+        "prompt_tokens": 235,
+        "completion_tokens": 90,
+        "cached_tokens": 0,
+        "al": 6.0,
+        "acc_rate": 0.7143,
+        "tool_calls": [
+         {
+          "name": "read_file",
+          "args": "{\"path\":\"src/main.cu\"}"
+         },
+         {
+          "name": "run_tests",
+          "args": "{\"suite\":\"unit\"}"
+         }
+        ],
+        "text": ""
+       },
+       {
+        "user": "Summarize in one sentence what you did.",
+        "wall_s": 0.357,
+        "prompt_tokens": 310,
+        "completion_tokens": 32,
+        "cached_tokens": 235,
+        "al": 4.0,
+        "acc_rate": 0.4286,
+        "tool_calls": [],
+        "text": "I read `src/main.cu` and ran the `unit` test suite."
+       }
+      ],
+      "total_wall_s": 1.058,
+      "tool_calls_seen": 2,
+      "tool_results_canned_fallback": false,
+      "final_text": "I read `src/main.cu` and ran the `unit` test suite.",
+      "al": 5.304,
+      "acc_rate": 0.6149,
+      "drafts_offered": 161.0,
+      "drafts_accepted": 99.0
+     }
+    ],
+    "total_wall_stats": {
+     "n": 1,
+     "median": 1.058,
+     "min": 1.058,
+     "max": 1.058,
+     "p50": "",
+     "p95": "",
+     "p99": "",
+     "stdev": 0.0,
+     "cv_pct": ""
+    }
+   }
+  },
+  "agentic-multiturn-01": {
+   "status": "ok",
+   "multiturn": {
+    "reps": [
+     {
+      "per_turn": [
+       {
+        "user": "Create a Python module utils.py with a function clamp(x, lo, hi), then run the '",
+        "wall_s": 2.091,
+        "prompt_tokens": 309,
+        "completion_tokens": 249,
+        "cached_tokens": 0,
+        "al": 4.882,
+        "acc_rate": 0.5546,
+        "tool_calls": [
+         {
+          "name": "write_file",
+          "args": "{\"path\":\"utils.py\",\"content\":\"\\\"\\\"\\\"Utility functions.\\\"\\\"\\\"\\n\\n\\ndef clamp(x, lo, hi):\\n    \\\"\\\"\\\"Clamp `x` to the inclusive range [lo, hi].\\n\\n    Args:\\n        x: The value to clamp.\\n        lo: Lower bound.\\n        hi: Upper bound.\\n\\n    Returns:\\n        lo if x < lo, hi if x > hi, otherwise x.\\n\\n    Raises:\\n        ValueError: If lo > hi.\\n    \\\"\\\"\\\"\\n    if lo > hi:\\n        raise ValueError(f\\\"lo ({lo}) must not be greater than hi ({hi})\\\")\\n    if x < lo:\\n        return lo\\n    if x > hi:\\n        return hi\\n    return x\"}"
+         }
+        ],
+        "text": ""
+       },
+       {
+        "user": "Now add a docstring to clamp and rerun the tests.",
+        "wall_s": 1.036,
+        "prompt_tokens": 518,
+        "completion_tokens": 96,
+        "cached_tokens": 309,
+        "al": 4.0,
+        "acc_rate": 0.4286,
+        "tool_calls": [
+         {
+          "name": "read_file",
+          "args": "{\"path\":\"utils.py\"}"
+         }
+        ],
+        "text": ""
+       },
+       {
+        "user": "List every file you touched and confirm completion in one line.",
+        "wall_s": 3.36,
+        "prompt_tokens": 581,
+        "completion_tokens": 296,
+        "cached_tokens": 518,
+        "al": 3.402,
+        "acc_rate": 0.3432,
+        "tool_calls": [
+         {
+          "name": "run_tests",
+          "args": "{\"suite\":\"unit\"}"
+         }
+        ],
+        "text": ""
+       }
+      ],
+      "total_wall_s": 6.487,
+      "tool_calls_seen": 3,
+      "tool_results_canned_fallback": true,
+      "final_text": "",
+      "al": 3.957,
+      "acc_rate": 0.4224,
+      "drafts_offered": 1134.0,
+      "drafts_accepted": 479.0
+     }
+    ],
+    "total_wall_stats": {
+     "n": 1,
+     "median": 6.487,
+     "min": 6.487,
+     "max": 6.487,
+     "p50": "",
+     "p95": "",
+     "p99": "",
+     "stdev": 0.0,
+     "cv_pct": ""
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,23 @@
+{
+ "run_id": "df2-v011-20261222",
+ "candidate": "REF-NOSPEC",
+ "finished_utc": "2026-12-22T08:22:48.998152+00:00",
+ "n_rows": 5,
+ "sections": {
+  "ref": "ok",
+  "power": null
+ },
+ "errors": [],
+ "power": {
+  "available": true,
+  "n_samples": 124,
+  "vdd_gpu_mw_avg": 28189.2,
+  "vdd_gpu_mw_max": 49492,
+  "vin_mw_avg": 75408.1,
+  "vin_mw_max": 102518,
+  "gpu_c_avg": 56.92,
+  "gpu_c_max": 60.781,
+  "ram_used_mb_avg": 55204.5,
+  "ram_used_mb_max": 55228
+ }
+}

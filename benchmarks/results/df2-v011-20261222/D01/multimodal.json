@@ -1,0 +1,13 @@
+{
+ "status": "ok",
+ "openai": {
+  "status": "fail",
+  "error": "HTTP Error 400: Bad Request"
+ },
+ "anthropic": {
+  "wall_s": 1.682,
+  "completion_tokens": 107,
+  "text": " È un grafico a barre intitolato \"PICO BENCH CHART\", con valori A=3, B=7 e C=5.",
+  "mentions_title": true
+ }
+}

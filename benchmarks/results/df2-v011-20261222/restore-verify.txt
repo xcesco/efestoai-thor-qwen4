@@ -1,0 +1,4 @@
+health=ok
+model=qwen4
+openai_tokens=64
+anthropic_stream_lines=99
