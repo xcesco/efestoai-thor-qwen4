@@ -75,6 +75,7 @@ def blob(name, size=4096):
 
 BLOBS = {}
 for n in ["base-00001.safetensors", "base-00002.safetensors", "base-config.json",
+          "chat-template.jinja",
           "lora-adapter.safetensors", "lora-adapter-config.json",
           "agent-model.safetensors", "agent-config.json",
           "standard-model.safetensors", "standard-config.json"]:
@@ -102,13 +103,17 @@ def release(digest, tag, revs, note):
         "pico_version": "v0.12.0",
         "released": "2026-12-24",
         "github_release": "https://github.com/xcesco/efestoai-thor-qwen4/releases/tag/" + tag,
-        # NB: fixture relpaths ARE the blob basenames — the mock curl serves
-        # $MOCK_CONTENT_DIR/<basename of URL>, so they must be unique.
+        # NB: the mock curl serves $MOCK_CONTENT_DIR/<basename of URL>, so blob
+        # basenames must be unique (relpaths may be nested, e.g. the base
+        # model's tokenizer-compat/ entry — its basename is still unique).
         "models": {
             BASE: model("RadixArk/Qwen4-35B-A3B-NVFP4", revs["base"], "base",
                         {"base-00001.safetensors": BLOBS["base-00001.safetensors"],
                          "base-00002.safetensors": BLOBS["base-00002.safetensors"],
-                         "base-config.json": BLOBS["base-config.json"]}),
+                         "base-config.json": BLOBS["base-config.json"],
+                         # nested relpath (like tokenizer-compat/ in the real
+                         # base model): download must create the parent dir
+                         "tokenizer-compat/chat-template.jinja": BLOBS["chat-template.jinja"]}),
             LORA: model("OpenUncensored/Qwen4-35B-A3B-Uncensored-LoRA", revs["lora"], "lora",
                         {"lora-adapter.safetensors": BLOBS["lora-adapter.safetensors"],
                          "lora-adapter-config.json": BLOBS["lora-adapter-config.json"]}),
@@ -443,10 +448,11 @@ expect_eq "/models/$AGENT" "$(env_get PICO_DFLASH2_DIR)" "S2 .env PICO_DFLASH2_D
 expect_eq "/models/$BASE" "$(env_get PICO_MODEL_DIR)" "S2 .env PICO_MODEL_DIR=base"
 expect_eq "/models/$LORA" "$(env_get PICO_LORA_DIR)" "S2 .env PICO_LORA_DIR=lora"
 expect_eq "4" "$(env_get PICO_MAX_SLOTS)" "S2 .env PICO_MAX_SLOTS=4"
-# Download selectivity: exactly base(3) + lora(2) + agent(2) = 7 hf fetches;
+# Download selectivity: exactly base(4, incl. the nested
+# tokenizer-compat/chat-template.jinja) + lora(2) + agent(2) = 8 hf fetches;
 # the standard drafter must NOT be downloaded.
 HF_N="$(count_grep "$CALLS" 'hf\.mock')"
-expect_eq "7" "$HF_N" "S2 download selectivity: 7 hf fetches (no standard drafter)"
+expect_eq "8" "$HF_N" "S2 download selectivity: 8 hf fetches (no standard drafter)"
 if grep -q "standard-model.safetensors" "$CALLS" 2>/dev/null; then
     bad "S2 no standard drafter downloaded"
 else

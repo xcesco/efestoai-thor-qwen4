@@ -875,6 +875,9 @@ ensure_model() {
         fi
         if [ ! -f "$dest" ] || [ "$(stat -c %s "$dest" 2>/dev/null || echo 0)" -lt "$fsize" ]; then
             step "  downloading $name/$fpath"
+            # Nested relpaths (e.g. tokenizer-compat/chat_template.jinja in the
+            # base model) need their parent directory before curl -o writes.
+            mkdir -p "$(dirname "$dest")"
             curl -fL --retry 3 -C - -o "$dest" "$HF_BASE/$repo/resolve/$rev/$fpath" || {
                 rm -f "$dest"
                 die "download failed for $name/$fpath (partial removed; re-run to resume)"
@@ -1304,6 +1307,11 @@ do_install() {
 adopt_legacy_install() {
     step "legacy install detected at $CFG_DIR (no .installer-state) — adopting and migrating"
     local img bind port cname mdir d2 v ckpt al sl
+    # NOTE: the captured legacy image tag is informational only — every
+    # installer-managed run resolves the image from the manifest (stable
+    # release, digest-pinned) via ensure_image_meta, so a legacy pin such as
+    # :runtime migrates to the current release digest on the first resync.
+    # This is intentional: installer-managed installs follow the manifest.
     img="$(env_get EFESTOAI_IMAGE)";   [ -n "$img" ]  || img="$(env_get PICO_IMAGE)"
     bind="$(env_get EFESTOAI_BIND)";   [ -n "$bind" ] || bind="$(env_get PICO_BIND)"
     port="$(env_get EFESTOAI_PORT)";   [ -n "$port" ] || port="$(env_get PICO_PORT)"
