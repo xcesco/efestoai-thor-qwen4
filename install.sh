@@ -537,7 +537,8 @@ menu_drafter() { # sets CFG_VARIANT; $1 = preselection (current or default)
     done
     while :; do
         printf 'Choice [1-%d, Enter = %s]: ' "${#variants[@]}" "$current" >&"$TTY_WR"
-        IFS= read -r choice <&"$TTY_RD" || { choice=""; break; }
+        # EOF (read fails) = Enter: keep the preselection, never die.
+        IFS= read -r choice <&"$TTY_RD" || { selected="$current"; break; }
         [ -n "$choice" ] || { selected="$current"; break; }
         case "$choice" in
             *[!0-9]*) ;;
@@ -587,7 +588,8 @@ menu_slots() { # sets CFG_SLOTS; $1 = preselection
     done
     while :; do
         printf 'Choice [Enter = %s]: ' "$current" >&"$TTY_WR"
-        IFS= read -r choice <&"$TTY_RD" || { choice=""; break; }
+        # EOF (read fails) = Enter: keep the preselection.
+        IFS= read -r choice <&"$TTY_RD" || { CFG_SLOTS="$current"; return 0; }
         [ -n "$choice" ] || { CFG_SLOTS="$current"; return 0; }
         validate_slots "$choice"
         CFG_SLOTS=$((10#$choice))
@@ -1209,7 +1211,11 @@ interactive_setup() {
     log "EfestoAI Thor Qwen4 — installer (release $CFG_RELEASE)"
     ask CFG_DIR "Installation directory" "$CFG_DIR"
     CFG_DIR="$(norm_dir "$CFG_DIR" "$PWD")"
-    proj_def="$(basename "$CFG_DIR" | tr '[:upper:].' '[:lower:]-')"
+    # Prompt default = the configured/default project name (DEF_PROJECT or
+    # --project-name); the dir-basename heuristic is only a fallback so two
+    # untouched defaults still diverge per install directory.
+    proj_def="$CFG_PROJECT"
+    [ -n "$proj_def" ] || proj_def="$(basename "$CFG_DIR" | tr '[:upper:].' '[:lower:]-')"
     ask CFG_CONTAINER "Container name" "$CFG_CONTAINER"
     ask CFG_PROJECT "Compose project name" "$proj_def"
     ask CFG_ALIAS "API model alias" "$CFG_ALIAS"
@@ -1458,17 +1464,28 @@ restore_backup() {
 }
 
 do_configure() {
+    # Capture the CURRENT (pre-flag) values for the change detection: they
+    # must be read BEFORE apply_options_to_config merges the flags into the
+    # state, otherwise `--configure --slots N` would always look like a
+    # no-change.
+    local cur_variant="" cur_slots="" cur_port="" cur_bind="" cur_alias=""
     if load_state "$CFG_DIR" 2>/dev/null; then
+        cur_variant="$(state_variant_or_default)"
+        cur_slots="$(state_get SLOTS)"; [ -n "$cur_slots" ] || cur_slots="$DEF_SLOTS"
+        cur_port="$(state_get PORT)"; [ -n "$cur_port" ] || cur_port="$DEF_PORT"
+        cur_bind="$(state_get BIND)"; [ -n "$cur_bind" ] || cur_bind="$DEF_BIND"
+        cur_alias="$(state_get ALIAS)"; [ -n "$cur_alias" ] || cur_alias="$DEF_ALIAS"
         apply_options_to_config   # flags win over the state
     elif [ -f "$(env_file "$CFG_DIR")" ]; then
+        cur_variant="$(state_variant_or_default)"
+        cur_slots="$CFG_SLOTS"; cur_port="$CFG_PORT"
+        cur_bind="$CFG_BIND"; cur_alias="$CFG_ALIAS"
         apply_options_to_config
         adopt_legacy_install
     else
         die "--configure: no installation at $CFG_DIR (run a plain install first)"
     fi
     resolve_variant_knobs
-    local cur_variant="$CFG_VARIANT" cur_slots="$CFG_SLOTS"
-    local cur_port="$CFG_PORT" cur_bind="$CFG_BIND" cur_alias="$CFG_ALIAS"
     if [ "$NONINTERACTIVE" != 1 ] && [ "$ASSUME_YES" != 1 ]; then
         log ""
         log "Reconfigure $CFG_DIR (Enter keeps the current value)"
