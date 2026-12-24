@@ -1,0 +1,23 @@
+source: local directory /home/odino/git/pico-qwen4-wt-15
+==> fresh install into /tmp/efestoai-live/install
+
+EfestoAI Thor Qwen4 — installer (release 1.0.1)
+==> preflight
+  gpu: nvidia-smi present
+  disk: 106 GiB free at /tmp/efestoai-live (budget 52.4 GiB)
+WARNING: container 'efestoai-thor-qwen4' is running — unified memory is shared on Thor (not stopped automatically)
+  preflight: ok (1 warning(s) so far)
+image xcesco/efestoai-thor-qwen4@sha256:438b0a054e876d32422fcf120bbc0affe338c8a039d1d8e180993379b06ee293: present locally
+wrote /tmp/efestoai-live/install/.env (0600; token source: generated)
+model Qwen4-35B-A3B-NVFP4: ok (revision b5e5f103d041, all files verified)
+model Qwen4-35B-A3B-Uncensored-LoRA: ok (revision 9ee1c4d4a185, all files verified)
+model Qwen4-35B-A3B-DFlash2-Agent: ok (revision 3c4b6387b3e9, all files verified)
+==> starting service (docker compose up -d in /tmp/efestoai-live/install)
+ Network efestoai-qwen4_default  Creating
+ Network efestoai-qwen4_default  Created
+ Container efestoai-qwen4  Creating
+ Container efestoai-qwen4  Created
+ Container efestoai-qwen4  Starting
+ Container efestoai-qwen4  Started
+==> waiting for health (up to 1025s; cold model load ~6 min is covered by start_period)
+ERROR: container state 'unhealthy' during health wait — check: (cd /tmp/efestoai-live/install && docker compose logs --tail=50)

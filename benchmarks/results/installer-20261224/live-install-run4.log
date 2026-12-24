@@ -1,0 +1,108 @@
+source: local directory /home/odino/git/pico-qwen4-wt-15
+==> legacy install detected at /tmp/efestoai-live3/install (no .installer-state) — adopting and migrating
+==> preflight
+  gpu: nvidia-smi present
+  disk: 62 GiB free at /tmp/efestoai-live3/install (budget 52.4 GiB)
+WARNING: container 'efestoai-thor-qwen4' is running — unified memory is shared on Thor (not stopped automatically)
+  preflight: ok (1 warning(s) so far)
+image xcesco/efestoai-thor-qwen4@sha256:438b0a054e876d32422fcf120bbc0affe338c8a039d1d8e180993379b06ee293: present locally
+wrote /tmp/efestoai-live3/install/.env (0600; token source: preserved)
+==>   downloading Qwen4-35B-A3B-NVFP4/tokenizer-compat/chat_template.jinja
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0100   350  100   350    0     0   2025      0 --:--:-- --:--:-- --:--:--  2034
+100 11897  100 11897    0     0  63148      0 --:--:-- --:--:-- --:--:-- 63148
+==>   downloading Qwen4-35B-A3B-NVFP4/tokenizer-compat/merges.txt
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0100   332  100   332    0     0   1972      0 --:--:-- --:--:-- --:--:--  1976
+100 3516k  100 3516k    0     0  13.4M      0 --:--:-- --:--:-- --:--:-- 13.4M
+==>   downloading Qwen4-35B-A3B-NVFP4/tokenizer-compat/tokenizer.json
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0100  1164  100  1164    0     0   6615      0 --:--:-- --:--:-- --:--:--  6613
+100 12.6M  100 12.6M    0     0  22.4M      0 --:--:-- --:--:-- --:--:-- 22.4M
+==>   downloading Qwen4-35B-A3B-NVFP4/tokenizer-compat/tokenizer_config.json
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0100   354  100   354    0     0   2131      0 --:--:-- --:--:-- --:--:--  2145
+100  8645  100  8645    0     0  47356      0 --:--:-- --:--:-- --:--:-- 47356
+==>   downloading Qwen4-35B-A3B-NVFP4/tokenizer-compat/vocab.json
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0100   332  100   332    0     0   1959      0 --:--:-- --:--:-- --:--:--  1964
+  3 6807k    3  213k    0     0   980k      0  0:00:06 --:--:--  0:00:06  980k100 6807k  100 6807k    0     0  22.2M      0 --:--:-- --:--:-- --:--:-- 79.5M
+==>   downloading Qwen4-35B-A3B-NVFP4/tokenizer_config.json
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0100   316  100   316    0     0   1926      0 --:--:-- --:--:-- --:--:--  1938
+100  7334  100  7334    0     0  41117      0 --:--:-- --:--:-- --:--:-- 41117
+==>   downloading Qwen4-35B-A3B-NVFP4/video_preprocessor_config.json
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0100   334  100   334    0     0   2018      0 --:--:-- --:--:-- --:--:--  2024
+100   471  100   471    0     0   2606      0 --:--:-- --:--:-- --:--:--  2606
+model Qwen4-35B-A3B-NVFP4: ok (revision b5e5f103d041, all files verified)
+==>   downloading Qwen4-35B-A3B-Uncensored-LoRA/README.md
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0100   324  100   324    0     0   1947      0 --:--:-- --:--:-- --:--:--  1951
+100  4552  100  4552    0     0  24992      0 --:--:-- --:--:-- --:--:-- 24992
+==>   downloading Qwen4-35B-A3B-Uncensored-LoRA/adapter_config.json
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0100   344  100   344    0     0   2075      0 --:--:-- --:--:-- --:--:--  2084
+100  5997  100  5997    0     0  32999      0 --:--:-- --:--:-- --:--:-- 32999
+==>   downloading Qwen4-35B-A3B-Uncensored-LoRA/adapter_model.safetensors
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0100  1080  100  1080    0     0   6279      0 --:--:-- --:--:-- --:--:--  6279100  1080  100  1080    0     0   6277      0 --:--:-- --:--:-- --:--:--  6279
+ 54  131M   54 71.4M    0     0  66.5M      0  0:00:01  0:00:01 --:--:-- 66.5M100  131M  100  131M    0     0  81.7M      0  0:00:01  0:00:01 --:--:--  112M
+model Qwen4-35B-A3B-Uncensored-LoRA: ok (revision 9ee1c4d4a185, all files verified)
+==>   downloading Qwen4-35B-A3B-DFlash2-Agent/LICENSE
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0100   302  100   302    0     0   1827      0 --:--:-- --:--:-- --:--:--  1830
+100 11539  100 11539    0     0  59704      0 --:--:-- --:--:-- --:--:-- 59704
+==>   downloading Qwen4-35B-A3B-DFlash2-Agent/README.md
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0100   306  100   306    0     0   1911      0 --:--:-- --:--:-- --:--:--  1912100   306  100   306    0     0   1910      0 --:--:-- --:--:-- --:--:--  1900
+100  2410  100  2410    0     0  13817      0 --:--:-- --:--:-- --:--:-- 13817
+==>   downloading Qwen4-35B-A3B-DFlash2-Agent/config.json
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0100   310  100   310    0     0   1848      0 --:--:-- --:--:-- --:--:--  1856
+100  2071  100  2071    0     0  11326      0 --:--:-- --:--:-- --:--:-- 11326
+==>   downloading Qwen4-35B-A3B-DFlash2-Agent/model.safetensors
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0100  1040  100  1040    0     0   6220      0 --:--:-- --:--:-- --:--:--  6227
+  3  753M    3 29.0M    0     0  41.9M      0  0:00:17 --:--:--  0:00:17 41.9M 18  753M   18  141M    0     0  83.3M      0  0:00:09  0:00:01  0:00:08  112M 33  753M   33  252M    0     0  93.7M      0  0:00:08  0:00:02  0:00:06  111M 47  753M   47  356M    0     0  96.5M      0  0:00:07  0:00:03  0:00:04  109M 62  753M   62  467M    0     0  99.7M      0  0:00:07  0:00:04  0:00:03  109M 76  753M   76  579M    0     0   101M      0  0:00:07  0:00:05  0:00:02  110M 91  753M   91  691M    0     0   103M      0  0:00:07  0:00:06  0:00:01  110M100  753M  100  753M    0     0   103M      0  0:00:07  0:00:07 --:--:--  108M
+model Qwen4-35B-A3B-DFlash2-Agent: ok (revision 3c4b6387b3e9, all files verified)
+==> starting service (docker compose up -d in /tmp/efestoai-live3/install)
+ Network efestoai-qwen4_default  Creating
+ Network efestoai-qwen4_default  Created
+ Container efestoai-qwen4  Creating
+ Container efestoai-qwen4  Created
+ Container efestoai-qwen4  Starting
+ Container efestoai-qwen4  Started
+==> waiting for health (up to 1025s; cold model load ~6 min is covered by start_period)
+health: healthy
+smoke: /health ok
+smoke: /v1/models serves 'qwen4'
+smoke: OpenAI /v1/chat/completions ok
+smoke: Anthropic /v1/messages ok
+
+================ installation summary ================
+release:        1.0.1 (image xcesco/efestoai-thor-qwen4@sha256:438b0a054e876d32422fcf120bbc0affe338c8a039d1d8e180993379b06ee293)
+URL:            http://127.0.0.1:8010/   (dashboard + API)
+model alias:    qwen4
+drafter:        agentic-fp8 (PICO_DFLASH2_DIR=/models/Qwen4-35B-A3B-DFlash2-Agent, PICO_DF2_NVFP4=0, PICO_DF2_LM_HEAD_NVFP4=0)
+slots:          4 x 262144 ctx (~33.84 GiB GPU-subtotal, measured)
+install dir:    /tmp/efestoai-live3/install
+config:         /tmp/efestoai-live3/install/.env (0600; API token set — not shown)
+models:         /tmp/efestoai-live3/models (Qwen4-35B-A3B-NVFP4 Qwen4-35B-A3B-Uncensored-LoRA Qwen4-35B-A3B-DFlash2-Agent )
+start/stop:     cd /tmp/efestoai-live3/install && docker compose up -d | docker compose down
+logs:           cd /tmp/efestoai-live3/install && docker compose logs -f
+======================================================

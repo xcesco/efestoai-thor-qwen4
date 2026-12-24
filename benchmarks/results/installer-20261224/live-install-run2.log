@@ -1,0 +1,38 @@
+source: local directory /home/odino/git/pico-qwen4-wt-15
+==> legacy install detected at /tmp/efestoai-live/install (no .installer-state) — adopting and migrating
+==> preflight
+  gpu: nvidia-smi present
+  disk: 106 GiB free at /tmp/efestoai-live/install (budget 52.4 GiB)
+WARNING: container 'efestoai-thor-qwen4' is running — unified memory is shared on Thor (not stopped automatically)
+  preflight: ok (1 warning(s) so far)
+image xcesco/efestoai-thor-qwen4@sha256:438b0a054e876d32422fcf120bbc0affe338c8a039d1d8e180993379b06ee293: present locally
+wrote /tmp/efestoai-live/install/.env (0600; token source: preserved)
+model Qwen4-35B-A3B-NVFP4: ok (revision b5e5f103d041, all files verified)
+model Qwen4-35B-A3B-Uncensored-LoRA: ok (revision 9ee1c4d4a185, all files verified)
+model Qwen4-35B-A3B-DFlash2-Agent: ok (revision 3c4b6387b3e9, all files verified)
+==> starting service (docker compose up -d in /tmp/efestoai-live/install)
+ Network efestoai-qwen4_default  Creating
+ Network efestoai-qwen4_default  Created
+ Container efestoai-qwen4  Creating
+ Container efestoai-qwen4  Created
+ Container efestoai-qwen4  Starting
+ Container efestoai-qwen4  Started
+==> waiting for health (up to 1025s; cold model load ~6 min is covered by start_period)
+health: healthy
+smoke: /health ok
+smoke: /v1/models serves 'qwen4'
+smoke: OpenAI /v1/chat/completions ok
+smoke: Anthropic /v1/messages ok
+
+================ installation summary ================
+release:        1.0.1 (image xcesco/efestoai-thor-qwen4@sha256:438b0a054e876d32422fcf120bbc0affe338c8a039d1d8e180993379b06ee293)
+URL:            http://127.0.0.1:8010/   (dashboard + API)
+model alias:    qwen4
+drafter:        agentic-fp8 (PICO_DFLASH2_DIR=/models/Qwen4-35B-A3B-DFlash2-Agent, PICO_DF2_NVFP4=0, PICO_DF2_LM_HEAD_NVFP4=0)
+slots:          4 x 262144 ctx (~33.84 GiB GPU-subtotal, measured)
+install dir:    /tmp/efestoai-live/install
+config:         /tmp/efestoai-live/install/.env (0600; API token set — not shown)
+models:         /tmp/efestoai-live/models (Qwen4-35B-A3B-NVFP4 Qwen4-35B-A3B-Uncensored-LoRA Qwen4-35B-A3B-DFlash2-Agent )
+start/stop:     cd /tmp/efestoai-live/install && docker compose up -d | docker compose down
+logs:           cd /tmp/efestoai-live/install && docker compose logs -f
+======================================================

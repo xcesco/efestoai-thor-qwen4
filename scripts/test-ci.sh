@@ -8,8 +8,10 @@
 #      else koalaman/shellcheck:stable via docker). Warning-level findings
 #      are reported but do not fail the gate (baseline recorded in
 #      reports/consolidation-1.0.0/T11.md);
-#   4. docker compose config -q  — compose file validation (all profiles);
-#   5. tests/github-workflow/run-tests.sh — ghw protocol tests (mock gh).
+#   4. docker compose config -q  — repo compose (with .env.example) + the
+#      deploy-only compose with a generated .env (issue #15);
+#   5. tests/installer/run-tests.sh — install.sh automated suite (mocks);
+#   6. tests/github-workflow/run-tests.sh — ghw protocol tests (mock gh).
 #
 # Usage: scripts/test-ci.sh [--offline] [-h|--help]
 #   --offline passed through to verify-pins.sh (skip registry checks).
@@ -39,10 +41,12 @@ SHELL_SCRIPTS=(
     "$ROOT"/scripts/github-workflow/ghw.sh
     "$ROOT"/tests/github-workflow/run-tests.sh
     "$ROOT"/tests/github-workflow/bin/gh
+    "$ROOT"/install.sh
+    "$ROOT"/tests/installer/run-tests.sh
 )
 
 # --- 1. build pins ------------------------------------------------------------
-step "1/5 verify-pins (build pins)"
+step "1/6 verify-pins (build pins)"
 if "$ROOT/scripts/verify-pins.sh" $([ "$OFFLINE" = 1 ] && echo --offline); then
     ok "verify-pins"
 else
@@ -50,7 +54,7 @@ else
 fi
 
 # --- 2. bash -n syntax check --------------------------------------------------
-step "2/5 bash -n (syntax)"
+step "2/6 bash -n (syntax)"
 SYN_BAD=0
 for f in "${SHELL_SCRIPTS[@]}"; do
     if ! bash -n "$f" 2>/dev/null; then
@@ -61,7 +65,7 @@ done
 [ "$SYN_BAD" = 0 ] && ok "bash -n on ${#SHELL_SCRIPTS[@]} scripts"
 
 # --- 3. shellcheck -------------------------------------------------------------
-step "3/5 shellcheck -S error (lint gate)"
+step "3/6 shellcheck -S error (lint gate)"
 REL_SCRIPTS=()
 for f in "${SHELL_SCRIPTS[@]}"; do REL_SCRIPTS+=("${f#"$ROOT"/}"); done
 SC_MODE=none
@@ -99,27 +103,68 @@ if [ "$SC_MODE" != none ]; then
 fi
 
 # --- 4. compose validation -----------------------------------------------------
-step "4/5 docker compose config -q (each profile)"
+step "4/6 docker compose config -q (repo + deploy-only)"
 if command -v docker >/dev/null 2>&1; then
-    # Each profile is validated SEPARATELY: the three profiles share one
-    # container_name (efestoai-thor-qwen4) and are mutually exclusive by
-    # design, so enabling all three at once trips the duplicate-name check.
-    COMPOSE_OK=1
-    for profile in standard uncensored production; do
-        if (cd "$ROOT" && docker compose --profile "$profile" config -q) >/dev/null 2>&1; then
-            ok "compose config valid (profile $profile)"
-        else
-            bad "compose config invalid (profile $profile)"
-            (cd "$ROOT" && docker compose --profile "$profile" config) 2>&1 | tail -5 | sed 's/^/    /'
-            COMPOSE_OK=0
-        fi
-    done
+    # 4a. Repo compose: profiles retired (issue #15) — one gate with the
+    # template .env (the compose :- defaults make it env-independent, but the
+    # gate also proves .env.example stays parseable).
+    if (cd "$ROOT" && docker compose --env-file .env.example config -q) >/dev/null 2>&1; then
+        ok "repo compose config valid (--env-file .env.example)"
+    else
+        bad "repo compose config invalid"
+        (cd "$ROOT" && docker compose --env-file .env.example config) 2>&1 | tail -5 | sed 's/^/    /'
+    fi
+    # 4b. Deploy-only compose (release artifact): every value is a required
+    # interpolation (:?) — validate with a complete generated-style .env, then
+    # prove the fail-closed behaviour with one variable missing.
+    DEPLOY_TMP="$(mktemp -d)"
+    cat > "$DEPLOY_TMP/.env" <<'ENVEOF'
+EFESTOAI_PROJECT_NAME=efestoai-qwen4
+EFESTOAI_CONTAINER_NAME=efestoai-qwen4
+EFESTOAI_IMAGE=xcesco/efestoai-thor-qwen4@sha256:438b0a054e876d32422fcf120bbc0affe338c8a039d1d8e180993379b06ee293
+EFESTOAI_BIND=127.0.0.1
+EFESTOAI_PORT=8000
+EFESTOAI_MODELS_DIR=/tmp/efestoai-ci-models
+EFESTOAI_RESTART_POLICY=unless-stopped
+EFESTOAI_HEALTH_INTERVAL=60s
+EFESTOAI_HEALTH_TIMEOUT=5s
+EFESTOAI_HEALTH_RETRIES=5
+EFESTOAI_HEALTH_START_PERIOD=480s
+PICO_PORT=8000
+PICO_ALIAS=qwen4
+PICO_API_KEY=ci-placeholder
+PICO_MAX_SLOTS=4
+PICO_MAX_CONTEXT=262144
+ENVEOF
+    cp "$ROOT/deploy/docker-compose.yml" "$DEPLOY_TMP/docker-compose.yml"
+    if (cd "$DEPLOY_TMP" && docker compose config -q) >/dev/null 2>&1; then
+        ok "deploy compose config valid (complete .env, fail-open check)"
+    else
+        bad "deploy compose config invalid (complete .env)"
+        (cd "$DEPLOY_TMP" && docker compose config) 2>&1 | tail -5 | sed 's/^/    /'
+    fi
+    if ! (cd "$DEPLOY_TMP" && grep -v '^EFESTOAI_IMAGE=' .env > .env.bare && mv .env.bare .env \
+          && docker compose config -q >/dev/null 2>&1); then
+        ok "deploy compose fails closed (EFESTOAI_IMAGE missing)"
+    else
+        bad "deploy compose did NOT fail when EFESTOAI_IMAGE is missing"
+    fi
+    rm -rf "$DEPLOY_TMP"
 else
     echo "  SKIP  docker compose (no docker)"
 fi
 
-# --- 5. GitHub Agentic Workflow tests ------------------------------------------
-step "5/5 github-workflow protocol tests"
+# --- 5. installer test suite ----------------------------------------------------
+step "5/6 install.sh automated suite (tests/installer)"
+if "$ROOT/tests/installer/run-tests.sh" > /tmp/t11-installer.txt 2>&1; then
+    ok "installer suite ($(grep -E '^PASS=' /tmp/t11-installer.txt | tail -1))"
+else
+    bad "installer suite"
+    tail -8 /tmp/t11-installer.txt | sed 's/^/    /'
+fi
+
+# --- 6. GitHub Agentic Workflow tests ------------------------------------------
+step "6/6 github-workflow protocol tests"
 if "$ROOT/tests/github-workflow/run-tests.sh" > /tmp/t11-ghw.txt 2>&1; then
     ok "ghw tests ($(grep -E 'PASS=' /tmp/t11-ghw.txt | tail -1 | tr -s ' '))"
 else
