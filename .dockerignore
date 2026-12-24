@@ -6,3 +6,8 @@ benchmarks/results/
 docs/
 reports/
 tests/
+# Artefatti di build host del sottomodulo (oggetti + binari con toolchain CUDA
+# 13.2 host): senza questa esclusione il COPY del builder li eredita dal
+# contesto, `make` fa no-op e il bundle incorpora il binario host (+1,1 MB,
+# codegen diversa) invece di ricompilare in container.
+upstream/pico-thor-qwen4/build/
