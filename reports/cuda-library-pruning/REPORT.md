@@ -123,7 +123,7 @@ container pulito (824,299,520 B) per tutte e cinque le immagini.
 | C03 | −23.49% | ✓ |
 | C04 | −24.02% | ✓ |
 
-## 5. Conferme functional-invarianti
+## 5. Verifica dell'invarianza funzionale
 
 - Checkpoint/DFlash2/LoRA/dtype/slot/ctx/vision: invariati per
   costruzione (stessi `/models`, stesso entrypoint, stessa config
@@ -138,13 +138,13 @@ container pulito (824,299,520 B) per tutte e cinque le immagini.
 - Gate kernel senza modello (`scripts/test-engine.sh --docker`):
   **PASS=79 FAIL=0 su tutti e quattro** i candidati (`gate-c0*.log`).
 
-## 6. Finestre di test GPU (evidence)
+## 6. Finestre di test GPU (evidenze)
 
 Tutte le finestre eseguite 2026-12-23 22:06–23:17 UTC (+ crash/restart
 2026-12-24), servizio ricreato tra le varianti (mai due engine in
 competizione; downtime per recreate ~20 s con cache calda).
 
-| Finestra | Image | Esito | Evidence |
+| Finestra | Immagine | Esito | Evidenze |
 |---|---|---|---|
 | gate kernel ×4 | c01–c04 | 79 PASS / 0 FAIL | `gate-c0*.log` |
 | C04 full (suite + t09 campaign) | exp-c04 | api 7/7, security 42/0/1w, multimodal 3/3, campaign rc=0 (21 measured/0 fail, agentic 4/4) | `c04-suite*.log`, `c04-campaign/` |
@@ -196,7 +196,7 @@ entrypoint).
   link statico).
 - **Prefix-cache self-test**: FAIL "Aligned Tip continuation" identico su
   C01–C04 e sul B00 storico (T04, PREFIX_EXIT=2) → preesistente, non
-  regressione del pruning; da triare a parte.
+  regressione del pruning; da approfondire a parte.
 - **Crash/restart**: `docker kill` → exited(137) ma la policy compose
   `unless-stopped` non ha riavviato il container (RestartCount=0,
   osservato >7 min); il ripristino avviene via `docker compose up -d`.

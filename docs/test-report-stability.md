@@ -1,4 +1,4 @@
-# Report test di stabilità — pico-qwen4-jetson-thor
+# Report dei test di stabilità — pico-qwen4-jetson-thor
 
 **Data**: 2026-12-20 · **Servizio**: `pico-qwen4` su 127.0.0.1:8030 (slot 2 × 32K, memoria condivisa con vLLM `:8000` — autorizzazione R-03) · **Evidenze**: `benchmarks/results/stability-test-20261220-010700/`
 
@@ -42,7 +42,7 @@ Dopo il completamento della Fase 6d (superficie knob esausta), il servizio è st
 - **Regressione funzionale: 14/14 PASS** — API 7/7 (`api-test-20261220-164605`), agentiche 4/4 (`agentic-test-20261220-164610`), multimodali 3/3 (`vision-test-20261220-164622`, incluso input malformato → 400 senza degrade del servizio).
 - **Soak 150 richieste: 6/6 PASS** (`stability-test-20261220-164627`) — 0 fallimenti in 600 s (~4.0 s/richiesta), drift 1.03× (3.94 → 4.06 s), multi-turno 8/8 (3.73 → 4.47 s), MemAvailable 31.9 → 32.0 GiB (nessuna deriva).
 
-Conferma: la robustezza non dipende dalla finestra quiet — il servizio regge sia in quiet sia sotto traffico vLLM concorrente (i valori di latenza assoluti restano quelli della finestra quiet come riferimento prestazionale).
+Conferma: la robustezza non dipende dalla finestra senza contesa — il servizio regge sia in quiet sia sotto traffico vLLM concorrente (i valori di latenza assoluti restano quelli della finestra senza contesa come riferimento prestazionale).
 
 ## Conclusione
 

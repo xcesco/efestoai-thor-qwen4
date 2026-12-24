@@ -1,4 +1,4 @@
-# Campagna sperimentale drafter DFlash2 — branch `experiment/df2-drafters`
+# Campagna sperimentale sui drafter DFlash2 — branch `experiment/df2-drafters`
 
 Worktree `/home/odino/git/pico-qwen4-exp`: campagna comparativa dei drafter
 DFlash2 (D00 baseline produzione, D01 controllo rumore, D02 omkardamame v1)

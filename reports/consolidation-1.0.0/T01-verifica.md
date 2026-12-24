@@ -12,7 +12,7 @@ non toccato.
 | Criterio | Esito | Evidenza |
 |---|---|---|
 | Nessun nome obsoleto operativo; alias `qwen4` invariato | **OK** | Grep mirato (esclusi `.git`, `upstream/`, `docs/`, `benchmarks/results/`, `reports/`, `.claude/`): nessun `container_name: pico-qwen4` operativo; `pico-qwen4-jetson-thor:runtime` e `xcesco/efestoai-thor:` presenti solo in note migrazione/retag (`.env.example:18`, `README.md:27`, header `docker-compose.yml`, `Makefile`, `gpu-mutex.sh`) e in storici (riga fase-7 `ROADMAP.md:16`, voci CHANGELOG pregresse). Residui `pico-qwen4` tutti ammessi: nomi engine Pico (binario `/opt/pico/bin/pico-qwen4`, `build/pico-qwen4`, target upstream `qwen4` in Dockerfile/test-engine/test-model/test_platform) e fallback legacy espliciti (`gpu-mutex.sh` `PICO_LEGACY`, guard `make up`). Alias: `curl :8000/health` → `"model":"qwen4"`; `.env` locale `PICO_ALIAS=qwen4`, `PICO_PORT=8000`, `PICO_BIND=0.0.0.0` intatti. |
-| Test e comandi riproducibili documentati | **OK** | Report implementatore §«Comandi di test ed esiti reali»: comandi con esiti; tutti i comandi chiave sono stati **ripprodotti** dal verificatore (§ sotto) con esiti coincidenti. |
+| Test e comandi riproducibili documentati | **OK** | Report implementatore §«Comandi di test ed esiti reali»: comandi con esiti; tutti i comandi chiave sono stati **riprodotti** dal verificatore (§ sotto) con esiti coincidenti. |
 | Report in `reports/consolidation-1.0.0/T01.md` con SHA, esito, evidenze, rischi e blocker | **OK** | File presente (commit `4b6d16f`): tabella SHA (base `630c86c`, 3 commit codice/docs + report), esito per file, inventario dipendenze nome container, comandi+esiti, 5 rischi, sezione Blocker (nessuno; retag/push rinviati a T06 per autorizzazione), nota T06. |
 
 Vincoli Epic: nome/repo/Docker Hub `xcesco/efestoai-thor-qwen4` e tag `1.0.0`
@@ -51,7 +51,7 @@ Coerenza su tutti e 3 i profili (da output renderizzato): stesso
 stesso healthcheck (`curl .../health`, interval 30s, retries 5, start_period
 2m); differenze solo attese per profilo (`PICO_LORA_DIR` assente in standard,
 presente in uncensored/production). Porta `8030` perché il worktree non ha
-`.env` locale (default compose; su Odino `.env` pinna `PICO_PORT=8000`) —
+`.env` locale (default compose; su Odino `.env` fissa `PICO_PORT=8000`) —
 comportamento preesistente documentato nel Makefile, non regressione. Mutex:
 `GPU_MUTEX_PICO_CONTAINER: efestoai-thor-qwen4`, watcher `pico-mutex` invariato.
 
@@ -68,7 +68,7 @@ subcommand (`status`/`ensure-pico-exclusive`/`restore-qwen4`/`watch-once`/
 `watch`): copre tutti i paths, non solo `status`. Verificato live: risolve il
 container legacy `pico-qwen4: running` mentre il nuovo nome non esiste.
 
-## Regressione servizio vivo (read-only)
+## Regressione servizio in esecuzione (read-only)
 
 - `docker inspect pico-qwen4`: state=running, health=**healthy**,
   project=`pico-qwen4`, service=`pico-production`,
@@ -116,5 +116,5 @@ Nessuna divergenza sostanziale. Osservazioni minori (non fail):
 (nessun nome obsoleto operativo, alias/porta/compatibilità intatti, storici
 preservati, nessun segreto, nessuna 1.0.1); servizio attivo `pico-qwen4`
 running+healthy su `0.0.0.0:8000` non toccato; issue #2 aperta. Rischi residui
-(retag/push a T06, progetto compose del container attivo) correttili e
+(retag/push a T06, progetto compose del container attivo) correttamente identificati e
 documentati, coperti dalla procedura T06 nel report.

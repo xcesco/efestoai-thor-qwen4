@@ -53,7 +53,7 @@ risposta `PONG`).
 
 | Dove | Modifica |
 |---|---|
-| `.env` (locale, **non committato**) | `PICO_PORT=8000`, `PICO_ALIAS=qwen4`, `PICO_API_KEY=<token qwen4>` |
+| `.env` (locale, **non incluso in un commit**) | `PICO_PORT=8000`, `PICO_ALIAS=qwen4`, `PICO_API_KEY=<token qwen4>` |
 | `scripts/switchover-pico.sh` | **nuovo**: cut-over distaccato con smoke test e rollback automatico |
 | `Makefile` | default `PORT` ora letto da `.env` (fallback 8030); override `PORT=… make …` invariato |
 | `scripts/test-{api,agentic,multimodal,stability}.sh`, `scripts/validate.sh`, `scripts/run-benchmark.sh` | default porta 8030 → 8000 |
@@ -91,7 +91,7 @@ risposta `PONG`).
 U-fp8 8 slot × 256K) su `0.0.0.0:8000`, healthy, `restart: unless-stopped` in
 compose → riparte anche ai reboot dell'host. `qwen4`: **fermo**, restart
 policy `no` (container e immagine intatti). Watcher `pico-mutex`: attivo come
-rete di sicurezza (se `qwen4` venisse riavviato a mano, arresterà pico —
+rete di sicurezza (se `qwen4` venisse riavviato a mano, arresterà Pico —
 regola «mai insieme» invariata).
 
 **Nota (2026-12-21 sera, decisione utente «il Pico mutex può essere spento e

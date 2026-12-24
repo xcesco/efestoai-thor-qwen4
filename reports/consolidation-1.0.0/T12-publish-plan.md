@@ -3,10 +3,10 @@
 > **ESEGUITO il 2026-12-23** su autorizzazione utente («Pubblica tutto» +
 > «Sì, dopo il publish» + «Epic + subtask»): `docker tag` + `docker push`
 > `xcesco/efestoai-thor-qwen4:1.0.0` (= `edfc1d67…`), `docker pull` di
-> verifica, recreate del container vivo dalla candidata (downtime 12 s,
+> verifica, recreate del container in esecuzione dalla candidata (downtime 12 s,
 > evidenze `benchmarks/results/t12-recreate-20261223-210607/`), docs di
 > chiusura, `git tag -a 1.0.0`, push `main` + tag, `gh release create
-> 1.0.0`, chiusura issues #2–#13 + epic #1. Il piano sotto resta il
+> 1.0.0`, chiusura issue #2–#13 + epic #1. Il piano sotto resta il
 > record di What/Why dell'esecuzione.
 
 Stato al 2026-12-23 (T12): **tutto ciò che non richiede autorizzazione è
@@ -30,7 +30,7 @@ Razionale (confronto delle tre candidate iniziali + la rebuild T12):
 |---|---|---|---|
 | `51d5b70672bb` (release già su Hub come `xcesco/efestoai-thor:qwen4-v1.0.0`) | già pubblicata e pullata; rollback vivente | nessuna label OCI di progetto (solo `image.version=24.04` della base); precede tutto lo stato repo del consolidamento; resta comunque la release precedente da conservare | resta la release precedente da conservare |
 | `d87d8b4b39ba` (quella viva nel container) | è esattamente l'immagine che serve il servizio | **assente dall'image store** (riferimento orfano del container running): non taggabile/pushabile senza rebuild; nessuna label OCI di progetto | non taggabile/pushabile direttamente |
-| `931aa9bfa151` (rebuild T11) | label OCI complete | `revision=3c45c23…` = commit del worktree T11, **anteriore** ai merge T09/T10/T11 su main; tag `:runtime` già supersederato dalla rebuild T12 | sostituita |
+| `931aa9bfa151` (rebuild T11) | label OCI complete | `revision=3c45c23…` = commit del worktree T11, **anteriore** ai merge T09/T10/T11 su main; tag `:runtime` già sostituito dalla rebuild T12 | sostituita |
 | `edfc1d67…` (rebuild T12) | stessi sorgenti engine pinned v0.12.0/`6b747da` (layer engine contenuto-cached rispetto a `931aa9bf…`: stesso binario, PASS=79); label OCI puntano al branch di consolidamento; tag `:runtime` = candidate; build riproducibile da `make build` | richiede il push (autorizzazione) | **SCELTA** |
 
 Comandi (in ordine):
@@ -107,7 +107,7 @@ git ls-remote --tags origin   # atteso: refs/tags/1.0.0
 ```
 
 Opzionale (consigliato, separato dalla pubblicazione): **recreate del
-container vivo** dalla candidata per convergere `d87d8b4b39ba` →
+container in esecuzione** dalla candidata per convergere `d87d8b4b39ba` →
 `edfc1d67…` e chiudere R-T12-1/R-T12-2 (chiave in argv). Procedura:
 `make up PROFILE=production` (riusa la mutex GPU; cold load modello ~6 min
 containerizzato) oppure la procedura distaccata di
@@ -121,7 +121,7 @@ Vincolo epic: «in caso di blocco mantenere release precedente».
 1. **Non toccare** `xcesco/efestoai-thor:qwen4-v1.0.0` (= `51d5b70672bb…`,
    release precedente viva su Hub) e `efestoai-thor-qwen4:runtime-prev`
    (copia rollback locale).
-2. Container vivo e vLLM `qwen4` restano intatti (nessuna operazione T12
+2. Container in esecuzione e vLLM `qwen4` restano intatti (nessuna operazione T12
    li ha toccati).
 3. Se `docker push` fallisce (auth/rete/repo Hub): riprovare in
    variante; se persiste, pubblicare comunque git tag/release e
@@ -142,8 +142,8 @@ Vincolo epic: «in caso di blocco mantenere release precedente».
 3. `gh release create 1.0.0`.
 4. `docker tag` + `docker push xcesco/efestoai-thor-qwen4:1.0.0`
    (crea il repo Hub unificato, oggi 404).
-5. (Opzionale) recreate del container vivo dalla candidata + `docker pull`
+5. (Opzionale) recreate del container in esecuzione dalla candidata + `docker pull`
    di verifica.
 
 Tutto il resto (regressione, build candidata, evidenze, report, piano) è
-già eseguito e committato nel branch `consolidation/t12`.
+già eseguito e incluso in un commit nel branch `consolidation/t12`.

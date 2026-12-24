@@ -10,7 +10,7 @@
 
 Nota metodologica: tutti i conteggi token derivano dai campi `usage` delle risposte non-streaming (mai dal numero di eventi SSE); il TTFT è misurato in una passata streaming dedicata e i delta streaming sono usati solo per il timing. Warmup + 3 repliche per workload; cold/warm distinto da `usage.cached_tokens`.
 
-> **⚠️ Contesa GPU nota (2026-12-20,_posteriori)**: la timeline dei log vLLM mostra che il servizio `qwen4` (:8000) era attivo in continuazione tra le 23:00 e le 23:30 UTC — quindi anche durante questa campagna (23:15–23:21). I valori assoluti qui riportati sono **sottostimati** rispetto a una finestra pulita (misurazioni successive in finestra idle: stesso workload ~2.2× più veloce, es. text-prose 24.6 → ~57 tok/s). Le comparazioni relative interne alla campagna restano valide; per il baseline "clean" rifarsi alla matrice `calib-20261220` (config A-default in finestra quiet, v2 con gating).
+> **⚠️ Contesa GPU nota (2026-12-20,_posteriori)**: la timeline dei log vLLM mostra che il servizio `qwen4` (:8000) era attivo in continuazione tra le 23:00 e le 23:30 UTC — quindi anche durante questa campagna (23:15–23:21). I valori assoluti qui riportati sono **sottostimati** rispetto a una finestra pulita (misurazioni successive in finestra idle: stesso workload ~2.2× più veloce, es. text-prose 24.6 → ~57 tok/s). Le comparazioni relative interne alla campagna restano valide; per il baseline "clean" rifarsi alla matrice `calib-20261220` (config A-default in finestra senza contesa, v2 con gating).
 
 ## Risultati misurati (concorrenza 1, repliche)
 
@@ -29,7 +29,7 @@ Osservazioni:
 - **Prefill 6766 tok in 1.39 s TTFT** (≈4.9k tok/s di prefill effettivo end-to-end, incluso il reasoning iniziale).
 - Il workload longctx produce solo 36 token di completamento (max_tokens=64): il modello reasoning esaurisce il budget in `reasoning_content` prima di rispondere; per profilazione long-context pura serve un budget maggiore (limitazione nota, da rifinire nei profili eterogenei).
 
-## Concorrenza (Fase 5,levels 1–2 disponibili)
+## Concorrenza (Fase 5, livelli 1–2 disponibili)
 
 | Livello | Aggregato tok/s | Speedup |
 |---|---|---|

@@ -5,9 +5,8 @@ This directory contains minimal patches to the pinned Pico Thor submodule
 filename order during the builder stage, using `git apply` with
 `patch -p1` as a fallback.
 
-**Current status:** no patches are required for v0.12.0. This README keeps
-the directory tracked, because the Dockerfile copies it into the build
-context even when there are no patches.
+**Current status:** no patches are required for v0.12.0. This README ensures that the directory is present in the build context.
+The Dockerfile copies it even when there are no patch files.
 
 To introduce a Jetson-specific change, add a `.patch` file to this directory.
 Keep the change minimal, write code identifiers and comments in English, and

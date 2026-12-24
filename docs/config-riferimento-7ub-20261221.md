@@ -37,7 +37,7 @@ Definizione completa in `docs/config-production-20261221.md`. Sintesi:
 | LoRA abliteration | `Qwen4-35B-A3B-Uncensored-LoRA` (rank-2, 26 layer, 416 KiB) |
 | DFlash2-Agent drafter | attivo |
 | Vision | on (ViT 27L bf16, 851.8 MiB); video = sequenza di frame; nessun audio (il checkpoint non ha torre audio) |
-| Pesori su GPU | 21.34 GiB caricati in ~2.4–3.1 s |
+| Pesi su GPU | 21.34 GiB caricati in ~2.4–3.1 s |
 
 ## 3. Numeri di riferimento
 
@@ -81,7 +81,7 @@ la finestra, ripristinato a fine).
 Tutti e sei i workload migliorano: la varianza negativa della matrice (L1, L6)
 è rumore di aggregazione, non regressione per workload.
 
-### 3.3 Modo sequenziale — profilo production a 256K (validazione 7E)
+### 3.3 Modalità sequenziale — profilo production a 256K (validazione 7E)
 
 Numeri del profilo `production` (ctx 256K) sulla stessa immagine, finestra 7E
 (A/B accoppiato mode 9 vs mode 5):
@@ -137,7 +137,7 @@ letta da `.env` (`PICO_PORT`); `qwen4` è fermo con restart `no` (= rollback).
   mediano in positivo).
 - Memoria: 8 slot × 256K ≈ 45 GiB su 122.7 GiB unificati (KV 23.01 GiB +
   pesi 21.34 GiB + vision); oltre 8 slot la saturazione L6→L7 della matrice
-  mode 5 (+0.7%) suggerisce margini limitati di scaling (non ridmisurato in 7UB-RIF).
+  mode 5 (+0.7%) suggerisce margini limitati di scaling (non rimisurato in 7UB-RIF).
 - Audio non supportato (il checkpoint non include torre audio); video solo
   come sequenza di frame immagine.
 - L'immagine mode-5 precedente (`6c68290a6c59`, dangling) è conservata come

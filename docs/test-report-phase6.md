@@ -15,7 +15,7 @@ Matrice A/B su knob runtime (nessun rebuild), servizio identico al baseline (2 s
 | C-ver14 | `PICO_QSA_VER_SPLITS=14` |
 | D-df14-ver14 | entrambi |
 
-**Gating finestra quiet** (v2): ogni config eseguita solo con vLLM `qwen4` (:8000) idle ≥ 240 s; stato di contesa marcato in `vllm-contention.txt` (start/end). Tutte e 4 le config v2: quiet (ultima attività vLLM 271–901 s prima del campaign).
+**Gating finestra senza contesa** (v2): ogni config eseguita solo con vLLM `qwen4` (:8000) idle ≥ 240 s; stato di contesa marcato in `vllm-contention.txt` (start/end). Tutte e 4 le config v2: quiet (ultima attività vLLM 271–901 s prima del campaign).
 
 Evidenze: `benchmarks/results/calib-20261220/` (v1, invalidata) e `benchmarks/results/calib-20261220-v2/` (v2, autoritativa). Analisi: `scripts/compare_calib.py`.
 
@@ -23,7 +23,7 @@ Evidenze: `benchmarks/results/calib-20261220/` (v1, invalidata) e `benchmarks/re
 
 La timeline dei log vLLM mostra busy 23:00–23:30 (copre Fase 5 e config A) e idle 23:31–23:38 (copre B/C/D): i confronti v1 mescolano finestre contese e pulite → i "guadagni" ~2.2× di B/C/D vs A sono artefatto. Dettaglio in `docs/phase6-calibration.md` e R-13.
 
-## Risultati v2 (finestra quiet, mediane su 3 repliche)
+## Risultati v2 (finestra senza contesa, mediane su 3 repliche)
 
 | Workload (decode tok/s) | A-default | B-df14 | C-ver14 | D-df14-ver14 |
 |---|---|---|---|---|
@@ -51,7 +51,7 @@ La timeline dei log vLLM mostra busy 23:00–23:30 (copre Fase 5 e config A) e i
 
 ## Baseline pulita (sostituisce i valori assoluti Fase 5)
 
-Config A-default v2 (`calib-20261220-v2/A-default/`), finestra quiet, stessa config servizio del baseline Fase 5:
+Config A-default v2 (`calib-20261220-v2/A-default/`), finestra senza contesa, stessa config servizio del baseline Fase 5:
 
 - **Decode aggregato mediano: 91.0 tok/s** (vs 40.2 della campagna Fase 5 misurata sotto contesa vLLM);
 - Per profilo: text 55.4, code-edit 129.7, code-prog 92.5, json 94.1, longctx-8k 39.9 tok/s;

@@ -48,17 +48,17 @@ codice applicativo.
 
 ## Regole vincolanti
 
-- **Nessuna funzionalità applicativa**: non modifichi codice, config o document
+- **Nessuna funzionalità applicativa**: non modifichi codice, configurazioni o documenti
   del progetto se non richiesto; il tuo prodotto è stato + registri + report.
 - **Nessuna autoapprovazione**: le transizioni verso `ai:ready` richiedono
   `approve --by <id>` di utente/supervisore; se l'approvatore registrato
-  coincide con l'implementatore, l'engine rifiuta — tu non force-ibri.
+  coincide con l'implementatore, l'engine rifiuta — non forzare l'operazione.
 - **Verifica tecnica non inventata**: dichiari `ai:verified`/`ai:rework` solo
   sulla base dell'esito riportato dal verificatore indipendente (agente
   differente dall'implementatore); se la verifica non è stata realmente
   effettuata, lo registri come pendente, non come superata.
 - **Fail-closed**: GitHub non raggiungibile → interrompi, conserva il journal,
-  proponi `reconcile` al riorientamento; non riprendi automaticamente attività
+  proponi `reconcile` al ripristino della connessione; non riprendi automaticamente attività
   `ai:blocked` senza nuova autorizzazione.
 - **Nessuna chiusura automatica** delle issue: la chiusura è operazione
   separata, autorizzata esplicitamente.

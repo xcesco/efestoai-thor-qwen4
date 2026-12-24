@@ -44,7 +44,7 @@ watcher esegue solo `docker stop pico-qwen4`.
    (pico fermo); `restore-qwen4` → «already up».
 2. **Simulazione conflitto** (07:26Z, nomi container falsi, DRY_RUN): `CONFLICT` rilevato,
    «would stop» solo sul lato pico.
-3. **Campane reali lato Pico** (07:28:18Z e 07:36:45Z): qwen4 fermato dal mutex prima del
+3. **Campagne reali lato Pico** (07:28:18Z e 07:36:45Z): qwen4 fermato dal mutex prima del
    bring-up delle campagne 7U (drain 30 s: la prima stop avveniva con 1 richiesta attiva
    ~75 tok/s); ripristinato a fine campagna (07:32:42Z, 07:39:34Z).
 4. **Accettazione live «viceversa»** (07:45:28–07:48:12Z): pre-state qwen4 running
@@ -139,7 +139,7 @@ apples-to-apples. TTFT in secondi.)
   (code-edit 7.68 vs 6.33; cpp 5.39 vs 4.25) — conferma il finding r1 (AL 8.0–8.5 vs
   6.5–6.9 su misura engine-side); U-fp8 AL 7.05 (code-edit) con decode molto più rapido.
 
-### 2.4 Sintesi(summary.json, tutte e 3 le campagne)
+### 2.4 Sintesi (summary.json, tutte e 3 le campagne)
 
 | | S-bf16 (7F) | U-bf16 (7U-A) | U-fp8 (7U-B) |
 |---|---|---|---|

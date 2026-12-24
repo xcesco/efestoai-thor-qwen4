@@ -1,7 +1,7 @@
 # Schema delle performance ottenute
 
 **Data:** 2026-12-22 · **Piattaforma:** Jetson AGX Thor T5000 (tegra264, Blackwell SM110, 128 GB LPDDR5X) ·
-**Stack:** Pico v0.10.0 (submodule pinnato `8368e68` + patch `patches/jetson-thor/`) · Qwen4-35B-A3B NVFP4 ·
+**Stack:** Pico v0.10.0 (submodule fissato al commit `8368e68` + patch `patches/jetson-thor/`) · Qwen4-35B-A3B NVFP4 ·
 immagine `pico-qwen4-jetson-thor:runtime` (`d88477b065d1`, CUDA 13.5.1, cuBLAS 13) · L4T R39.2.2 · driver 595.113 ·
 profilo energetico **120 W** (nvpmodel, scelto dall'utente) · servizio in produzione su porta **8000** (bind 0.0.0.0, profilo `production` 8 slot × 256K).
 

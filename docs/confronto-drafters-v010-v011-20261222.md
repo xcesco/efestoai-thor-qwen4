@@ -1,6 +1,6 @@
-# Confronto drafters DFlash2 — v0.10.0 → v0.11.0
+# Confronto drafter DFlash2 — v0.10.0 → v0.11.0
 
-*Synthesis cross-versione della campagna sui drafter DFlash2 rilanciata sul motore **v0.11.0** con la stessa metodologia della campagna v0.10.0. Domanda: «se è cambiato qualcosa?» — cioè se l'aggiornamento di base ha alterato i verdetti sui tre drafter (D00/D01/D02). Tutti i numeri derivano da output reali committati (regola 6).*
+*Sintesi del confronto tra versioni della campagna sui drafter DFlash2 rilanciata sul motore **v0.11.0** con la stessa metodologia della campagna v0.10.0. Domanda: «se è cambiato qualcosa?» — cioè se l'aggiornamento di base ha alterato i verdetti sui tre drafter (D00/D01/D02). Tutti i numeri derivano da output reali inclusi in un commit (regola 6).*
 
 *Run id: campagna v0.11.0 `df2-v011-20261222`; addendum agentico n=11 v0.11.0 `df2-agentic-n11` (coda n=11 completata, restore verificato).*
 
@@ -97,7 +97,7 @@ Su cpp/json/reasoning/prose il D00 v0.11 è entro ~10% dal v0.10 (reasoning anch
 
 *Sul **long-context 256K** — il cap operativo (`PICO_MAX_CONTEXT=262144`) — la §10 del report v0.11 dà: prefill cold 256K = **5541 tok/s** (D00), needle-decode 256K = **36.7 tok/s** (D00), headroom 256K OK (finish `stop`). La curva prefill v0.11 è **non-monotonica** (128K → 4783 tok/s, sotto il picco 64K → 8922) = artefatto engine, non del drafter (D01/D02 entro ±1–4%): il long-ctx resta **invariante al drafter** su entrambe le versioni.*
 
-### 4.3 Caveat di provenance: cold-start v0.11 vs cache-warmth v0.10
+### 4.3 Avvertenza sulla provenienza dei dati: cold-start v0.11 vs cache-warmth v0.10
 
 Due artefatti misurativi confondono i delta assoluti v0.10→v0.11:
 
@@ -196,7 +196,7 @@ Metodo: `bench_suite --sections agentic --agentic-reps 11`, scenario scripted 5 
 
 ---
 
-## 7. Evidenze e provenance
+## 7. Evidenze e provenienza dei dati
 
 | Artefatto | Path | Stato |
 |---|---|---|

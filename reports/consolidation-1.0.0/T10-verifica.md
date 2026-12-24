@@ -13,8 +13,8 @@ Metodo: lettura criteri da GitHub (`gh issue view 11`), ispezione del diff
 completo `f8d4ccb..HEAD --stat` e dei file documentali toccati, **riesecuzione
 autonoma** dei comandi documentati (compose config ×4, make -n ×3, make help,
 doctor.sh, curl live, Hub API, make test-github-workflow, py_compile),
-confronto delle evidenze committate (`benchmarks/results/t10-20261223-195744Z/`)
-contro i log grezzi e lo stato vivo, controlli trasversali (segreti, lingua,
+confronto delle evidenze incluse in un commit (`benchmarks/results/t10-20261223-195744Z/`)
+contro i log grezzi e lo stato del servizio in esecuzione, controlli trasversali (segreti, lingua,
 upstream intatto, report di altri task non toccati).
 
 ## Esito per criterio di accettazione (issue #11)
@@ -69,11 +69,11 @@ python3 -I -m py_compile scripts/make-dashboard.py   # => OK
 bash scripts/doctor.sh        # => 7 ok, 1 warn, 1 fail (vedi «Anomalie»)
 ```
 
-Esito: identico alle evidenze committate in
+Esito: identico alle evidenze incluse in un commit in
 `benchmarks/results/t10-20261223-195744Z/` (00…05). Il doctor nel worktree
 segnala `models/ missing` e `PICO_API_KEY empty` attesi (il worktree non ha
 né `models/` né `.env` — regola AGENTS.md «solo nel checkout principale») e
-«port 8000 busy» atteso (servizio vivo); non è regressione.
+«port 8000 busy» atteso (servizio in esecuzione); non è regressione.
 
 ## Confronto claim documentali ↔ realtà
 
@@ -81,18 +81,18 @@ né `models/` né `.env` — regola AGENTS.md «solo nel checkout principale») 
 |---|---|---|
 | Engine upstream v0.12.0 ≠ release progetto 1.0.0 (distinguizione epic) | `git submodule status` → `6b747da… (v0.12.0)`; `/health` → `0.12.0-cpp`; tag release `1.0.0` dichiarato | OK |
 | Hub: `xcesco/efestoai-thor-qwen4:1.0.0` **publish pending** (repo non esiste); pubblicato `xcesco/efestoai-thor:qwen4-v1.0.0` (stesso ID `51d5b70672bb`) | curl Hub API (entrambi i rami); `docker images` → `xcesco/efestoai-thor:qwen4-v1.0.0 51d5b70672bb` | OK |
-| Container vivo `efestoai-thor-qwen4` su `:runtime` = `d87d8b4b39ba`; rollback `:runtime-prev` = `51d5b70672bb`; vLLM `qwen4` Exited restart `no` | docker ps/inspect/images/ps -a | OK (vedi «Anomalie» per la drift del tag) |
+| Container in esecuzione `efestoai-thor-qwen4` su `:runtime` = `d87d8b4b39ba`; rollback `:runtime-prev` = `51d5b70672bb`; vLLM `qwen4` Exited restart `no` | docker ps/inspect/images/ps -a | OK (vedi «Anomalie» per la drift del tag) |
 | Snippet compose README (production): `${PICO_BIND:-127.0.0.1}:${PICO_PORT:-8000}`, pin 8/262144/fp8/fp8, PLE default 2048 con pin locale 512, `start_period: 480s` | `docker-compose.yml` + `docker compose config` (default: host_ip 127.0.0.1, PLE 2048, start_period 480s; con `.env` Odino simulato: host_ip 0.0.0.0 published 8000 — identico a 01-compose-config.txt) | OK |
 | `.env.example`: `PICO_BIND` commentato (default sicuro), commenti model-dir chiariti (host-script vs compose `*_NAME`), `BENCH_RUN_ID` rimosso, nota T07 su `PICO_API_KEY` | diff `b0ae833`: esattamente questi 4 cambi; nessun consumatore di `BENCH_RUN_ID` nel repo | OK |
 | AGENTS.md regole 1/2/7/8: servizio Pico production :8000, `qwen4` rollback, 8030 ritirata, bind T07, `patches/jetson-thor/` vuota, README inglese | diff `0d8fa42`; `git ls-files patches/` vuoto; CLAUDE.md/direttiva 2026-12-23 | OK |
 | Guida github-workflow: `block --partial` (non `--done`), comandi `help`/`repo`/`lock-acquire`/`lock-release`, flag `--epic`/`--limitations` | grep in `scripts/github-workflow/ghw.sh`: `--partial` (L453), `--limitations` (L382), `--epic` (L339), `lock-acquire`/`lock-release` (L646-651), help/repo presenti | OK |
-| Dashboard: sottotitolo v0.12.0/`6b747da` + release 1.0.0; riga «Immagine runtime corrente (T06)» = `d87d8b4b39ba` | diff `fd7a93c` su `scripts/make-dashboard.py` + `docs/dashboard.html`; `cur_img` parsificato da `migrate-20261223-1855/post-migration.txt` (regex verificata: il file contiene `image: efestoai-thor-qwen4:runtime sha256:d87d8b4b39ba…`); py_compile OK | OK |
-| Nota rebuild (commit `aef6425`): il container vivo precede il fix entrypoint T07, la chiave resta in argv | `docker top efestoai-thor-qwen4` → cmdline PID1 con `--api-key …` (chiave effettivamente in argv, come dichiarato); build immagine `d87d8b4b39ba` 17:35Z < fix ~20:00Z | OK |
+| Dashboard: sottotitolo v0.12.0/`6b747da` + release 1.0.0; riga «Immagine runtime corrente (T06)» = `d87d8b4b39ba` | diff `fd7a93c` su `scripts/make-dashboard.py` + `docs/dashboard.html`; `cur_img` estratto da `migrate-20261223-1855/post-migration.txt` (regex verificata: il file contiene `image: efestoai-thor-qwen4:runtime sha256:d87d8b4b39ba…`); py_compile OK | OK |
+| Nota rebuild (commit `aef6425`): il container in esecuzione precede il fix entrypoint T07, la chiave resta in argv | `docker top efestoai-thor-qwen4` → cmdline PID1 con `--api-key …` (chiave effettivamente in argv, come dichiarato); build immagine `d87d8b4b39ba` 17:35Z < fix ~20:00Z | OK |
 | «Comandi principali» AGENTS.md / Quick start README allineati al Makefile | `make help`: doctor/build/test-engine/models/models-check/models-list/test-model/up/test-api/benchmark/report/validate/test-security/update/update-dry/test-github-workflow/dashboard tutti presenti | OK |
 | `engine-defaults.yaml` = profilo production validato | grep: 8 slot, 262144, fp8/fp8, porta 8000, alias qwen4, `upstream_ref: v0.12.0 (6b747da…)` | OK |
 | ROADMAP: nota datata senza riscrittura della tabella; CHANGELOG: voce T10 | diff `2abc12a`: nota `> **Nota 2026-12-23 (Epic #1, T10)**` + voce Changed in CHANGELOG | OK |
 
-## Evidenze committate (7c8a877) contro log grezzi
+## Evidenze incluse in un commit (7c8a877) contro log grezzi
 
 - `00-baseline-live-state.txt`: output reali (git state con file `M` attesi,
   docker ps/inspect/images, Hub API). Il claim «runtime = d87d8b4b39ba» è
@@ -146,7 +146,7 @@ né `models/` né `.env` — regola AGENTS.md «solo nel checkout principale») 
    cattura delle evidenze T10 del 19:57–19:58Z) il tag
    `efestoai-thor-qwen4:runtime` punta a `931aa9bfa151` — rebuild di un
    agente concorrente (finestra condivisa T09/T11, già anticipata dal
-   rischio R-T10-3 del report T10). Il container vivo continua a girare su
+   rischio R-T10-3 del report T10). Il container in esecuzione continua a girare su
    `d87d8b4b39ba` (immagine ora untagged) e i claim README/dashboard
    descrivevano lo stato al commit — corretti al momento e coerenti con
    R-T10-3 («rebuild rinviata»). Da monitorare alla prossima rigenerazione
@@ -162,8 +162,8 @@ né `models/` né `.env` — regola AGENTS.md «solo nel checkout principale») 
 ## Verdetto
 
 **PASS** — 3 criteri su 3 soddisfatti. Documentazione e UI allineate a
-configurazione effettiva, stato vivo e risultati T01–T07; comandi
+configurazione effettiva, stato del servizio in esecuzione e risultati T01–T07; comandi
 riproducibili rieseguiti con esito identico; evidenze reali (nessun
 sintetico); rischi e rinvii documentati; nessun blocker. Le anomalie 1–3
-sono osservative (drift da finestra condivisa, forma del report, semantica
+sono di natura osservativa (drift da finestra condivisa, forma del report, semantica
 doctor nel worktree) e non invalidano l'esito.

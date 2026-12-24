@@ -1,4 +1,4 @@
-# Campagna sperimentale DFlash2 drafters (`experiment/df2-drafters`)
+# Campagna sperimentale DFlash2 drafter (`experiment/df2-drafters`)
 
 Worktree sperimentale (`/home/odino/git/pico-qwen4-exp`) del progetto
 `pico-qwen4`: confronto dei drafter DFlash2 per Qwen4-35B-A3B su Jetson AGX

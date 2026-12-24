@@ -129,7 +129,7 @@ stop.
   sintetici delle dipendenze; worktree/branch isolati; rispettano il protocollo
   (commento iniziale, completamento con report sintetico, nessuna chiusura).
 - **Verificatore (agente differente dall'implementatore)**: analisi criteri e
-  modifiche, ripetizione test, regressioni/sicurezza/consistenze, report
+  modifiche, ripetizione test, regressioni, sicurezza e coerenza, report
   indipendente; esito → `ai:verified` o `ai:rework`.
 
 ## Uso (comandi del motore)
@@ -182,7 +182,7 @@ $ghw start 12 --agent impl-1 --branch feat/12   # il gate richiederà #9 soddisf
 
 ## Gestione Epic
 
-- Una issue **Epic** contiene una checklist `- [ ] #N — Txx …` dei subtask e
+- Un'issue **Epic** contiene una checklist `- [ ] #N — Txx …` dei subtask e
   ogni subtask dichiara `Epic: #1` e le proprie `## Dipendenze`.
 - Il gate vale per **ogni issue eseguita** (anche i subtask): un subagent parte
   solo se la propria issue è `ai:ready` e le dipendenze (anche `Tnn` → `#N`
@@ -202,7 +202,7 @@ $ghw start 12 --agent impl-1 --branch feat/12   # il gate richiederà #9 soddisf
   con motivo, lavoro già fatto documentato, risultati parziali preservati e
   condizioni di ripresa; il commento lo registra.
 - Se GitHub è irraggiungibile le informazioni restano nel journal locale per la
-  riconciliazione (`reconcile` al riorientamento).
+  riconciliazione (`reconcile` al ripristino della connessione).
 - **Nessuna ripresa automatica**: da `ai:blocked` si torna `ai:ready` solo con
   nuova approvazione esplicita.
 
@@ -227,7 +227,7 @@ con l'implementatore.
 ## Procedura di verifica
 
 1. L'implementatore termina (`complete`): implementazione fatta, criteri
-   soddisfatti, test passati, modifiche committate lokalmente, report
+   soddisfatti, test passati, modifiche incluse in un commit locale, report
    sintetico (sintesi, branch+commit, test, risultati, limitazioni,
    riferimento report), nessun errore bloccante → `ai:completed`.
 2. Un **agente differente** esegue la verifica: analizza criteri e modifiche,
@@ -248,7 +248,7 @@ con l'implementatore.
    del repository target (sette affermazioni, senza duplicare la skill).
 4. Eseguire `scripts/github-workflow/ghw.sh labels-init` sul repository target
    (crea/allinea le 7 label; le issue non vengono toccate).
-5. Adattare le istruzioni operative del repository (lingua della documentazine,
+5. Adattare le istruzioni operative del repository (lingua della documentazione,
    convenzioni dei report) — il motore è repository-agnostico: nessuna
    dipendenza da linguaggio, hardware o modello LLM; nessuna credenziale nel
    repository (solo `gh` autenticato).

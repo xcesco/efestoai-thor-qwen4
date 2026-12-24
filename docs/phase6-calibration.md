@@ -12,7 +12,7 @@ Il motore upstream (v0.10.0, `8368e68`) è tarato per Thor DRIVE a **14 SM**; Je
 |---|---|---|---|
 | `PICO_DF_SPLITS` | 7 | 1,2,3,4,7,14 (whitelist `pick_df_batch_splits`, `kernels/dflash2.cu:1044`) | grid `dim3(S, kDfKVHeads=2)` del draft attention DFlash2 batch → S=7: 14 CTA/slot (0.7 onde su 20 SM — sottoutilizzato!) |
 | `PICO_QSA_VER_SPLITS` | 7 | 1,2,3,4,7,14 (`kernels/qsa.cu:20868,21002`) | grid `dim3(S, kQsaKVHeads*n_qblk, B)` dei percorsi tree/sharedkv verify (DDTree) |
-| `PICO_QSA_BSPLITS` | 7 | effectivo 7 o `kQsaSplits`=14 (`kernels/qsa.cu:20930`) | percorsi t1 batch B≥2 |
+| `PICO_QSA_BSPLITS` | 7 | effettivo 7 o `kQsaSplits`=14 (`kernels/qsa.cu:20930`) | percorsi t1 batch B≥2 |
 | `PICO_QSA_2W` | 1 | 0/1 | variante kernel 2-wave |
 | `PICO_QSA_T32` | 0 | 0/1 | variante 4w32 |
 
@@ -26,7 +26,7 @@ I buffer `split_o`/`split_ml` sono dimensionati con le costanti di compile-time 
 
 Fase 6b Solo se 6a mostra un guadagno misurabile (o se la teoria delle onde suggerisce 10/20): patch minima in `patches/jetson-thor/`, rebuild, re-test parity/top1.
 
-## Matrice esperimenti 6a (stessa config servizio del baseline Fase 5)
+## Matrice degli esperimenti 6a (stessa configurazione del servizio della baseline di Fase 5)
 
 Config servizio fissata: 2 slot × 32768, dense=bf16, kv=fp8, DFlash2-Agent attivo, `PICO_EXTRA_ARGS=` — identica a `20261220-phase5-campaign`.
 
@@ -61,11 +61,11 @@ Conseguenze:
 2. Confronto pulito B vs C vs D (stessa finestra idle): differenze nell'noise tranne **longctx-8k decode: C (VER_SPLITS=14) 50.5 vs B/D 39.9 tok/s (+27%)** — candidato reale da confermare con ripetizioni in finestra quiet.
 3. La Fase 5 baseline è stata misurata sotto contesa: annotato in `docs/test-report-phase5.md`.
 
-**Azione**: `scripts/calib-ab.sh` v2 con (a) gating finestra quiet (vLLM idle ≥ 240 s prima di ogni config, wait max 90 min), (b) tagging contesa start/end (`vllm-contention.txt`), (c) ri-esecuzione completa A–D.
+**Azione**: `scripts/calib-ab.sh` v2 con (a) gating finestra senza contesa (vLLM idle ≥ 240 s prima di ogni config, wait max 90 min), (b) tagging contesa start/end (`vllm-contention.txt`), (c) ri-esecuzione completa A–D.
 
 ## Esito (da compilare)
 
-- [ ] 6a v2: matrice A–D in finestra quiet, tabella comparativa in `docs/test-report-phase6.md`
+- [ ] 6a v2: matrice A–D in finestra senza contesa, tabella comparativa in `docs/test-report-phase6.md`
 - [ ] Conferma ripetuta (≥2 run) dell'effetto VER_SPLITS=14 su longctx-8k
 - [ ] 6b: decisione patch costanti (10/20) — motivata dai dati 6a
 - [ ] Config finale documentata in `.env.example` e CHANGELOG

@@ -12,7 +12,7 @@ output reali dei comandi indicati in fondo.
 | SHA HEAD | `4067cd5369aeac17988edff5adb639eb55f5ad69` |
 | Remote | `origin` (github.com, repo del progetto) |
 | Submodule `upstream/pico-thor-qwen4` | `6b747da37d307580f82c409b106fa0ce4ee23f9a` — **v0.12.0** |
-| Untracked (fuori epic) | `t3`, `t3.cpp` (esperimento floating-point locale, non committato) |
+| Untracked (fuori epic) | `t3`, `t3.cpp` (esperimento floating-point locale, non incluso in un commit) |
 | Worktree attivi | solo `/home/odino/git/pico-qwen4` (main); worktree `experiment/df2-drafters` in `/home/odino/git/pico-qwen4-exp` |
 
 ## Immagini e digest
@@ -39,17 +39,17 @@ Epic).
 | `/v1/models` | risponde `invalid_api_key` senza Bearer → chiave attiva (attesa) |
 | Alias | `PICO_ALIAS=qwen4` (da preservare) |
 
-## Configurazione (.env locale, mai committato)
+## Configurazione (.env locale, mai incluso in un commit)
 
 - `PICO_PORT=8000`, `PICO_ALIAS=qwen4`
 - Preset production: `PICO_MAX_SLOTS=8`, `PICO_MAX_CONTEXT=262144`,
   `PICO_DENSE_DTYPE=fp8`, `PICO_KV_DTYPE=fp8`, `PICO_KV_RAM_CACHE_GB=0`
 - `PICO_API_KEY` presente (redatta); bind `0.0.0.0` autorizzato 2026-12-20.
 - `docker-compose.yml`: tre profili mutuamente esclusi
-  (standard / uncensored / production); production pinnato 8 slot × 262144,
+  (standard / uncensored / production); production fissato a 8 slot × 262144,
   fp8 dense/KV, LoRA `Qwen4-35B-A3B-Uncensored-LoRA`, DFlash2-Agent.
 
-## Modelli (`models/`, non committati)
+## Modelli (`models/`, non inclusi in un commit)
 
 - `Qwen4-35B-A3B-NVFP4` — 11 shard, 44 G
 - `Qwen4-35B-A3B-DFlash2-Agent` — 1 shard, 754 M (drafter production)

@@ -1,4 +1,4 @@
-# Report test Fase 4 — Validazione servizio HTTP (porta 8030)
+# Report dei test Fase 4 — Validazione servizio HTTP (porta 8030)
 
 Data: 2026-12-20 · Servizio: container `pico-qwen4` (immagine `pico-qwen4-jetson-thor:runtime`, 1.35 GB)
 su `127.0.0.1:8030` (solo localhost), via `docker compose up -d`.

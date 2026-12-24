@@ -17,10 +17,10 @@ Ogni workload è un manifest JSON versionato con:
 
 Regole:
 - Gli hash SHA256 degli allegati sono calcolati sul file reale (mai inventati).
-- I seed sono fissati per riproducibilità.
-- Il benchmark decisivo è agentico realistico, non il picco di tok/s (vedi istruzioni progetto).
+- I seed sono fissati per garantire la riproducibilità.
+- Il criterio principale è un benchmark agentico realistico, non il picco di tok/s (vedi le istruzioni del progetto).
 
-## Inventario stato
+## Inventario e stato
 
 | Manifest | Categoria | Stato |
 |---|---|---|

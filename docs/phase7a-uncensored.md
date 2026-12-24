@@ -15,7 +15,7 @@ Il flag `--lora DIR` (`src/main.cu:32,598` → `cfg.lora_dir` → `weights.cu:67
   1. il `lora_B` del writer di attention (`self_attn.o_proj` nei layer QSA, `linear_attn.out_proj` negli altri) deve esistere ed essere **numericamente identico** a quello di `shared_expert.down_proj` (max_diff ≤ 1e-3) — "only uniform subspace abliteration LoRAs are supported";
   2. le due colonne rank-2 devono essere **ortogonali** (|cos| ≤ 1e-2).
 - **Semantica runtime**: il loader calcola `u_i = −b_i/‖b_i‖`, `alpha_i = ‖b_i‖` e l'engine applica la proiezione ortogonale rank-2 in-place sull'output del blocco (`y ← y − α₀(u₀·y)u₀ − α₁(u₁·y)u₁`, kernel `hc4_ablate_subspace`, `src/kernels/hc4.cu:2443-2510`), **fusa** in `hc4_inject_and_mix` ai punti di injection residuale (attention e MLP/MoE): launch kernel extra = **zero** (`hc4.cu:3041-3043, 4011-4041`). Applicata a **ogni layer, sia in prefill che in decode** (site in `engine.cu:1088, 1122-1135, 8276-8291, 8429-8448, …`).
-- **Costo VRAM**: 2 × 2048 FP32 per layer = 16 KiB → **416 KiB per 26 layer** (loggato al boot).
+- **Costo VRAM**: 2 × 2048 FP32 per layer = 16 KiB → **416 KiB per 26 layer** (registrato nei log al boot).
 
 ## 2. Adapter analizzato: OpenUncensored/Qwen4-35B-A3B-Uncensored-LoRA
 
@@ -77,14 +77,14 @@ Il model card dichiara (modello merged, 100 richieste hold-out): rifiuti 97 → 
 
 ## 4. Integrazione (profili Compose)
 
-- **Entrypoint** (`scripts/container-entrypoint.sh`): nuova var `PICO_LORA_DIR` → `--lora DIR` (vuoto = profilo Standard, argomente assente, comportamento bit-identico al passato).
+- **Entrypoint** (`scripts/container-entrypoint.sh`): nuova var `PICO_LORA_DIR` → `--lora DIR` (vuoto = profilo Standard, argomento assente, comportamento bit-identico al passato).
 - **`docker-compose.yml`**: anchor `x-pico-base` + due servizi con `profiles:` mutualmente esclusivi (stesso `container_name: pico-qwen4`, stessa porta 8030 → impossibile avviare due copie del modello):
   - `pico-standard` → `profiles: ["standard"]`, `PICO_LORA_DIR: ""`;
   - `pico-uncensored` → `profiles: ["uncensored"]`, `PICO_LORA_DIR: /models/Qwen4-35B-A3B-Uncensored-LoRA`.
   - **Pesi condivisi**: unico mount `./models:/models:ro`; modello NVFP4 e drafter DFlash2-Agent sono gli stessi per entrambi i profili, nessuna duplicazione di checkpoint.
 - **`Makefile`**: `make up PROFILE=standard|uncensored` (switch automatico: ferma il profilo attivo prima di avviare l'altro), `make down` (ferma qualunque profilo).
 - **Reversibilità**: `make down` + `make up PROFILE=standard` ripristina la configurazione sperimentale di riferimento in <1 min (ricarico pesi ~5 s con page cache calda).
-- **Manifest**: `models/MANIFEST.json` rigenerato (revisioni HF + dimensioni + sha256 adapter); `models/` è gitignorato, il manifest viene copiato nei run come `checkpoints.json` da `run-benchmark.sh`.
+- **Manifest**: `models/MANIFEST.json` rigenerato (revisioni HF + dimensioni + sha256 adapter); `models/` è escluso da Git, il manifest viene copiato nei run come `checkpoints.json` da `run-benchmark.sh`.
 
 ## 5. Evidenze di validazione (2026-12-20)
 

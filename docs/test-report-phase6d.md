@@ -14,7 +14,7 @@ Testare gli ultimi knob runtime non ancora valutati nei sorgenti upstream, legat
 
 ## Metodologia
 
-Due pass con harness identico a v3c: 9 repliche/workload, gating quiet **stretto** (abort senza finestra quiet), tag di contesa inizio/fine. v3d = prima passata (5 config); v3e = replica dei segnali promettenti/ambigui in finestre quiet nuove (4 config). Semantica empty-vs-unset verificata nei sorgenti e gestita in `docker-compose.yml` (per `GDN_L2_OUTFP8` e `DEFER_M` il valore vuoto **non** equivale al default: passthrough con default espliciti `1` e `4`).
+Due pass con harness identico a v3c: 9 repliche/workload, gating quiet **stretto** (abort senza una finestra priva di contesa), tag di contesa inizio/fine. v3d = prima passata (5 config); v3e = replica dei segnali promettenti/ambigui in finestre quiet nuove (4 config). Semantica empty-vs-unset verificata nei sorgenti e gestita in `docker-compose.yml` (per `GDN_L2_OUTFP8` e `DEFER_M` il valore vuoto **non** equivale al default: passthrough con default espliciti `1` e `4`).
 
 ## Risultati
 
@@ -34,7 +34,7 @@ Nessuna differenza oltre la banda di rumore (±5%, quantizzata in Fase 6c) su al
 
 In v3d, la config C4-l2pin24 mostrò longctx-8k a **52.2 tok/s (+31.5%)** vs controllo 39.7, con tutti e 9 i campioni (48.3–52.3) ben sopra la banda di controllo e TTFT invariato (guadagno solo su decode, meccanicamente plausibile). Il tag di contesa riportava quiet both-ends (883 s/1201 s).
 
-La replica v3e (C5-l2pin24, stessa config, stessa metodologia, finestra quiet nuova 899 s/319 s) dà **39.8 tok/s = controllo**. Il segnale **non si è riprodotto**: per la metodologia Fase 6 (≥2 run in quiet, lezione v1 "+27% VER_SPLITS") viene **respinto** come artefatto/transiente non riproducibile. C5 mostra anzi una lieve regressione sui profili a contesto breve (−3…−5%), coerente con il carve-out di 24 MiB di L2 sottratto agli altri kernel. L'origine dell'anomalia C4 resta non spiegata (ipotesi: transiente di stato L2/GPU in quella specifica finestra); nessun'altra evidenza disponibile per indagarla — documentata come esperimento fallito, dati conservati (policy: nessuna cancellazione).
+La replica v3e (C5-l2pin24, stessa config, stessa metodologia, finestra senza contesa nuova 899 s/319 s) dà **39.8 tok/s = controllo**. Il segnale **non si è riprodotto**: per la metodologia Fase 6 (≥2 run in quiet, lezione v1 "+27% VER_SPLITS") viene **respinto** come artefatto/transiente non riproducibile. C5 mostra anzi una lieve regressione sui profili a contesto breve (−3…−5%), coerente con il carve-out di 24 MiB di L2 sottratto agli altri kernel. L'origine dell'anomalia C4 resta non spiegata (ipotesi: transiente di stato L2/GPU in quella specifica finestra); nessun'altra evidenza disponibile per indagarla — documentata come esperimento fallito, dati conservati (policy: nessuna cancellazione).
 
 ### Altre config
 

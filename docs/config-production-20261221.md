@@ -56,7 +56,7 @@ nel repository): richieste senza chiave ottengono 401 su `/v1/messages` e
 
 ---
 
-## 2. Capability (tutte verificate live il 2026-12-21, finestra 11:46–11:55Z)
+## 2. Funzionalità (tutte verificate live il 2026-12-21, finestra 11:46–11:55Z)
 
 | Capability | Stato | Evidenza |
 |---|---|---|
@@ -129,7 +129,7 @@ Engine ready: 8 slots x 262144 ctx (kv=fp8, slots=23.01 GiB), GPU free=8.86/122.
 | `02-boot.txt` | log di boot completo (pesi 21.34 GiB/2.37 s, ViT 851.8 MiB, LoRA 26L, slots 23.01 GiB @ 8×262144), docker stats, mem host |
 | `03-health.txt` | `/health`, `/v1/models` (`max_model_len=262144`, `vision:true`), `/metrics` (KV 2.097.152 token) |
 | `04-vision-suite.log` + `04-vision/` | suite multimodale 3/3 PASS |
-| `05-multimodal-probes.txt` | prime probe (P0 decode sanity 259 tok/s; P1–P3 con max_tokens bassi → reasoning esaustito; bug script harness conservato in `05-multimodal-probes-firstrun-scriptbug.txt`) |
+| `05-multimodal-probes.txt` | prime probe (P0 decode sanity 259 tok/s; P1–P3 con max_tokens bassi → reasoning esaurito; bug script harness conservato in `05-multimodal-probes-firstrun-scriptbug.txt`) |
 | `05-multimodal-probes2.txt` | probe definitive max_tokens=512: **P1b «red, green, blue»** ✓; **P2b video_url → allucinazione** (documentata); **P3b audio → «no audio attached»** |
 | `05b-*/05c-*` | log delle due finestre brevi di ri-probe |
 | `06-longctx.txt` | needle test 128K (106.959 tok, 11.8 s) e **255K (256.025 tok, 29.2 s)** — risposta esatta entrambi |

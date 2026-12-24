@@ -14,7 +14,7 @@ raggiunta via `--models-dir` come documentato dal report implementatore.
 | Criterio | Esito | Evidenza |
 |---|---|---|
 | (a) Installazione riproducibile da cache vuota; manifest modelli verificato | **OK** | `/tmp/t03-empty-cache` esiste ancora con tutti e 5 i modelli; map sha256 per-file del suo `MANIFEST.json` **coincide** (confronto programmatico del verificatore, § test 5) con quello del repo principale → due install convergono sugli stessi byte. Log evidenze `empty-cache-run1.log` (real 8m52.8s, rc=0, 5× `integrity OK`) e `empty-cache-run2.log` (skip 0.53 s) presenti nel branch. Manifest verificato: `check` con re-hash completo (REHASH=1) rc=0 su 5 modelli (§ test 2). |
-| (b) Test/comandi riproducibili documentati | **OK** | Report `T03.md` §«Evidenze»: comandi esatti per pin-HF-API, cache esistente (download/idempotenza/check/list), drift test, cache vuota, manifest. Tutti i comandi chiave **ripprodotti** dal verificatore (§ sotto) con esiti coincidenti. Log in `t03-evidence/` (6 file) esistono nel branch. |
+| (b) Test/comandi riproducibili documentati | **OK** | Report `T03.md` §«Evidenze»: comandi esatti per pin-HF-API, cache esistente (download/idempotenza/check/list), drift test, cache vuota, manifest. Tutti i comandi chiave **riprodotti** dal verificatore (§ sotto) con esiti coincidenti. Log in `t03-evidence/` (6 file) esistono nel branch. |
 | (c) Report `reports/consolidation-1.0.0/T03.md` con SHA, esito, evidenze, rischi, blocker | **OK** | File presente (commit `41e331a`, 230 righe): tabella SHA (base + 5 commit), modifiche per file, evidenze con comandi, rischi R-01..R-04, blocker (nessuno), limitazioni. In **italiano** (come da AGENTS.md). |
 
 Vincoli Epic/AGENTS.md verificati sul diff `b56063c..consolidation/t03`
@@ -129,7 +129,7 @@ make test-github-workflow   # -> PASS=96 FAIL=0
   (vedi sopra): esito identico, non è una divergenza ma una conferma
   indipendente.
 - `write_manifest` forza `REHASH=0` (legge la cache sha256): un drift
-  stesso-size non visto dalla cache potrebbe teoricamente finire nel manifest
+  file delle stesse dimensioni non rilevato dalla cache potrebbe teoricamente finire nel manifest
   se si rigenera il manifest *senza* un `check`/`download` precedente con
   REHASH=1; nella pratica il percorso `download` verifica sempre prima
   (REHASH=1) e `check` intercetta via MANIFEST.json. Coerente con R-01.

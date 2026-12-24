@@ -1,4 +1,4 @@
-# Report test Fase 3 — Validazione inferenza con modello (parziale)
+# Report dei test Fase 3 — Validazione inferenza con modello (parziale)
 
 Data: 2026-12-19/20 · Piattaforma: Jetson AGX Thor T5000 ("Odino"), L4T R39.2.2, driver 595.113, CUDA 13.2 host.
 Modello: `RadixArk/Qwen4-35B-A3B-NVFP4` rev `b5e5f10` (11 shard, 124267 tensor) + drafter `dari-ai/Qwen4-35B-A3B-DFlash2-Agent` rev `3c4b638`.
@@ -85,7 +85,7 @@ sensibilità all'ordine di riduzione degli `atomicAdd` su 20 SM.
 Nota: i prompt del test sono sintetiche sequenze di token-id; le sequenze di riferimento sono corte
 (3–128 token), quindi il flip su token limite ha probabilità non trascurabile di verificarsi.
 
-Throughput concurrente 4-way misurato: **~44–48 tok/s aggregati** (campionato minimo, non è un
+Throughput misurato con 4 richieste concorrenti: **~44–48 tok/s aggregati** (campionato minimo, non è un
 benchmark: per quello c'è la Fase 5).
 
 ### 4. CUDA Graph / memory-leak — rinviati
@@ -104,7 +104,7 @@ parity/batch in corso (Fase 3) e a `--test-batch4/8`.
 - Anche la parity batched-vs-solo (`--test-batch4`) fallisce in modo **non deterministico**
   (posizioni di divergenza diverse tra run): stesso rumore QSA. Implicazione diretta per la Fase 6:
   la calibrazione `kQsaSplits=14`→20 SM e l'ordine di riduzione degli atomic sono il terreno da
-  investigate; per l'uso servito (greedy sampling, top-1 stabile) il motore è functionalmente
+  investigate; per l'uso servito (greedy sampling, top-1 stabile) il motore è funzionalmente
   corretto, ma la riproducibilità bit-exact non è garantita su T5000.
 - Memoria: la coesistenza con vLLM è possibile ma stretta; per campagne benchmark complete
   (contesto 256K, 4 slot) servirà comunque una finestra dedicata o la riduzione della riserva vLLM

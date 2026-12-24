@@ -12,8 +12,8 @@ modello alongside; nessun up/down/restart).
 
 | Criterio | Esito | Evidenza |
 |---|---|---|
-| (a) Iniezione errori dimostra exit nonzero; test positivi passano | **OK** | 5 casi negativi **ripprodotti** dal verificatore su 4 script (rc atteso = rc ottenuto): endpoint irraggiungibile rc=1, docker run nonzero senza marker rc=1, docker run rc=0 zero-marker rc=1, gate memoria rc=2, report dir mancante rc=1 (§ test 3). Positivi riprodotti: test-engine host rc=0 (82 PASS/0 FAIL), run-benchmark `BENCH_FULL=0` rc=0 (`n_failures=0`, `full_matrix=0`), make-report rc=0 con `report.html` generato, test-model `PARITY_EXIT=0` bit-exact 3/3 → rc=4 dedicato (§ test 4-5). I 9 casi di `negative-cases.log` (commit `e57bc39`) sono tutti `MATCH` e coerenti con la logica dei 4 script letta riga per riga. |
-| (b) Test/comandi riproducibili documentati | **OK** | Report implementatore §«Evidenze (test riproducibili)»: setup worktree (submodule, build, symlink, `docker tag`) + comandi con esiti per ogni caso. Tutti i comandi chiave **ripprodotti** dal verificatore (§ sotto) con esiti coincidenti; i log citati esistono nel branch (`t04-evidence/`, `engine-test-*/`, `model-test-*/`, inclusi i log storici `20261222-084917` e `20261219-235737`). |
+| (a) Iniezione errori dimostra exit diverso da zero; test positivi passano | **OK** | 5 casi negativi **riprodotti** dal verificatore su 4 script (rc atteso = rc ottenuto): endpoint irraggiungibile rc=1, docker run diverso da zero senza marker rc=1, docker run rc=0 zero-marker rc=1, gate memoria rc=2, report dir mancante rc=1 (§ test 3). Positivi riprodotti: test-engine host rc=0 (82 PASS/0 FAIL), run-benchmark `BENCH_FULL=0` rc=0 (`n_failures=0`, `full_matrix=0`), make-report rc=0 con `report.html` generato, test-model `PARITY_EXIT=0` bit-exact 3/3 → rc=4 dedicato (§ test 4-5). I 9 casi di `negative-cases.log` (commit `e57bc39`) sono tutti `MATCH` e coerenti con la logica dei 4 script letta riga per riga. |
+| (b) Test/comandi riproducibili documentati | **OK** | Report implementatore §«Evidenze (test riproducibili)»: setup worktree (submodule, build, symlink, `docker tag`) + comandi con esiti per ogni caso. Tutti i comandi chiave **riprodotti** dal verificatore (§ sotto) con esiti coincidenti; i log citati esistono nel branch (`t04-evidence/`, `engine-test-*/`, `model-test-*/`, inclusi i log storici `20261222-084917` e `20261219-235737`). |
 | (c) Report `reports/consolidation-1.0.0/T04.md` con SHA, esito, evidenze, rischi, blocker | **OK** | File presente (commit `e6eff6a`, 225 righe): tabella SHA (base `b56063c` + 6 commit), bug identificati per script, modifiche per file, evidenze (9 negativi + 6 positivi), rischi R-T04-1..5, blocker (nessuno), note operative. In **italiano** (come da AGENTS.md). |
 
 Vincoli Epic/AGENTS.md verificati sul diff `b56063c..e6eff6a`:
@@ -181,7 +181,7 @@ riprodotti (esiti reali coincidenti con il report implementatore):
 propagazione exit code nei 4 script (PIPESTATUS/guard dedicati),
 `BENCH_FULL=0` = modalità veloce (`full_matrix=0`), `PARITY_EXIT`/
 `PREFIX_EXIT` come exit code dedicati (parity gate vince: rc=3/4),
-`docker run` nonzero rilevato anche senza marker `[FAIL]` + guard
+codice di uscita di `docker run` diverso da zero rilevato anche senza marker `[FAIL]` + guard
 zero-marker; nessun segreto, nessun nome obsoleto operativo,
 ottimizzazioni Pico e submodule intatti; servizio attivo `pico-qwen4`
 running+healthy su `0.0.0.0:8000` non toccato;

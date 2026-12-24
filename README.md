@@ -14,8 +14,10 @@ memory), optimized and validated for running Qwen4-35B-A3B locally.
 **Docker image:** [`xcesco/efestoai-thor-qwen4:1.0.1`](https://hub.docker.com/r/xcesco/efestoai-thor-qwen4/tags) ·
 **Engine:** Pico Thor v0.12.0 · **Architecture:** `linux/arm64` · **CUDA:** 13.5.1.
 
-The current image is approximately 0.58 GiB extracted (as recorded in the release
-manifest). It contains the inference runtime and web console, not the model weights. The installer downloads and verifies the required checkpoints separately.
+The current image occupies approximately 0.58 GiB when extracted, as recorded
+in the release manifest. It contains the inference runtime and web console,
+not the model weights. The installer downloads and verifies the required
+checkpoints separately.
 
 ## Quick install
 
@@ -244,8 +246,8 @@ checksums and experimental status in [install-manifest.json](install-manifest.js
 
 The 8-slot reference profile was measured at **324.5 tokens/s aggregate**
 in campaign 7UB-RIF on the Jetson AGX Thor T5000 (eight concurrent sessions,
-64K-context test configuration). This historical result is
-not a single-session speed or a guarantee for every workload or release.
+64K-context test configuration). This historical result is not a single-session speed or a guarantee for
+every workload or release.
 See the [reference configuration and benchmark evidence](docs/config-riferimento-7ub-20261221.md)
 and [release 1.0.1 validation report](reports/cuda-library-pruning/REPORT.md).
 
@@ -258,8 +260,9 @@ and [release 1.0.1 validation report](reports/cuda-library-pruning/REPORT.md).
 - [Project roadmap](ROADMAP.md), [changelog](CHANGELOG.md) and [GitHub releases](https://github.com/xcesco/efestoai-thor-qwen4/releases)
 - [GitHub Agentic Workflow](docs/github-workflow.md)
 
-Historical technical reports and benchmark evidence retain their original
-version and configuration details.
+Most technical reports and operating guides are in Italian. The historical
+reports and benchmark evidence retain their original version and
+configuration details.
 
 ## License and acknowledgments
 

@@ -1,4 +1,4 @@
-# Report test long-context (32K–256K) — 2026-12-20
+# Report dei test long-context (32K–256K) — 2026-12-20
 
 ## Obiettivo
 
@@ -11,14 +11,14 @@ e rispondendo alla richiesta utente: è possibile testare con 256K di contesto?
 - Servizio: `1 slot × 262144 ctx`, kv=fp8, dense=bf16, DFlash2-Agent attivo (AL 5.3)
 - Slot VRAM: **3.13 GiB** (riportato dall'engine al boot); MemAvailable host ~32.5 GiB
 - Bind 0.0.0.0:8030 (autorizzazione utente 2026-12-20, commit `f68b387`)
-- vLLM `qwen4` (:8000) **non toccato**; campagne in finestra quiet (R-13)
+- vLLM `qwen4` (:8000) **non toccato**; campagne in finestra senza contesa (R-13)
 
 ## Metodologia
 
 Due campagne con gating quiet-window rigoroso (stessa metodologia di `calib-v3b/v3c`:
 vLLM idle ≥ 240 s prima dell'avvio, abort se non raggiunta in 90 min):
 
-1. `longctx-20261220-171103` — workload 32K e 128K (256K skipppato dall'estimatore chars/4)
+1. `longctx-20261220-171103` — workload 32K e 128K (256K saltato dall'estimatore chars/4)
 2. `longctx2-20261220-172219` — workload 213K (file `longctx_262144_seed7_p25`, conteggio reale)
    e 256K vero (nuovo `longctx_255000_seed7_p25`)
 
@@ -41,7 +41,7 @@ L'euristica chars/4 del generatore **sovrastima ~23%** per questo filler:
 `--chars-per-token` (default 4.0, calibrato 4.93 per questo filler). Il 256K vero
 (256.025 + 64 gen + margine 8) rientra in 262.144 con ~6K di headroom.
 
-## Risultati (finestra quiet)
+## Risultati (finestra senza contesa)
 
 | Profondità | prompt tok | cold end-to-end | TTFT warm (97% cache) | decode stimato* | needle |
 |---|---|---|---|---|---|
@@ -85,7 +85,7 @@ richiamà il segreto correttamente a piena profondità.
 decode ~85 tok/s, recall del needle 7/7, slot VRAM 3.13 GiB, nessuna pressione di memoria
 ostativa (32.5 GiB liberi).
 
-## Statoservizio e rollback
+## Stato del servizio e rollback
 
 Il servizio è lasciato in `1 slot × 262144` (`.env` locale). Per tornare al profilo
 di produzione 2×32K: `PICO_MAX_SLOTS=2`, `PICO_MAX_CONTEXT=32768` in `.env` +

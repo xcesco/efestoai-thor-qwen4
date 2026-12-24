@@ -65,7 +65,7 @@ Reversibile in ~30 s: `PICO_MAX_SLOTS=2`, `PICO_MAX_CONTEXT=32768`, `PICO_BIND=1
 | Drafter DFlash2-Agent | 754 MB |
 | Pesi a runtime (VRAM) | 23.71 GiB (load da safetensors in 2.6 s con page cache calda) |
 
-## 3. Performance — baseline (finestra quiet, `calib-20261220-v2/A-default`)
+## 3. Performance — baseline (finestra senza contesa, `calib-20261220-v2/A-default`)
 
 **Aggregate: 91.0 tok/s** (mediana su 15 misurazioni, 0 fallimenti). Misurazioni pulite: vLLM idle ≥ 240 s.
 
@@ -79,7 +79,7 @@ Reversibile in ~30 s: `PICO_MAX_SLOTS=2`, `PICO_MAX_CONTEXT=32768`, `PICO_BIND=1
 
 \* end-to-end su 36 token generati (prefill-dominato), non decode puro.
 
-**Concorrenza** (text-prose-it-01, finestra quiet): c=1 → 57.1 tok/s; c=2 → **96.8 tok/s aggregati (1.69×)**, per-stream 48.4 / 54.1 tok/s.
+**Concorrenza** (text-prose-it-01, finestra senza contesa): c=1 → 57.1 tok/s; c=2 → **96.8 tok/s aggregati (1.69×)**, per-stream 48.4 / 54.1 tok/s.
 
 **Banda di rumore** (quantificata in 6c con controllo A-vs-F): ±5% decode / fino +12% AL su 3 repliche → segnali sotto ~10% non risolvibili a N=3; le campagne ad alto N usano 9 repliche.
 
@@ -100,7 +100,7 @@ Profilo 1 slot × 262144 (slots 3.13 GiB). Dettaglio: `docs/test-report-longctx.
 - **Needle recall 7/7**: codice esatto `ZULU-7-7902699B` a posizione 0.25, 256K di profondità
 - **Calibrazione token**: euristica chars/4 sovrastima ~23%; fattore reale 4.93 chars/token per il filler (sonde in `longctx-calib-20261220/`)
 
-## 5. Stabilità e funzionale
+## 5. Stabilità e funzionalità
 
 | Test | Esito | Dettagli |
 |---|---|---|
@@ -121,7 +121,7 @@ Profilo 1 slot × 262144 (slots 3.13 GiB). Dettaglio: `docs/test-report-longctx.
 
 Nessuna differenza energetica rilevante tra configurazioni di knob (6c/6d): il carico è dettato dal workload, non dai knob runtime.
 
-## 7. Ottimizzazioni provate ed escludute (Fasi 6c/6d — esiti negativi documentati)
+## 7. Ottimizzazioni provate ed escluse (Fasi 6c/6d — esiti negativi documentati)
 
 Nessun knob runtime produce guadagno tok/s **riproducibile** su 20 SM; default upstream confermati ottimali.
 
@@ -138,7 +138,7 @@ Nessun knob runtime produce guadagno tok/s **riproducibile** su 20 SM; default u
 ## 8. Contesa GPU (R-13) e avvertenze
 
 - Con vLLM `qwen4` attivo, i valori assoluti pico sono **pessimisti fino a ~2.2×** (misurato: stessa workload, finestra busy vs idle). La campagna Fase 5 (`20261220-phase5-campaign`, 17–78 tok/s) è sotto contesa: usare la baseline quiet §3 come riferimento.
-- Tutte le campagne di questo report sono in **finestra quiet** verificata (gating `vllm_idle_secs` ≥ 240 s; `vllm-activity.txt` vuoto nelle evidenze).
+- Tutte le campagne di questo report sono in **finestra senza contesa** verificata (gating `vllm_idle_secs` ≥ 240 s; `vllm-activity.txt` vuoto nelle evidenze).
 - Servizio esposto su 0.0.0.0 **senza API key**: chiunque raggiunga :8030 da rete può consumare GPU e usare la console web (pulsante Unload incluso). *(superato dal cut-over 2026-12-21: API key attiva e porta 8000)*
 
 ## 9. Indice evidenze

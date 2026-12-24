@@ -23,7 +23,7 @@ Nessuna di queste differisce a livello di ISA: il binario `sm_110a` è lo stesso
 
 ## Gestione sorgenti upstream
 
-- `upstream/pico-thor-qwen4` come **git submodule** pinnato a `v0.10.0` (`8368e682fce932d7fea9ef4052ffd176e54fd3f8`).
+- `upstream/pico-thor-qwen4` come **git submodule** fissato a `v0.10.0` (`8368e682fce932d7fea9ef4052ffd176e54fd3f8`).
 - Patch specifiche Jetson in `patches/jetson-thor/*.patch`, applicate dal Dockerfile builder (o da `make build`) con `git apply`.
 - Identificatori e commenti del codice in inglese (vincolo); documentazione in italiano.
 
@@ -53,7 +53,7 @@ Regola: ogni variazione è un esperimento A/B con test di correttezza + benchmar
 7. **Fase 6**: ottimizzazione T5000 (calibrazione SM ecc.), solo A/B verificati.
 8. **Fase 7**: confronto vLLM (configurazioni KD03/R20 del progetto Agentic LLM on Thor), solo con finestre dedicate.
 
-## Criteri di non-regressione
+## Criteri di non regressione
 
 - I test di correttezza upstream (`--test-kernels`, `--test-parity`, test loader) devono passare **prima** di qualsiasi tuning.
 - Nessuna modifica ai pesi, nessuna quantizzazione aggiuntiva, nessun LoRA (vincoli).

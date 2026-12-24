@@ -5,7 +5,7 @@ description: "Governa il ciclo di vita delle GitHub Issues affidate ad agenti AI
 
 # GitHub Agentic Workflow
 
-Protocollo standardizzato per governare le GitHub Issues affidate ad agenti AI.
+Protocollo standardizzato per governare le issue GitHub affidate ad agenti AI.
 **GitHub è la fonte autorevole dello stato**: ogni transizione viene scritta su
 GitHub e riverificata; il registro locale (`.ghw/`) esiste solo per la
 riconciliazione quando GitHub non è raggiungibile.
@@ -16,10 +16,10 @@ la guida completa è in `docs/github-workflow.md`.
 
 ## Quando usarla
 
-- Si deve **eseguire** una issue assegnata a un agente (gate, avvio, completamento).
+- Si deve **eseguire** un'issue assegnata a un agente (gate, avvio, completamento).
 - Si deve **approvare** o **verificare** un'attività, o orchestrare un'**Epic**.
 - Si deve **installare** il protocollo in un altro repository.
-- Qualsiasi dubbio su **stato, label, dipendenze o transizioni** di una issue agenziale.
+- Qualsiasi dubbio su **stato, label, dipendenze o transizioni** di un'issue affidata a un agente.
 
 ## Prerequisiti
 
@@ -103,7 +103,7 @@ contesto dell'Epic. Branch/worktree isolati quando opportuno.
 ## Subagenti a valutazione dell'orchestratore
 
 L'orchestratore **può** delegare a subagenti specializzati (manager di stato,
-implementer, verificatore) oppure agire **direttamente** nel contesto
+implementatore, verificatore) oppure agire **direttamente** nel contesto
 principale con `ghw.sh`, in base alla propria valutazione (costo, latenza,
 sensibilità dello stato, fallimenti di subagent). Le garanzie del protocollo
 non cambiano in nessun caso: gate fail-closed, approvazione esplicita verso

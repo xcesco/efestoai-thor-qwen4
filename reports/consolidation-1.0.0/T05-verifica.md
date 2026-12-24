@@ -13,8 +13,8 @@ e i run di `update.sh`, che non toccano il container).
 
 | Criterio | Esito | Evidenza |
 |---|---|---|
-| (a) Simulazione build/test falliti e rollback verificato | **OK** | Entrambi i percorsi **ripprodotti** dal verificatore: `UPDATE_FAIL_BUILD=1` → rc=1 con `Rollback: submodule back at 6b747da… — VERIFIED`, `.update-state` `OUTCOME=rolled-back FAILED_STAGE=build`, `:runtime` intatta su `51d5b70672bb`; `UPDATE_FAIL_TESTS=1` → gate **reale** eseguito (79 PASS/0 FAIL nel log) poi `[SIMULATED] regression failure` → rc=1, nessuna promozione, rollback VERIFIED, tag candidata rimosso. I demo committed `04-build-fail-rollback.log` / `05-tests-fail-rollback.log` sono coerenti. |
-| (b) Test/comandi riproducibili documentati | **OK** | Report implementatore §«Evidenze (demo riproducibili)»: tabella 0–6 con comando, rc atteso, rc, esito e log per caso. Tutti i casi chiave **ripprodotti** dal verificatore (§ sotto) con esiti coincidenti; i log esistono nel branch (`benchmarks/results/t05-evidence/` + `run-update-*/`, commit `14b19f3`). |
+| (a) Simulazione build/test falliti e rollback verificato | **OK** | Entrambi i percorsi **riprodotti** dal verificatore: `UPDATE_FAIL_BUILD=1` → rc=1 con `Rollback: submodule back at 6b747da… — VERIFIED`, `.update-state` `OUTCOME=rolled-back FAILED_STAGE=build`, `:runtime` intatta su `51d5b70672bb`; `UPDATE_FAIL_TESTS=1` → gate **reale** eseguito (79 PASS/0 FAIL nel log) poi `[SIMULATED] regression failure` → rc=1, nessuna promozione, rollback VERIFIED, tag candidata rimosso. I demo committed `04-build-fail-rollback.log` / `05-tests-fail-rollback.log` sono coerenti. |
+| (b) Test/comandi riproducibili documentati | **OK** | Report implementatore §«Evidenze (demo riproducibili)»: tabella 0–6 con comando, rc atteso, rc, esito e log per caso. Tutti i casi chiave **riprodotti** dal verificatore (§ sotto) con esiti coincidenti; i log esistono nel branch (`benchmarks/results/t05-evidence/` + `run-update-*/`, commit `14b19f3`). |
 | (c) Report `reports/consolidation-1.0.0/T05.md` con SHA, esito, evidenze, rischi, blocker | **OK** | File presente (commit `06563b4`, 191 righe): tabella SHA (base `eb817b6` + 6 commit), stato iniziale del vecchio script, modifiche per file, strategia build nel worktree (T04 R-T04-1), evidenze demo 0–6, rischi R-T05-1..6, blocker (nessuno), note operative. In **italiano** (come da AGENTS.md). |
 
 Vincoli Epic/AGENTS.md verificati sul diff `eb817b6..consolidation/t05`:
@@ -119,7 +119,7 @@ Nessuna sostanziale. Note del verificatore:
   gli artefatti dei demo dell'implementatore (R-T05-6, effetto netto nullo).
 - I dir `benchmarks/results/update-<TS>/` generati dai retest del
   verificatore sono stati rimossi dopo l'esecuzione (rigenerabili; le
-  evidenze committed restano intatte) per lasciare il tree pulito.
+  evidenze incluse in un commit restano intatte) per lasciare il tree pulito.
 - Il demo 1 committed (dry-run) mostra `candidate: docker build` perché
   eseguito senza `UPDATE_SKIP_BUILD=1`: coerente col default documentato;
   la riproducizione del verificatore è identica.
@@ -143,5 +143,5 @@ Nessuno.
 
 **PASS** — criteri (a), (b), (c) soddisfatti; tutti i retest indipendenti
 (dry-run, due cicli di rollback, percorso felice, idempotenza, stato host,
-evidenze committed, `make test-github-workflow` PASS=96/FAIL=0) con esiti
+evidenze incluse in un commit, `make test-github-workflow` PASS=96/FAIL=0) con esiti
 coincidenti con i claim del report implementatore.

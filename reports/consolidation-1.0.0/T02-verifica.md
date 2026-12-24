@@ -13,7 +13,7 @@ HEAD verificato `bc6505c` (base main `c920cca`). Repo
 | Criterio | Esito | Evidenza |
 |---|---|---|
 | (a) `docker compose config` coerente su tutti i profili; nessuna modifica alle ottimizzazioni kernel/quantizzazione | **OK** | rc=0 su `--profile standard/uncensored/production` e su `docker-compose.mutex.yml` (§ test 1). Valori renderizzati identici tra profili tranne `PICO_LORA_DIR` (atteso: `""` in standard, LoRA in uncensored/production). Diff `c920cca..bc6505c`: nessun tocco a `upstream/`, `patches/`, slot/ctx/dtype in compose (`PICO_MAX_SLOTS=8`, `PICO_MAX_CONTEXT=262144`, `fp8`/`fp8` invariati), nessun knob kernel/quantizzazione modificato. |
-| (b) Test/comandi riproducibili documentati | **OK** | Report implementatore §«Comandi di test ed esiti reali»: comandi con esiti; tutti i comandi chiave **ripprodotti** dal verificatore (§ sotto) con esiti coincidenti. |
+| (b) Test/comandi riproducibili documentati | **OK** | Report implementatore §«Comandi di test ed esiti reali»: comandi con esiti; tutti i comandi chiave **riprodotti** dal verificatore (§ sotto) con esiti coincidenti. |
 | (c) Report `reports/consolidation-1.0.0/T02.md` con SHA, esito, evidenze, rischi, blocker | **OK** | File presente (commit `bc6505c`): tabella SHA (base `c920cca`, 4 commit codice/docs + report), modifiche per file, verifica PLE cache e mapping porte, 8 slot configurati vs capacità dimostrata, comandi+esiti, 5 rischi, blocker (nessuno), note T05/T06/T10/T12. In **italiano** (come da AGENTS.md). |
 
 Vincoli Epic: `make up` default **production** con PORT/HOST da `.env`
@@ -21,7 +21,7 @@ Vincoli Epic: `make up` default **production** con PORT/HOST da `.env`
 e alias **`qwen4`** di default; `configs/engine-defaults.yaml` e
 `.env.example` allineati al preset production (8 slot × 262144, fp8/fp8, LoRA
 Uncensored, DFlash2-Agent, vision on, upstream v0.12.0); PLE cache: compose
-default 2048, `.env` locale Odino 512, production non pinna il knob.
+default 2048, `.env` locale Odino 512, production non fissa il knob.
 **Tutti OK** (evidenze sotto). README in inglese nella parte toccata
 (commit `381d89e`: snippet `:-8000`, quick start, nota Profiles — tutto in
 inglese); report in italiano. Nessun segreto nel diff (solo riferimenti a

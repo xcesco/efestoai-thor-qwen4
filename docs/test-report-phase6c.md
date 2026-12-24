@@ -1,22 +1,22 @@
-# Report Fase 6c — calibrazione knob runtime (drafter, DDTree, MoE, PLE)
+# Report Fase 6c — calibrazione dei parametri di runtime (drafter, DDTree, MoE, PLE)
 
 **Data**: 2026-12-20 · **Piattaforma**: Jetson AGX Thor T5000 (20 SM), L4T R39.2.2 · **Servizio**: `pico-qwen4` 127.0.0.1:8030, 2 slot × 32K, memoria condivisa con vLLM `:8000` (R-03/R-13) · **Evidenze**: `benchmarks/results/calib3-20261220/`, `calib3-confirm-20261220/`, `calib3-highN-20261220/`
 
-> **Nota 2026-12-21 (cut-over, posteriori)**: tutte le misure qui riportate riguardano l'assetto di allora (:8030, 2 slot × 32K, GPU condivisa con vLLM `qwen4`). Assetto corrente: Pico `production` 8 slot × 256K su :8000, vLLM ritirato (`docs/switchover-qwen4-pico-20261221.md`, `docs/config-riferimento-7ub-20261221.md`). I verdetti restano validi per il regime misurato; il retest dei knob nel regime production è elencato fra le leve residue.
+> **Nota 2026-12-21 (nota successiva al cut-over)**: tutte le misure qui riportate riguardano l'assetto di allora (:8030, 2 slot × 32K, GPU condivisa con vLLM `qwen4`). Assetto corrente: Pico `production` 8 slot × 256K su :8000, vLLM ritirato (`docs/switchover-qwen4-pico-20261221.md`, `docs/config-riferimento-7ub-20261221.md`). I verdetti restano validi per il regime misurato; il retest dei knob nel regime production è elencato fra le leve residue.
 
 ## Obiettivo
 
-Dopo il falso negativo dei knob di split QSA/DFlash2 (Fase 6, v2), verificare se altri **knob runtime** dei sorgenti upstream offrano guadagno riproducibile su tok/s per T5000: precisione drafter DFlash2 (`PICO_DF2_NVFP4`), budget albero spec-tree (`PICO_DDTREE`), fusione MoE HC4 (`PICO_MOE_FUSE_HC4`), cache PLE (`PICO_PLE_CACHE_MB`). Profilo energetico lasciato a 120W su richiesta utente.
+Dopo il falso negativo dei knob di split QSA/DFlash2 (Fase 6, v2), verificare se altri **knob runtime** dei sorgenti upstream offrano un incremento riproducibile dei tok/s sul T5000: precisione drafter DFlash2 (`PICO_DF2_NVFP4`), budget albero spec-tree (`PICO_DDTREE`), fusione MoE HC4 (`PICO_MOE_FUSE_HC4`), cache PLE (`PICO_PLE_CACHE_MB`). Profilo energetico lasciato a 120W su richiesta utente.
 
-## Metodologia (3 pass)
+## Metodologia (3 passate)
 
 1. **v3** (`scripts/calib-v3.sh`, 6 config, 3 repliche/workload): prima passata. Gating quiet ≥240 s ma con fallback "proceed tagged" — B ed E sono finite contese.
 2. **v3b** (`scripts/calib-v3b.sh`, 4 config, gating quiet **stretto** con abort): conferma; B2/G2 comunque contese *durante* la campagna (vLLM attivo dopo il gate).
-3. **v3c** (`scripts/calib-v3c.sh`, 4 config, **9 repliche/workload**, gating stretto): risoluzione della banda di rumore.
+3. **v3c** (`scripts/calib-v3c.sh`, 4 config, **9 repliche/workload**, gating stretto): stima della banda di rumore.
 
 Banda di rumore quantizzata: il confronto A-default vs F-ple2048 (differenza solo una cache di load-time, nessun effetto atteso su decode) mostra ±5% decode e fino +12% AL tra run → **segnali sotto ~10% non concludibili con 3 repliche**; v3c usa 9 repliche.
 
-## Risultati (v3c high-N, finestre quiet)
+## Risultati (v3c high-N, finestre senza contesa)
 
 Decode tok/s mediano (9 repliche/workload) e AL mediano:
 
@@ -32,7 +32,7 @@ Decode tok/s mediano (9 repliche/workload) e AL mediano:
 
 AL mediano: ddtree16 riproduce il guadagno per la **terza volta** (+4.5%…+13.9% su tutti i profili); nvfp4 **non** mostra guadagno AL coerente (−3%…−7% su 4 profili su 5, solo code-edit +4.5%).
 
-Config scartate in pass precedenti: E-moe-fuse (entro rumore, contesa), C-ddtree0 (baseline lineare: −19…−29% → quantifica il valore dell'albero auto), F-ple2048 (nessun effetto su decode, come previsto: cache di load-time).
+Configurazioni scartate nelle passate precedenti: E-moe-fuse (entro rumore, contesa), C-ddtree0 (baseline lineare: −19…−29% → quantifica il valore dell'albero auto), F-ple2048 (nessun effetto su decode, come previsto: cache di load-time).
 
 ## Analisi
 
@@ -43,7 +43,7 @@ Config scartate in pass precedenti: E-moe-fuse (entro rumore, contesa), C-ddtree
 
 ## Verdetto
 
-**Nessun knob runtime offre guadagno tok/s riproducibile su T5000**: i default upstream (DDTree auto, drafter FP8, MoE fuse off, split 7) restano la configurazione ottimale anche a 20 SM. Estende a Drafter/DDTree/MoE/PLE il risultato negativo della Fase 6 (split QSA/DFlash2). Le uniche leve residue sono strutturali, non da knob: finestra GPU dedicata (×2.2 vs contesa), concorrenza 3–4 slot (scaling ~1.69× già misurato a c=2), profilo energetico (richiede autorizzazione host).
+**Nessun parametro di runtime offre un incremento riproducibile dei tok/s sul T5000**: i default upstream (DDTree auto, drafter FP8, MoE fuse off, split 7) restano la configurazione ottimale anche a 20 SM. Estende a Drafter/DDTree/MoE/PLE il risultato negativo della Fase 6 (split QSA/DFlash2). Le uniche leve residue sono strutturali, non da knob: finestra GPU dedicata (×2.2 vs contesa), concorrenza 3–4 slot (scaling ~1.69× già misurato a c=2), profilo energetico (richiede autorizzazione host).
 
 ## Riproducibilità
 

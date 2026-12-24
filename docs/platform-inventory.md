@@ -80,7 +80,7 @@ Container in esecuzione rilevati: `qwen4` (vLLM `xcesco/vllm-qwen4-thor:2026.12`
 ### Altri modelli in cache HF (non target, presenti)
 `incoai/Qwen3.8-Flash-Next-DFlash2`, `nvidia/Qwen3.8-Flash-Next-{FP4-Local,NVFP4}`, `unsloth/Qwen4-35B-A3B-GGUF`, `unsloth/bge-small-en-v1.5`, `unsloth/Inkling-2-Mini-GGUF`, `unsloth/Z-Image-Turbo(-GGUF)`.
 
-### Disk locale
+### Disco locale
 - `/home/odino/qwen4/R21-QAD-MTP1207-BF16/model/`: checkpoint BF16 parziali (progetto vLLM R21, 6.1 GB dir) — non riutilizzato da Pico (formato diverso).
 
 ## Vincoli operativi attivi

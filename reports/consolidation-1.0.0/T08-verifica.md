@@ -1,6 +1,6 @@
 # T08 — Verifica indipendente (Epic #1, issue #9)
 
-Verificatore: agente diverso dall'implementer (protocollo Epic:
+Verificatore: agente diverso dall'implementatore (protocollo Epic:
 completamento e verifica distinti). Data: 2026-12-23. Worktree
 `/home/odino/git/wt-consolidation/t08`, branch `consolidation/t08`,
 base `a7eedac`, HEAD verificato `0a99978` (atteso). Servizio condiviso
@@ -20,7 +20,7 @@ in `Makefile`, `benchmarks/`, `reports/`, `scripts/`.
 - **Controcriterio kernel/quantizzazione**: `git diff a7eedac..HEAD
   --name-only | grep -c '^upstream/'` → **0**. Kernel Pico,
   quantizzazione e versione 1.0.0 intatti. OK.
-- **Nessun segreto**: `.env` mai committato; l'unica occorrenza del valore
+- **Nessun segreto**: `.env` mai incluso in un commit; l'unica occorrenza del valore
   della chiave è nei log di evidenza (env dump di `boot.txt` e
   `preflight-compose-config.txt` dei cicli slot), precedente già
   presente in T07 (`inspect-env.txt`). Vedi Anomalie n. 3.
@@ -30,7 +30,7 @@ in `Makefile`, `benchmarks/`, `reports/`, `scripts/`.
 - **Makefile**: aggiunti target `t08-phase1` e `t08-slots`; fix del grep
   di `help` per target con cifre. OK.
 
-## 2. Claim dell'implementer contro evidenze grezze
+## 2. Claim dell'implementatore contro evidenze grezze
 
 Tutti i valori sono ricontrollati sui file in
 `benchmarks/results/t08-20261223-*/` (nessun risultato sintetico
@@ -74,7 +74,7 @@ Eseguito 2026-12-23 ~19:48 UTC con `t08_probe.py` del worktree (output in
 **Slot cycle parziale: non necessario.** Motivazione: ogni
 configurazione (1/2/4/8) ha già un ciclo indipendente con boot.txt,
 gauge `/metrics` (`slot-check.txt`), probe di concorrenza e needle nei
-log committati, e i valori sono internamente coerenti tra loro e con la
+log inclusi in un commit, e i valori sono internamente coerenti tra loro e con la
 configurazione del compose; il rerun dei probe chiave (needle + bound)
 più lo stato corrente del servizio (production 8 slot healthy) copre il
 resto. Un restart aggiuntivo sul servizio condiviso avrebbe aggiunto
@@ -102,7 +102,7 @@ downtime senza informazione nuova.
 | Criterio | Esito |
 |---|---|
 | (a) Evidenze per ogni combinazione; capacità configurata vs dimostrata distinte; release bloccata da requisiti non soddisfatti | **PASS** — matrici complete ricontrollate su file grezzi (sezioni 1–2); nessun requisito non soddisfatto → nessun blocco necessario |
-| (b) Test e comandi riproducibili documentati | **PASS** — comandi rieseguiti autonomamente con esito identico (sezione 3); evidenze committate |
+| (b) Test e comandi riproducibili documentati | **PASS** — comandi rieseguiti autonomamente con esito identico (sezione 3); evidenze incluse in un commit |
 | (c) Report in `reports/consolidation-1.0.0/T08.md` con SHA, esito, evidenze, rischi e blocker | **PASS** — presente, italiano, completo; due imprecisioni redazionali non bloccanti (Anomalie 1–2) |
 
 **Complessivo: PASS.**
@@ -120,15 +120,15 @@ downtime senza informazione nuova.
    `preflight-compose-config.txt` dei cicli slot contengono il valore di
    `PICO_API_KEY` (env dump). Precedente già accettato in T07
    (`inspect-env.txt`); la regola "token mai nel repository" riguarda il
-   file `.env` (mai committato). Da valutare in futuro se redigere i log.
+   file `.env` (mai incluso in un commit). Da valutare in futuro se redigere i log.
 4. **Gap docker stats nello snapshot pre della fase 1** (MemPercent non
    supportato da questa versione di Docker): documentato nel report
-   (rischio 4) e fixato in `cf8f2ee`; snapshot successivi completi.
+   (rischio 4) e corretto in `cf8f2ee`; snapshot successivi completi.
 
 ## 7. Verdetto finale
 
 **PASS** — HEAD `0a99978` su `consolidation/t08`. Tutti i claim
-dell'implementer riscontrano evidenze grezze nel repository; il rerun
+dell'implementatore riscontrano evidenze grezze nel repository; il rerun
 autonomo (needle 32K + bound probe) riproduce i valori citati; il
 servizio è rimasto come trovato (production 8 slot, healthy). Due
 imprecisioni redazionali in T08.md (sezione 6, nn. 1–2) senza impatto

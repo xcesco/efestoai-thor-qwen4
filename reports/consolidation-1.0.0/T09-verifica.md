@@ -51,7 +51,7 @@ Verifiche eseguite su `benchmarks/results/t09-20261223-200206/`:
   (`snapshot-pre/`, `snapshot-post/`, `probe-budget.json`,
   `probe-concurrency-l6/l7/l8.json` con osservazioni running/waiting).
 - **Rumore**: `noise.log` loadavg 7.30 → 4.62 con annotazione buildx T11;
-  il secondo campione concurrency in finestra quiet è trattato come
+  il secondo campione concurrency in finestra senza contesa è trattato come
   autorevole nel report (coerente).
 
 ## Baseline immutabile e perimetro del diff
@@ -65,7 +65,7 @@ quantizzazione. Worktree pulito (`git status` vuoto), nessun file spurio.
 
 ## Spot rerun autonomo (dimensione JSON)
 
-Comando (stessa harness della campagna, `bench_runner.py`):
+Comando (stesso harness della campagna, `bench_runner.py`):
 
 ```bash
 cp benchmarks/workloads/json_structured.json /tmp/verifica-t09-wl/
@@ -113,10 +113,10 @@ campagna). Nessuna contraddizione con le evidenze.
 (T11) ha aggiunto `test-ci verify-pins`, T09 ha aggiunto `t09`. Risoluzione
 banale per unione degli elenchi; gli hunks dei target (`t09` dopo
 `t08-slots` vs `test-ci`/`verify-pins` in coda) sono in regioni separate.
-Nessun altro conflitto (README di T10/T11 non toccato da T09). Non mergiato
+Nessun altro conflitto (README di T10/T11 non toccato da T09). Non integrato
 dal verificatore.
 
-## Anomalie (non blocking)
+## Anomalie (non bloccanti)
 
 1. `bench/summary.json` porta `run_id=t09-bench-20261223-210206`
    (timestamp locale) mentre la directory evidenze è `t09-20261223-200206`

@@ -1,10 +1,10 @@
 # T06 — Verifica indipendente (Epic #1, issue #7)
 
-Verificatore: agente diverso dall'implementer (protocollo Epic:
+Verificatore: agente diverso dall'implementatore (protocollo Epic:
 completamento e verifica distinti). Data: 2026-12-23. Worktree
 `/home/odino/git/wt-consolidation/t06`, branch `consolidation/t06`,
 HEAD verificato `9e9f845` (atteso), base `49f87f8`. Nessun container
-stopppato/riavviato durante la verifica (sola lettura su host).
+fermato/riavviato durante la verifica (sola lettura su host).
 
 ## 1. SHA e diff (controcriteri)
 
@@ -81,7 +81,7 @@ su :8000), e riga plan
 Nessun effetto su host. OK.
 
 *Anomalia minore*: in `DRY_RUN=1` lo script esce **prima** del blocco preflight
-(riga 218 vs 223): il dry-run logga plan e pre-state ma non esegue i check di
+(riga 218 vs 223): il dry-run registra nei log plan e pre-state ma non esegue i check di
 preflight (immagine/.env/compose). Il report T06.md dice "DRY_RUN=1 per il
 preflight senza effetti" — formula imprecisa; i check di preflight restano
 verificabili solo in run reale (dove sono effettivamente eseguiti, vedi
@@ -123,8 +123,8 @@ I summary coincidono con le affermazioni del report T06.md (downtime 14 s /
   (verificata contro `git log`); evidenze per run con esito; sezione Rischi
   (cold load vs timeout, restore vLLM lento, rollback debole del legacy Pico,
   scaffolding senza GPU) e Blocker (nessuno, con nota sulla morte
-  dell'implementer).
-- **Trasparenza divisione implementer/orchestratore**: dichiarata in sezione
+  dell'implementatore).
+- **Trasparenza divisione del lavoro tra implementatore e orchestratore**: dichiarata in sezione
   dedicata (commit 1–5 + migrazione 17:37 dell'agente `impl-t06`, morto a metà
   trap-simulation; orchestratore con commit 6–8, re-migrazione 18:55, trap
   18:57, ri-portata finale). OK.
@@ -134,14 +134,14 @@ I summary coincidono con le affermazioni del report T06.md (downtime 14 s /
 | Criterio (issue #7) | Esito |
 |---|---|
 | (a) Esclusione GPU e ripristino verificati; nessun arresto non pianificato | **PASS** — esclusione via `ensure-pico-exclusive` (passo 1 script + log 18:55); ripristino provato dalla simulazione trap (AUTO-RESTORE OK 190 s); arresti tutti pianificati (tabella report + `RestartCount=0` + start time coerenti) |
-| (b) Test e comandi riproducibili documentati | **PASS** — `make migrate` / script con env override documentati; dry-run rieseguito OK; syntax check e `make -n`/`compose config` OK; evidenze committate e ricontrollate |
+| (b) Test e comandi riproducibili documentati | **PASS** — `make migrate` / script con env override documentati; dry-run rieseguito OK; syntax check e `make -n`/`compose config` OK; evidenze incluse in un commit e ricontrollate |
 | (c) Report con SHA, esito, evidenze, rischi e blocker | **PASS** — report presente, italiano, completo, con trasparenza sulla divisione del lavoro |
 
 **Complessivo: PASS.**
 
 ## Anomalie (tutte non bloccanti)
 
-1. `DRY_RUN=1` esce prima dei check di preflight (pianifica e logga, ma non
+1. `DRY_RUN=1` esce prima dei check di preflight (pianifica e registra nei log, ma non
    verifica immagine/.env/compose); il report dice "DRY_RUN per il preflight"
    — imprecisione redazionale.
 2. `kernel-tests.log`: "80 righe, tutti PASS" = 79 PASS + 1 header; nessun

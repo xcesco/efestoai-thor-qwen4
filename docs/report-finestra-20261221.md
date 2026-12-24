@@ -2,20 +2,20 @@
 
 **Date**: finestra 2026-12-20T23:27:41Z → 23:42:20Z (~15 min); incidente evolutosi fino al 2026-12-21T04:27Z.
 **Autorizzazione**: utente («Sì, apri ora») — stop di `qwen4` per la durata della finestra, riavvio a fine finestra. Decisioni successive dell'utente: stop manuale di `pico-qwen4` alle 04:27Z attribuito a sé («Sì, era io — lascialo fermo») e rinvio di 7D-prof e validazione 7E («Non ora»).
-**Evidenze**: `benchmarks/results/7d-ab-20261221/`, `benchmarks/results/phase7f-20261221/`, `benchmarks/results/window-7def-launch.log` (commit `da44819`); fix script `6022a2e`. Driver `/tmp/run-window-7def.sh` (usa-e-getta, non committato).
+**Evidenze**: `benchmarks/results/7d-ab-20261221/`, `benchmarks/results/phase7f-20261221/`, `benchmarks/results/window-7def-launch.log` (commit `da44819`); fix script `6022a2e`. Driver `/tmp/run-window-7def.sh` (usa-e-getta, non incluso in un commit).
 **Report collegati**: `docs/report-phase7bc.md` §4.7 (analisi causa radice), `docs/risk-register.md` (R-04, R-13, R-15, R-16).
 
 ## 1. Timeline (UTC)
 
 | Ora | Evento |
 |---|---|
-| 23:27:41 | Inicio finestra; MemAvailable 31 GiB (`qwen4` + baseline pico entrambi attivi) |
+| 23:27:41 | Inizio della finestra; MemAvailable 31 GiB (`qwen4` + baseline pico entrambi attivi) |
 | 23:27:43 | `qwen4` fermato (autorizzazione utente) |
 | 23:27:43–23:33:56 | **7D** matrice A/B (6 casi; il primo caso attende ~4 min che l'idle vLLM maturi ≥240 s, i seguenti immediati); exit=0 |
-| 23:33:56 | **7D-prof** abortito subito, exit=3 — guard di liveness che si auto-caseggia (bug, fixato in `6022a2e`); profiling rinviato dall'utente |
+| 23:33:56 | **7D-prof** abortito subito, exit=3 — guard di liveness che intercetta il nome del proprio script (bug, corretto in `6022a2e`); profiling rinviato dall'utente |
 | 23:33:56–23:38:47 | **7F** campagna (8 slot @64K): bench 23:34:21→23:38:34, suite api/agentiche verdi; exit=0 |
 | 23:38:47–23:41:49 | **7E** build `runtime-cuda135` (nvcc reale, ~3 min); exit=0 |
-| 23:41:49–23:42:20 | riavvio `qwen4` → **crash-loop** (§5); il driver logga `running` + pico health OK, `=== WINDOW DONE ===` 23:42:20Z |
+| 23:41:49–23:42:20 | riavvio `qwen4` → **crash-loop** (§5); il driver registra nei log `running` + pico health OK, `=== WINDOW DONE ===` 23:42:20Z |
 | 23:42:20 → 04:27 | 696 restart automatici di `qwen4` (~4,75 h) — servizio vLLM esterno in crash-loop (§5) |
 | 04:27:04.93 | **Stop manuale di `pico-qwen4` da parte dell'utente** (exit 0, OOMKilled=false, RestartCount=0 → `docker stop`, non un crash; attribuzione confermata) |
 | 04:27:05.24 | `qwen4` riparte e resta stabile (serve ~74 tok/s alle 06:25Z) |
@@ -31,13 +31,13 @@ Config: S-fp8 (dense=fp8), `/api/bench` prefill 24K (ripro del crash r1/r2/r3) �
 | base | — | **CRASH** | — | IMA `moe_nvfp4.cu:7708` subito dopo `Server-side prefill bench started: points=1` (engine.log:16) |
 | thresh100k | `PICO_MOE_HYBRID_THRESH=100000` | **PASS** ×2 | 7535.7; 8400.8 | tutti gli esperti sul path tcgen05 small |
 | mode0 | `PICO_MOE_PREFILL_MODE=0` | **PASS** ×2 | 7813.6; 8852.5 | path baseline single-stream |
-| subprof | `PICO_SUBPROF=1` | **CRASH** | — | stessa IMA; prima di morire logga `ov=1` (§2.1) |
+| subprof | `PICO_SUBPROF=1` | **CRASH** | — | stessa IMA; prima di morire registra nei log `ov=1` (§2.1) |
 | streams1 | `PICO_MOE_STREAMS=1` | **PASS** ×2 | 8358.8; 9518.2 | |
 | streams4 | `PICO_MOE_STREAMS=4` | CHECK* | — | *seconda firma di guasto: `cuBLAS error dense.cu:5677 … code=13` (§2.3) |
 
 ### 2.1 Evidenza diretta dell'overflow: `ov=1`
 
-Il caso subprof logga la chiamata MoE mode-5 con **flag di overflow attivo** prima dell'IMA:
+Il caso subprof registra nei log la chiamata MoE mode-5 con **flag di overflow attivo** prima dell'IMA:
 
 ```
 [subprof MoE m=5 th=48 ex=7 ov=1 (tc05_v2_mp4 sm=124 lg=59 st=4) x40] total=132.26ms | prep=42.11 (cs=0.73 qx=0.90 shgu=38.37 shsi=0.50 shdn=0.00 shgs=0.00 h2d=1.62) | gath=5.38 gu+dn=67.45 (cpu_launch=33.70) comb=17.33
@@ -74,7 +74,7 @@ Config: `PICO_MAX_SLOTS=8`, `PICO_MAX_CONTEXT=65536`, dense=bf16, kv=fp8 (clone 
 
 ### 3.2 Scaling di concorrenza (text-prose-it-01, `bench_runner --full`)
 
-Ogni livello L = L richieste concorrenti (una riga per richiesta in `metrics.csv`, phase=concurrency); l'aggregato è quello calcolato dal runner (nota `agg=` in `metrics.csv`, autoritativo — la somma delle `decode_tps` per-sovrastima leggermente perché ignora che le richieste condividono la wall-time del batch).
+Ogni livello L = L richieste concorrenti (una riga per richiesta in `metrics.csv`, phase=concurrency); l'aggregato è quello calcolato dal runner (nota `agg=` in `metrics.csv`, di riferimento — la somma delle `decode_tps` sovrastima leggermente perché ignora che le richieste condividono la wall-time del batch).
 
 | Livello | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
 |---|---|---|---|---|---|---|---|---|
@@ -100,7 +100,7 @@ Mediane (n=3, phase=measure) contro r3 S-bf16 1 slot (primo dataset pulito):
 
 ### 3.4 Suite e summary
 
-`summary.json`: n_measured=18, n_skips=1 (tool-calling multi-turno → coperto dalla suite agentic), n_failures=0, mediana decode aggregato 67.6 tok/s. Suite sotto config a 8 slot: api exit=0 (7/7, incluse anthropic_messages, tool_calling, structured_output, session_isolation, prefix_cache_ttft), agentiche exit=0. Nota: il messaggio finale di `calib-7f.sh` puntava a `bench/results.csv` (inesistente; bug cosmetico, fixato) — i dati di concorrenza sono in `bench/metrics.csv` (phase=concurrency).
+`summary.json`: n_measured=18, n_skips=1 (tool-calling multi-turno → coperto dalla suite agentic), n_failures=0, mediana decode aggregato 67.6 tok/s. Suite sotto config a 8 slot: api exit=0 (7/7, incluse anthropic_messages, tool_calling, structured_output, session_isolation, prefix_cache_ttft), agentiche exit=0. Nota: il messaggio finale di `calib-7f.sh` puntava a `bench/results.csv` (inesistente; bug cosmetico, corretto) — i dati di concorrenza sono in `bench/metrics.csv` (phase=concurrency).
 
 ## 4. 7E — build immagine CUDA 13.5.1 (validazione rinviata)
 
@@ -110,7 +110,7 @@ Mediane (n=3, phase=measure) contro r3 S-bf16 1 slot (primo dataset pulito):
 - **Durata: ~3 minuti** (23:38:47→23:41:49Z, export 41 s incluse) — la stima precedente «ore, tutti i core» (R-11/ROADMAP) era **sbagliata**: poche TU e molti core su T5000.
 - **Librerie verificati diversi dall'immagine 13.2.0** (size in byte, ispezione in-container): libcublasLt.so.13 619,653,896 B (vs 577,280,512), libcublas.so.13 59,361,560 B (vs 61,914,312), libcudart.so.13 802,096 B (vs 773,384); binario `/opt/pico/bin/pico-qwen4` 29,855,752 B. Immagine: `37c70c5dfaa9`, 1.4 GB.
 - Caveat Tegra (`NVIDIA_REQUIRE_CUDA` col runtime nvidia) non incidente per la build: il builder gira con runc; lo stage runtime è ubuntu:24.04 nudo → il servizio non è toccato.
-- **Validazione in attesa (rifiata dall'utente — «Non ora»)**: `--test-kernels` 79/79 + `--test-parity` bit-exact, versione cuBLAS in-container (atteso `cublasLtGetVersion()` ≥ 130400), **selezione mode 9 al boot** e fusione HC4 riattivata; suite funzionali (api/agentiche). Se la validazione passa: A/B S-fp8 in mode 9 (il crash dovrebbe sparire se origine dallo scratch mode-5; il gap prefill collaterale §4.7 dovrebbe ridursi).
+- **Validazione in attesa (rinviata dall'utente — «Non ora»)**: `--test-kernels` 79/79 + `--test-parity` bit-exact, versione cuBLAS in-container (atteso `cublasLtGetVersion()` ≥ 130400), **selezione mode 9 al boot** e fusione HC4 riattivata; suite funzionali (api/agentiche). Se la validazione passa: A/B S-fp8 in mode 9 (il crash dovrebbe sparire se origine dallo scratch mode-5; il gap prefill collaterale §4.7 dovrebbe ridursi).
 
 ## 5. Incidente: crash-loop `qwen4` (696 restart, 23:42Z→04:27Z)
 
@@ -128,12 +128,12 @@ Mediane (n=3, phase=measure) contro r3 S-bf16 1 slot (primo dataset pulito):
 
 ## 6. Fix degli script e integrità delle evidenze
 
-Durante la finestra `calib-7d.sh` ha avuto tre bug (tutti fixati in `6022a2e`, evidenze in campo non modificate):
-1. **Verdetto calcolato prima del grep crash**: i casi CRASH (base/subprof) erano finiti in summary.csv come CHECK a fine finestra → ordine corretto; summary.csv **rigenerato con logica corretta dai verdict.txt** (evidenze autoritative).
+Durante la finestra `calib-7d.sh` ha avuto tre bug (tutti corretti in `6022a2e`, evidenze in campo non modificate):
+1. **Verdetto calcolato prima del grep crash**: i casi CRASH (base/subprof) erano finiti in summary.csv come CHECK a fine finestra → ordine corretto; summary.csv **rigenerato con logica corretta dai verdict.txt** (evidenze di riferimento).
 2. **Detection che mancava `cuBLAS error … code=13`** (streams4): pattern esteso a `illegal memory access|CUDA error|device-side assert|unspecified launch failure|cuBLAS error`.
-3. **Estrazione `prefillTps`**: schema JSON fragili → estrazione da `"prefillTps":` nelle righe `[result]` dei log bench (2 valori per caso, uniti con `;`).
+3. **Estrazione `prefillTps`**: schema JSON fragile → estrazione da `"prefillTps":` nelle righe `[result]` dei log bench (2 valori per caso, uniti con `;`).
 
-Inoltre `calib-7d-prof.sh`: guard di liveness che si auto-caseggia (`pgrep -f "phase7bc.sh|calib-7"` matcha il nome del proprio script → exit 3 sempre) → pattern esplicito `calib-7d\.sh|calib-7f\.sh` (stesso commit). `calib-7f.sh`: messaggio finale `results.csv` → `metrics.csv`.
+Inoltre `calib-7d-prof.sh`: guard di liveness che intercetta il nome del proprio script (`pgrep -f "phase7bc.sh|calib-7"` matcha il nome del proprio script → exit 3 sempre) → pattern esplicito `calib-7d\.sh|calib-7f\.sh` (stesso commit). `calib-7f.sh`: messaggio finale `results.csv` → `metrics.csv`.
 
 summary.csv rigenerato (`7d-ab-20261221/summary.csv`):
 
@@ -151,8 +151,8 @@ streams4,CHECK,rc1,"",0
 
 ## 7. Rinvii e prossimi passi
 
-1. **7D-prof** (profiling one-shot): rinviato dall'utente; richiede finestra quiet ~20–40 min con vLLM fermo/idle. Utile per dirimere streams4 (§2.3) e quantificare la concentrazione di routing mode-5.
-2. **Validazione 7E**: kernel/parity bit-exact + cuBLAS in-container + mode 9 al boot; potrebbe girare senza finestra quiet se la memoria lo consente, ma la baseline pico è volutamente ferma: la validazione richiede un avvio container (immagine `runtime-cuda135`, run diretto o `make up`).
+1. **7D-prof** (profiling one-shot): rinviato dall'utente; richiede finestra senza contesa ~20–40 min con vLLM fermo/idle. Utile per dirimere streams4 (§2.3) e quantificare la concentrazione di routing mode-5.
+2. **Validazione 7E**: kernel/parity bit-exact + cuBLAS in-container + mode 9 al boot; potrebbe girare senza una finestra priva di contesa se la memoria lo consente, ma la baseline pico è volutamente ferma: la validazione richiede un avvio container (immagine `runtime-cuda135`, run diretto o `make up`).
 3. **7G** consolidamento: candidato «production-uncensored» fp8+LoRA, test di regressione, dashboard HTML.
 4. **7H** bloccato (R-14: config KD03/R20 assenti sulla macchina).
 5. Decisione utente sulla baseline `pico-qwen4`: resta ferma; riavvio quando l'utente lo dispone (o dopo la validazione 7E).

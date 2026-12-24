@@ -79,7 +79,7 @@ Repo: `xcesco/efestoai-thor-qwen4` · Branch: `feature/one-command-installer`
    porta/proprietà sbagliata (S8). L'euristica del basename è ora solo
    fallback.
 3. `do_configure`: i valori `cur_*` erano catturati **dopo**
-   `apply_options_to_config` (flag già mergiati) ⇒ `--configure --slots N`
+   `apply_options_to_config` (flag già integrati) ⇒ `--configure --slots N`
    sembrava sempre un no-change (S9). Ora letti dallo stato prima del merge.
 
 ### Fix trovato dal test live (run 3, §7.1)
@@ -146,7 +146,7 @@ Pin correnti: `install-manifest.json` =
   profilo `standard` storico = `PICO_LORA_DIR=` (vuoto).
 - `Makefile`: `PORT`/`HOST` leggono `EFESTOAI_*` poi `PICO_*` (fix del
   doppio `?=` che non faceva mai scattare il fallback); blocco `PROFILE`
-  ritirato (`PROFILE=` resta parsato, ignorato); `up`/`down`/`build` sul
+  ritirato (`PROFILE=` resta analizzato, ignorato); `up`/`down`/`build` sul
   singolo servizio; nuovo target `make test-installer`.
 - `scripts/test-ci.sh`: gate compose = compose repo (`--env-file
   .env.example`) + compose deploy **fail-closed** (senza `EFESTOAI_IMAGE`
@@ -185,7 +185,7 @@ Mantenuti come evidenza (non ri-adattati); riferimenti a
 `scripts/switchover-pico.sh`, `scripts/migrate-container.sh`,
 `scripts/calib-7f.sh`, `scripts/calib-v3b.sh`, `tests/uncensored/
 test-uncensored.sh` (e analoghi). Annotati nell'header del compose repo;
-`make up PROFILE=…` continua a parsere (PROFILE ignorato). Adattare prima
+`make up PROFILE=…` continua a essere accettato (PROFILE ignorato). Adattare prima
 di un ri-run.
 
 ## 7. Test live GPU (mutex)
@@ -248,7 +248,7 @@ Esiti in §7.1 (evidenze `live-install*.log`).
   health. Timeline del container (persistita in `live-install-container.log`,
   `docker logs --timestamps`): pesi letti in **17.71 s** (NVMe warm dopo il
   download; 21.34 GiB, dense=fp8, dflash2=on, vision=on, ablate=26L);
-  warmup cuBLASLt **3 min 42 s** (contentione GPU minore del run 2) ⇒
+  warmup cuBLASLt **3 min 42 s** (contesa GPU minore del run 2) ⇒
   `Engine ready: 4 slots x 262144 ctx (kv=fp8, vision=bf16-vit, ckpts=2+4,
   slots=12.50 GiB, l2_ram=0.00 GiB), GPU free=17.90 / 122.74 GiB` e serving
   su :8000 (map host 8010), container `healthy`.

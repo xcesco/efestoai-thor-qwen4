@@ -9,15 +9,15 @@ base `7c56923`, HEAD verificato `7bd2abc` (5 commit: `f1a8505` script,
 verifica (nessun file spurio).
 
 Metodo: lettura criteri da GitHub (`gh issue view 8`), ispezione del diff
-completo `7c56923..HEAD`, confronto evidenze committate contro i log grezzi,
-**riesecuzione autonoma** della suite contro il servizio vivo, controlli
+completo `7c56923..HEAD`, confronto evidenze incluse in un commit contro i log grezzi,
+**riesecuzione autonoma** della suite contro il servizio in esecuzione, controlli
 trasversali (segreti, lingua, postura default), verifica delle claim upstream.
 
 ## Esito per criterio di accettazione (issue #8)
 
 | # | Criterio | Esito | Comandi / evidenze |
 |---|---|---|---|
-| 1 | Test autenticazione positiva/negativa e compatibilità Claude Code | **PASS** | Suite `scripts/test-security.sh`: 43 PASS / 0 FAIL / 1 WARN atteso (`/v1/unload` 404). Matrice: Bearer e `x-api-key` → 200; senza chiave e chiave sbagliata → 401 su `/v1/models`, `/v1/chat/completions` (errore OpenAI `invalid_api_key`) e `/v1/messages` (errore Anthropic `authentication_error`); SSE `message_start`; `~/.claude/settings.json` (BASE_URL porta 8000, MODEL `qwen4`, TOKEN = `PICO_API_KEY`). Evidenze committate `benchmarks/results/t07-security-20261223-201356/` verificate contro i log grezzi (sotto). |
+| 1 | Test autenticazione positiva/negativa e compatibilità Claude Code | **PASS** | Suite `scripts/test-security.sh`: 43 PASS / 0 FAIL / 1 WARN atteso (`/v1/unload` 404). Matrice: Bearer e `x-api-key` → 200; senza chiave e chiave sbagliata → 401 su `/v1/models`, `/v1/chat/completions` (errore OpenAI `invalid_api_key`) e `/v1/messages` (errore Anthropic `authentication_error`); SSE `message_start`; `~/.claude/settings.json` (BASE_URL porta 8000, MODEL `qwen4`, TOKEN = `PICO_API_KEY`). Evidenze incluse in un commit `benchmarks/results/t07-security-20261223-201356/` verificate contro i log grezzi (sotto). |
 | 2 | Test e comandi riproducibili documentati | **PASS** | `make test-security` (target + `.PHONY` verificati nel diff) e `./scripts/test-security.sh [port]`; comandi riproducibili nel report `T07.md` e nella sezione "Security defaults" del README. Rieseguito in autonomia con esito identico (sotto). |
 | 3 | Report in `reports/consolidation-1.0.0/T07.md` con SHA, esito, evidenze, rischi, blocker | **PASS** | File presente (225 righe, italiano): tabella SHA base+5 commit, esito per criterio, 5 rischi, blocker nessuno, note di processo. SHA conferiti da `git log --oneline 7c56923..HEAD` e `git rev-parse HEAD`. |
 
@@ -53,11 +53,11 @@ PICO_API_KEY="$(sed -n 's/^PICO_API_KEY=//p' /home/odino/git/pico-qwen4/.env | h
 ```
 
 Esito: **43 pass / 0 fail / 1 warn**, exit code **0**. La `matrix.log` del
-rerun è **identica** a quella committata (`diff` vuoto). Le due directory di
-evidenza prodotte dal rerun (byproduct non committati) sono state rimosse
+rerun è **identica** a quella inclusa in un commit (`diff` vuoto). Le due directory di
+evidenza prodotte dal rerun (byproduct non inclusi in un commit) sono state rimosse
 per lasciare il worktree pulito; l'output completo è in
 `/tmp/verifica-t07-rerun.log`. La suite è read-only (curl HTTP) e ha
-conviviato con l'eventuale campaign T08 senza conflitti.
+convissuto con l'eventuale campagna T08 senza conflitti.
 
 ## Controlli trasversali
 
@@ -68,14 +68,14 @@ conviviato con l'eventuale campaign T08 senza conflitti.
 | Report italiano / README inglese / codice inglese | **PASS** | `T07.md` in italiano; sezione "Security defaults" del README in inglese; commenti e identificatori in `scripts/*.sh` in inglese. |
 | Chiave fuori da argv (entrypoint) | **PASS** | Il diff rimuove `OPT_ARGS+=(--api-key "$API_KEY")`; l'`exec` finale non trasmette più la chiave. Fallback upstream verificato: `upstream/.../src/main.cu:951` `std::getenv("PICO_API_KEY")` quando `hcfg.api_key` è vuoto. |
 | Warning entrypoint bind senza auth | **PASS** | Logica isolata testata in 4 combinazioni: `HOST=0.0.0.0`+chiave vuota → WARNING; `HOST=127.0.0.1`+vuota → no warning; `0.0.0.0`+chiave → no; `127.0.0.1`+chiave → no. |
-| Doctor sezione Security | **PASS** | Eseguito dal worktree (senza `.env`): WARN chiave vuota + OK bind default 127.0.0.1 + bind live `0.0.0.0:8000`. Evidenza committata dal checkout principale (con `.env`): auth ON (chiave mascherata, len 37), bind esplicito 0.0.0.0. |
+| Doctor sezione Security | **PASS** | Eseguito dal worktree (senza `.env`): WARN chiave vuota + OK bind default 127.0.0.1 + bind live `0.0.0.0:8000`. Evidenza inclusa in un commit dal checkout principale (con `.env`): auth ON (chiave mascherata, len 37), bind esplicito 0.0.0.0. |
 | Default vs LAN coerenti col compose | **PASS** | compose: `ports: "${PICO_BIND:-127.0.0.1}:..."` e `PICO_API_KEY: ${PICO_API_KEY:-}` → default = localhost + auth off, LAN esplicita = `PICO_BIND=0.0.0.0` + chiave (autoria 2026-12-20). `compose-config.txt` del checkout senza `.env` mostra `127.0.0.1:8000:8000` + chiave vuota; bind live `0.0.0.0:8000`. README coerente. |
 | Superfici admin/README | **PASS** | `/tokenize` e `/detokenize` esistono e sono dietro `check_auth` (`http_server.cpp:3712-3713, 3736-3737`); `/v1/unload` assente (404 stabile, GET e POST); `switchover-pico.sh` rifiuta chiave vuota (exit 2) — claim di esplorazione verificate. |
 | `check_auth` upstream | **PASS** | `http_server.cpp:491-508`: chiave vuota → `return true` (auth disattivata); Bearer + `x-api-key` accettati; 401 con formato OpenAI/Anthropic. |
 
 ## Anomalie / limitazioni
 
-- **A1 (accettata, documentata nel report come R-T07-1)**: il container vivo
+- **A1 (accettata, documentata nel report come R-T07-1)**: il container in esecuzione
   gira ancora con l'entrypoint vecchio (cotto nell'immagine): la chiave resta
   visibile in PID1 argv (`--api-key`, masked in `inspect-proc1-cmdline.txt`)
   e via `docker inspect` (env). Il fix entrypoint è effettivo alla prossima

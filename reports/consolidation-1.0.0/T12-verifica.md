@@ -6,7 +6,7 @@ implementazione in questo branch da parte del verificatore). Data:
 `consolidation/t12`, base `main` = `0f233ef`, HEAD verificato
 `294ddd723907c332a2cb9008021cbb26aac94e10` (3 commit: `2b0d0cf`,
 `a31fe82`, `294ddd7` — coerenti con `git log 0f233ef..HEAD`).
-Servizio vivo `efestoai-thor-qwen4` non toccato dalla verifica.
+Servizio in esecuzione `efestoai-thor-qwen4` non toccato dalla verifica.
 
 ## Criteri di accettazione — esito
 
@@ -51,9 +51,9 @@ Log consolidato: `/tmp/verifica-t12-rerun.log`.
 |---|---|---|---|
 | CI statica | `make test-ci` | 7 PASS / 0 FAIL | **PASS=7 FAIL=0** |
 | Workflow GitHub | `make test-github-workflow` | 96 PASS | **PASS=96 FAIL=0** |
-| Pin build | `bash scripts/verify-pins.sh` | 9 PASS + 1 WARN | **PASS=9 FAIL=0 SKIP=0 WARN=1** (WARN = tag registry `python:3.12-slim` driftato, by-design R-T11-5; digest pinnato nel `FROM` comanda) |
+| Pin build | `bash scripts/verify-pins.sh` | 9 PASS + 1 WARN | **PASS=9 FAIL=0 SKIP=0 WARN=1** (WARN = tag registry `python:3.12-slim` driftato, by-design R-T11-5; digest fissato nel `FROM` comanda) |
 | Sicurezza | `scripts/test-security.sh` | 43 PASS | **43 pass / 0 fail / 1 warn** (run senza `.env` con chiave esportata, come T12; run con `.env` presente = 42/0/1 per il ramo mutuamente esclusivo «safe defaults» vs «explicit LAN config» — confermato invariato) |
-| Engine self-test | `scripts/test-engine.sh --docker` | 79 PASS sull'immagine candidata | **PASS=79 FAIL=0** (immagine `:runtime` = `edfc1d67…`; oltre alle evidenze committate `test-engine-docker-newimage.log`, rerun autonomo del verificatore) |
+| Engine self-test | `scripts/test-engine.sh --docker` | 79 PASS sull'immagine candidata | **PASS=79 FAIL=0** (immagine `:runtime` = `edfc1d67…`; oltre alle evidenze incluse in un commit `test-engine-docker-newimage.log`, rerun autonomo del verificatore) |
 | Gauge servizio | `curl /health` + `/metrics` | ok, 8×262144 | ok (vedi criterio 1) |
 
 ## Ispezioni stato release (verificatore)
@@ -64,10 +64,10 @@ Log consolidato: `/tmp/verifica-t12-rerun.log`.
   `io.efestoai.pico.upstream-ref=v0.12.0`,
   `io.efestoai.pico.upstream-revision=6b747da37d307580f82c409b106fa0ce4ee23f9a`,
   `org.opencontainers.image.source=https://github.com/xcesco/efestoai-thor-qwen4`
-  — tutte come claimate. Tag `:runtime` = candidata.
+  — tutte come dichiarato. Tag `:runtime` = candidata.
 - `runtime-prev` = `51d5b70672bb…` con tag
   `["efestoai-thor-qwen4:runtime-prev","pico-qwen4-jetson-thor:runtime","pico-qwen4-jetson-thor:runtime-cuda135-v12","xcesco/efestoai-thor:qwen4-v1.0.0"]` — intatta.
-- Container vivo `efestoai-thor-qwen4`: image `d87d8b4b39ba…`, running +
+- Container in esecuzione `efestoai-thor-qwen4`: image `d87d8b4b39ba…`, running +
   healthy, restart `unless-stopped`, StartedAt `2026-12-23T19:40:51Z`
   (invariato durante T12 e verifica).
 - Container vLLM `qwen4`: `xcesco/vllm-qwen4-thor:2026.12`, exited,
@@ -86,7 +86,7 @@ Log consolidato: `/tmp/verifica-t12-rerun.log`.
   exit 0, albero `5fc5511f…`; `main` è ancestor del branch → publish plan
   (b) `git merge --ff-only` realistico, 0 conflitti attesi.
 - **Segreti**: `.env` non tracked; la chiave `PICO_API_KEY` (len 37) **non**
-  è su main ma compare grezza in 3 file evidenze committati da T12 (vedi
+  è su main ma compare grezza in 3 file evidenze inclusi in un commit da T12 (vedi
   anomalie A1). Nessun altro segreto individuato.
 - **Lingue**: 0 hanzi nei 3 file T12; report in italiano; README non
   toccato dal diff (inglese preservato).
@@ -94,7 +94,7 @@ Log consolidato: `/tmp/verifica-t12-rerun.log`.
 
 ## Anomalie (non bloccanti)
 
-- **A1 — chiave grezza in 3 file evidenze committati**:
+- **A1 — chiave grezza in 3 file evidenze inclusi in un commit**:
   `benchmarks/results/t07-security-20261223-213403/compose-config.txt`,
   `.../t07-security-20261223-213403/summary.log` (riga 60),
   `.../t12-20261223-213339/test-security.log` (riga 60) contengono la chiave
@@ -119,7 +119,7 @@ Log consolidato: `/tmp/verifica-t12-rerun.log`.
   riesseguite hanno scritto directory untracked in `benchmarks/results/`
   (`engine-test-20261223-2144*/`, `t07-security-20261223-2144*/`,
   `engine-test-20261223-214539/`, `t07-security-20261223-214533/`); il log
-  sintetico è `/tmp/verifica-t12-rerun.log`. Non committate (il commit di
+  sintetico è `/tmp/verifica-t12-rerun.log`. Non incluse in un commit (il commit di
   verifica contiene solo questo report).
 - **Nota minore**: l'`/health` vivo ora include il campo `pp_stage`
   (assente in `health.json` delle evidenze T12) — drift innocuo dello
@@ -127,8 +127,8 @@ Log consolidato: `/tmp/verifica-t12-rerun.log`.
 
 ## Verdetto
 
-**PASS** — criteri 1–3 soddisfatti, suite tutte riesguite con esito
-identico alle evidenze committate, digest/publish plan coerenti con lo
+**PASS** — criteri 1–3 soddisfatti, suite tutte rieseguite con esito
+identico alle evidenze incluse in un commit, digest/publish plan coerenti con lo
 stato reale, merge preview pulita. Anomalie A1–A4 documentate, nessuna
 bloccante; A1 (mascheratura) è l'unico rimedio consigliato prima o dopo la
 pubblicazione. Blocker unico (processo): pubblicazione subordinata ad

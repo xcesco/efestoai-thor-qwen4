@@ -1,7 +1,7 @@
 # AGENTS.md — Operating rules for efestoai-thor-qwen4
 
 Progetto: porting containerizzato e validato di **pico-thor-qwen4 v0.12.0**
-(submodule pinnato `6b747da`) su NVIDIA Jetson AGX Thor T5000 (machine
+(submodule fissato al commit `6b747da`) su NVIDIA Jetson AGX Thor T5000 (macchina
 "Odino"). La **release di progetto è 1.0.0** (tag immagine/Docker Hub
 `xcesco/efestoai-thor-qwen4:1.0.0`); la versione del motore upstream
 (`v0.12.0`) è un numero diverso e va citata separatamente nei documenti.
@@ -35,7 +35,7 @@ Progetto: porting containerizzato e validato di **pico-thor-qwen4 v0.12.0**
 
 ## Layout
 
-- `upstream/pico-thor-qwen4/` — submodule git pinnato a v0.12.0 (`6b747da`).
+- `upstream/pico-thor-qwen4/` — submodule git fissato a v0.12.0 (`6b747da`).
 - `patches/jetson-thor/` — patch specifiche Jetson (quilt-style); vuote dal v0.12.0.
 - `configs/engine-defaults.yaml` — documentazione del profilo production validato.
 - `scripts/` — utility di build/deploy/test/benchmark/aggiornamento (`update.sh`, `migrate-container.sh`, `gpu-mutex.sh`, `doctor.sh`, `test-security.sh`, `github-workflow/ghw.sh`).
@@ -43,8 +43,8 @@ Progetto: porting containerizzato e validato di **pico-thor-qwen4 v0.12.0**
 - `benchmarks/` — workload versionati, runner, risultati (`results/<run-id>/`).
 - `docs/` — analisi, inventario, piano di porting, registro rischi, guida GitHub workflow.
 - `reports/consolidation-1.0.0/` — report di consolidamento Epic #1 (T01…T10 + verifiche).
-- `.env.example` — template di configurazione; `.env` locale (segreti) NON committato.
-- `models/` — checkpoint (NON committare; vedi `.gitignore`; solo nel checkout principale, i worktree non li hanno).
+- `.env.example` — template di configurazione; `.env` locale (segreti) da NON includere in un commit.
+- `models/` — checkpoint (NON includere in un commit; vedi `.gitignore`; solo nel checkout principale, i worktree non li hanno).
 
 ## Comandi principali
 

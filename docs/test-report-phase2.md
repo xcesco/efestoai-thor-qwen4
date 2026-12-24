@@ -1,4 +1,4 @@
-# Report test Fase 2 — Validazione motore senza modello
+# Report dei test Fase 2 — Validazione motore senza modello
 
 > Data: 2026-12-19 · Piattaforma: Odino (Jetson AGX Thor T5000) · Upstream: pico-thor-qwen4 v0.10.0 (commit `8368e68`)
 > Log grezzi: `benchmarks/results/20261219-phase2-engine/kernel-tests.log`

@@ -56,25 +56,25 @@ Test unitari host-only nel Makefile upstream: `test-loader` (safetensors + PLE d
 | third_party header-only | `httplib.h`, `json.hpp`, `stb_image.h` | vendored, nessuna azione |
 | HugePages (`ensure_hugepages.sh`) | tuning memoria DRIVE OS | su Jetson la memoria è unificata e gestita da L4T; **non toccare** (vincolo). Da verificare se il motore funziona senza. |
 
-## 4. Elementi specifici DRIVE OS / hardcoded trovati nel codice
+## 4. Elementi specifici di DRIVE OS e parametri fissati nel codice
 
-1. **Grid dimension calibrate su 14 SM** (`src/common.cuh:137-138`):
+1. **Dimensioni delle griglie calibrate su 14 SM** (`src/common.cuh:137-138`):
    - `kQsaSplits = 14`, `kDfSplits = 14` — "Exact 2.0 waves on 14-SM Thor for dim3(14,2)=28 CTAs".
    - `kQsaSplitsT1 = 28` (qsa.cu:7697) — "Exact 4.0 waves on 14-SM Thor".
-   - Lancamenti hardcoded `<<<56,256>>>` (4 wave × 14 SM), `<<<14,128>>>` (1 CTA/SM per serializzazione `tcgen05.alloc`), `<<<dim3(56,B),128>>>`, `<<<28,256>>>` in `moe_nvfp4.cu`, `gdn.cu`, `qsa.cu`, `dense.cu`.
-   - **Odino ha 20 SM.** Le grid restano functionalmente corrette (i kernel persistenti distribuiscono il lavoro via grid-stride/indici di tile), ma la quantizzazione delle wave cambia → da ricalibrare in Fase 6, mai per prime.
-2. **L2 persisting**: `pico_ensure_persisting_l2` wants 18 MiB ("Thor sm_110a has 18 MiB persistingL2CacheMaxSize") ma legge dinamicamente `prop.persistingL2CacheMaxSize` e clampa → su Jetson (24 MiB max, 32 MiB L2 totale) il codice si adatta già; valuta estensione a 24 MiB in Fase 6.
+   - Avvii dei kernel con dimensioni fisse `<<<56,256>>>` (4 wave × 14 SM), `<<<14,128>>>` (1 CTA/SM per serializzazione `tcgen05.alloc`), `<<<dim3(56,B),128>>>`, `<<<28,256>>>` in `moe_nvfp4.cu`, `gdn.cu`, `qsa.cu`, `dense.cu`.
+   - **Odino ha 20 SM.** Le grid restano funzionalmente corrette (i kernel persistenti distribuiscono il lavoro via grid-stride/indici di tile), ma la quantizzazione delle wave cambia → da ricalibrare in Fase 6, mai per prime.
+2. **L2 persisting**: `pico_ensure_persisting_l2` richiede 18 MiB ("Thor sm_110a has 18 MiB persistingL2CacheMaxSize") ma legge dinamicamente `prop.persistingL2CacheMaxSize` e limita il valore → su Jetson (24 MiB max, 32 MiB L2 totale) il codice si adatta già; valuta estensione a 24 MiB in Fase 6.
 3. **Shared memory**: kernel MoE usano 167936 B (164 KiB) — entro il limite opt-in Jetson (227 KiB) → OK.
-4. **Setup script** (`scripts/setup_cuda13_thor.sh`): scarica tarball GitHub Release (runtime compat DRIVE + binario prebuilt sm_110a). **Non adatto a Jetson**: noi compiliamo da sorgente con toolchain host/container. Lo script resta referenza, non viene eseguito.
+4. **Setup script** (`scripts/setup_cuda13_thor.sh`): scarica tarball GitHub Release (runtime compat DRIVE + binario prebuilt sm_110a). **Non adatto a Jetson**: noi compiliamo da sorgente con toolchain host/container. Lo script resta un riferimento, non viene eseguito.
 5. **`install_service.sh` / systemd**: non usato (vincolo: no modifiche systemd; useremo Docker).
 6. **Hugepages**: `ensure_hugepages.sh` scrive `/proc/sys/vm/nr_hugepages` — **non eseguito** (vincolo). Da verificare se il motore parte senza (la doc dice "Mandatory on DRIVE OS RT kernels" per il nvmap page pool; su Jetson L4T la gestione memoria è diversa).
 7. PTX inline: 612 blocchi `asm`, con `tcgen05.*` (tensor memory Blackwell), `cp.async.*`, `mma.*` (f16/bf16/tf32/e4m3) — tutti supportati da `sm_110a` con CUDA 13.2.
 
 ## 5. Memoria: stima fabbisogno
 
-- Pesi NVFP4 RadixArk: ~46.9 GB su disco (11 shard). Il doc DRIVE indica "GPU carveout ~23 GiB" per il tier 4×262K: il modello viene caricato in memoria unificata con parte dei pesi/indici in carveout GPU. Su Jetson (memoria unificata, nessun carveout separato) il processo allochierà ~pesi + KV cache + workspace (`kFp8ScratchBytes` 368 MiB, `kSharedBigBytes` 960 MiB).
+- Pesi NVFP4 RadixArk: ~46.9 GB su disco (11 shard). Il doc DRIVE indica "GPU carveout ~23 GiB" per il tier 4×262K: il modello viene caricato in memoria unificata con parte dei pesi/indici in carveout GPU. Su Jetson (memoria unificata, nessun carveout separato) il processo allocherà ~pesi + KV cache + workspace (`kFp8ScratchBytes` 368 MiB, `kSharedBigBytes` 960 MiB).
 - KV cache: FP8 ≈ 10.3 KiB/token su 10 layer QSA; 4 slot × 262144 token ≈ 10.8 GB in FP8.
-- **Impatto**: con vLLM attivo (~81 GB Occupati) la fase 3 non è eseguibile subito → finestra dedicata richiesta (risk R-03).
+- **Impatto**: con vLLM attivo (~81 GB occupati) la fase 3 non è eseguibile subito → finestra dedicata richiesta (rischio R-03).
 
 ## 6. Differenze attese Jetson vs DRIVE Thor (sintesi)
 

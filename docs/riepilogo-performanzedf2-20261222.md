@@ -1,6 +1,6 @@
 # Riepilogo performance — Pico Qwen4-35B-A3B su Jetson AGX Thor (2026-12-22)
 
-*Report di riepilogo: cosa misura e cosa restituisce il sistema dopo la campagna sui drafter DFlash2 (D00/D01/D02) e l'addendum agentico n=11. Tutti i numeri derivano da evidenze committate (regola 6): `benchmarks/results/df2-exp-20261222/` (campagna, report 16 sezioni + chart), `benchmarks/results/df2-agentic-n11/` (addendum n=11, summary.md/json), `docs/schema-performance.md` (KPI di produzione, evidenze 7UB-RIF/7E). Finestre run: campagna pass-3 02:31:24–03:07:09Z (rc=0 ×4 + restore + report); addendum n=11 06:45:47–07:25:08Z (rc=0 ×3 + restore).*
+*Report di riepilogo: cosa misura e cosa restituisce il sistema dopo la campagna sui drafter DFlash2 (D00/D01/D02) e l'addendum agentico n=11. Tutti i numeri derivano da evidenze incluse in un commit (regola 6): `benchmarks/results/df2-exp-20261222/` (campagna, report 16 sezioni + chart), `benchmarks/results/df2-agentic-n11/` (addendum n=11, summary.md/json), `docs/schema-performance.md` (KPI di produzione, evidenze 7UB-RIF/7E). Finestre run: campagna pass-3 02:31:24–03:07:09Z (rc=0 ×4 + restore + report); addendum n=11 06:45:47–07:25:08Z (rc=0 ×3 + restore).*
 
 ## 1. Configurazione in produzione (post-campagna, verificata)
 
@@ -27,7 +27,7 @@ Verifica post-restore (07:25:08Z): container healthy, drafter Agent caricato, `/
 | Scaling L1→L8 | **×3.12** (39% dell'ideale lineare) | 7UB-RIF |
 | Mediana aggregata 6 workload | 133.91 tok/s; needle 256K ✓ 120.8 tok/s | 7E |
 
-## 3. Verdetti campagna drafters (criteri in ordine di priorità)
+## 3. Verdetti campagna drafter (criteri in ordine di priorità)
 
 Criteri: throughput agentico e2e → nessuna regressione qualitativa → C4 → long context → stabilità → efficienza energetica → memoria libera.
 
