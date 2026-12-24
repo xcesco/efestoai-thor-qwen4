@@ -1,0 +1,35 @@
+=== host unit tests ===
+--- make test-loader ---
+g++ -O3 -std=c++20 -Wall -Wextra -Wno-unused-parameter -pthread -ffile-prefix-map=/home/odino/git/pico-qwen4-exp-cuda/upstream/pico-thor-qwen4=. -Isrc src/safetensors.cpp src/test_loader.cpp -o build/test_loader
+src/safetensors.cpp:874: warning: ignoring ‘#pragma omp parallel’ [-Wunknown-pragmas]
+  874 |         #pragma omp parallel for num_threads(4) schedule(static)
+      | 
+src/safetensors.cpp:1008: warning: ignoring ‘#pragma omp parallel’ [-Wunknown-pragmas]
+ 1008 |         #pragma omp parallel for num_threads(8) schedule(static)
+      | 
+src/safetensors.cpp:1365: warning: ignoring ‘#pragma omp parallel’ [-Wunknown-pragmas]
+ 1365 |             #pragma omp parallel for num_threads(8) schedule(static)
+      | 
+src/safetensors.cpp:1498: warning: ignoring ‘#pragma omp parallel’ [-Wunknown-pragmas]
+ 1498 |         #pragma omp parallel for num_threads(8) schedule(static)
+      | 
+./build/test_loader
+FAIL target open: path does not exist: ../qwen4-weights/Qwen4-35B-A3B-NVFP4
+make: *** [Makefile:94: test-loader] Error 1
+[FAIL] test-loader
+--- make test-antiloop ---
+g++ -O3 -std=c++20 -Wall -Wextra -Wno-unused-parameter -pthread -ffile-prefix-map=/home/odino/git/pico-qwen4-exp-cuda/upstream/pico-thor-qwen4=. -Isrc tests/test_antiloop.cpp -o build/test_antiloop
+./build/test_antiloop
+test_antiloop: 38 passed, 0 failed
+[OK] test-antiloop
+--- make test-spec-tree ---
+g++ -O3 -std=c++20 -Wall -Wextra -Wno-unused-parameter -pthread -ffile-prefix-map=/home/odino/git/pico-qwen4-exp-cuda/upstream/pico-thor-qwen4=. -Isrc tests/test_spec_tree.cpp -o build/test_spec_tree
+./build/test_spec_tree
+[PASS] test_p1_draft_vocab
+[PASS] test_p2_suffix_automaton
+[PASS] test_p2_p3_tree_fusion_and_width (max_d=15, pick_high=16, pick_hard_b6=4, pick_easy_b6=10)
+ALL test_spec_tree PASSED!
+[OK] test-spec-tree
+=== sm_110a kernel self-tests ===
+./scripts/test-engine.sh: line 47: ./build/pico-qwen4: No such file or directory
+[FAIL] --test-kernels
