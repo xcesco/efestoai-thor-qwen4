@@ -13,6 +13,15 @@
  let apiKey = storeGet("pico-thor.key") || "";
  let M = null;          // the last combined state snapshot
  
+@@ -78,7 +80,7 @@
+   const max = nice(Math.max(40, num(shown) ? shown : 0, ...a.filter(num)));
+   const y = v => 100 - 3 - Math.min(v, max) / max * 90;
+   return `<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" data-max="${max}">${baseLine}`
+-    + lines(a, y).map(p => area(p, fill) + poly(p, `stroke="${color}" stroke-width="1.6"`)).join("") + `</svg><span class="tk">${tick(max)}</span>`;
++    + lines(a, y).map(p => area(p, fill) + poly(p, `stroke="${color}" stroke-width="1.6"`)).join("") + `</svg>` + (a.some(num) ? `<span class="tk">${tick(max)}</span>` : "");   // EfestoAI: no floating tick on an idle chart
+ }
+ // hover on a hero chart: a guide line, a dot and "412 tok/s · 23 s ago" at the sample under the pointer (mouse or touch). The
+ // chart is redrawn on every poll, so the pointer's position is kept on the container and the overlay is put back after each draw.
 @@ -752,7 +754,7 @@
        [esc(BTI18N.t('gpu.slots')), esc(slotsStr)],
        [esc(BTI18N.t('gpu.precision')), esc(prec)],
@@ -68,7 +77,7 @@
    function adminHeaders(jsonBody) {
 --- a/web/app.css	2026-12-26 22:49:40.263968045 +0100
 +++ b/web/app.css	2026-12-26 22:49:40.291968222 +0100
-@@ -979,3 +979,20 @@
+@@ -979,3 +979,35 @@
      font-size: 16px;
    }
  }
@@ -89,3 +98,18 @@
 +  .rq-rec { flex: none; }
 +  .rq-side.chart .cx-hist { flex: none; }
 +}
++
++/* EfestoAI: a phone that ends up in a wide CSS viewport (Chrome desktop-site
++   or a zoomed-out viewport keeps >760px) still gets the phone-friendly
++   workspace: 2x2 KPI ribbon, 2-column GPU cells, capped table with the
++   Endpoint column hidden instead of a full desktop row on a phone screen. */
++@media (max-width: 1000px) {
++  .hero-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
++  .gpu-hero .cells { grid-template-columns: repeat(2, minmax(0, 1fr)); }
++  .rq-tbl-wrap { max-height: 340px; overflow: auto; }
++  .rq table th:nth-child(4), .rq table td:nth-child(4) { display: none; }
++}
++
++/* EfestoAI: the Load/Temp gauge tracks use surface-800 and disappear into the
++   GPU card background at 0%; give them a visible track. */
++.gh-g .bar4 { background: var(--surface-500); }
