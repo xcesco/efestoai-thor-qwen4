@@ -21,8 +21,8 @@ Validated on Odino by an A/B campaign against the frozen 1.0.1
 baseline: **+26.3% aggregate decode** (8-slot parity), 14/18 workloads
 faster, 16/18 within the 5% threshold, 0 critical functional
 regressions. Final image built with the C04 pruning layout (static
-link + nvprune sm_110/sm_110a + strip): ~1.0 GB on disk, the same
-footprint as 1.0.1 — see
+link + nvprune sm_110/sm_110a + strip): 366 MiB compressed / 0.58 GiB
+extracted — the same footprint as 1.0.1 — see
 [release notes](reports/pico-v0.14.0/release-notes-1.1.0.md) and
 [T04 report](reports/pico-v0.14.0/T04.md).
 

@@ -17,10 +17,10 @@ T5000 · **Date:** 2026-12-26
   (`off` disables; measured faster aggregate with `off`, higher
   drafter acceptance with `on` — report §3.2).
 - **C04 pruning layout**: static link + nvprune (cubin sm_110 /
-  sm_110a) + strip. ~1.0 GB on disk — the same footprint as 1.0.1
-  (−27% vs the dynamic-link rc1). Performance-neutral by
-  construction (experiment #14: ±4% on 6/7 workloads, bit-exact
-  parity, invariant load times).
+  sm_110a) + strip. 366 MiB compressed / 0.58 GiB extracted — the
+  same footprint as 1.0.1 (−30.9% / −57.7% vs the dynamic-link rc1).
+  Performance-neutral by construction (experiment #14: ±4% on 6/7
+  workloads, bit-exact parity, invariant load times).
 - **API key file** (`PICO_API_KEY_FILE`, 0600, atomic write, hot
   reload ~250 ms with zero-restart key rotation); the token leaves
   the generated `.env` and the container environment.
