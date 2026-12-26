@@ -8,9 +8,9 @@
 
 - **Pico v0.14.0 engine** (from v0.12.0): +26.3% aggregate decode
   throughput vs the frozen 1.0.1 baseline on Odino (8-slot parity
-  campaign, 3 replicates, median 52.3 → 66.1 tok/s); 16 of 18
-  benchmark workloads faster (up to +113%), 0 critical functional
-  regressions.
+  campaign, 3 replicates, median 52.3 → 66.1 tok/s); 14 of 18
+  benchmark workloads faster (up to +113%), all but 2 within the
+  pre-fixed 5% threshold, 0 critical functional regressions.
 - **LoRA-free orthogonal subspace (rank 2)** abliteration: 416 KiB
   VRAM across 26 layers, auto-detected from the model directory;
   configurable via `PICO_QWEN4_SUBSPACE` / `PICO_SUBSPACE_ALPHA`
