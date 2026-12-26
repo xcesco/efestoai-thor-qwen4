@@ -4,12 +4,12 @@
 # The superproject is the authoritative source of the upstream revision:
 # the gitlink of upstream/pico-thor-qwen4. This script checks:
 #
-#   1. gitlink upstream/pico-thor-qwen4 == the pinned SHA (v0.12.0),
+#   1. gitlink upstream/pico-thor-qwen4 == the pinned SHA (v0.14.0),
 #      read from the superproject (`git ls-tree HEAD` — works even with
 #      the submodule not initialized);
 #   2. when the submodule IS initialized: its HEAD == the gitlink and
-#      the tag v0.12.0 resolves to the same SHA;
-#   3. Dockerfile: `ARG PICO_REF` default == v0.12.0 (the build ARG must
+#      the tag v0.14.0 resolves to the same SHA;
+#   3. Dockerfile: `ARG PICO_REF` default == v0.14.0 (the build ARG must
 #      not drift away from the gitlink);
 #   4. Dockerfile: the base-image digest pins (CUDA devel builder,
 #      ubuntu runtime, python benchmark) == the expected manifest
@@ -29,8 +29,8 @@ ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 DOCKERFILE="$ROOT/Dockerfile"
 
 # --- Pins (single source of truth: this script; the Dockerfile must match) --
-PICO_REF=v0.12.0
-PICO_SHA=6b747da37d307580f82c409b106fa0ce4ee23f9a
+PICO_REF=v0.14.0
+PICO_SHA=5a127b9ffb2101dd37402215681098c31b3d40ab
 CUDA_IMAGE=nvcr.io/nvidia/cuda:13.5.1-devel-ubuntu24.04
 CUDA_DIGEST=sha256:eb219cfc50a7073426a21de46fdd8756394ca71ed115b6a33963536ceb199971
 UBUNTU_IMAGE=ubuntu:24.04

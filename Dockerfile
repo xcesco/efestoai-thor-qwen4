@@ -10,7 +10,7 @@
 # Notes:
 #   - We deliberately do NOT bundle the DRIVE-OS compat libcuda (upstream cuda13/compat):
 #     on Jetson the libcuda comes from L4T via the NVIDIA Container Toolkit.
-#   - Upstream sources are expected at ./upstream/pico-thor-qwen4 (git submodule @ v0.12.0).
+#   - Upstream sources are expected at ./upstream/pico-thor-qwen4 (git submodule @ v0.14.0; canonical repo tu95/pico-thor).
 
 # CUDA 13.5.1 is the default: it matches the upstream reference environment
 # (CUDA 13.5.1 + cuBLAS 13.11.0.59), which enables MoE prefill mode 9
@@ -48,7 +48,7 @@ ARG LINK_MODE
 ARG PRUNE_CUBLAS
 ARG PRUNE_LT
 
-ARG PICO_REF=v0.12.0
+ARG PICO_REF=v0.14.0
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
         git ca-certificates patch \
@@ -72,13 +72,15 @@ RUN cd upstream/pico-thor-qwen4 \
 # (injected by nvidia-container-toolkit).
 # Since v0.11.0 the upstream Makefile defaults to `all: qwen4 muse`; we pin the
 # `qwen4` target because the runtime image ships only build/pico-qwen4 + web/
-# (the Muse engine is not used on this machine). v0.12.0 keeps the same default
-# (`all: qwen4 muse`): the pin remains valid.
+# (the Muse engine is not used on this machine). v0.13.0/v0.14.0 keep the same
+# default (`all: qwen4 muse`): the pin remains valid.
 # --- #14: compile/link split ----------------------------------------------
 # Object compilation is identical across every variant (same sources +
 # GENCODE sm_110a): ONE cacheable layer shared by all candidate builds.
 # Object list enumerated explicitly = upstream OBJS (CU_SRCS + CPP_SRCS of
-# v0.12.0; the Makefile pattern rules compile them, order-only `dirs` included).
+# v0.14.0 — verified identical to the v0.12.0 list: same 14 .cu + 6 .cpp;
+# the v0.14 gateway security.hpp is a header, web/api-hub.js is a runtime
+# asset; the Makefile pattern rules compile them, order-only `dirs` included).
 # Explicit instead of `make $(OBJS)` because the Dockerfile parser/shell escape
 # chain eats make-variable expansion in RUN lines (verified empirically twice).
 RUN cd upstream/pico-thor-qwen4 \
@@ -188,10 +190,10 @@ ENV LD_LIBRARY_PATH=/usr/local/cuda/lib64 \
 # this checkout (BUILD_SHA) via docker-compose build args. Inspect with:
 #   docker image inspect efestoai-thor-qwen4:runtime \
 #     --format '{{json .Config.Labels}}'
-ARG PICO_REF=v0.12.0
-ARG PICO_SHA=6b747da37d307580f82c409b106fa0ce4ee23f9a
+ARG PICO_REF=v0.14.0
+ARG PICO_SHA=5a127b9ffb2101dd37402215681098c31b3d40ab
 ARG BUILD_SHA=unknown
-ARG IMAGE_VERSION=1.0.0
+ARG IMAGE_VERSION=1.1.0-rc1
 LABEL org.opencontainers.image.title="efestoai-thor-qwen4" \
       org.opencontainers.image.description="Pico Qwen4 35B-A3B inference engine — containerized port for NVIDIA Jetson AGX Thor (upstream pico-thor-qwen4)" \
       org.opencontainers.image.licenses="MIT" \
