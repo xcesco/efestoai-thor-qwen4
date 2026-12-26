@@ -1,5 +1,9 @@
 # EfestoAI — Thor Qwen4
 
+<p align="center">
+  <img src="docs/assets/efestoai-logo.png" alt="EfestoAI logo" width="224" height="224" />
+</p>
+
 EfestoAI is a family of hardware-specific local AI inference deployments. Thor
 Qwen4 is a containerized port of [Pico Thor](https://github.com/tu95/pico-thor)
 for **NVIDIA Jetson AGX Thor T5000** (Blackwell SM110/SM110a, 128 GB unified
