@@ -1,7 +1,11 @@
 # EfestoAI — Thor Qwen4
 
 <p align="center">
-  <img src="docs/assets/efestoai-logo.png" alt="EfestoAI logo" width="224" height="224" />
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/efestoai-logo-dark.png" />
+    <source media="(prefers-color-scheme: light)" srcset="docs/assets/efestoai-logo.png" />
+    <img src="docs/assets/efestoai-logo.png" alt="EfestoAI logo" width="224" height="224" />
+  </picture>
 </p>
 
 EfestoAI is a family of hardware-specific local AI inference deployments. Thor
