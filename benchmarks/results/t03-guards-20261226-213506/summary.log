@@ -1,0 +1,47 @@
+=== T03 gateway guards against efestoai-thor-qwen4:1.1.0-rc1 on 127.0.0.1:8012 (container efestoai-t03-guards) ===
+--- G1: empty key file = FATAL ---
+G1 exit/log: 1 | [pico-qwen4] Loaded LoRA-free orthogonal subspace projector (rank=2, alpha=1.00) for 26 layers (416.0 KiB VRAM) [pico-qwen4] Weights loaded directly from safetensors in 1.94s: 20.85 GiB GPU VRAM (dense=fp8, dflash2=off, vision=on, subspace=26L) [pico-qwen4] Engine ready: 1 slots x 262144 ctx (kv=fp8, vision=bf16-vit, ckpts=2+4, slots=3.10 GiB, l2_ram=0.00 GiB), GPU free=11.50 / 122.74 GiB [pico-qwen4-http] FATAL: invalid --api-key-file: key file is empty 
+[PASS] G1 empty key file -> FATAL 'key file is empty' (exit 1)
+--- G2: key file mode 0644 = FATAL ---
+G2 exit/log: 1 | [pico-qwen4] Loaded LoRA-free orthogonal subspace projector (rank=2, alpha=1.00) for 26 layers (416.0 KiB VRAM) [pico-qwen4] Weights loaded directly from safetensors in 2.18s: 20.85 GiB GPU VRAM (dense=fp8, dflash2=off, vision=on, subspace=26L) [pico-qwen4] Engine ready: 1 slots x 262144 ctx (kv=fp8, vision=bf16-vit, ckpts=2+4, slots=3.10 GiB, l2_ram=0.00 GiB), GPU free=11.47 / 122.74 GiB [pico-qwen4-http] FATAL: invalid --api-key-file: key file permissions too open (require chmod 600) 
+[PASS] G2 0644 key file -> FATAL 'permissions too open'
+--- G3: key file symlink = FATAL (O_NOFOLLOW) ---
+G3 exit/log: 1 | [pico-qwen4] Loaded LoRA-free orthogonal subspace projector (rank=2, alpha=1.00) for 26 layers (416.0 KiB VRAM) [pico-qwen4] Weights loaded directly from safetensors in 2.10s: 20.85 GiB GPU VRAM (dense=fp8, dflash2=off, vision=on, subspace=26L) [pico-qwen4] Engine ready: 1 slots x 262144 ctx (kv=fp8, vision=bf16-vit, ckpts=2+4, slots=3.10 GiB, l2_ram=0.00 GiB), GPU free=11.46 / 122.74 GiB [pico-qwen4-http] FATAL: invalid --api-key-file: cannot open key file (or symlink refused) 
+[PASS] G3 symlink key file -> FATAL 'cannot open key file (or symlink refused)'
+--- G4: key file is a directory = FATAL ---
+G4 exit/log: 1 | [pico-qwen4] Loaded LoRA-free orthogonal subspace projector (rank=2, alpha=1.00) for 26 layers (416.0 KiB VRAM) [pico-qwen4] Weights loaded directly from safetensors in 2.14s: 20.85 GiB GPU VRAM (dense=fp8, dflash2=off, vision=on, subspace=26L) [pico-qwen4] Engine ready: 1 slots x 262144 ctx (kv=fp8, vision=bf16-vit, ckpts=2+4, slots=3.10 GiB, l2_ram=0.00 GiB), GPU free=11.43 / 122.74 GiB [pico-qwen4-http] FATAL: invalid --api-key-file: key file is not a regular file 
+[PASS] G4 directory key file -> FATAL 'key file is not a regular file'
+--- G5: file key beats PICO_API_KEY env ---
+[PASS] G5 file key authenticates (200) — file preferred
+[PASS] G5 env key rejected (401) — env loses to the file
+[PASS] G5 /api/admin/api-info reports the file key
+--- G6: PICO_MAX_BODY_MB=1 -> 413 over the limit ---
+[PASS] G6 body > 1 MiB -> 413 (PICO_MAX_BODY_MB=1)
+[PASS] G6 small body -> 200 (limit not over-tight)
+--- G7: SSE lease cap (PICO_MAX_SSE_CLIENTS) ---
+[PASS] G7 13th concurrent SSE -> 429 (SseLease works at the effective cap 12)
+[PASS] G7 429 carries Retry-After
+[WARN] PICO_MAX_SSE_CLIENTS=2 inert in rc1: the 3rd stream opened anyway (cap 12 via struct default — finding, see report)
+--- G8: PICO_CORS_ORIGIN -> isolated ACAO ---
+[PASS] G8 allowed origin gets Access-Control-Allow-Origin
+[PASS] G8 foreign origin: ACAO stays the configured origin (no leak, no wildcard)
+--- G9: multimodal sources (remote URLs, file://, pixel/dimension guards) ---
+[PASS] G9a remote http URL -> 400 'disabled by default' (SSRF protection)
+[PASS] G9a file:// -> 400 'local file:// image paths are disabled'
+[PASS] G9b remote http URL (httpbin.org, public IP) -> 200, image processed (prompt_tokens 31 -> 97: vision tokens present)
+[PASS] G9b file:// (PICO_ALLOW_LOCAL_IMAGE_PATHS=1) -> 200, image processed (prompt_tokens 31 -> 229)
+[PASS] G9b 36mp-at-limit -> HTTP 200
+[PASS] G9b 37mp-over -> HTTP 400
+[PASS] G9b 37mp-over error names the guard ('36 MP')
+[PASS] G9b dim-over -> HTTP 400
+[PASS] G9b dim-over error names the guard ('16384')
+--- G10: console rotate on a :rw secrets mount (zero restart) ---
+[PASS] G10 rotate -> 200, new key sk-pico-10a6...
+[PASS] G10 key file updated atomically on disk
+[PASS] G10 rotated key file mode 0600
+[PASS] G10 old 401 / new 200 after console rotation
+[PASS] G10 zero restart (StartedAt unchanged)
+[PASS] G10 log: 'API key updated atomically and hot-reloaded live'
+[PASS] G10 rotated key absent from container log
+
+=== Summary: 29 pass, 0 fail, 1 warn — evidence: benchmarks/results/t03-guards-20261226-213506 ===

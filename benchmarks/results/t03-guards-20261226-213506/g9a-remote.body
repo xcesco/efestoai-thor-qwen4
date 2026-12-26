@@ -1,0 +1,1 @@
+{"error":{"message":"remote http(s):// image URLs are disabled by default for SSRF protection; pass base64 data: URLs or set PICO_ALLOW_REMOTE_IMAGE_URLS=1","type":"invalid_request_error","code":"invalid_image"}}
