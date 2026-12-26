@@ -1,0 +1,8 @@
+{
+  "run_id": "20261226-t01-baseline-freeze",
+  "started_utc": "2026-12-26T18:34:06Z",
+  "base_url": "http://127.0.0.1:8000",
+  "full_matrix": 1,
+  "git_commit": "680c2a79c84cff7b28ffb25b4925b3f05674efe5",
+  "upstream_ref": "6b747da37d307580f82c409b106fa0ce4ee23f9a"
+}
