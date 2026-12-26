@@ -30,6 +30,12 @@ T5000 · **Date:** 2026-12-26
 - **OpenAI + Anthropic APIs** fully validated, including
   `/v1/responses`, tool calling, agentic multi-turn and multimodal
   (vision) workloads.
+- **Web console fixes**: the UI API key persists in localStorage (it was
+  sessionStorage-only: on phones the key was lost when the tab closed,
+  causing 401s); the Hardware tab shows the EfestoAI release **1.1.0**
+  (injected from the `IMAGE_VERSION` build arg) next to the engine
+  version; the Requests pane stacks single-column on phones with an
+  internal table scroll instead of overflowing panels.
 - **One-command installer/update** aligned: final release in
   `install-manifest.json` (now `stable`), atomic idempotent subspace
   asset fetch (sha256-verified every run), transactional `--update`

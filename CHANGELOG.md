@@ -10,6 +10,16 @@ Tutte le modifiche significative a questo progetto sono documentate in questo fi
 ## [1.1.0] — 2026-12-26
 
 ### Released
+- **Console web — fix post-release (stesso tag 1.1.0)**: chiave UI persistita
+  in localStorage (prima sessionStorage: su mobile la chiave si perdeva alla
+  chiusura del tab → 401 su `/api/monitor` e admin); il tab Hardware mostra la
+  release EfestoAI **1.1.0** (meta `efestoai-release` iniettata dal Dockerfile
+  dall'arg `IMAGE_VERSION`, titolo pagina incluso) con la versione motore a
+  fianco; pane Requests a colonna singola su phone (≤760px) con scroll
+  interno della tabella (niente spill dei pannelli); default immagine compose
+  = `1.1.0` (checkout nudo = stable). Meccanismo:
+  `patches/jetson-thor/efestoai-console.patch` applicato dopo i layer di
+  compile (cache intatta).
 - **Release 1.1.0 — Pico v0.14.0 con pruning C04 (Epic #21, T01–T04, issue #22–#25)**: motore upstream v0.12.0 → **v0.14.0** (gitlink `5a127b9`), abliteration Rank-2 senza LoRA (subspace 26L auto-detect, knob `PICO_QWEN4_SUBSPACE=off`), API key file, console/admin, suite T02/T03 (installer 194/0, console 89/0, security 45/0). Campagna A/B `20261226-t04-ab`: **parity 8 slot +26.3%** (mediana aggregata 52.33 → 66.07 tok/s), 14/18 più veloci, 16/18 entro soglia ≤5%, 0 failure funzionale; 2 eccezioni longctx documentate (prefix-cache v0.14). Build finale con **pruning C04** (static + nvprune sm_110/sm_110a + strip): 366 MiB compressa / 0.58 GiB estratta — pari al layout 1.0.1 (−30.9% / −57.7% vs rc1), parità prestazionale dimostrata nell'esperimento #14 (±4%, benefit solo-dimensione). Gate in-immagine: kernel **79/0**, smoke OpenAI/Anthropic 200/401, engine `Engine ready` subspace=26L. Dettaglio: `reports/pico-v0.14.0/T04.md` (§13 C04) + release notes.
 
 ### Added

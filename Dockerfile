@@ -56,10 +56,10 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 
 WORKDIR /src
 COPY upstream/pico-thor-qwen4 upstream/pico-thor-qwen4
-COPY patches/jetson-thor patches/jetson-thor
-# Jetson/EfestoAI patches (minimal, tracked in patches/jetson-thor/) are applied
-# AFTER the compile/link layers below — see the "EfestoAI console patches" RUN:
-# they touch web/ + index.html only, so the object cache stays valid.
+# Jetson/EfestoAI patches (minimal, tracked in patches/jetson-thor/) are copied
+# and applied AFTER the compile/link layers below — see the "EfestoAI console
+# patches" RUN: they touch web/ + index.html only, so the object cache (the
+# make layer) stays valid across console edits.
 
 # Build for sm_110a (same gencode as upstream). Host driver/libs are NOT used:
 # the binary links against the toolkit's cudart/cublas; libcuda is linked against
@@ -150,6 +150,8 @@ RUN cd upstream/pico-thor-qwen4 \
 # EfestoAI console patches (web assets + release meta). Applied AFTER the
 # compile/link layers on purpose: the patches touch web/ + index.html only,
 # so the object cache (the make layer above) stays valid across console edits.
+# The COPY lives here (not at the top of the builder) for the same reason.
+COPY patches/jetson-thor patches/jetson-thor
 ARG IMAGE_VERSION=1.1.0
 RUN cd upstream/pico-thor-qwen4 \
     && for p in /src/patches/jetson-thor/*.patch; do \
