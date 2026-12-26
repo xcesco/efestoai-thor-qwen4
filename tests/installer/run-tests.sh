@@ -78,7 +78,10 @@ for n in ["base-00001.safetensors", "base-00002.safetensors", "base-config.json"
           "chat-template.jinja",
           "lora-adapter.safetensors", "lora-adapter-config.json",
           "agent-model.safetensors", "agent-config.json",
-          "standard-model.safetensors", "standard-config.json"]:
+          "standard-model.safetensors", "standard-config.json",
+          # T02: the rank-2 abliteration subspace asset (upstream GitHub
+          # release, NOT HF — the mock curl serves it by basename too).
+          "subspace-edit.safetensors"]:
     data = blob(n)
     with open(os.path.join(content, n), "wb") as f:
         f.write(data)
@@ -160,6 +163,42 @@ REV101 = {"base": "rev101-base", "lora": "rev101-lora",
 REV100 = {"base": "rev100-base", "lora": "rev100-lora",
           "agent": "rev100-agent", "standard": "rev100-standard"}
 
+# T02 (issue #24): candidate release fixture — v0.14 engine, LoRA retired,
+# abliteration via the rank-2 subspace asset. Weights are REUSED from 1.0.1
+# (models_from: one level, no re-download); the subspace asset comes from the
+# upstream GitHub release (the mock curl serves MOCK_CONTENT_DIR by basename,
+# so the gh.mock URL resolves to subspace-edit.safetensors).
+CAND_SUBSPACE = {
+    "source": "github-release",
+    "url": "https://gh.mock/subspace-edit.safetensors",
+    "dest": BASE + "/abliteration_edit.safetensors",
+    "size": BLOBS["subspace-edit.safetensors"]["size"],
+    "sha256": BLOBS["subspace-edit.safetensors"]["sha256"],
+    "note": "fixture: rank-2 abliteration edit (v0.14 engine)",
+}
+CANDIDATE = {
+    "image_repo": "xcesco/efestoai-thor-qwen4",
+    "image_tag": "1.1.0-rc1",
+    "image_digest": "sha256:e5b7ae62f7b03dca9113f2c5c908ed577ae715b6cc4eb43524a71e76ab67ecd4",
+    "image_arch": "linux/arm64",
+    "pico_version": "v0.14.0",
+    "released": "2026-12-26",
+    "github_release": "https://github.com/tu95/pico-thor/releases/tag/v0.14.0",
+    "candidate": True,
+    "models_from": "1.0.1",
+    "models_note": "fixture: weights reused from the stable release (no re-download)",
+    "release_assets": {"subspace": CAND_SUBSPACE},
+    "disk": {"weights_gib": 0.01, "image_compressed_gib": 0.01,
+             "image_extracted_gib": 0.01, "temp_headroom_gib": 0.01,
+             "min_free_gib": 2},
+    "notes": "fixture: candidate v0.14.0 release (subspace, no LoRA)",
+    "required_models": {
+        "base": BASE,
+        "drafter_by_variant": {
+            "agentic-fp8": AGENT, "standard-fp8": STD,
+            "agentic-nvfp4": AGENT, "standard-nvfp4": STD}},
+}
+
 manifest = {
     "schema_version": 1,
     "product": "efestoai-thor-qwen4",
@@ -183,6 +222,7 @@ manifest = {
                          "1.0.1", REV101, "fixture stable release"),
         "1.0.0": release("sha256:edfc1d670a40a99fae7afa3465787c3b76fba2d8677dc834ca18c03f86c9e811",
                          "1.0.0", REV100, "fixture older release (rollback target)"),
+        "1.1.0-rc1": CANDIDATE,
     },
     "slots_memory_gib": {
         "unit": "GiB",
@@ -291,7 +331,18 @@ case "$url" in
     */v1/models) printf '{"data":[{"id":"%s"}]}\n' "${MOCK_ALIAS:-qwen4}"; exit 0 ;;
     */chat/completions) printf '{"choices":[{"message":{"content":"OK"}}]}\n'; exit 0 ;;
     */messages) printf '{"content":[{"type":"text","text":"OK"}]}\n'; exit 0 ;;
-    *) exit 0 ;;
+    # T02: generic basename fallback — the subspace asset URL (gh.mock, an
+    # upstream GitHub release) is served from MOCK_CONTENT_DIR like hf.mock.
+    *)
+        base="$(basename "$url")"
+        if [ -f "$MOCK_CONTENT_DIR/$base" ]; then
+            if [ -n "$out" ]; then
+                cat "$MOCK_CONTENT_DIR/$base" > "$out"
+            else
+                cat "$MOCK_CONTENT_DIR/$base"
+            fi
+        fi
+        exit 0 ;;
 esac
 MOCKEOF
 cat > "$WORK/bin/ss" <<'MOCKEOF'
@@ -361,6 +412,9 @@ st_get() { # <KEY> — .installer-state value
 env_get() { # <KEY> — install .env value
     sed -n "s/^$1=//p" "$INST_DIR/.env" 2>/dev/null | tail -1
 }
+key_token() { # T02: the token from the private key file (secrets/api-key)
+    head -n1 "$INST_DIR/secrets/api-key" 2>/dev/null | tr -d '\r'
+}
 
 BASE="Qwen4-35B-A3B-NVFP4"
 LORA="Qwen4-35B-A3B-Uncensored-LoRA"
@@ -425,12 +479,18 @@ expect_eq "efestoai-qwen4" "$(st_get CONTAINER_NAME)" "S2 state CONTAINER_NAME=e
 expect_eq "8000" "$(st_get PORT)" "S2 state PORT=8000"
 expect_eq "127.0.0.1" "$(st_get BIND)" "S2 state BIND=127.0.0.1"
 expect_eq "yes" "$(st_get TOKEN_PRESENT)" "S2 state TOKEN_PRESENT=yes"
-TOK="$(env_get PICO_API_KEY)"
+# T02 (issue #24): the token lives in the private key file, NOT in the .env.
+TOK="$(key_token)"
 if printf '%s' "$TOK" | grep -qE '^[0-9a-f]{64}$'; then
     ok "S2 token is 64 hex chars (openssl rand -hex 32)"
 else
     bad "S2 token is 64 hex chars (got '$TOK')"
 fi
+expect_perm 600 "$INST_DIR/secrets/api-key" "S2 key file is 0600"
+expect_eq "/run/secrets/api-key" "$(env_get PICO_API_KEY_FILE)" "S2 .env PICO_API_KEY_FILE=/run/secrets/api-key"
+expect_eq "$INST_DIR/secrets" "$(env_get EFESTOAI_SECRETS_DIR)" "S2 .env EFESTOAI_SECRETS_DIR=<install>/secrets"
+expect_eq "" "$(env_get PICO_API_KEY)" "S2 .env no longer carries PICO_API_KEY (migrated to the key file)"
+expect_eq "900s" "$(env_get EFESTOAI_HEALTH_START_PERIOD)" "S2 .env health start_period 900s (T02)"
 # Token never in stdout/stderr/argv (mock calls.log = every argv):
 if grep -qxF "$TOK" "$CALLS" 2>/dev/null; then
     bad "S2 token absent from mock calls.log (argv)"
@@ -487,7 +547,7 @@ run_inst fresh --non-interactive -y
 REUSE_DIR=0
 expect_rc 0 "S2 resync rc=0"
 expect_grep "idempotent resync" "S2 resync detected"
-expect_eq "$TOKEN_BEFORE" "$(env_get PICO_API_KEY)" "S2 resync preserves the token"
+expect_eq "$TOKEN_BEFORE" "$(key_token)" "S2 resync preserves the token"
 DL_N="$(printf '%s\n' "$OUT" | grep -cE 'downloading' || true)"
 expect_eq "0" "$DL_N" "S2 resync re-downloads nothing (sha cache hit)"
 
@@ -513,7 +573,7 @@ expect_rc 0 "S3 install 1.0.0 rc=0"
 expect_eq "1.0.0" "$(st_get RELEASE)" "S3 state RELEASE=1.0.0"
 expect_eq "2" "$(st_get SLOTS)" "S3 state SLOTS=2"
 expect_eq "standard-fp8" "$(st_get DRAFTER)" "S3 state DRAFTER=standard-fp8"
-TOK_V="$(env_get PICO_API_KEY)"
+TOK_V="$(key_token)"
 REUSE_DIR=1
 run_inst ver --update --non-interactive -y
 REUSE_DIR=0
@@ -521,7 +581,7 @@ expect_rc 0 "S3 update 1.0.0->1.0.1 rc=0"
 expect_eq "1.0.1" "$(st_get RELEASE)" "S3 state RELEASE=1.0.1 after update"
 expect_eq "2" "$(st_get SLOTS)" "S3 update preserves SLOTS=2"
 expect_eq "standard-fp8" "$(st_get DRAFTER)" "S3 update preserves DRAFTER"
-expect_eq "$TOK_V" "$(env_get PICO_API_KEY)" "S3 update preserves the token"
+expect_eq "$TOK_V" "$(key_token)" "S3 update preserves the token"
 if [ -d "$INST_DIR/backups" ] && [ -n "$(ls "$INST_DIR/backups" 2>/dev/null)" ]; then
     ok "S3 backup directory created"
 else
@@ -815,6 +875,132 @@ run_inst nojq --non-interactive -y
 expect_rc 0 "S11 fresh install with python3 backend (no jq) rc=0"
 expect_eq "1.0.1" "$(st_get RELEASE)" "S11 python backend state ok"
 expect_grep "source: local directory" "S11 python backend ran"
+
+# ==============================================================================
+sec "S12 T02 candidate 1.1.0-rc1: subspace asset + key file"
+# ==============================================================================
+# Fresh install of the candidate: weights REUSED from 1.0.1 (models_from),
+# LoRA NOT downloaded, subspace asset downloaded from the (mocked) upstream
+# GitHub release and sha-verified inside the base checkpoint dir.
+SUB="abliteration_edit.safetensors"
+FX_SUB_SHA="$(sha256sum "$FX/content/subspace-edit.safetensors" | awk '{print $1}')"
+run_inst cand --version 1.1.0-rc1 --non-interactive -y
+SUB_PATH="$INST_DIR/models/$BASE/$SUB"
+expect_rc 0 "S12 candidate install rc=0"
+expect_eq "1.1.0-rc1" "$(st_get RELEASE)" "S12 state RELEASE=1.1.0-rc1"
+if [ -f "$SUB_PATH" ]; then
+    ok "S12 subspace asset installed inside the base checkpoint dir"
+else
+    bad "S12 subspace asset installed inside the base checkpoint dir"
+fi
+expect_eq "$FX_SUB_SHA" "$(sha256sum "$SUB_PATH" 2>/dev/null | awk '{print $1}')" \
+    "S12 subspace sha256 verified after download"
+expect_eq "$FX_SUB_SHA" "$(cat "$INST_DIR/models/.installer-subspace" 2>/dev/null)" \
+    "S12 subspace marker records the pinned sha256"
+# LoRA retired on the candidate: not downloaded; the .env carries the
+# retirement comment instead of the PICO_LORA_DIR line.
+if grep -q "lora-adapter" "$CALLS" 2>/dev/null; then
+    bad "S12 no LoRA downloaded on the candidate"
+else
+    ok "S12 no LoRA downloaded on the candidate"
+fi
+expect_eq "" "$(env_get PICO_LORA_DIR)" "S12 .env PICO_LORA_DIR absent (retired)"
+if grep -q "PICO_LORA_DIR retired by the v0.14 engine" "$INST_DIR/.env"; then
+    ok "S12 .env carries the LoRA retirement comment"
+else
+    bad "S12 .env carries the LoRA retirement comment"
+fi
+# Download selectivity: base(4) + agent(2) = 6 hf fetches via models_from +
+# 1 subspace fetch from the release URL; the standard drafter never downloads.
+expect_eq "6" "$(count_grep "$CALLS" 'hf\.mock')" \
+    "S12 candidate downloads base(4)+agent(2) only (models_from reuse)"
+if grep -q "gh\.mock/subspace-edit.safetensors" "$CALLS" 2>/dev/null; then
+    ok "S12 subspace fetched from the release URL"
+else
+    bad "S12 subspace fetched from the release URL"
+fi
+expect_grep "subspace asset: ok" "S12 install log reports the subspace asset"
+expect_grep "abliteration:   rank-2 subspace" "S12 summary mentions the abliteration mode"
+# Key file on the candidate too (token out of the .env).
+expect_perm 600 "$INST_DIR/secrets/api-key" "S12 candidate key file is 0600"
+CAND_TOK="$(key_token)"
+
+# --- idempotent resync: nothing re-downloaded, token preserved -----------------
+REUSE_DIR=1
+run_inst cand --non-interactive -y
+REUSE_DIR=0
+expect_rc 0 "S12 candidate resync rc=0"
+expect_eq "1" "$(count_grep "$CALLS" 'gh\.mock')" \
+    "S12 resync does not re-download the subspace (sha reuse)"
+expect_eq "$CAND_TOK" "$(key_token)" "S12 resync preserves the token (key file)"
+
+# --- corruption (same size, different content): sha mismatch => re-download ----
+head -c 4096 /dev/zero | tr '\0' 'x' > "$SUB_PATH"
+REUSE_DIR=1
+run_inst cand --non-interactive -y
+REUSE_DIR=0
+expect_rc 0 "S12 corrupted subspace resync rc=0"
+expect_eq "$FX_SUB_SHA" "$(sha256sum "$SUB_PATH" | awk '{print $1}')" \
+    "S12 corrupted subspace replaced (sha re-verified)"
+
+# --- user-owned knobs preserved across resync ----------------------------------
+printf 'PICO_QWEN4_SUBSPACE=off\nPICO_CORS_ORIGIN=https://dash.example\n' >> "$INST_DIR/.env"
+REUSE_DIR=1
+run_inst cand --non-interactive -y
+REUSE_DIR=0
+expect_eq "off" "$(env_get PICO_QWEN4_SUBSPACE)" "S12 resync preserves PICO_QWEN4_SUBSPACE=off"
+expect_eq "https://dash.example" "$(env_get PICO_CORS_ORIGIN)" "S12 resync preserves PICO_CORS_ORIGIN"
+
+# --- rotation: fresh token, no resurrection of the old one ----------------------
+OLD_TOK="$CAND_TOK"
+REUSE_DIR=1
+run_inst cand --rotate-token --non-interactive -y
+REUSE_DIR=0
+expect_rc 0 "S12 rotate-token rc=0"
+NEW_TOK="$(key_token)"
+if [ -n "$NEW_TOK" ] && [ "$NEW_TOK" != "$OLD_TOK" ]; then
+    ok "S12 rotation writes a fresh token atomically"
+else
+    bad "S12 rotation writes a fresh token atomically (old and new equal or empty)"
+fi
+expect_perm 600 "$INST_DIR/secrets/api-key" "S12 rotated key file is still 0600"
+REUSE_DIR=1
+run_inst cand --non-interactive -y
+REUSE_DIR=0
+expect_eq "$NEW_TOK" "$(key_token)" "S12 resync after rotation keeps the rotated token"
+
+# --- update 1.0.1 -> 1.1.0-rc1: transactional, LoRA kept on disk ----------------
+run_inst updcand --version 1.0.1 --non-interactive -y
+expect_rc 0 "S12 pre-update install 1.0.1 rc=0"
+UPD_TOK="$(key_token)"
+REUSE_DIR=1
+run_inst updcand --update --version 1.1.0-rc1 --non-interactive -y
+REUSE_DIR=0
+expect_rc 0 "S12 update 1.0.1 -> 1.1.0-rc1 rc=0"
+expect_eq "1.1.0-rc1" "$(st_get RELEASE)" "S12 state RELEASE=1.1.0-rc1 after update"
+expect_eq "$UPD_TOK" "$(key_token)" "S12 update preserves the token"
+if [ -f "$INST_DIR/models/$LORA/lora-adapter.safetensors" ]; then
+    ok "S12 update keeps the LoRA checkpoint on disk (rollback)"
+else
+    bad "S12 update keeps the LoRA checkpoint on disk (rollback)"
+fi
+if [ -f "$INST_DIR/models/$BASE/$SUB" ]; then
+    ok "S12 update installs the subspace asset"
+else
+    bad "S12 update installs the subspace asset"
+fi
+
+# --- --check reports the subspace status (non-mutating, on the updated dir) -----
+REUSE_DIR=1
+run_inst updcand --check
+REUSE_DIR=0
+expect_rc 0 "S12 --check rc=0"
+expect_grep "subspace asset.*present \(sha256 verified\)" "S12 --check reports the subspace status"
+
+# --- dry-run on the candidate: plans the subspace, creates nothing ---------------
+run_inst canddry --version 1.1.0-rc1 --dry-run
+expect_rc 0 "S12 dry-run rc=0"
+expect_grep "subspace asset: would download" "S12 dry-run plans the subspace download"
 
 # ==============================================================================
 sec "G compose gates (real docker)"

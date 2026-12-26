@@ -744,10 +744,18 @@ env_preserved_lines() {
 }
 
 # --- token resolution -------------------------------------------------------------------------
+# key_file_path — the private API key file of an installer-managed install
+# (T02, issue #24): <install-dir>/secrets/api-key, 0600, atomic rename = hot
+# rotation without restart (the v0.14 gateway re-stats it every ~250 ms).
+key_file_path() { printf '%s/secrets/api-key' "$CFG_DIR"; }
+
 resolve_token() {
-    local existing reply=""
-    existing="$(env_get PICO_API_KEY)"
+    local existing keyfile reply=""
+    keyfile="$(key_file_path)"
     if [ "$ROTATE_TOKEN" = 1 ]; then
+        # Explicit rotation: a FRESH token, written atomically over the old
+        # one. The old token survives only in backups/ (rollback) — a later
+        # resync never resurrects it (the key file is the single source).
         CFG_TOKEN="$(gen_token)"; CFG_TOKEN_SOURCE="generated (rotated)"; return 0
     fi
     if [ -n "$API_KEY_FILE" ]; then
@@ -764,8 +772,21 @@ resolve_token() {
         CFG_TOKEN_SOURCE="stdin"
         return 0
     fi
+    # T02: the private key file is the source of truth for installer-managed
+    # installs (0600; preserved across resync/update; rotation replaces it).
+    if [ -r "$keyfile" ]; then
+        CFG_TOKEN="$(head -n1 "$keyfile" | tr -d '\r' | sed 's/^ *//; s/ *$//')"
+        if [ -n "$CFG_TOKEN" ]; then
+            CFG_TOKEN_SOURCE="key-file"
+            return 0
+        fi
+    fi
+    # Legacy backward compatibility (1.0.x installs): the token still lives
+    # in PICO_API_KEY inside the .env — preserved, then migrated to the key
+    # file by write_env/write_key_file on the next write.
+    existing="$(env_get PICO_API_KEY)"
     if [ -n "$existing" ]; then
-        CFG_TOKEN="$existing"; CFG_TOKEN_SOURCE="preserved"; return 0
+        CFG_TOKEN="$existing"; CFG_TOKEN_SOURCE="preserved (legacy .env)"; return 0
     fi
     # Dry-run never prompts: generate a throwaway token so the plan is complete.
     if [ "$NONINTERACTIVE" != 1 ] && [ "$ASSUME_YES" != 1 ] && [ "$DRY_RUN" != 1 ]; then
@@ -789,8 +810,33 @@ gen_token() {
 }
 
 # --- .env writing -------------------------------------------------------------------------------
+# write_key_file — T02 (issue #24): the API token lives in
+# <install-dir>/secrets/api-key (0600), written atomically (tmp + rename) so
+# the v0.14 gateway hot-reload (~250 ms mtime check) picks rotations up
+# without a restart and no KV-cache loss. No-op when the file already holds
+# the token. deploy/docker-compose.yml mounts <install-dir>/secrets at
+# /run/secrets:ro and the .env points PICO_API_KEY_FILE at it.
+write_key_file() {
+    local dir f tmp
+    dir="$CFG_DIR/secrets"
+    f="$(key_file_path)"
+    mkdir -p "$dir" || die "cannot create $dir"
+    if [ -f "$f" ] && [ "$(head -n1 "$f" | tr -d '\r')" = "$CFG_TOKEN" ]; then
+        return 0
+    fi
+    tmp="$f.tmp.$$"
+    (
+        umask 077
+        printf '%s\n' "$CFG_TOKEN" > "$tmp"
+        chmod 600 "$tmp"
+        mv "$tmp" "$f"
+    )
+    log "wrote $f (0600; token source: $CFG_TOKEN_SOURCE)"
+}
+
 write_env() {
     local f tmp preserved lora_line
+    local old_sub="" old_alpha="" old_cors="" old_remote="" old_body="" old_sse=""
     f="$(env_file "$CFG_DIR")"
     preserved="$(env_preserved_lines)"
     tmp="$f.tmp.$$"
@@ -804,6 +850,18 @@ write_env() {
         lora_line="# PICO_LORA_DIR retired by the v0.14 engine (--lora removed): abliteration runs"
         lora_line="$lora_line through the rank-2 subspace (PICO_QWEN4_SUBSPACE / auto-detect)"
     fi
+    # T02: user-owned engine knobs are NOT managed by the installer — a value
+    # the operator set in the current .env (subspace path/alpha, CORS origin,
+    # remote image URLs, body/SSE limits) is preserved verbatim on rewrite
+    # ("non modificare un valore senza ragione"). Empty = engine default.
+    old_sub="$(env_get PICO_QWEN4_SUBSPACE)"
+    [ -n "$old_sub" ] || old_sub="$(env_get PICO_SUBSPACE)"
+    old_alpha="$(env_get PICO_QWEN4_SUBSPACE_ALPHA)"
+    [ -n "$old_alpha" ] || old_alpha="$(env_get PICO_SUBSPACE_ALPHA)"
+    old_cors="$(env_get PICO_CORS_ORIGIN)"
+    old_remote="$(env_get PICO_ALLOW_REMOTE_IMAGE_URLS)"
+    old_body="$(env_get PICO_MAX_BODY_MB)"
+    old_sse="$(env_get PICO_MAX_SSE_CLIENTS)"
     (
         umask 077
         cat > "$tmp" <<EOF
@@ -820,11 +878,15 @@ EFESTOAI_IMAGE=$CFG_IMAGE
 EFESTOAI_BIND=$CFG_BIND
 EFESTOAI_PORT=$CFG_PORT
 EFESTOAI_MODELS_DIR=$CFG_MODELS_DIR
+EFESTOAI_SECRETS_DIR=$CFG_DIR/secrets
 EFESTOAI_RESTART_POLICY=unless-stopped
 EFESTOAI_HEALTH_INTERVAL=60s
 EFESTOAI_HEALTH_TIMEOUT=5s
 EFESTOAI_HEALTH_RETRIES=5
-EFESTOAI_HEALTH_START_PERIOD=480s
+# T02 (issue #24): 900s — the observed cold-load + warmup window is ~16-17 min
+# under GPU contention (weights 431.97 s); failures inside start_period do not
+# count toward retries, so 900s + 5x60s slack covers it.
+EFESTOAI_HEALTH_START_PERIOD=900s
 
 # --- engine (Pico) ---
 # Container-internal paths: the host models directory is EFESTOAI_MODELS_DIR,
@@ -833,7 +895,20 @@ PICO_HOST=0.0.0.0
 # Container-internal port (distinct from the published host port EFESTOAI_PORT).
 PICO_PORT=8000
 PICO_ALIAS=$CFG_ALIAS
-PICO_API_KEY=$CFG_TOKEN
+# T02 (issue #24): the token moved OUT of the .env into the private key file
+# (secrets/api-key, 0600, atomic rotation) — the v0.14 gateway prefers the
+# key file and hot-reloads it. PICO_API_KEY is no longer emitted; legacy
+# installs are migrated by resolve_token (key-file-first) on the next write.
+PICO_API_KEY_FILE=/run/secrets/api-key
+# v0.14 abliteration knobs (T02). Empty = engine default: the entrypoint
+# auto-detects <model-dir>/abliteration_edit.safetensors; set PICO_QWEN4_SUBSPACE=off
+# for standard mode. User-set values are preserved across resync/update.
+PICO_QWEN4_SUBSPACE=$old_sub
+PICO_QWEN4_SUBSPACE_ALPHA=$old_alpha
+PICO_CORS_ORIGIN=$old_cors
+PICO_ALLOW_REMOTE_IMAGE_URLS=$old_remote
+PICO_MAX_BODY_MB=$old_body
+PICO_MAX_SSE_CLIENTS=$old_sse
 PICO_MODEL_DIR=/models/$ROLE_BASE_MODEL
 PICO_DFLASH2_DIR=/models/$CFG_DRAFTER_CKPT
 $lora_line
@@ -988,12 +1063,11 @@ ensure_subspace() {
         return 0
     fi
     mkdir -p "$(dirname "$dir/$dest")"
-    # Idempotent reuse: marker + size + (cheap) sha check.
+    # Idempotent reuse: size match + sha256 verify on EVERY run (the asset is
+    # ~421 KiB — hashing is cheap and catches external corruption even when a
+    # stale marker would otherwise vouch for the file). The marker records the
+    # pinned sha256 for operators (--check hashes directly).
     if [ -f "$dir/$dest" ] && [ "$(stat -c %s "$dir/$dest" 2>/dev/null || echo 0)" = "$fsize" ]; then
-        if [ -f "$marker" ] && [ "$(cat "$marker" 2>/dev/null)" = "$fsha" ]; then
-            log "subspace asset: ok (already installed at the pinned sha256 — reuse)"
-            return 0
-        fi
         sum="$(sha_of "$dir/$dest")"
         if [ "$sum" = "$fsha" ]; then
             printf '%s\n' "$fsha" > "$marker"
@@ -1154,6 +1228,11 @@ summary() {
     log "slots:          $CFG_SLOTS x 262144 ctx (~$(slot_memory_gib "$CFG_SLOTS") GiB GPU-subtotal, measured)"
     log "install dir:    $CFG_DIR"
     log "config:         $CFG_DIR/.env (0600; API token $token_note)"
+    # T02 (issue #24): the token lives in the private key file, not the .env.
+    log "api key:        $(key_file_path) (0600; hot-rotatable — atomic rename, no restart)"
+    if has_subspace_asset; then
+        log "abliteration:   rank-2 subspace (auto-detect; PICO_QWEN4_SUBSPACE=off = standard mode)"
+    fi
     log "models:         $CFG_MODELS_DIR ($(required_models | tr '\n' ' '))"
     log "start/stop:     cd $CFG_DIR && docker compose up -d | docker compose down"
     log "logs:           cd $CFG_DIR && docker compose logs -f"
@@ -1439,6 +1518,7 @@ do_install() {
     mkdir -p "$CFG_DIR" "$CFG_MODELS_DIR"
     ensure_image
     write_env
+    write_key_file
     cp "$COMPOSE_SRC" "$CFG_DIR/docker-compose.yml"
     cp "$MANIFEST_FILE" "$CFG_DIR/install-manifest.json"
     for name in $(required_models); do
@@ -1582,7 +1662,7 @@ do_update_body() {
     ts="$(date -u +%Y%m%dT%H%M%SZ)"
     backup="$CFG_DIR/backups/$ts"
     mkdir -p "$backup"
-    for f in .env docker-compose.yml install-manifest.json .installer-state; do
+    for f in .env docker-compose.yml install-manifest.json .installer-state secrets/api-key; do
         [ -e "$CFG_DIR/$f" ] && cp -p "$CFG_DIR/$f" "$backup/"
     done
     log "backup: $backup"
@@ -1597,6 +1677,7 @@ do_update_body() {
     # 2. Write the new .env (token/config/custom keys preserved), then recreate.
     old_image="$(sed -n 's/^EFESTOAI_IMAGE=//p' "$backup/.env" 2>/dev/null | tail -1)"
     write_env
+    write_key_file
     if [ "$NO_START" = 1 ]; then
         log "--no-start: new configuration is on disk; the RUNNING service was not touched."
         log "  Apply it with: cd $CFG_DIR && docker compose up -d"
@@ -1624,7 +1705,7 @@ do_update_body() {
 
 restore_backup() {
     local backup="$1" f
-    for f in .env docker-compose.yml install-manifest.json .installer-state; do
+    for f in .env docker-compose.yml install-manifest.json .installer-state secrets/api-key; do
         [ -e "$backup/$f" ] && cp -p "$backup/$f" "$CFG_DIR/$f"
     done
     log "restored configuration from $backup"
@@ -1694,7 +1775,7 @@ do_configure() {
     ts="$(date -u +%Y%m%dT%H%M%SZ)"
     backup="$CFG_DIR/backups/$ts"
     mkdir -p "$backup"
-    for f in .env docker-compose.yml install-manifest.json .installer-state; do
+    for f in .env docker-compose.yml install-manifest.json .installer-state secrets/api-key; do
         [ -e "$CFG_DIR/$f" ] && cp -p "$CFG_DIR/$f" "$backup/"
     done
     # Download/verify BEFORE stopping the service (previously downloaded
@@ -1705,6 +1786,7 @@ do_configure() {
     maybe_ensure_subspace
     ensure_image
     write_env
+    write_key_file
     cp "$COMPOSE_SRC" "$CFG_DIR/docker-compose.yml"
     cp "$MANIFEST_FILE" "$CFG_DIR/install-manifest.json"
     if [ "$NO_START" = 1 ]; then
