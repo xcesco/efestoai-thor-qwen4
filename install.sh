@@ -52,7 +52,7 @@ DEF_DIR="./efestoai-thor-qwen4"
 DEF_CONTAINER="efestoai-qwen4"
 DEF_ALIAS="qwen4"
 DEF_PORT="8000"
-DEF_BIND="127.0.0.1"
+DEF_BIND="0.0.0.0"
 DEF_SLOTS="4"
 DEF_PROJECT="efestoai-qwen4"
 DEF_VARIANT="agentic-fp8"
@@ -150,7 +150,8 @@ Options (non-secret parameters; the token is NOT an option — see below):
   --project-name P      Compose project name (default efestoai-qwen4)
   --alias A             Model alias served by the API (default qwen4)
   --port P              Host HTTP port (default 8000)
-  --bind B              Host bind address (default 127.0.0.1; LAN needs a token)
+  --bind B              Host bind address (default 0.0.0.0; LAN needs a token).
+                         Use 127.0.0.1 for localhost-only access.
   --slots N             Concurrency slots (default 4; the menu shows measured
                         GPU-subtotal memory per option)
   --models-dir D        Models directory (default <dir>/models; relative paths
@@ -685,6 +686,12 @@ load_state() { # <dir> — populates CFG_* from .installer-state; rc 1 if absent
             IMAGE_REPO) CFG_IMAGE_REPO="$v" ;;
         esac
     done < "$f"
+    # Older or incomplete state must not widen an existing listener.
+    if [ -z "$(state_get BIND)" ]; then
+        CFG_BIND="$(env_get EFESTOAI_BIND)"
+        [ -n "$CFG_BIND" ] || CFG_BIND="$(env_get PICO_BIND)"
+        CFG_BIND="${CFG_BIND:-127.0.0.1}"
+    fi
     return 0
 }
 
@@ -1222,7 +1229,11 @@ summary() {
     log ""
     log "================ installation summary ================"
     log "release:        $CFG_RELEASE (image $CFG_IMAGE)"
-    log "URL:            http://$host:$CFG_PORT/   (dashboard + API)"
+    log "URL:            http://$host:$CFG_PORT/   (local dashboard + API)"
+    log "host bind:      $CFG_BIND:$CFG_PORT"
+    case "$CFG_BIND" in
+        0.0.0.0|"::") log "LAN access:     http://<Thor-LAN-IP>:$CFG_PORT/ (trusted network; use API key)" ;;
+    esac
     log "model alias:    $CFG_ALIAS"
     log "drafter:        $CFG_VARIANT (PICO_DFLASH2_DIR=/models/$CFG_DRAFTER_CKPT, PICO_DF2_NVFP4=$CFG_DF2_NVFP4, PICO_DF2_LM_HEAD_NVFP4=$CFG_DF2_LMHEAD_NVFP4)"
     log "slots:          $CFG_SLOTS x 262144 ctx (~$(slot_memory_gib "$CFG_SLOTS") GiB GPU-subtotal, measured)"
@@ -1456,7 +1467,7 @@ interactive_setup() {
     ask CFG_PROJECT "Compose project name" "$proj_def"
     ask CFG_ALIAS "API model alias" "$CFG_ALIAS"
     ask CFG_PORT "Host HTTP port" "$CFG_PORT"
-    ask CFG_BIND "Host bind (127.0.0.1 = localhost only)" "$CFG_BIND"
+    ask CFG_BIND "Host bind (0.0.0.0 = all interfaces; 127.0.0.1 = local only)" "$CFG_BIND"
     menu_slots "$CFG_SLOTS"
     menu_drafter "$CFG_VARIANT"
 }
@@ -1553,7 +1564,13 @@ adopt_legacy_install() {
     cname="$(env_get EFESTOAI_CONTAINER_NAME)"; [ -n "$cname" ] || cname="$(env_get PICO_CONTAINER_NAME)"
     mdir="$(env_get EFESTOAI_MODELS_DIR)"; [ -n "$mdir" ] || mdir="$(env_get PICO_MODELS_DIR)"
     [ -n "$img" ] && CFG_IMAGE="$img"
-    [ -n "$bind" ] && CFG_BIND="$bind"
+    # An unconfigured legacy checkout used the old localhost-only default.
+    # Retain it unless the user explicitly requests a different bind.
+    if [ -n "$BIND_OPT" ]; then
+        CFG_BIND="$BIND_OPT"
+    else
+        CFG_BIND="${bind:-127.0.0.1}"
+    fi
     [ -n "$port" ] && CFG_PORT="$port"
     [ -n "$cname" ] && CFG_CONTAINER="$cname"
     if [ -n "$mdir" ]; then
@@ -1722,7 +1739,7 @@ do_configure() {
         cur_variant="$(state_variant_or_default)"
         cur_slots="$(state_get SLOTS)"; [ -n "$cur_slots" ] || cur_slots="$DEF_SLOTS"
         cur_port="$(state_get PORT)"; [ -n "$cur_port" ] || cur_port="$DEF_PORT"
-        cur_bind="$(state_get BIND)"; [ -n "$cur_bind" ] || cur_bind="$DEF_BIND"
+        cur_bind="$CFG_BIND"
         cur_alias="$(state_get ALIAS)"; [ -n "$cur_alias" ] || cur_alias="$DEF_ALIAS"
         apply_options_to_config   # flags win over the state
     elif [ -f "$(env_file "$CFG_DIR")" ]; then

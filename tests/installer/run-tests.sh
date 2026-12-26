@@ -477,7 +477,9 @@ expect_eq "agentic-fp8" "$(st_get DRAFTER)" "S2 state DRAFTER=agentic-fp8 (defau
 expect_eq "4" "$(st_get SLOTS)" "S2 state SLOTS=4 (default)"
 expect_eq "efestoai-qwen4" "$(st_get CONTAINER_NAME)" "S2 state CONTAINER_NAME=efestoai-qwen4"
 expect_eq "8000" "$(st_get PORT)" "S2 state PORT=8000"
-expect_eq "127.0.0.1" "$(st_get BIND)" "S2 state BIND=127.0.0.1"
+expect_eq "0.0.0.0" "$(st_get BIND)" "S2 state BIND=0.0.0.0"
+expect_eq "0.0.0.0" "$(env_get EFESTOAI_BIND)" "S2 .env EFESTOAI_BIND=0.0.0.0"
+expect_grep "LAN access:" "S2 summary includes LAN access"
 expect_eq "yes" "$(st_get TOKEN_PRESENT)" "S2 state TOKEN_PRESENT=yes"
 # T02 (issue #24): the token lives in the private key file, NOT in the .env.
 TOK="$(key_token)"
@@ -548,6 +550,7 @@ REUSE_DIR=0
 expect_rc 0 "S2 resync rc=0"
 expect_grep "idempotent resync" "S2 resync detected"
 expect_eq "$TOKEN_BEFORE" "$(key_token)" "S2 resync preserves the token"
+expect_eq "0.0.0.0" "$(st_get BIND)" "S2 resync preserves LAN bind"
 DL_N="$(printf '%s\n' "$OUT" | grep -cE 'downloading' || true)"
 expect_eq "0" "$DL_N" "S2 resync re-downloads nothing (sha cache hit)"
 
@@ -568,7 +571,7 @@ expect_eq "1" "$UP_N2" "S3 no-op did NOT restart the service"
 
 # 1.0.0 -> 1.0.1 with preservation of token/slots/drafter/port.
 run_inst ver --version 1.0.0 --slots 2 --drafter standard-fp8 --port 8123 \
-           --non-interactive -y
+           --bind 127.0.0.1 --non-interactive -y
 expect_rc 0 "S3 install 1.0.0 rc=0"
 expect_eq "1.0.0" "$(st_get RELEASE)" "S3 state RELEASE=1.0.0"
 expect_eq "2" "$(st_get SLOTS)" "S3 state SLOTS=2"
@@ -594,6 +597,18 @@ else
     bad "S3 backup contains .env"
 fi
 expect_eq "8123" "$(env_get EFESTOAI_PORT)" "S3 update keeps EFESTOAI_PORT=8123"
+expect_eq "127.0.0.1" "$(st_get BIND)" "S3 update preserves explicit localhost-only bind"
+expect_eq "127.0.0.1" "$(env_get EFESTOAI_BIND)" "S3 .env remains localhost-only"
+# Existing legacy checkout without an explicit bind must remain localhost-only.
+run_inst legacybind --non-interactive -y
+expect_rc 0 "S3 legacy bind fixture initial install"
+rm -f "$INST_DIR/.installer-state"
+sed -i '/^EFESTOAI_BIND=/d; /^PICO_BIND=/d' "$INST_DIR/.env"
+REUSE_DIR=1
+run_inst legacybind --non-interactive -y
+REUSE_DIR=0
+expect_rc 0 "S3 legacy adoption without bind rc=0"
+expect_eq "127.0.0.1" "$(st_get BIND)" "S3 legacy adoption retains localhost-only default"
 
 # rollback: compose up fails => restore + rc 1; retry succeeds.
 run_inst rb --version 1.0.0 --non-interactive -y
@@ -780,23 +795,26 @@ expect_rc 1 "S8 --version 2.0.0-rc1 rejected"
 # ==============================================================================
 sec "S9 configure: change, rollback, no-change"
 # ==============================================================================
-run_inst cfg --non-interactive -y
+run_inst cfg --bind 127.0.0.1 --non-interactive -y
 INST_ENV="MOCK_COMPOSE_UP_FAIL=1"
 REUSE_DIR=1
-run_inst cfg --configure --slots 2 --non-interactive -y
+run_inst cfg --configure --slots 2 --bind 0.0.0.0 --non-interactive -y
 REUSE_DIR=0
 expect_rc 1 "S9 configure rollback rc=1"
 expect_grep "rolled back" "S9 configure rollback message"
 expect_eq "4" "$(st_get SLOTS)" "S9 rollback restored SLOTS=4"
+expect_eq "127.0.0.1" "$(env_get EFESTOAI_BIND)" "S9 rollback restored localhost-only bind"
 INST_ENV=""
 REUSE_DIR=1
-run_inst cfg --configure --slots 2 --non-interactive -y
+run_inst cfg --configure --slots 2 --bind 0.0.0.0 --non-interactive -y
 REUSE_DIR=0
 expect_rc 0 "S9 configure rc=0"
 expect_eq "2" "$(st_get SLOTS)" "S9 configure applied SLOTS=2"
 expect_eq "2" "$(env_get PICO_MAX_SLOTS)" "S9 configure wrote PICO_MAX_SLOTS=2"
+expect_eq "0.0.0.0" "$(st_get BIND)" "S9 configure explicitly enables LAN access"
+expect_eq "0.0.0.0" "$(env_get EFESTOAI_BIND)" "S9 configure wrote LAN bind"
 REUSE_DIR=1
-run_inst cfg --configure --slots 2 --non-interactive -y
+run_inst cfg --configure --slots 2 --bind 0.0.0.0 --non-interactive -y
 REUSE_DIR=0
 expect_rc 0 "S9 configure no-change rc=0"
 expect_grep "nothing to reconfigure" "S9 configure no-change message"
