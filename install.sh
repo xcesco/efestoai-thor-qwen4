@@ -9,7 +9,10 @@
 #
 #   <dir>/docker-compose.yml    deploy-only compose (single service, no profiles)
 #   <dir>/.env                  deployment + engine config (0600, holds the token)
-#   <dir>/models/               checkpoint + selected DFlash2 drafter + LoRA
+#   <dir>/models/               checkpoint + selected DFlash2 drafter (+ LoRA on
+#                               pre-v0.14 releases; + the rank-2 subspace asset
+#                               on v0.14 candidate releases — GitHub release
+#                               asset, sha256-verified, atomic download)
 #   <dir>/install-manifest.json pinned release manifest (copy)
 #   <dir>/.installer-state      machine-readable install record (no secrets)
 #
@@ -32,7 +35,7 @@
 # 0600 curl-config file, never on the command line).
 set -euo pipefail
 
-SCRIPT_VERSION="1.0.0"
+SCRIPT_VERSION="1.1.0"
 
 # --- distribution source -----------------------------------------------------
 REPO="xcesco/efestoai-thor-qwen4"
@@ -42,7 +45,7 @@ HF_BASE="${EFESTOAI_HF_BASE:-https://huggingface.co}"
 # Pinned checksum of install-manifest.json at $SOURCE_REF. Release checklist
 # (reports/one-command-installer/REPORT.md): regenerate the manifest, then
 # update this constant in install.sh in the SAME commit.
-MANIFEST_SHA256="414e4cb018a9b3125e5d4a50d5e0e5c7a28109ab3ad73c9c495bf5b1fc4abc19"
+MANIFEST_SHA256="c48e208aa2d25474474dc069940897b94049d44df8d6fba24868ed8bc22794f4"
 
 # --- defaults ------------------------------------------------------------------
 DEF_DIR="./efestoai-thor-qwen4"
@@ -132,8 +135,14 @@ Modes:
 
 Release selection:
   --version V      Install/update to a specific manifest release (e.g.
-                   1.0.0 or 1.0.1). Fails clearly on unknown/incomplete
-                   releases. Default: the manifest's stable release.
+                   1.0.0, 1.0.1 or the 1.1.0-rc1 candidate). Fails clearly
+                   on unknown/incomplete releases. Default: the manifest's
+                   stable release. The 1.1.0-rc1 candidate (Pico v0.14.0)
+                   reuses the 1.0.1 checkpoint pins (models_from) and
+                   downloads the rank-2 abliteration subspace asset
+                   (qwen4-abliteration_edit.safetensors, 421 KiB, sha256-
+                   verified) from the upstream GitHub release — the LoRA is
+                   no longer required (kept on disk for rollback).
 
 Options (non-secret parameters; the token is NOT an option — see below):
   --dir DIR             Installation directory (default ./efestoai-thor-qwen4)
@@ -284,10 +293,13 @@ elif isinstance(d, list):
 }
 
 # m_files <release> <model> — TSV lines: relpath \t size \t sha256.
+# Resolves through models_from (T02: a release may reuse another release's
+# pinned weights instead of duplicating the file list).
 m_files() {
-    local rel="$1" name="$2"
+    local rel="$1" name="$2" eff
+    eff="$(release_from "$rel")"
     if command -v jq >/dev/null 2>&1; then
-        jq -r --arg r "$rel" --arg n "$name" \
+        jq -r --arg r "$eff" --arg n "$name" \
             '.releases[$r].models[$n].files | to_entries[] | [.key, .value.size, .value.sha256] | @tsv' \
             "$MANIFEST_FILE"
     else
@@ -297,7 +309,7 @@ d = json.load(open(sys.argv[1]))
 files = d["releases"][sys.argv[2]]["models"][sys.argv[3]]["files"]
 for k in sorted(files):
     print("%s\t%s\t%s" % (k, files[k]["size"], files[k]["sha256"]))
-' "$MANIFEST_FILE" "$rel" "$name"
+' "$MANIFEST_FILE" "$eff" "$name"
     fi
 }
 
@@ -368,11 +380,25 @@ print("true" if sys.argv[2] in d["releases"] else "false")
     done
     v="$(m_get ".releases[\"$CFG_RELEASE\"].disk.min_free_gib" releases "$CFG_RELEASE" disk min_free_gib)"
     [ -n "$v" ] && [ "$v" != "null" ] || die "release $CFG_RELEASE incomplete: missing disk budget"
-    for role in base lora; do
-        v="$(m_get ".releases[\"$CFG_RELEASE\"].required_models.$role" releases "$CFG_RELEASE" required_models "$role")"
+    # Required roles (T02): base always; lora only for pre-v0.14 releases
+    # (the v0.14 engine removed --lora — a release declaring a subspace
+    # release asset does not require the LoRA); the subspace asset itself is
+    # validated field-by-field when declared.
+    v="$(m_get ".releases[\"$CFG_RELEASE\"].required_models.base" releases "$CFG_RELEASE" required_models base)"
+    [ -n "$v" ] && [ "$v" != "null" ] ||
+        die "release $CFG_RELEASE incomplete: missing required_models.base"
+    if ! has_subspace_asset; then
+        v="$(m_get ".releases[\"$CFG_RELEASE\"].required_models.lora" releases "$CFG_RELEASE" required_models lora)"
         [ -n "$v" ] && [ "$v" != "null" ] ||
-            die "release $CFG_RELEASE incomplete: missing required_models.$role"
-    done
+            die "release $CFG_RELEASE incomplete: missing required_models.lora (no subspace asset either)"
+    fi
+    if has_subspace_asset; then
+        for f in url dest size sha256; do
+            v="$(release_subspace_field "$f")"
+            [ -n "$v" ] && [ "$v" != "null" ] ||
+                die "release $CFG_RELEASE incomplete: release_assets.subspace.$f missing"
+        done
+    fi
     n="$(m_list '.drafter_variants | keys_unsorted[]' drafter_variants | wc -l)"
     [ "${n:-0}" -ge 1 ] 2>/dev/null || die "manifest incomplete: no drafter variants"
 }
@@ -388,12 +414,47 @@ variant_field() { # <variant> <field>
 
 variant_checkpoint() { variant_field "$1" checkpoint; }
 
+# release_from <release> — the release whose .models section applies. T02
+# (issue #24): a release may declare "models_from": <other release> when the
+# checkpoint pins are UNCHANGED (the 1.1.0-rc1 candidate reuses the 1.0.1
+# weights — no re-download, no duplicated sha256 lists). One level only.
+release_from() {
+    local src
+    src="$(m_get ".releases[\"$1\"].models_from" releases "$1" models_from)"
+    if [ -n "$src" ] && [ "$src" != "null" ]; then printf '%s' "$src"; else printf '%s' "$1"; fi
+}
+
 release_model() { # <release> <model-name> <field>
     m_get ".releases[\"$1\"].models[\"$2\"].$3" releases "$1" models "$2" "$3"
 }
 
-release_required() { # <base|lora>
+# release_model_from <release> <model-name> <field> — as release_model but
+# resolving through models_from (T02: candidate release reuses old pins).
+release_model_from() {
+    local src
+    src="$(release_from "$1")"
+    [ "$src" = "$1" ] && { release_model "$1" "$2" "$3"; return 0; }
+    release_model "$src" "$2" "$3"
+}
+
+release_required() { # <base|lora|subspace-role...>
     m_get ".releases[\"$CFG_RELEASE\"].required_models.$1" releases "$CFG_RELEASE" required_models "$1"
+}
+
+# release_subspace_field <field> — the current release's subspace release
+# asset field (release_assets.subspace.<field>); empty/null when the release
+# declares no subspace (pre-v0.14 releases: the LoRA era). T02 (issue #24):
+# the asset comes from the UPSTREAM GITHUB RELEASE, not from HF — the
+# installer must not assume every model arrives from huggingface.co.
+release_subspace_field() {
+    m_get ".releases[\"$CFG_RELEASE\"].release_assets.subspace.$1" \
+        releases "$CFG_RELEASE" release_assets subspace "$1"
+}
+
+has_subspace_asset() {
+    local v
+    v="$(release_subspace_field sha256)"
+    [ -n "$v" ] && [ "$v" != "null" ]
 }
 
 drafter_checkpoint_for() { # <variant> -> checkpoint name for the current release
@@ -683,10 +744,18 @@ env_preserved_lines() {
 }
 
 # --- token resolution -------------------------------------------------------------------------
+# key_file_path — the private API key file of an installer-managed install
+# (T02, issue #24): <install-dir>/secrets/api-key, 0600, atomic rename = hot
+# rotation without restart (the v0.14 gateway re-stats it every ~250 ms).
+key_file_path() { printf '%s/secrets/api-key' "$CFG_DIR"; }
+
 resolve_token() {
-    local existing reply=""
-    existing="$(env_get PICO_API_KEY)"
+    local existing keyfile reply=""
+    keyfile="$(key_file_path)"
     if [ "$ROTATE_TOKEN" = 1 ]; then
+        # Explicit rotation: a FRESH token, written atomically over the old
+        # one. The old token survives only in backups/ (rollback) — a later
+        # resync never resurrects it (the key file is the single source).
         CFG_TOKEN="$(gen_token)"; CFG_TOKEN_SOURCE="generated (rotated)"; return 0
     fi
     if [ -n "$API_KEY_FILE" ]; then
@@ -703,8 +772,21 @@ resolve_token() {
         CFG_TOKEN_SOURCE="stdin"
         return 0
     fi
+    # T02: the private key file is the source of truth for installer-managed
+    # installs (0600; preserved across resync/update; rotation replaces it).
+    if [ -r "$keyfile" ]; then
+        CFG_TOKEN="$(head -n1 "$keyfile" | tr -d '\r' | sed 's/^ *//; s/ *$//')"
+        if [ -n "$CFG_TOKEN" ]; then
+            CFG_TOKEN_SOURCE="key-file"
+            return 0
+        fi
+    fi
+    # Legacy backward compatibility (1.0.x installs): the token still lives
+    # in PICO_API_KEY inside the .env — preserved, then migrated to the key
+    # file by write_env/write_key_file on the next write.
+    existing="$(env_get PICO_API_KEY)"
     if [ -n "$existing" ]; then
-        CFG_TOKEN="$existing"; CFG_TOKEN_SOURCE="preserved"; return 0
+        CFG_TOKEN="$existing"; CFG_TOKEN_SOURCE="preserved (legacy .env)"; return 0
     fi
     # Dry-run never prompts: generate a throwaway token so the plan is complete.
     if [ "$NONINTERACTIVE" != 1 ] && [ "$ASSUME_YES" != 1 ] && [ "$DRY_RUN" != 1 ]; then
@@ -728,11 +810,58 @@ gen_token() {
 }
 
 # --- .env writing -------------------------------------------------------------------------------
+# write_key_file — T02 (issue #24): the API token lives in
+# <install-dir>/secrets/api-key (0600), written atomically (tmp + rename) so
+# the v0.14 gateway hot-reload (~250 ms mtime check) picks rotations up
+# without a restart and no KV-cache loss. No-op when the file already holds
+# the token. deploy/docker-compose.yml mounts <install-dir>/secrets at
+# /run/secrets:ro and the .env points PICO_API_KEY_FILE at it.
+write_key_file() {
+    local dir f tmp
+    dir="$CFG_DIR/secrets"
+    f="$(key_file_path)"
+    mkdir -p "$dir" || die "cannot create $dir"
+    if [ -f "$f" ] && [ "$(head -n1 "$f" | tr -d '\r')" = "$CFG_TOKEN" ]; then
+        return 0
+    fi
+    tmp="$f.tmp.$$"
+    (
+        umask 077
+        printf '%s\n' "$CFG_TOKEN" > "$tmp"
+        chmod 600 "$tmp"
+        mv "$tmp" "$f"
+    )
+    log "wrote $f (0600; token source: $CFG_TOKEN_SOURCE)"
+}
+
 write_env() {
-    local f tmp preserved
+    local f tmp preserved lora_line
+    local old_sub="" old_alpha="" old_cors="" old_remote="" old_body="" old_sse=""
     f="$(env_file "$CFG_DIR")"
     preserved="$(env_preserved_lines)"
     tmp="$f.tmp.$$"
+    # T02 (issue #24): pre-v0.14 releases keep the PICO_LORA_DIR line; a
+    # release with a subspace release asset (1.1.0-rc1) gets a retirement
+    # comment instead — the v0.14 engine removed --lora and the LoRA
+    # checkpoint stays on disk for rollback (never pruned).
+    if [ -n "$ROLE_LORA_MODEL" ] && [ "$ROLE_LORA_MODEL" != "null" ]; then
+        lora_line="PICO_LORA_DIR=/models/$ROLE_LORA_MODEL"
+    else
+        lora_line="# PICO_LORA_DIR retired by the v0.14 engine (--lora removed): abliteration runs"
+        lora_line="$lora_line through the rank-2 subspace (PICO_QWEN4_SUBSPACE / auto-detect)"
+    fi
+    # T02: user-owned engine knobs are NOT managed by the installer — a value
+    # the operator set in the current .env (subspace path/alpha, CORS origin,
+    # remote image URLs, body/SSE limits) is preserved verbatim on rewrite
+    # ("non modificare un valore senza ragione"). Empty = engine default.
+    old_sub="$(env_get PICO_QWEN4_SUBSPACE)"
+    [ -n "$old_sub" ] || old_sub="$(env_get PICO_SUBSPACE)"
+    old_alpha="$(env_get PICO_QWEN4_SUBSPACE_ALPHA)"
+    [ -n "$old_alpha" ] || old_alpha="$(env_get PICO_SUBSPACE_ALPHA)"
+    old_cors="$(env_get PICO_CORS_ORIGIN)"
+    old_remote="$(env_get PICO_ALLOW_REMOTE_IMAGE_URLS)"
+    old_body="$(env_get PICO_MAX_BODY_MB)"
+    old_sse="$(env_get PICO_MAX_SSE_CLIENTS)"
     (
         umask 077
         cat > "$tmp" <<EOF
@@ -749,11 +878,15 @@ EFESTOAI_IMAGE=$CFG_IMAGE
 EFESTOAI_BIND=$CFG_BIND
 EFESTOAI_PORT=$CFG_PORT
 EFESTOAI_MODELS_DIR=$CFG_MODELS_DIR
+EFESTOAI_SECRETS_DIR=$CFG_DIR/secrets
 EFESTOAI_RESTART_POLICY=unless-stopped
 EFESTOAI_HEALTH_INTERVAL=60s
 EFESTOAI_HEALTH_TIMEOUT=5s
 EFESTOAI_HEALTH_RETRIES=5
-EFESTOAI_HEALTH_START_PERIOD=480s
+# T02 (issue #24): 900s — the observed cold-load + warmup window is ~16-17 min
+# under GPU contention (weights 431.97 s); failures inside start_period do not
+# count toward retries, so 900s + 5x60s slack covers it.
+EFESTOAI_HEALTH_START_PERIOD=900s
 
 # --- engine (Pico) ---
 # Container-internal paths: the host models directory is EFESTOAI_MODELS_DIR,
@@ -762,10 +895,23 @@ PICO_HOST=0.0.0.0
 # Container-internal port (distinct from the published host port EFESTOAI_PORT).
 PICO_PORT=8000
 PICO_ALIAS=$CFG_ALIAS
-PICO_API_KEY=$CFG_TOKEN
+# T02 (issue #24): the token moved OUT of the .env into the private key file
+# (secrets/api-key, 0600, atomic rotation) — the v0.14 gateway prefers the
+# key file and hot-reloads it. PICO_API_KEY is no longer emitted; legacy
+# installs are migrated by resolve_token (key-file-first) on the next write.
+PICO_API_KEY_FILE=/run/secrets/api-key
+# v0.14 abliteration knobs (T02). Empty = engine default: the entrypoint
+# auto-detects <model-dir>/abliteration_edit.safetensors; set PICO_QWEN4_SUBSPACE=off
+# for standard mode. User-set values are preserved across resync/update.
+PICO_QWEN4_SUBSPACE=$old_sub
+PICO_QWEN4_SUBSPACE_ALPHA=$old_alpha
+PICO_CORS_ORIGIN=$old_cors
+PICO_ALLOW_REMOTE_IMAGE_URLS=$old_remote
+PICO_MAX_BODY_MB=$old_body
+PICO_MAX_SSE_CLIENTS=$old_sse
 PICO_MODEL_DIR=/models/$ROLE_BASE_MODEL
 PICO_DFLASH2_DIR=/models/$CFG_DRAFTER_CKPT
-PICO_LORA_DIR=/models/$ROLE_LORA_MODEL
+$lora_line
 PICO_MAX_SLOTS=$CFG_SLOTS
 PICO_MAX_CONTEXT=262144
 PICO_DENSE_DTYPE=fp8
@@ -806,8 +952,8 @@ ensure_model() {
     local name="$1"
     local repo rev dir marker_file pinned suffix fpath fsize fsha dest actual cached sum
     local cache tmpcache
-    repo="$(release_model "$CFG_RELEASE" "$name" repo)"
-    rev="$(release_model "$CFG_RELEASE" "$name" revision)"
+    repo="$(release_model_from "$CFG_RELEASE" "$name" repo)"
+    rev="$(release_model_from "$CFG_RELEASE" "$name" revision)"
     [ -n "$repo" ] && [ "$repo" != "null" ] && [ -n "$rev" ] && [ "$rev" != "null" ] || {
         warn "manifest: no repo/revision for model $name"
         return 1
@@ -892,9 +1038,76 @@ ensure_model() {
     log "model $name: ok (revision ${rev:0:12}, all files verified)"
 }
 
+# ensure_subspace — T02 (issue #24): the rank-2 abliteration subspace asset
+# (qwen4-abliteration_edit.safetensors, 421 KiB) from the UPSTREAM GITHUB
+# RELEASE (not HF). Installed INSIDE the base checkpoint directory so the
+# v0.14 entrypoint auto-detects it (the models mount is :ro). Atomic
+# download (tmp + sha256 verify + rename) and idempotent via a marker file
+# holding the pinned sha256: a re-run re-downloads nothing, a corrupted file
+# (sha mismatch) is replaced. The base weights are never touched.
+ensure_subspace() {
+    local url dest fsize fsha dir marker tmp sum
+    url="$(release_subspace_field url)"
+    dest="$(release_subspace_field dest)"
+    fsize="$(release_subspace_field size)"
+    fsha="$(release_subspace_field sha256)"
+    dir="$CFG_MODELS_DIR"
+    marker="$dir/.installer-subspace"
+    if [ "$DRY_RUN" = 1 ]; then
+        if [ -f "$dir/$dest" ] && [ "$(stat -c %s "$dir/$dest" 2>/dev/null || echo 0)" = "$fsize" ]; then
+            log "  [dry-run] subspace asset: present ($fsize bytes) — would verify sha256"
+        else
+            log "  [dry-run] subspace asset: would download ($fsize bytes) from $url -> $dest"
+        fi
+        log "subspace asset: plan ok (release $CFG_RELEASE)"
+        return 0
+    fi
+    mkdir -p "$(dirname "$dir/$dest")"
+    # Idempotent reuse: size match + sha256 verify on EVERY run (the asset is
+    # ~421 KiB — hashing is cheap and catches external corruption even when a
+    # stale marker would otherwise vouch for the file). The marker records the
+    # pinned sha256 for operators (--check hashes directly).
+    if [ -f "$dir/$dest" ] && [ "$(stat -c %s "$dir/$dest" 2>/dev/null || echo 0)" = "$fsize" ]; then
+        sum="$(sha_of "$dir/$dest")"
+        if [ "$sum" = "$fsha" ]; then
+            printf '%s\n' "$fsha" > "$marker"
+            log "subspace asset: ok (sha256 verified — reuse)"
+            return 0
+        fi
+        warn "subspace asset: sha256 mismatch (corrupt?) — re-downloading"
+        rm -f "$dir/$dest"
+    fi
+    step "  downloading subspace asset $(basename "$dest") ($fsize bytes)"
+    tmp="$dir/$dest.tmp.$$"
+    curl -fL --retry 3 -o "$tmp" "$url" || {
+        rm -f "$tmp"
+        die "subspace download failed (partial removed; re-run to resume)"
+    }
+    sum="$(sha_of "$tmp")"
+    [ "$sum" = "$fsha" ] || {
+        rm -f "$tmp"
+        die "subspace sha256 mismatch after download (got $sum, expected $fsha)"
+    }
+    mv "$tmp" "$dir/$dest"
+    printf '%s\n' "$fsha" > "$marker"
+    log "subspace asset: ok ($fsize bytes, sha256 verified)"
+}
+
+# maybe_ensure_subspace — runs ensure_subspace only when the current release
+# declares a subspace release asset (pre-v0.14 releases keep the LoRA path).
+maybe_ensure_subspace() {
+    has_subspace_asset || return 0
+    ensure_subspace
+}
+
 required_models() { # echoes the model names needed for the current config
     release_required base
-    release_required lora
+    # T02: the LoRA is required only by pre-v0.14 releases (null on the
+    # 1.1.0-rc1 candidate — the engine removed --lora; the checkpoint is kept
+    # on disk by previous installs, never pruned, never re-downloaded).
+    local lora
+    lora="$(release_required lora)"
+    [ -n "$lora" ] && [ "$lora" != "null" ] && printf '%s\n' "$lora"
     drafter_checkpoint_for "$CFG_VARIANT"
 }
 
@@ -1015,6 +1228,11 @@ summary() {
     log "slots:          $CFG_SLOTS x 262144 ctx (~$(slot_memory_gib "$CFG_SLOTS") GiB GPU-subtotal, measured)"
     log "install dir:    $CFG_DIR"
     log "config:         $CFG_DIR/.env (0600; API token $token_note)"
+    # T02 (issue #24): the token lives in the private key file, not the .env.
+    log "api key:        $(key_file_path) (0600; hot-rotatable — atomic rename, no restart)"
+    if has_subspace_asset; then
+        log "abliteration:   rank-2 subspace (auto-detect; PICO_QWEN4_SUBSPACE=off = standard mode)"
+    fi
     log "models:         $CFG_MODELS_DIR ($(required_models | tr '\n' ' '))"
     log "start/stop:     cd $CFG_DIR && docker compose up -d | docker compose down"
     log "logs:           cd $CFG_DIR && docker compose logs -f"
@@ -1142,6 +1360,9 @@ resolve_variant_knobs() {
     CFG_DF2_NVFP4="$(variant_field "$CFG_VARIANT" pico_df2_nvfp4)"
     CFG_DF2_LMHEAD_NVFP4="$(variant_field "$CFG_VARIANT" pico_df2_lm_head_nvfp4)"
     ROLE_BASE_MODEL="$(release_required base)"
+    # T02: null/"null" on v0.14 candidate releases (the engine removed
+    # --lora; write_env then emits a retirement comment instead of the
+    # PICO_LORA_DIR line — the LoRA checkpoint stays on disk for rollback).
     ROLE_LORA_MODEL="$(release_required lora)"
 }
 
@@ -1184,7 +1405,7 @@ run_check() {
     step "models required by release $CFG_RELEASE / variant $CFG_VARIANT:"
     local name rev dir marker state
     for name in $(required_models); do
-        rev="$(release_model "$CFG_RELEASE" "$name" revision)"
+        rev="$(release_model_from "$CFG_RELEASE" "$name" revision)"
         dir="$CFG_MODELS_DIR/$name"
         marker=""
         [ -f "$dir/.installer-revision" ] && marker="$(cat "$dir/.installer-revision")"
@@ -1198,6 +1419,18 @@ run_check() {
         fi
         log "    $name: $state"
     done
+    if has_subspace_asset; then
+        local sub_dest sub_sha
+        sub_dest="$(release_subspace_field dest)"
+        sub_sha="$(release_subspace_field sha256)"
+        if [ -f "$CFG_MODELS_DIR/$sub_dest" ] && [ "$(sha_of "$CFG_MODELS_DIR/$sub_dest")" = "$sub_sha" ]; then
+            log "    subspace asset ($sub_dest): present (sha256 verified)"
+        else
+            log "    subspace asset ($sub_dest): missing/drifted — would download (release asset)"
+        fi
+    else
+        log "    subspace asset: n/a (pre-v0.14 release — LoRA abliteration)"
+    fi
     step "image:"
     if docker image inspect "$CFG_IMAGE" >/dev/null 2>&1; then
         log "    $CFG_IMAGE: present locally"
@@ -1285,11 +1518,13 @@ do_install() {
     mkdir -p "$CFG_DIR" "$CFG_MODELS_DIR"
     ensure_image
     write_env
+    write_key_file
     cp "$COMPOSE_SRC" "$CFG_DIR/docker-compose.yml"
     cp "$MANIFEST_FILE" "$CFG_DIR/install-manifest.json"
     for name in $(required_models); do
         ensure_model "$name"
     done
+    maybe_ensure_subspace
     if [ "$NO_START" = 1 ]; then
         log "--no-start: configuration prepared; service NOT started. Start it with:"
         log "  cd $CFG_DIR && docker compose up -d"
@@ -1357,15 +1592,19 @@ version_lt() { # <a> <b> -> rc 0 when a < b (sort -V)
 }
 
 validate_manifest_for_target() {
-    local v f role
+    local v f
     for f in image_repo image_digest image_tag; do
         v="$(m_get ".releases[\"$CFG_RELEASE\"].$f" releases "$CFG_RELEASE" "$f")"
         [ -n "$v" ] && [ "$v" != "null" ] || die "release $CFG_RELEASE incomplete: missing .$f"
     done
-    for role in base lora; do
-        v="$(m_get ".releases[\"$CFG_RELEASE\"].required_models.$role" releases "$CFG_RELEASE" required_models "$role")"
-        [ -n "$v" ] && [ "$v" != "null" ] || die "release $CFG_RELEASE incomplete: missing required_models.$role"
-    done
+    # Same role rules as validate_manifest (T02): base always, lora only for
+    # pre-v0.14 releases, subspace asset validated when declared.
+    v="$(m_get ".releases[\"$CFG_RELEASE\"].required_models.base" releases "$CFG_RELEASE" required_models base)"
+    [ -n "$v" ] && [ "$v" != "null" ] || die "release $CFG_RELEASE incomplete: missing required_models.base"
+    if ! has_subspace_asset; then
+        v="$(m_get ".releases[\"$CFG_RELEASE\"].required_models.lora" releases "$CFG_RELEASE" required_models lora)"
+        [ -n "$v" ] && [ "$v" != "null" ] || die "release $CFG_RELEASE incomplete: missing required_models.lora"
+    fi
     ROLE_BASE_MODEL="$(release_required base)"
     ROLE_LORA_MODEL="$(release_required lora)"
 }
@@ -1423,7 +1662,7 @@ do_update_body() {
     ts="$(date -u +%Y%m%dT%H%M%SZ)"
     backup="$CFG_DIR/backups/$ts"
     mkdir -p "$backup"
-    for f in .env docker-compose.yml install-manifest.json .installer-state; do
+    for f in .env docker-compose.yml install-manifest.json .installer-state secrets/api-key; do
         [ -e "$CFG_DIR/$f" ] && cp -p "$CFG_DIR/$f" "$backup/"
     done
     log "backup: $backup"
@@ -1433,10 +1672,12 @@ do_update_body() {
     for name in $(required_models); do
         ensure_model "$name"
     done
+    maybe_ensure_subspace
     ensure_image
     # 2. Write the new .env (token/config/custom keys preserved), then recreate.
     old_image="$(sed -n 's/^EFESTOAI_IMAGE=//p' "$backup/.env" 2>/dev/null | tail -1)"
     write_env
+    write_key_file
     if [ "$NO_START" = 1 ]; then
         log "--no-start: new configuration is on disk; the RUNNING service was not touched."
         log "  Apply it with: cd $CFG_DIR && docker compose up -d"
@@ -1464,7 +1705,7 @@ do_update_body() {
 
 restore_backup() {
     local backup="$1" f
-    for f in .env docker-compose.yml install-manifest.json .installer-state; do
+    for f in .env docker-compose.yml install-manifest.json .installer-state secrets/api-key; do
         [ -e "$backup/$f" ] && cp -p "$backup/$f" "$CFG_DIR/$f"
     done
     log "restored configuration from $backup"
@@ -1534,7 +1775,7 @@ do_configure() {
     ts="$(date -u +%Y%m%dT%H%M%SZ)"
     backup="$CFG_DIR/backups/$ts"
     mkdir -p "$backup"
-    for f in .env docker-compose.yml install-manifest.json .installer-state; do
+    for f in .env docker-compose.yml install-manifest.json .installer-state secrets/api-key; do
         [ -e "$CFG_DIR/$f" ] && cp -p "$CFG_DIR/$f" "$backup/"
     done
     # Download/verify BEFORE stopping the service (previously downloaded
@@ -1542,8 +1783,10 @@ do_configure() {
     for name in $(required_models); do
         ensure_model "$name"
     done
+    maybe_ensure_subspace
     ensure_image
     write_env
+    write_key_file
     cp "$COMPOSE_SRC" "$CFG_DIR/docker-compose.yml"
     cp "$MANIFEST_FILE" "$CFG_DIR/install-manifest.json"
     if [ "$NO_START" = 1 ]; then
@@ -1582,6 +1825,7 @@ run_dry_plan() {
     for name in $(required_models); do
         ensure_model "$name"
     done
+    maybe_ensure_subspace
     ensure_image
     if [ "$MODE" = update ] || [ "$MODE" = configure ]; then
         log "  [dry-run] would back up config, recreate the service, health + smoke"

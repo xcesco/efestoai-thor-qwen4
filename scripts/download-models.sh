@@ -33,6 +33,15 @@
 # file size changes). The manifest (models/MANIFEST.json) records repo,
 # revision, role and the per-file sha256 map; scripts/run-benchmark.sh
 # copies it into benchmarks/results/<run>/checkpoints.json.
+#
+# Subspace asset (T02, issue #24): the rank-2 abliteration edit
+# (abliteration_edit.safetensors, 421 KiB) comes from the UPSTREAM GitHub
+# release — NOT from HF — and is installed inside the base checkpoint dir
+# (Qwen4-35B-A3B-NVFP4/) so the v0.14 entrypoint auto-detects it. Every
+# mode handles it: download fetches it (atomic, sha256-verified), check
+# verifies it, list reports it, and MANIFEST.json records it under
+# "subspace_asset". The LoRA stays in the table for pre-v0.14 profiles and
+# historical benchmarks (never pruned).
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
@@ -87,8 +96,18 @@ declare -A ROLES=(
     ["Qwen4-35B-A3B-Dflash2"]="drafter"
     ["Qwen4-35B-A3B-DFlash2-Agent"]="drafter"          # production drafter (T02 preset)
     ["Qwen4-35B-A3B-DFlash2-v1"]="drafter-legacy"      # historical benchmarks (baseline.md)
-    ["Qwen4-35B-A3B-Uncensored-LoRA"]="lora"           # production/uncensored profiles (PICO_LORA_DIR)
+    ["Qwen4-35B-A3B-Uncensored-LoRA"]="lora"           # pre-v0.14 profiles (PICO_LORA_DIR); v0.14 = subspace asset below
 )
+
+# ---------------------------------------------------------------------------
+# Subspace asset (T02, issue #24) — rank-2 abliteration edit, upstream
+# GitHub release (NOT HF). Pinned size + sha256; lives INSIDE the base
+# checkpoint dir so the v0.14 entrypoint auto-detects it.
+# ---------------------------------------------------------------------------
+SUBSPACE_URL="https://github.com/tu95/pico-thor/releases/download/v0.14.0/qwen4-abliteration_edit.safetensors"
+SUBSPACE_SIZE=430552
+SUBSPACE_SHA="0c8bee07c3b941e46b3753a43eaf9fa176d2911f044cdff8e45c41022a0dffc3"
+SUBSPACE_DEST="Qwen4-35B-A3B-NVFP4/abliteration_edit.safetensors"
 
 declare -A NOTES=(
     ["Qwen4-35B-A3B-Uncensored-LoRA"]="rank-2 abliteration LoRA (26 layers 8-33); upstream --lora applies the 52 linear-tensor projection; the 26 fused mlp.experts tensors are NOT applied by the upstream v0.10.0 loader"
@@ -234,6 +253,40 @@ for s in sorted(set(idx["weight_map"].values())):
     return 0
 }
 
+# ensure_subspace_asset — T02 (issue #24): fetch/verify the rank-2
+# abliteration subspace asset (upstream GitHub release, NOT HF). Idempotent:
+# size + sha256 verified on EVERY run (the asset is ~421 KiB — hashing is
+# cheap and catches external corruption); atomic tmp + rename. Returns 1 on
+# download/verify failure.
+ensure_subspace_asset() {
+    local dest="$MODELS_DIR/$SUBSPACE_DEST" tmp sum
+    mkdir -p "$(dirname "$dest")"
+    if [ -f "$dest" ] && [ "$(stat -c%s "$dest" 2>/dev/null || echo 0)" = "$SUBSPACE_SIZE" ]; then
+        sum=$(sha256sum "$dest" | awk '{print $1}')
+        if [ "$sum" = "$SUBSPACE_SHA" ]; then
+            echo ">>> subspace asset: up to date (sha256 verified) — skipped (idempotent)"
+            return 0
+        fi
+        echo ">>> subspace asset: sha256 mismatch (corrupt?) — re-downloading"
+        rm -f "$dest"
+    fi
+    echo ">>> Downloading subspace asset ($SUBSPACE_SIZE bytes) -> $dest"
+    tmp="$dest.tmp.$$"
+    if ! curl -fL --retry 3 -o "$tmp" "$SUBSPACE_URL"; then
+        rm -f "$tmp"
+        echo "!!! subspace asset: download failed (partial removed; re-run to retry)" >&2
+        return 1
+    fi
+    sum=$(sha256sum "$tmp" | awk '{print $1}')
+    if [ "$sum" != "$SUBSPACE_SHA" ]; then
+        rm -f "$tmp"
+        echo "!!! subspace asset: sha256 mismatch after download (got $sum, expected $SUBSPACE_SHA)" >&2
+        return 1
+    fi
+    mv "$tmp" "$dest"
+    echo ">>> subspace asset: integrity OK (sha256 verified)"
+}
+
 # write_manifest — deterministic JSON manifest of every model in the table.
 # Hashes are read from models/.sha256cache (REHASH=0): in download mode the
 # preceding verification already re-hashed everything (REHASH=1) and
@@ -265,10 +318,18 @@ write_manifest() {
                 "$name" "${REPOS[$name]}" "${REVS[$name]}" "${ROLES[$name]}" >> "$meta"
         fi
     done
-    python3 - "$meta" "$files" "$MODELS_DIR/MANIFEST.json" "$MODELS_DIR" "${NOTES[Qwen4-35B-A3B-Uncensored-LoRA]}" <<'PY'
+    # T02: subspace asset state for the manifest (421 KiB — hash directly).
+    local_sub=""
+    if [ -f "$MODELS_DIR/$SUBSPACE_DEST" ] \
+       && [ "$(sha256sum "$MODELS_DIR/$SUBSPACE_DEST" | awk '{print $1}')" = "$SUBSPACE_SHA" ]; then
+        local_sub=1
+    fi
+    python3 - "$meta" "$files" "$MODELS_DIR/MANIFEST.json" "$MODELS_DIR" "${NOTES[Qwen4-35B-A3B-Uncensored-LoRA]}" \
+        "$SUBSPACE_DEST" "$local_sub" "$SUBSPACE_SHA" "$SUBSPACE_SIZE" "$SUBSPACE_URL" <<'PY'
 import json, sys, datetime, os
 
 meta_path, files_path, out_path, models_dir, lora_note = sys.argv[1:6]
+sub_rel, sub_installed, sub_sha, sub_size, sub_url = sys.argv[6:11]
 
 models = {}
 with open(meta_path) as fh:
@@ -298,6 +359,17 @@ doc = {
     "generated_at": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),
     "models_dir": os.path.abspath(models_dir),
     "models": {k: models[k] for k in sorted(models)},
+    # T02 (issue #24): the rank-2 abliteration subspace asset — upstream
+    # GitHub release (NOT HF), inside the base checkpoint dir.
+    "subspace_asset": {
+        "path": sub_rel,
+        "source": "github-release",
+        "url": sub_url,
+        "size": int(sub_size),
+        "sha256": sub_sha,
+        "installed": sub_installed == "1",
+        "note": "rank-2 abliteration edit (v0.14 engine); auto-detected by scripts/container-entrypoint.sh",
+    },
 }
 with open(out_path, "w") as fh:
     json.dump(doc, fh, indent=2, sort_keys=True)
@@ -330,6 +402,16 @@ list)
             echo "    would download: ${REPOS[$name]} @ ${REVS[$name]}"
         fi
     done
+    # T02: subspace asset (upstream GitHub release, not HF).
+    if [ -f "$MODELS_DIR/$SUBSPACE_DEST" ] \
+       && [ "$(sha256sum "$MODELS_DIR/$SUBSPACE_DEST" | awk '{print $1}')" = "$SUBSPACE_SHA" ]; then
+        printf '%-38s role=%-15s sha=%s... state=ok\n' \
+            "$(basename "$SUBSPACE_DEST")" "subspace" "${SUBSPACE_SHA:0:12}"
+    else
+        printf '%-38s role=%-15s sha=%s... state=missing\n' \
+            "$(basename "$SUBSPACE_DEST")" "subspace" "${SUBSPACE_SHA:0:12}"
+        echo "    would download: $SUBSPACE_URL"
+    fi
     ;;
 
 check)
@@ -361,6 +443,20 @@ PY
             echo "  $name: OK (revision ${REVS[$name]:0:12}..., sha256 verified)"
         fi
     done
+    # T02: subspace asset verification (rank-2 abliteration edit).
+    sub_dest="$MODELS_DIR/$SUBSPACE_DEST"
+    if [ -f "$sub_dest" ]; then
+        sub_sum=$(sha256sum "$sub_dest" | awk '{print $1}')
+        if [ "$sub_sum" = "$SUBSPACE_SHA" ]; then
+            echo "  subspace asset: OK (sha256 verified)"
+        else
+            echo "  subspace asset: FAIL (sha256 $sub_sum != $SUBSPACE_SHA — corrupt? re-run download)"
+            rc=1
+        fi
+    else
+        echo "  subspace asset: FAIL (missing — re-run: scripts/download-models.sh download)"
+        rc=1
+    fi
     rm -f "$MANI_TSV"
     exit "$rc"
     ;;
@@ -396,6 +492,8 @@ download)
             echo ">>> $name: integrity OK"
         fi
     done
+    # T02: subspace asset (independent of the HF model markers).
+    ensure_subspace_asset
     write_manifest
     ;;
 esac
