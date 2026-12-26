@@ -1,0 +1,36 @@
+# T02 live test — efestoai-t02-live (issue #24, Epic #21)
+# data: 2026-12-26 19:40-20:40Z (finestra GPU condivisa con la baseline :8000 e t03-live :8011)
+# immagine: efestoai-thor-qwen4:1.1.0-rc1 (sha256:e5b7ae62f7b0...); porta 8012; 4 slot; models :ro; key-file 0600
+
+## deploy (compose reale + .env hand-built come output di install.sh)
+compose: deploy/docker-compose.yml (sha256 d6c6bd5a286a0ca6f61620fe5d036ee6a45c3307759f9d8ccba34d9fc68a9ed0)
+mounts: /home/odino/git/pico-qwen4/models -> /models (ro); /tmp/t02-live/secrets -> /run/secrets (ro)
+key file: /tmp/t02-live/secrets/api-key 0600 (65 B = 64 hex + newline); PICO_API_KEY_FILE=/run/secrets/api-key
+
+## entrypoint log (auto-detect subspace)
+[pico-entrypoint] starting pico-qwen4: model=/models/Qwen4-35B-A3B-NVFP4 dflash2=/models/Qwen4-35B-A3B-DFlash2-Agent subspace=/models/Qwen4-35B-A3B-NVFP4/abliteration_edit.safetensors alpha=1.0 keyfile=yes slots=4 ctx=262144 port=8000
+
+## engine log (finestra 1: caricamento + subspace rank-2)
+[pico-qwen4] Loaded LoRA-free orthogonal subspace projector (rank=2, alpha=1.00) for 26 layers (416.0 KiB VRAM)
+[pico-qwen4] Weights loaded directly from safetensors in 4.12s: 21.34 GiB GPU VRAM (dense=fp8, dflash2=on, vision=on, subspace=26L)
+[pico-qwen4] Engine ready: 4 slots x 262144 ctx (kv=fp8, vision=bf16-vit, ckpts=2+4, slots=12.50 GiB, l2_ram=0.00 GiB), GPU free=10.85 / 122.74 GiB
+[srv] Serving 'qwen4-t02' on http://0.0.0.0:8000 (pure C++20 in-process, max_slots=4, max_context=262144, auth=enabled)
+
+## engine log (finestra 2: warm cache, baseline su)
+[pico-qwen4] Weights loaded directly from safetensors in 3.56s: 21.34 GiB GPU VRAM (dense=fp8, dflash2=on, vision=on, subspace=26L)
+
+## smoke OpenAI + Anthropic (finestra 2, healthy in 26 s)
+--- 401 senza token (OpenAI /v1/chat/completions):
+401
+--- 200 OpenAI con Bearer (max_tokens=16):
+http=200 time=0.362s; model=qwen4-t02; usage prompt=29 completion=16; predicted_per_second=99.9; finish_reason=length (budget 16
+--- 200 Anthropic /v1/messages con x-api-key:
+http=200; type=message; model=qwen4-t02; stop_reason=max_tokens; usage input=29 output=16
+--- 401 Anthropic senza key:
+401
+
+## token fuori dall'env del container
+docker inspect Config.Env | grep -c '^PICO_API_KEY=' -> 0 (il token vive solo nel key-file 0600 montato :ro)
+
+## esito finestra
+container efestoai-t02-live rimosso (compose down); baseline efestoai-thor-qwen4 intatta: Up, healthy, 0.0.0.0:8000->8000/tcp, /health=200
