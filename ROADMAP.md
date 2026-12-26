@@ -1,5 +1,7 @@
 # ROADMAP — efestoai-thor-qwen4
 
+> **Nota 2026-12-27 — assetto corrente:** EfestoAI **1.1.0**, motore Pico Thor **v0.14.0**, servizio unico `efestoai-qwen4`, porta 8000, 4 slot di default nella Quick Install e abliteration Rank-2 senza LoRA. L'aggiornamento riutilizza i checkpoint del modello e del drafter e scarica/verifica il nuovo asset da 421 KiB. Per installazione e configurazione attuali, consultare il [README](README.md) e il [manifest](install-manifest.json). Le note datate e le fasi successive documentano l'evoluzione storica.
+
 Porting di [pico-thor-qwen4](https://github.com/tu95/pico-thor-qwen4) v0.10.0 (commit `8368e68`) su NVIDIA Jetson AGX Thor T5000 ("Odino").
 
 > **Nota 2026-12-23 (Epic #1, T10)** — la tabella sottostante è la *storia*
