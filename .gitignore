@@ -54,3 +54,6 @@ exp/logs/
 
 # T03 scratch (key files, guard test data — never commit tokens)
 .t03/
+
+# key-file A/B T04 (token locale, mai nel repo)
+.ab-keyfile/

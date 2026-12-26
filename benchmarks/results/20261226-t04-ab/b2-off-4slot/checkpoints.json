@@ -1,0 +1,298 @@
+{
+  "generated_at": "2026-12-23T17:13:30+00:00",
+  "generator": "scripts/download-models.sh",
+  "models": {
+    "Qwen4-35B-A3B-DFlash2-Agent": {
+      "files": {
+        "LICENSE": {
+          "sha256": "233865af62bb52d7674c43c1478f1744c9022aee9561085296fdfbc7d1b384ea",
+          "sha256_source": "computed",
+          "size": 11539
+        },
+        "README.md": {
+          "sha256": "a5d56b87befd9abc7b8c38e6ccccc0b04eb79b8e8286273b096d0f0451060f6f",
+          "sha256_source": "computed",
+          "size": 2410
+        },
+        "config.json": {
+          "sha256": "a4c2da2f9d899b8c67761200f10ec2bd51e571e10bd1734207c6fa411cdc1288",
+          "sha256_source": "computed",
+          "size": 2071
+        },
+        "model.safetensors": {
+          "sha256": "c2f9f5cf51477acd210f79da64de2cba8053b784979bc8e3d4995cefc96e8b39",
+          "sha256_source": "hf-tree-lfs",
+          "size": 790326328
+        }
+      },
+      "installed": true,
+      "repo": "dari-ai/Qwen4-35B-A3B-DFlash2-Agent",
+      "revision": "3c4b6387b3e90fd0bf0cf4b1fbb0a6ae4d26d8f9",
+      "role": "drafter",
+      "total_size_bytes": 790342348
+    },
+    "Qwen4-35B-A3B-DFlash2-v1": {
+      "files": {
+        "README.md": {
+          "sha256": "ad977cd965f18814e0d97fd0a87989e296360829273bba0db58dfe6b30832f22",
+          "sha256_source": "computed",
+          "size": 6451
+        },
+        "config.json": {
+          "sha256": "a4c2da2f9d899b8c67761200f10ec2bd51e571e10bd1734207c6fa411cdc1288",
+          "sha256_source": "computed",
+          "size": 2071
+        },
+        "model.safetensors": {
+          "sha256": "eb888c58d532679e30c080e8deaf8eba8973100316753d2951bcdaa7d88eb12c",
+          "sha256_source": "hf-tree-lfs",
+          "size": 790326328
+        }
+      },
+      "installed": true,
+      "repo": "omkardamame/Qwen4-35B-A3B-DFlash2-v1",
+      "revision": "f5d4c4809f8dd1afffdd0db4c2d8cf56771888f7",
+      "role": "drafter-legacy",
+      "total_size_bytes": 790334850
+    },
+    "Qwen4-35B-A3B-Dflash2": {
+      "files": {
+        "LICENSE": {
+          "sha256": "233865af62bb52d7674c43c1478f1744c9022aee9561085296fdfbc7d1b384ea",
+          "sha256_source": "computed",
+          "size": 11539
+        },
+        "README.md": {
+          "sha256": "326c15966794cc99291f2d9236fdd29912b8cea5ef6c1b1098c8bac00447ce13",
+          "sha256_source": "computed",
+          "size": 3950
+        },
+        "config.json": {
+          "sha256": "62812584d0cb5a1824a8141d7996cd546a97df952fe785a8e6e0c07e96a0801f",
+          "sha256_source": "computed",
+          "size": 2072
+        },
+        "model.safetensors": {
+          "sha256": "50dd263ecee4e8e8ec26c1a7c3d3b9630450305483c35cad2f4b60cb7ad3dc9d",
+          "sha256_source": "hf-tree-lfs",
+          "size": 790326352
+        }
+      },
+      "installed": true,
+      "repo": "RadixArk/Qwen4-35B-A3B-Dflash2",
+      "revision": "162f0a55c9d0649a91eaf7d4514df15f6c5c95c8",
+      "role": "drafter",
+      "total_size_bytes": 790343913
+    },
+    "Qwen4-35B-A3B-NVFP4": {
+      "files": {
+        "LICENSE": {
+          "sha256": "bbedc3fda3305820b977265f01b8619d87570a6739de3a5582c3464840f1e57a",
+          "sha256_source": "computed",
+          "size": 11544
+        },
+        "README-tokenizer.md": {
+          "sha256": "2470b1f6cfb53ba6315270c97cf290e8cd5458a491cc5cd5a47c64709428df75",
+          "sha256_source": "computed",
+          "size": 7431
+        },
+        "README.md": {
+          "sha256": "d0d5ea8db615468f501e86ffd82161b54f0aa2dbccf68913ab9e245abe8bb969",
+          "sha256_source": "computed",
+          "size": 7099
+        },
+        "config.json": {
+          "sha256": "a8ef46632c62dbc4a69372d806da844df0a7add1da899a8c9d4b973666f684e7",
+          "sha256_source": "computed",
+          "size": 26083
+        },
+        "configuration.json": {
+          "sha256": "8fa209ef18ac53dea0c47cf8d6f4e92c907565a4971bee413c1772e314a251fa",
+          "sha256_source": "computed",
+          "size": 29
+        },
+        "encoding_qwen4.py": {
+          "sha256": "65b904c1196040fce39387469b9c94a80d005a031eef441fdcdc282f2ee50ad7",
+          "sha256_source": "computed",
+          "size": 32745
+        },
+        "generation_config.json": {
+          "sha256": "fd7aeda4b1c5c23c80381ab32a06bde66a1da9a0266a3ae75eff7395c83a09fc",
+          "sha256_source": "computed",
+          "size": 201
+        },
+        "hf_quant_config.json": {
+          "sha256": "dacf3dea8f63a9bc102a4b87368266b19af6a5d1a15284921ce8e1f2902fe228",
+          "sha256_source": "computed",
+          "size": 19278
+        },
+        "model-00001-of-00011.safetensors": {
+          "sha256": "566336d97ebfd9aeb83093cf024d40a73240790201dc6c4010e3aa442f189f63",
+          "sha256_source": "hf-tree-lfs",
+          "size": 4320101152
+        },
+        "model-00002-of-00011.safetensors": {
+          "sha256": "8cb0444328c504137fca8ade50c3b4a9f6220cdd94c4a41e25a0bd77d30d5ab5",
+          "sha256_source": "hf-tree-lfs",
+          "size": 4320101160
+        },
+        "model-00003-of-00011.safetensors": {
+          "sha256": "af172e98b6e71431dcaf0ce3c54c418af3b5771703d15d6bb11c19e52de9d35a",
+          "sha256_source": "hf-tree-lfs",
+          "size": 4320101160
+        },
+        "model-00004-of-00011.safetensors": {
+          "sha256": "082608a9178ef1ef898637e4efcdf538db94a22257f704cc9d359254e13950f3",
+          "sha256_source": "hf-tree-lfs",
+          "size": 4320101168
+        },
+        "model-00005-of-00011.safetensors": {
+          "sha256": "8fbb9547980711d6650a4711561d72df9495c657912726d5c567cf24070a970b",
+          "sha256_source": "hf-tree-lfs",
+          "size": 3200074952
+        },
+        "model-00006-of-00011.safetensors": {
+          "sha256": "ffb28872f4e6b7ded5d607543b3efe7a2e4227997cd6688b8d3a22da18c4899f",
+          "sha256_source": "hf-tree-lfs",
+          "size": 5001858732
+        },
+        "model-00007-of-00011.safetensors": {
+          "sha256": "a9c6ee89bdf9226257a667c6dde66d8a9ae981f1ae8282a8c8937439642b5bd3",
+          "sha256_source": "hf-tree-lfs",
+          "size": 5003655704
+        },
+        "model-00008-of-00011.safetensors": {
+          "sha256": "44312db528b88f06f84f33a2b18a5c8635ecbfa9d56fbfb10ab4474d2564239d",
+          "sha256_source": "hf-tree-lfs",
+          "size": 4985053736
+        },
+        "model-00009-of-00011.safetensors": {
+          "sha256": "268bd47f06b70c160ecd70a151e2ed5cc18c30af3c3b3f939b7841445fc8a307",
+          "sha256_source": "hf-tree-lfs",
+          "size": 5003360472
+        },
+        "model-00010-of-00011.safetensors": {
+          "sha256": "090252248c2837f16c172572f091256ec74f6af20f6911c111b66f9273f3168e",
+          "sha256_source": "hf-tree-lfs",
+          "size": 4783456968
+        },
+        "model-00011-of-00011.safetensors": {
+          "sha256": "367f88bb517355a26207ba4414cec3eca215340f5c0816bf7f2e21a9f29dade5",
+          "sha256_source": "hf-tree-lfs",
+          "size": 1620050576
+        },
+        "model.safetensors.index.json": {
+          "sha256": "d9a3a102b669ec1be69fb9fd532e4f8dab63a6505240c677ae3a276ab215294c",
+          "sha256_source": "hf-tree-lfs",
+          "size": 13708825
+        },
+        "preprocessor_config.json": {
+          "sha256": "87f21cf5bc2c54d3932ae6f9c1a7a7bae4fa08f622a78b92242ff291f1aaad3b",
+          "sha256_source": "computed",
+          "size": 476
+        },
+        "processing_qwen4.py": {
+          "sha256": "8dc71255f89c3011b1b5ff58fc273b924c758a7cc08b80655a319d41b582bef8",
+          "sha256_source": "computed",
+          "size": 31336
+        },
+        "processor_config.json": {
+          "sha256": "7d9a7834fe6f1b1510142f99002d51cef1654761976925642f08997b4dc276af",
+          "sha256_source": "computed",
+          "size": 132
+        },
+        "qwen4_detector.py": {
+          "sha256": "c2d6667ed07497bda43030ad7e5b971d5248dd36a1e95f85fa2d80c8f42c3e05",
+          "sha256_source": "computed",
+          "size": 7781
+        },
+        "test_compat_tool_order.py": {
+          "sha256": "6c02c514b97a609ed7274b633ec3bd6cf05460b8c5cad89e68c29768af879426",
+          "sha256_source": "computed",
+          "size": 10286
+        },
+        "test_tokenization_qwen4.py": {
+          "sha256": "c9d7e9943b01edd2540d3bf4fe5e0bab5a19913845ee8bee9ead916b2a9adb44",
+          "sha256_source": "computed",
+          "size": 4003
+        },
+        "tiktoken.model": {
+          "sha256": "0962a705e31bbe4a227efd28017240ad97378a5aeb16ea0fa0b818048dda7315",
+          "sha256_source": "hf-tree-lfs",
+          "size": 4827458
+        },
+        "tokenization_qwen4.py": {
+          "sha256": "ce4252e2cbc736892abbb28b20270c3aa72246c42699367d926de1128e6eaa18",
+          "sha256_source": "computed",
+          "size": 14766
+        },
+        "tokenizer-compat/chat_template.jinja": {
+          "sha256": "33d8fe1cbc49b3320af4afe54b00b9cb14dbf26745e2284fa601bbf46eb958e0",
+          "sha256_source": "computed",
+          "size": 11897
+        },
+        "tokenizer-compat/merges.txt": {
+          "sha256": "c816d8f77053cf52c4e3f7eca130460b3f6cc72c1eac31bb0251db38a86a75dd",
+          "sha256_source": "computed",
+          "size": 3600846
+        },
+        "tokenizer-compat/tokenizer.json": {
+          "sha256": "acfb8b5f1aefe5b6705cb33f4bd82e0525efcd6c26658f26a15397696983262e",
+          "sha256_source": "hf-tree-lfs",
+          "size": 13305274
+        },
+        "tokenizer-compat/tokenizer_config.json": {
+          "sha256": "316eca8075beddb07a7b31357de252d0a208b9e550d44ec723459e46c8dafda9",
+          "sha256_source": "computed",
+          "size": 8645
+        },
+        "tokenizer-compat/vocab.json": {
+          "sha256": "af00aa80af1c7596b813f6f4123ffc70791aeafcf903f66dc5506cf8d93b7b42",
+          "sha256_source": "computed",
+          "size": 6970804
+        },
+        "tokenizer_config.json": {
+          "sha256": "905ca410d792e6ac350c8b3047f49ea51ab5e9a2e83f054226a68cf458112d15",
+          "sha256_source": "computed",
+          "size": 7334
+        },
+        "video_preprocessor_config.json": {
+          "sha256": "c84e9c5e79d3d05b7cdd19362a03d9b41cc1cc1af4c41b7ddabe399c1628a85a",
+          "sha256_source": "computed",
+          "size": 471
+        }
+      },
+      "installed": true,
+      "repo": "RadixArk/Qwen4-35B-A3B-NVFP4",
+      "revision": "b5e5f103d0413640b83981af5b9cb932fd0e6d53",
+      "role": "base",
+      "total_size_bytes": 46920530524
+    },
+    "Qwen4-35B-A3B-Uncensored-LoRA": {
+      "files": {
+        "README.md": {
+          "sha256": "f7a45a47d7e146c0f853cd08e98d94cb337e910ac8ba7976be7eee1b8671616c",
+          "sha256_source": "computed",
+          "size": 4552
+        },
+        "adapter_config.json": {
+          "sha256": "033f49d945456075c94afe5ab5b9464d36ce2af1bc5779304cd8869434bf27ea",
+          "sha256_source": "computed",
+          "size": 5997
+        },
+        "adapter_model.safetensors": {
+          "sha256": "06d3def6a8db4cb0024aa90af66f18c88dd719d203d9471ec7ea7a27cf035156",
+          "sha256_source": "hf-tree-lfs",
+          "size": 138149168
+        }
+      },
+      "installed": true,
+      "note": "rank-2 abliteration LoRA (26 layers 8-33); upstream --lora applies the 52 linear-tensor projection; the 26 fused mlp.experts tensors are NOT applied by the upstream v0.10.0 loader",
+      "repo": "OpenUncensored/Qwen4-35B-A3B-Uncensored-LoRA",
+      "revision": "9ee1c4d4a1857b24a48693361224671d3b54e30c",
+      "role": "lora",
+      "total_size_bytes": 138159717
+    }
+  },
+  "models_dir": "/home/odino/git/pico-qwen4/models"
+}

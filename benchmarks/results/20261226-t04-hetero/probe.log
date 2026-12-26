@@ -1,0 +1,55 @@
+2026-12-26T21:07:09Z	AVVIO probe eterogeneo 20261226-t04-hetero (image=efestoai-thor-qwen4:1.1.0-rc1)
+efestoai-thor-qwen4
+2026-12-26T21:07:15Z	baseline fermata (finestra GPU libera)
+Error response from daemon: No such container: efestoai-ab-cand
+2ab0d39bed84fb5fa22cb3787c1ce30c9855e217027e84549e79c73cd6d50d1a
+2026-12-26T21:07:25Z	candidato healthy su :8011 (slots=4) in 890s residui
+[pico-qwen4] Weights loaded directly from safetensors in 2.17s: 21.34 GiB GPU VRAM (dense=fp8, dflash2=on, vision=on, subspace=26L)
+[pico-qwen4] Engine ready: 4 slots x 262144 ctx (kv=fp8, vision=bf16-vit, ckpts=2+4, slots=12.50 GiB, l2_ram=0.00 GiB), GPU free=53.35 / 122.74 GiB
+{
+ "run_id": "hetero-probe",
+ "sessions": [
+  {
+   "tag": "hetero-128k",
+   "workload": "longctx_131072",
+   "status": 200,
+   "wall_s": 17.626,
+   "ttft_s": 17.357,
+   "delta_tokens": 14,
+   "decode_tps": 52.06
+  },
+  {
+   "tag": "hetero-256k",
+   "workload": "longctx_262144_seed7_p25",
+   "status": 200,
+   "wall_s": 40.174,
+   "ttft_s": 40.097,
+   "delta_tokens": 14,
+   "decode_tps": 180.66
+  },
+  {
+   "tag": "hetero-32k",
+   "workload": "longctx_32768",
+   "status": 200,
+   "wall_s": 5.676,
+   "ttft_s": 5.649,
+   "delta_tokens": 14,
+   "decode_tps": 515.28
+  },
+  {
+   "tag": "hetero-8k",
+   "workload": "longctx_8192",
+   "status": 200,
+   "wall_s": 3.057,
+   "ttft_s": 2.786,
+   "delta_tokens": 14,
+   "decode_tps": 51.54
+  }
+ ],
+ "n_ok": 4
+}
+2026-12-26T21:08:06Z	probe completato -> /home/odino/git/pico-qwen4/benchmarks/results/20261226-t04-hetero
+2026-12-26T21:08:06Z	TRAP: restore baseline (rc=0)
+efestoai-ab-cand
+efestoai-thor-qwen4
+2026-12-26T21:08:12Z	RESTORE: baseline healthy su :8000
