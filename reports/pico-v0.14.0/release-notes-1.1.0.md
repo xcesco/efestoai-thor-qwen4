@@ -35,7 +35,12 @@ T5000 · **Date:** 2026-12-26
   causing 401s); the Hardware tab shows the EfestoAI release **1.1.0**
   (injected from the `IMAGE_VERSION` build arg) next to the engine
   version; the Requests pane stacks single-column on phones with an
-  internal table scroll instead of overflowing panels.
+  internal table scroll instead of overflowing panels, and no longer
+  overlaps the side cards in the stacked regimes (≤1180 px wide or
+  ≤739 px tall): `.rq-rec`/`.cx-hist` kept `flex-basis: 0` there and
+  collapsed to zero height, spilling the table and the chart over the
+  cards below — now `flex: none` in those regimes (verified headless
+  at 500/900 px: grid rows size to content, zero overlap).
 - **One-command installer/update** aligned: final release in
   `install-manifest.json` (now `stable`), atomic idempotent subspace
   asset fetch (sha256-verified every run), transactional `--update`
@@ -60,7 +65,7 @@ T5000 · **Date:** 2026-12-26
 
 | Suite | Result |
 |---|---|
-| Kernel (image 1.1.0, C04 build) | 79 PASS / 0 FAIL |
+| Kernel (image 1.1.0, C04 build, rebuilt image) | 79 PASS / 0 FAIL (+3 loader/antiloop/spec-tree = 82/0) |
 | Live smoke (health, OpenAI 200, Anthropic 200, wrong-key 401) | OK |
 | Host unit tests | 4/4 (loader, antiloop, spec-tree, security; 0 ASan/UBSan) |
 | Installer suite | 194 PASS / 0 FAIL / 1 SKIP (shellcheck absent) |
