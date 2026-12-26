@@ -211,8 +211,16 @@ else
 fi
 req monitor-after 200 "$BASE/api/monitor" "${AK[@]}"
 # The list carries metadata; the transcript (input/output/reasoning) comes
-# from /api/monitor?id=<record> (what the Inspector tab pulls).
-MON_ID=$(python3 -I -c "import json,sys; print(json.load(open(sys.argv[1]))['records'][-1]['id'])" "$OUT/monitor-after.body" 2>/dev/null)
+# from /api/monitor?id=<record> (what the Inspector tab pulls). The engine
+# returns the records NEWEST-FIRST (2026-12-26 live service: records[-1] was
+# the OLDEST record once the monitor held more than one entry), so select the
+# newest /v1/chat/completions record — the suite's own chat-real request —
+# instead of assuming the list ends with it.
+MON_ID=$(python3 -I -c "import json,sys
+recs = json.load(open(sys.argv[1]))['records']
+cc = [r for r in recs if r.get('path') == '/v1/chat/completions']
+r = max(cc or recs, key=lambda r: r.get('started_at', 0))
+print(r['id'])" "$OUT/monitor-after.body" 2>/dev/null)
 if [ -n "$MON_ID" ]; then
     req "monitor-detail" 200 "$BASE/api/monitor?id=$MON_ID" "${AK[@]}"
     if grep -q 'PONG' "$OUT/monitor-detail.body" 2>/dev/null; then
