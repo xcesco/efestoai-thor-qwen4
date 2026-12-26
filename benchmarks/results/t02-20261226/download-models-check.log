@@ -1,0 +1,8 @@
+>>> Verifying local install (/home/odino/git/pico-qwen4/models)
+  Qwen4-35B-A3B-NVFP4: OK (revision b5e5f103d041..., sha256 verified)
+  Qwen4-35B-A3B-Dflash2: OK (revision 162f0a55c9d0..., sha256 verified)
+  Qwen4-35B-A3B-DFlash2-Agent: OK (revision 3c4b6387b3e9..., sha256 verified)
+  Qwen4-35B-A3B-DFlash2-v1: OK (revision f5d4c4809f8d..., sha256 verified)
+  Qwen4-35B-A3B-Uncensored-LoRA: OK (revision 9ee1c4d4a185..., sha256 verified)
+  subspace asset: OK (sha256 verified)
+rc=0

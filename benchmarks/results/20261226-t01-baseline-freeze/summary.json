@@ -1,0 +1,30 @@
+{
+  "run_id": "20261226-t01-baseline-freeze",
+  "finished_utc": "2026-12-26T18:39:55.442569+00:00",
+  "n_workloads": 13,
+  "n_measured": 33,
+  "n_skips": 2,
+  "n_failures": 0,
+  "aggregate_decode_tps_median": 52.333,
+  "power": {
+    "available": true,
+    "n_samples": 347,
+    "vdd_gpu_mw_avg": 32667,
+    "vdd_gpu_mw_max": 53028,
+    "vin_mw_avg": 77219.3,
+    "vin_mw_max": 102642,
+    "gpu_c_avg": 54.9,
+    "gpu_c_max": 60.156
+  },
+  "skips": [
+    {
+      "workload": "agentic-multiturn-01",
+      "reason": "workload multi-turno (turns/tools): copertura funzionale in tests/agentic; profiling multi-turno rinviato (profili eterogenei Fase 5)"
+    },
+    {
+      "workload": "tool-calling-single-01",
+      "reason": "workload multi-turno (turns/tools): copertura funzionale in tests/agentic; profiling multi-turno rinviato (profili eterogenei Fase 5)"
+    }
+  ],
+  "failures": []
+}

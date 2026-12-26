@@ -1,0 +1,38 @@
+=== T03 key-file validation against http://127.0.0.1:8011 (keyfile /home/odino/git/wt-epic21/t03/.t03/secrets/api-key, container efestoai-t03-live) ===
+Original key: vllm_icp...(len 37)
+
+--- 1. Key file hygiene (host side) ---
+[PASS] key file mode 0600
+[PASS] health-apikey -> HTTP 200
+[PASS] /health reports api_key:true (engine picked the file up)
+--- 2. Prefix-cache warm-up (baseline for the KV-survival check) ---
+[PASS] warm-1 -> HTTP 200
+[PASS] warm-2 -> HTTP 200
+cached_tokens before rotation: 2048
+[PASS] prefix cache engaged before rotation (cached_tokens=2048)
+--- 3. Console-driven rotation (POST /api/admin/api-key) ---
+[PASS] console rotate -> 400 'Cannot create temporary key file' (secrets mount :ro — host-side rotation below still applies; T02: mount the key dir :rw for the WebUI rotate button)
+[WARN] console rotate unavailable on an :ro mount — verified host-side rotation instead
+--- 4. Host-side atomic rotation (tmp + rename) without restart ---
+old key -> 401 after: 252 ms; new key -> 200 after: 263 ms (from atomic rename)
+[PASS] old key rejected (401) within 252 ms of the rename
+[PASS] new key accepted (200) within 263 ms of the rename (hot-reload ~250 ms window)
+[PASS] rotated-oldkey -> HTTP 401
+[PASS] rotated-newkey -> HTTP 200
+[PASS] key file mode still 0600 after rotation
+[PASS] container StartedAt unchanged (2026-12-26T19:36:55.240997378Z) — zero-restart rotation
+--- 5. KV cache survival across rotation ---
+[PASS] kv-after-rotation -> HTTP 200
+cached_tokens after rotation: 2048 (before: 2048)
+[PASS] prefix cache survived the rotation (cached_tokens=2048) — no KV loss, no restart
+--- 6. Secret hygiene (logs + PID1 argv) ---
+[PASS] container log: original key occurrences = 0
+[PASS] PID1 argv: key occurrences = 0 (--api-key-file path only)
+[WARN] no 'hot-reloaded' log line (console rotation not exercised on this mount)
+--- 7. Restore original key ---
+[PASS] original key re-accepted after restore rename (poll 1/30)
+[PASS] restore-oldkey -> HTTP 200
+[PASS] restore-newkey -> HTTP 401
+[PASS] restored key file mode 0600
+
+=== Summary: 21 pass, 0 fail, 2 warn — evidence: benchmarks/results/t03-keyfile-20261226-203754 ===

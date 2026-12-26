@@ -1,0 +1,21 @@
+{
+  "run_id": "t03-bench-lite",
+  "finished_utc": "2026-12-26T20:41:33.240343+00:00",
+  "n_workloads": 4,
+  "n_measured": 4,
+  "n_skips": 0,
+  "n_failures": 0,
+  "aggregate_decode_tps_median": 16.305500000000002,
+  "power": {
+    "available": true,
+    "n_samples": 202,
+    "vdd_gpu_mw_avg": 29352.8,
+    "vdd_gpu_mw_max": 45564,
+    "vin_mw_avg": 74218.9,
+    "vin_mw_max": 119886,
+    "gpu_c_avg": 54.95,
+    "gpu_c_max": 57.5
+  },
+  "skips": [],
+  "failures": []
+}

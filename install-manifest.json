@@ -4,9 +4,10 @@
   "description": "Versioned release manifest for the one-command installer/updater (issue #15). Authoritative pins: stable release, ARM64 image digest, checkpoint revisions, per-file sha256, prerequisites, per-slot memory. The installer resolves the release from here (GitHub release + Docker Hub coherence checked at generation time); --version selects an entry; an unknown/incomplete release fails explicitly.",
   "generated_at": "2026-12-24",
   "generator": "issue #15 (manual, from models/MANIFEST.json + GitHub release 1.0.1 + docker manifest inspect)",
-  "stable": "1.0.1",
+  "updated_at": "2026-12-26 (Epic #21, T04 final: 1.1.0 C04 build published on Docker Hub and promoted to stable; 1.1.0-rc1 kept as the local candidate record)",
+  "stable": "1.1.0",
   "compose_file": "deploy/docker-compose.yml",
-  "compose_sha256": "000e399d452c41cdb9425962d26c8bbe8338e08c4170445a189aae2fc54402d6",
+  "compose_sha256": "d6c6bd5a286a0ca6f61620fe5d036ee6a45c3307759f9d8ccba34d9fc68a9ed0",
   "prerequisites": {
     "arch": [
       "aarch64"
@@ -30,6 +31,87 @@
     "notes": "No clone/build, no global Python/PyTorch/HF CLI: weights are fetched with curl from huggingface.co at the pinned revisions."
   },
   "releases": {
+    "1.1.0": {
+      "image_repo": "xcesco/efestoai-thor-qwen4",
+      "image_tag": "1.1.0",
+      "image_digest": "sha256:7f98f9d8bb17ce4b2297ebcf60b13f86ea8070fa72d040c98865798ef16825bd",
+      "image_arch": "linux/arm64",
+      "pico_version": "v0.14.0",
+      "released": "2026-12-26",
+      "candidate": false,
+      "github_release": "https://github.com/xcesco/efestoai-thor-qwen4/releases/tag/1.1.0",
+      "image_note": "PUBLISHED on Docker Hub 2026-12-26 (Epic #21): remote index digest equals the local image ID (single-arch arm64 build); arm64 manifest sha256:cd92820a37504dc6d4eca876366fde167f314c5e8ee46325232ff72ae5f36c0c. C04 pruning build (LINK_MODE=static, PRUNE_CUBLAS=sm110, PRUNE_LT=sm110, strip); BUILD_SHA 189a74ba7811.",
+      "models_from": "1.0.1",
+      "models_note": "Checkpoint revisions identical to 1.0.1 (pins unchanged since 2026-12-23): the candidate REUSES the same pinned weights (no re-download). The v0.14 engine removed --lora: the LoRA checkpoint is no longer required (kept on disk by previous installs for rollback, never pruned, not re-downloaded).",
+      "release_assets": {
+        "subspace": {
+          "source": "github-release",
+          "url": "https://github.com/tu95/pico-thor/releases/download/v0.14.0/qwen4-abliteration_edit.safetensors",
+          "dest": "Qwen4-35B-A3B-NVFP4/abliteration_edit.safetensors",
+          "size": 430552,
+          "sha256": "0c8bee07c3b941e46b3753a43eaf9fa176d2911f044cdff8e45c41022a0dffc3",
+          "note": "Rank-2 orthogonal abliteration subspace (26 layers L8-L33, ~416 KiB VRAM), LoRA-free; identical asset in upstream v0.13.0 and v0.14.0. SHA-256 re-verified against the release SHA256SUMS.txt and a fresh download on 2026-12-26 (T02). Installed INSIDE the base checkpoint directory so the v0.14 entrypoint auto-detects it (models/ is mounted :ro)."
+        }
+      },
+      "disk": {
+        "weights_gib": 44.56,
+        "image_compressed_gib": 0.36,
+        "image_extracted_gib": 0.58,
+        "temp_headroom_gib": 6.77,
+        "min_free_gib": 52.4
+      },
+      "disk_note": "exp-measure-image.sh (issue #14 method, benchmarks/results/measure-110-c04/): compressed 383,961,927 B (366 MiB, +0.02% vs 1.0.1), extracted rootfs 626,503,680 B (0.58 GiB, +0.04% vs 1.0.1); -30.9% / -57.7% vs the dynamic-link rc1. ldd shows no libcublas dependency (static pruned libs).",
+      "notes": "Final release (Epic #21): Pico v0.14.0 engine, LoRA-free rank-2 abliteration subspace, API key file, 4-slot default profile; A/B validated +26.3% aggregate decode (8-slot parity) with 2 documented longctx exceptions. Kernel gate 79/0 in-image; live smoke OpenAI/Anthropic 200, wrong-key 401. Supersedes the 1.1.0-rc1 candidate (kept locally, unpublished). Promotion to stable + cut-over authorised 2026-12-26.",
+      "required_models": {
+        "base": "Qwen4-35B-A3B-NVFP4",
+        "drafter_by_variant": {
+          "agentic-fp8": "Qwen4-35B-A3B-DFlash2-Agent",
+          "standard-fp8": "Qwen4-35B-A3B-Dflash2",
+          "agentic-nvfp4": "Qwen4-35B-A3B-DFlash2-Agent",
+          "standard-nvfp4": "Qwen4-35B-A3B-Dflash2"
+        }
+      }
+    },
+    "1.1.0-rc1": {
+      "image_repo": "xcesco/efestoai-thor-qwen4",
+      "image_tag": "1.1.0-rc1",
+      "image_digest": "sha256:e5b7ae62f7b03dca9113f2c5c908ed577ae715b6cc4eb43524a71e76ab67ecd4",
+      "image_arch": "linux/arm64",
+      "pico_version": "v0.14.0",
+      "released": "2026-12-26",
+      "candidate": true,
+      "github_release": "https://github.com/tu95/pico-thor/releases/tag/v0.14.0",
+      "image_note": "LOCAL digest only (docker build on Odino, T01 report): the candidate is NOT published yet, so no remote registry digest exists until the authorised publication (T04). docker RepoDigests is local-only; ensure_image finds it via `docker image inspect`.",
+      "models_from": "1.0.1",
+      "models_note": "Checkpoint revisions identical to 1.0.1 (pins unchanged since 2026-12-23): the candidate REUSES the same pinned weights (no re-download). The v0.14 engine removed --lora: the LoRA checkpoint is no longer required (kept on disk by previous installs for rollback, never pruned, not re-downloaded).",
+      "release_assets": {
+        "subspace": {
+          "source": "github-release",
+          "url": "https://github.com/tu95/pico-thor/releases/download/v0.14.0/qwen4-abliteration_edit.safetensors",
+          "dest": "Qwen4-35B-A3B-NVFP4/abliteration_edit.safetensors",
+          "size": 430552,
+          "sha256": "0c8bee07c3b941e46b3753a43eaf9fa176d2911f044cdff8e45c41022a0dffc3",
+          "note": "Rank-2 orthogonal abliteration subspace (26 layers L8-L33, ~416 KiB VRAM), LoRA-free; identical asset in upstream v0.13.0 and v0.14.0. SHA-256 re-verified against the release SHA256SUMS.txt and a fresh download on 2026-12-26 (T02). Installed INSIDE the base checkpoint directory so the v0.14 entrypoint auto-detects it (models/ is mounted :ro)."
+        }
+      },
+      "disk": {
+        "weights_gib": 44.56,
+        "image_compressed_gib": 0.5,
+        "image_extracted_gib": 1.38,
+        "temp_headroom_gib": 6.77,
+        "min_free_gib": 53.0
+      },
+      "notes": "Candidate release (Epic #21): Pico v0.14.0 engine, subspace Rank-2 abliteration, API key file, 4-slot default. NOT promoted to stable and NOT published (T04 integrates and validates; publication needs explicit authorisation). Image budget: dynamic-link unpruned build (1.38 GiB extracted vs 0.58 for the pruned 1.0.1 C04 build) — the C04 pruning decision for the final release belongs to T04.",
+      "required_models": {
+        "base": "Qwen4-35B-A3B-NVFP4",
+        "drafter_by_variant": {
+          "agentic-fp8": "Qwen4-35B-A3B-DFlash2-Agent",
+          "standard-fp8": "Qwen4-35B-A3B-Dflash2",
+          "agentic-nvfp4": "Qwen4-35B-A3B-DFlash2-Agent",
+          "standard-nvfp4": "Qwen4-35B-A3B-Dflash2"
+        }
+      }
+    },
     "1.0.1": {
       "image_repo": "xcesco/efestoai-thor-qwen4",
       "image_tag": "1.0.1",

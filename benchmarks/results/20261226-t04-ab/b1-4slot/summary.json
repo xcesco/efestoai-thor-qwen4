@@ -1,0 +1,30 @@
+{
+  "run_id": "20261226-t04-ab-b1-4slot",
+  "finished_utc": "2026-12-26T20:53:54.437089+00:00",
+  "n_workloads": 13,
+  "n_measured": 33,
+  "n_skips": 2,
+  "n_failures": 0,
+  "aggregate_decode_tps_median": 65.834,
+  "power": {
+    "available": true,
+    "n_samples": 203,
+    "vdd_gpu_mw_avg": 40330.8,
+    "vdd_gpu_mw_max": 54969,
+    "vin_mw_avg": 86694.6,
+    "vin_mw_max": 167668,
+    "gpu_c_avg": 58.25,
+    "gpu_c_max": 65.593
+  },
+  "skips": [
+    {
+      "workload": "agentic-multiturn-01",
+      "reason": "workload multi-turno (turns/tools): copertura funzionale in tests/agentic; profiling multi-turno rinviato (profili eterogenei Fase 5)"
+    },
+    {
+      "workload": "tool-calling-single-01",
+      "reason": "workload multi-turno (turns/tools): copertura funzionale in tests/agentic; profiling multi-turno rinviato (profili eterogenei Fase 5)"
+    }
+  ],
+  "failures": []
+}

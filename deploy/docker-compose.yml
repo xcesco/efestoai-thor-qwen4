@@ -28,6 +28,13 @@ services:
     volumes:
       # host models directory (installer-normalized absolute path) : container /models
       - "${EFESTOAI_MODELS_DIR:?EFESTOAI_MODELS_DIR missing}:/models:ro"
+      # T02 (issue #24): API key file directory. install.sh writes
+      # <install-dir>/secrets/api-key (0600, atomic tmp+rename) and sets
+      # PICO_API_KEY_FILE=/run/secrets/api-key in .env; the engine hot-reloads
+      # it (mtime, ~250 ms) so a rotation needs no restart and no KV-cache
+      # loss. The ./secrets default keeps pre-T02 .env files resolvable (the
+      # installer always creates the directory).
+      - "${EFESTOAI_SECRETS_DIR:-./secrets}:/run/secrets:ro"
     deploy:
       resources:
         reservations:
@@ -38,7 +45,8 @@ services:
     healthcheck:
       # Interrogates the CONTAINER-INTERNAL port (${PICO_PORT}), not the
       # published host port. start_period keeps the cold-boot margin
-      # (default 480s, measured cold model load ~6 min).
+      # (installer default 900s since T02: v0.14 candidate weights load
+      # 431.97 s + cuBLASLt warmup, ~16-17 min end-to-end under contention).
       test: ["CMD-SHELL", "curl -fsS http://127.0.0.1:${PICO_PORT}/health || exit 1"]
       interval: ${EFESTOAI_HEALTH_INTERVAL:?EFESTOAI_HEALTH_INTERVAL missing}
       timeout: ${EFESTOAI_HEALTH_TIMEOUT:?EFESTOAI_HEALTH_TIMEOUT missing}

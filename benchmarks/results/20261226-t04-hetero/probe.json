@@ -1,0 +1,42 @@
+{
+ "run_id": "hetero-probe",
+ "sessions": [
+  {
+   "tag": "hetero-128k",
+   "workload": "longctx_131072",
+   "status": 200,
+   "wall_s": 17.626,
+   "ttft_s": 17.357,
+   "delta_tokens": 14,
+   "decode_tps": 52.06
+  },
+  {
+   "tag": "hetero-256k",
+   "workload": "longctx_262144_seed7_p25",
+   "status": 200,
+   "wall_s": 40.174,
+   "ttft_s": 40.097,
+   "delta_tokens": 14,
+   "decode_tps": 180.66
+  },
+  {
+   "tag": "hetero-32k",
+   "workload": "longctx_32768",
+   "status": 200,
+   "wall_s": 5.676,
+   "ttft_s": 5.649,
+   "delta_tokens": 14,
+   "decode_tps": 515.28
+  },
+  {
+   "tag": "hetero-8k",
+   "workload": "longctx_8192",
+   "status": 200,
+   "wall_s": 3.057,
+   "ttft_s": 2.786,
+   "delta_tokens": 14,
+   "decode_tps": 51.54
+  }
+ ],
+ "n_ok": 4
+}

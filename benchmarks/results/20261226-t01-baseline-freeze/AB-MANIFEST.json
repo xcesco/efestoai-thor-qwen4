@@ -1,0 +1,101 @@
+{
+  "run_id": "20261226-t01-baseline-freeze",
+  "frozen_utc": "2026-12-26T19:35:00Z",
+  "frozen_by": "claude-main (Epic #21 / T01, issue #22)",
+  "purpose": "Congelare baseline operativa, manifest A/B e criteri PRIMA di cambiare codice (Epic #21: 'Congelare manifest A/B, raccolta benchmark baseline e criteri prima di cambiare codice').",
+  "superproject_baseline": {
+    "branch": "main",
+    "commit": "680c2a79c84cff7b28ffb25b4925b3f05674efe5",
+    "note": "stato da cui nasce il branch epic21/t01-pico-v014; la raccolta gira su questo stato e sul servizio live 1.0.1"
+  },
+  "baseline_arm": {
+    "label": "A — EfestoAI 1.0.1 / Pico v0.12.0 (live su Odino)",
+    "image": "xcesco/efestoai-thor-qwen4:1.0.1",
+    "image_id": "sha256:438b0a054e876d32422fcf120bbc0affe338c8a039d1d8e180993379b06ee293",
+    "engine_version": "0.12.0-cpp",
+    "upstream": "tu95/pico-thor @ v0.12.0 (gitlink 6b747da37d307580f82c409b106fa0ce4ee23f9a)",
+    "container": "efestoai-thor-qwen4",
+    "started_utc": "2026-12-24T22:54:48Z",
+    "restarts": 0,
+    "port": 8000,
+    "bind": "0.0.0.0 (autorizzato 2026-12-20, auth ON)",
+    "checkpoint": "models/Qwen4-35B-A3B-NVFP4 (44 GiB, revisione pinnata in models/MANIFEST.json)",
+    "drafter": "models/Qwen4-35B-A3B-DFlash2-Agent (agentic-fp8, default)",
+    "abliteration": "LoRA rank-2 models/Qwen4-35B-A3B-Uncensored-LoRA (132 MiB, via --lora)",
+    "slots": 8,
+    "max_context": 262144,
+    "dense_dtype": "fp8",
+    "kv_dtype": "fp8",
+    "kv_ram_cache_gb": 0,
+    "ple_cache_mb": 512,
+    "df_splits": 7,
+    "qsa_ver_splits": 7,
+    "qsa_bs_splits": 7,
+    "ddtree": "auto",
+    "gdn_l2_outfp8": 1,
+    "gdn_defer_m": 4,
+    "al_gauge_cumulative": 3.601449,
+    "rollback_vllm": "container qwen4 (xcesco/vllm-qwen4-thor:2026.12) FERMO, restart=no, intatto"
+  },
+  "candidate_arm": {
+    "label": "B — EfestoAI 1.1.0-rc1 / Pico v0.14.0 (da costruire in T01)",
+    "image_tag_proposed": "efestoai-thor-qwen4:1.1.0-rc1",
+    "engine_version": "0.14.0-cpp",
+    "upstream": "tu95/pico-thor @ v0.14.0 (gitlink 5a127b9ffb2101dd37402215681098c31b3d40ab, tag anotato)",
+    "submodule_url": "https://github.com/tu95/pico-thor.git (canonical; path locale invariato)",
+    "checkpoint": "identico ad A (stessa directory, stessa revisione)",
+    "drafter": "identico ad A (DFlash2-Agent)",
+    "abliteration_variants": {
+      "B1": "subspace rank-2 nativo: models/Qwen4-35B-A3B-NVFP4/abliteration_edit.safetensors (430552 B = 421 KiB, sha256 0c8bee07c3b941e46b3753a43eaf9fa176d2911f044cdff8e45c41022a0dffc3, asset ufficiale v0.14.0, verificato 2026-12-26) — auto-detect entrypoint",
+      "B2": "subspace OFF (PICO_QWEN4_SUBSPACE=off) = standard originale",
+      "B3": "vecchia LoRA: non applicabile al motore 0.14 (--lora rimosso); LoRA-vs-subspace resta su A (motore 0.12) come riferimento storico"
+    },
+    "slots_default": 4,
+    "slots_parity": "8 (finestra di parità con A per il confronto A/B stretto; 4 slot = default candidato)",
+    "max_context": 262144,
+    "dense_dtype": "fp8",
+    "kv_dtype": "fp8",
+    "kv_ram_cache_gb": 0,
+    "ple_cache_mb": 512,
+    "df_splits": 7,
+    "qsa_ver_splits": 7,
+    "qsa_bs_splits": 7,
+    "ddtree": "auto",
+    "gdn_l2_outfp8": 1,
+    "gdn_defer_m": 4
+  },
+  "ab_protocol": {
+    "parity": "stesso checkpoint, stesso drafter, stessi parametri engine, stesso contesto, stessa temperatura, stessi seed, stessi workload, stessa modalità cache (warm/cold misurata via usage.cached_tokens), stesso sampler di potenza (tegrastats)",
+    "serialisation": "finestre GPU serializzate con mutex; mai due engine in competizione; baseline ripristinata dopo ogni finestra (procedura detached + watchdog + trap, indipendente da Claude Code)",
+    "collection_baseline": {
+      "command": "BENCH_FULL=1 ./scripts/run-benchmark.sh benchmarks/results/20261226-t01-baseline-freeze 20261226-t01-baseline-freeze",
+      "service": "live 1.0.1 su 127.0.0.1:8000 (8 slot)",
+      "replicates": 3,
+      "warmup": 1,
+      "workloads": "benchmarks/workloads/*.json (i multi-turno sono skip-dal-runner con motivazione)",
+      "full_matrix": "sequenziale + concurrency 1..8",
+      "results_dir": "benchmarks/results/20261226-t01-baseline-freeze/"
+    },
+    "collection_candidate": "stessa invocazione (bench_runner) sul candidato, per braccio (B1 subspace ON a 4 e 8 slot; B2 subspace OFF a 4 slot), replicate=3, warmup=1",
+    "thresholds": {
+      "median_regression_max_pct": 5,
+      "scope": "mediana per workload comparabile (decode tok/s, TTFT, wall); p95 e variabilità investigati in caso di superamento",
+      "critical_functional_regressions_max": 0,
+      "on_failure": "non promuovere, ripristinare baseline, documentare (Epic #21)"
+    },
+    "quality": "criteri eval dei manifest workload (exact/contains/json_schema/needle) + probe agentic/toolquality come riferimento; nessuna qualità inferita da bit-exact dichiarato upstream"
+  },
+  "host": {
+    "machine": "Odino — NVIDIA Jetson AGX Thor T5000",
+    "l4t": "R39 (release), REVISION: 2.2",
+    "kernel": "6.8.12-1029-tegra",
+    "driver": "595.113",
+    "cpu_cores": 14,
+    "ram_gib": 122.7,
+    "swap_gib": 31,
+    "disk": "/ 936G tot, 225G avail (75% used)",
+    "hugepages": 0,
+    "host_cuda_toolkit": "13.2 (nvcc) — il builder usa CUDA 13.5.1 digest-pinned (immutabile)"
+  },
+  "exclusions": "Nessun Muse/Glimmer, nessun deployment multi-Thor/PP=2: solo Qwen4 su singolo Thor (Epic #21)"
+}

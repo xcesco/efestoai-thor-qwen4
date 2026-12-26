@@ -135,10 +135,13 @@ def http_json(base_url: str, path: str, payload: dict | None = None, timeout: in
 
 
 def scrape_metrics(base_url: str) -> dict:
-    """Parse the Prometheus text endpoint into {name: float} (sample values only)."""
+    """Parse the Prometheus text endpoint into {name: float} (sample values only).
+
+    v0.14: /metrics is authenticated (401 without key) — send the Bearer so
+    max_slots/max_context detection keeps working (T03/issue #23)."""
     out = {}
     try:
-        req = urllib.request.Request(base_url + "/metrics")
+        req = urllib.request.Request(base_url + "/metrics", headers=auth_headers())
         with urllib.request.urlopen(req, timeout=30) as r:
             text = r.read().decode()
     except Exception:

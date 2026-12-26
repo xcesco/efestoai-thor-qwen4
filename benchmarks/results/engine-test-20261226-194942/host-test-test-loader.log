@@ -1,0 +1,25 @@
+g++ -O3 -std=c++20 -Wall -Wextra -Wno-unused-parameter -pthread -ffile-prefix-map=/home/odino/git/pico-qwen4/upstream/pico-thor-qwen4=. -Isrc src/safetensors.cpp src/test_loader.cpp -o build/test_loader
+src/safetensors.cpp:874: warning: ignoring ‘#pragma omp parallel’ [-Wunknown-pragmas]
+  874 |         #pragma omp parallel for num_threads(4) schedule(static)
+      | 
+src/safetensors.cpp:1008: warning: ignoring ‘#pragma omp parallel’ [-Wunknown-pragmas]
+ 1008 |         #pragma omp parallel for num_threads(8) schedule(static)
+      | 
+src/safetensors.cpp:1365: warning: ignoring ‘#pragma omp parallel’ [-Wunknown-pragmas]
+ 1365 |             #pragma omp parallel for num_threads(8) schedule(static)
+      | 
+src/safetensors.cpp:1498: warning: ignoring ‘#pragma omp parallel’ [-Wunknown-pragmas]
+ 1498 |         #pragma omp parallel for num_threads(8) schedule(static)
+      | 
+./build/test_loader
+[pico-qwen4] PLE 2-way cache: 2048 MiB (8388608 sets x 2 ways, 4 KiB page backfill)
+target: 11 shards, 124267 tensors
+dflash2: 1 shards, 81 tensors
+PLE init OK: shard_rows=1250028 weight_scale=0.005126953125
+t=0 tok=100: h0=5545709 h8=84194063
+t=1 tok=200: h0=9161226 h8=86708186
+t=2 tok=248044: h0=4505496 h8=80128175
+t=3 tok=300: h0=5482973 h8=85435936
+t=4 tok=400: h0=1573542 h8=88369940
+t=5 tok=500: h0=8769410 h8=87753331
+PLE lookup 6 tokens OK: mean_abs=0.196413 max_abs=0.984375

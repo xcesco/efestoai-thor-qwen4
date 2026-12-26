@@ -1,0 +1,8 @@
+{
+  "run_id": "20261226-t04-ab-b1-4slot",
+  "started_utc": "2026-12-26T20:50:29Z",
+  "base_url": "http://127.0.0.1:8011",
+  "full_matrix": 1,
+  "git_commit": "f1dbd273116bc3b4f0a71c62af24900f682e7af3",
+  "upstream_ref": "5a127b9ffb2101dd37402215681098c31b3d40ab"
+}

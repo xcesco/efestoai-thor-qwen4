@@ -7,12 +7,24 @@ memory), optimized and validated for running Qwen4-35B-A3B locally.
 
 - OpenAI-compatible Chat Completions and native Anthropic Messages APIs, with streaming and tool calling.
 - Up to 262,144 tokens per session, configurable concurrency and native image input.
-- NVFP4 model weights, FP8 dense weights and KV cache, DFlash2 speculative decoding and an uncensored LoRA adapter by default.
+- NVFP4 model weights, FP8 dense weights and KV cache, DFlash2 speculative decoding and a LoRA-free rank-2 abliteration subspace by default.
 - Built-in web console for monitoring the service.
 
-**Current release:** [1.0.1](https://github.com/xcesco/efestoai-thor-qwen4/releases/tag/1.0.1) ·
-**Docker image:** [`xcesco/efestoai-thor-qwen4:1.0.1`](https://hub.docker.com/r/xcesco/efestoai-thor-qwen4/tags) ·
-**Engine:** Pico Thor v0.12.0 · **Architecture:** `linux/arm64` · **CUDA:** 13.5.1.
+**Current release:** [1.1.0](https://github.com/xcesco/efestoai-thor-qwen4/releases/tag/1.1.0) ·
+**Docker image:** [`xcesco/efestoai-thor-qwen4:1.1.0`](https://hub.docker.com/r/xcesco/efestoai-thor-qwen4/tags) ·
+**Engine:** Pico Thor v0.14.0 · **Architecture:** `linux/arm64` · **CUDA:** 13.5.1.
+
+**Release 1.1.0** — Pico Thor **v0.14.0** engine: LoRA-free rank-2
+abliteration subspace (416 KiB VRAM, knob `PICO_QWEN4_SUBSPACE=off`),
+API key file with hot reload, web console v0.14 and gateway hardening.
+Validated on Odino by an A/B campaign against the frozen 1.0.1
+baseline: **+26.3% aggregate decode** (8-slot parity), 14/18 workloads
+faster, 16/18 within the 5% threshold, 0 critical functional
+regressions. Final image built with the C04 pruning layout (static
+link + nvprune sm_110/sm_110a + strip): 366 MiB compressed / 0.58 GiB
+extracted — the same footprint as 1.0.1 — see
+[release notes](reports/pico-v0.14.0/release-notes-1.1.0.md) and
+[T04 report](reports/pico-v0.14.0/T04.md).
 
 The current image occupies approximately 0.58 GiB when extracted, as recorded
 in the release manifest. It contains the inference runtime and web console,
@@ -159,8 +171,8 @@ make test-security   # API authentication and security tests
 make help
 ```
 
-The build uses pinned base images, a pinned Pico Thor submodule (v0.12.0,
-`6b747da`) and OCI metadata identifying the source revision. To preview
+The build uses pinned base images, a pinned Pico Thor submodule (v0.14.0,
+`5a127b9`) and OCI metadata identifying the source revision. To preview
 or perform an upstream engine update, use `make update-dry` or
 `make update REF=<upstream-tag>`; the candidate is promoted only after the
 configured regression gate passes. See [scripts/update.sh](scripts/update.sh).
@@ -239,7 +251,9 @@ The default configuration uses these checkpoints:
 
 - Base model: [RadixArk/Qwen4-35B-A3B-NVFP4](https://huggingface.co/RadixArk/Qwen4-35B-A3B-NVFP4).
 - Drafter: [dari-ai/Qwen4-35B-A3B-DFlash2-Agent](https://huggingface.co/dari-ai/Qwen4-35B-A3B-DFlash2-Agent).
-- Adapter: [OpenUncensored/Qwen4-35B-A3B-Uncensored-LoRA](https://huggingface.co/OpenUncensored/Qwen4-35B-A3B-Uncensored-LoRA).
+- The v0.14 engine is LoRA-free: the rank-2 abliteration subspace ships
+  with the upstream release. The old uncensored LoRA adapter is no
+  longer required (kept on disk by previous installs for rollback).
 
 The installer supports other drafter variants; see the pinned revisions,
 checksums and experimental status in [install-manifest.json](install-manifest.json).
