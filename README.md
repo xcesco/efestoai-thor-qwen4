@@ -14,6 +14,17 @@ memory), optimized and validated for running Qwen4-35B-A3B locally.
 **Docker image:** [`xcesco/efestoai-thor-qwen4:1.0.1`](https://hub.docker.com/r/xcesco/efestoai-thor-qwen4/tags) ·
 **Engine:** Pico Thor v0.12.0 · **Architecture:** `linux/arm64` · **CUDA:** 13.5.1.
 
+**Release candidate:** `1.1.0-rc1` (local image
+`efestoai-thor-qwen4:1.1.0-rc1`, `sha256:e5b7ae62f7b0…`) — Pico Thor
+**v0.14.0** engine: LoRA-free rank-2 abliteration subspace (416 KiB
+VRAM), API key file with hot reload, web console v0.14 and gateway
+hardening, default 4 slots. Validated on Odino by an A/B campaign
+against the frozen 1.0.1 baseline: **+26.3% aggregate decode**
+(8-slot parity), 16/18 workloads faster, 0 critical functional
+regressions. Not published and stable not promoted yet — see
+[release notes](reports/pico-v0.14.0/release-notes-1.1.0-rc1.md) and
+[T04 report](reports/pico-v0.14.0/T04.md).
+
 The current image occupies approximately 0.58 GiB when extracted, as recorded
 in the release manifest. It contains the inference runtime and web console,
 not the model weights. The installer downloads and verifies the required
