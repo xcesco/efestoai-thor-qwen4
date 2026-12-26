@@ -41,6 +41,18 @@ T5000 · **Date:** 2026-12-26
   collapsed to zero height, spilling the table and the chart over the
   cards below — now `flex: none` in those regimes (verified headless
   at 500/900 px: grid rows size to content, zero overlap).
+- **Phone-panel imperfection fixes** (user screenshots, 2026-12-26):
+  the floating axis tick ("50") on an idle hero chart is gone — the
+  tick is emitted only when the 60 s series has samples; a phone in a
+  wide CSS viewport (Chrome "desktop site" or zoomed-out → >760 px)
+  now gets the phone-friendly workspace too (≤1000 px: 2×2 KPI
+  ribbon, 2-column GPU cells, Requests table capped at 340 px with
+  the Endpoint column hidden instead of an uncapped desktop row);
+  the Load/Temp gauge tracks use `surface-500` so they stay visible
+  at 0% instead of disappearing into the card background. Rebuilt
+  image digest `sha256:e2592c0813f6…` (BUILD_SHA `764df90`), engine
+  gate 82/0, console suite 89/0/0, live-verified headless at 500 and
+  900 px.
 - **One-command installer/update** aligned: final release in
   `install-manifest.json` (now `stable`), atomic idempotent subspace
   asset fetch (sha256-verified every run), transactional `--update`

@@ -1,0 +1,6 @@
+data: {"instance_id":"45eee832494c","reset":false,"dropped":false,"next":3,"lines":[{"id":1,"t":1798325334.9607818,"src":"srv","lvl":"info","msg":"Serving 'qwen4' on http://0.0.0.0:8000 (pure C++20 in-process, max_slots=8, max_context=262144, auth=enabled)"},{"id":2,"t":1798325366.3299768,"src":"srv","lvl":"info","msg":"path=/v1/messages stream=1 prompt=142330 cached=0 imgs=2 comp=439 pf=21988ms dec=3377ms fin=tool_use wall=25.59s"},{"id":3,"t":1798325368.7017062,"src":"srv","lvl":"info","msg":"path=/v1/messages stream=1 prompt=142840 cached=142330 imgs=2 comp=259 pf=149ms dec=2029ms fin=tool_use wall=2.26s"}]}
+
+: keepalive
+
+: keepalive
+
