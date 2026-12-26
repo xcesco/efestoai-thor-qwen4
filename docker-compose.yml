@@ -68,17 +68,18 @@ services:
         PICO_REF: ${PICO_REF:-v0.14.0}
         PICO_SHA: ${PICO_SHA:-5a127b9ffb2101dd37402215681098c31b3d40ab}
         BUILD_SHA: ${BUILD_SHA:-unknown}
-        IMAGE_VERSION: ${IMAGE_VERSION:-1.1.0-rc1}
+        IMAGE_VERSION: ${IMAGE_VERSION:-1.1.0}
         # C04 pruning knobs (experiment #14; default = dynamic unpruned):
         # LINK_MODE=static PRUNE_CUBLAS=sm110 PRUNE_LT=sm110 -> 1.0.1 layout.
         LINK_MODE: ${LINK_MODE:-dynamic}
         PRUNE_CUBLAS: ${PRUNE_CUBLAS:-none}
         PRUNE_LT: ${PRUNE_LT:-none}
-    # The default :runtime image is the 7E-validated CUDA 13.5.1 build (MoE
-    # prefill mode 9; docs/report-7e-20261221.md). EFESTOAI_IMAGE / PICO_IMAGE
-    # select an alternative image (e.g. a rollback tag) without editing this
-    # file. Install.sh-generated installs pin repo@digest instead.
-    image: ${EFESTOAI_IMAGE:-${PICO_IMAGE:-efestoai-thor-qwen4:runtime}}
+    # Default image = the current stable release 1.1.0 (Pico v0.14.0, C04
+    # pruning; "mettilo sempre come 1.1.0" — a bare checkout runs the stable
+    # release without a .env). EFESTOAI_IMAGE / PICO_IMAGE select an
+    # alternative image (e.g. a rollback tag) without editing this file.
+    # Install.sh-generated installs pin repo@digest instead.
+    image: ${EFESTOAI_IMAGE:-${PICO_IMAGE:-efestoai-thor-qwen4:1.1.0}}
     container_name: ${EFESTOAI_CONTAINER_NAME:-${PICO_CONTAINER_NAME:-efestoai-qwen4}}
     restart: unless-stopped
     ports:

@@ -57,14 +57,9 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 WORKDIR /src
 COPY upstream/pico-thor-qwen4 upstream/pico-thor-qwen4
 COPY patches/jetson-thor patches/jetson-thor
-
-# Apply Jetson-specific patches (minimal, tracked in patches/jetson-thor/)
-RUN cd upstream/pico-thor-qwen4 \
-    && for p in /src/patches/jetson-thor/*.patch; do \
-         [ -e "$p" ] || continue; \
-         echo "Applying patch: $p"; \
-         git apply --verbose "$p" || patch -p1 < "$p"; \
-       done
+# Jetson/EfestoAI patches (minimal, tracked in patches/jetson-thor/) are applied
+# AFTER the compile/link layers below — see the "EfestoAI console patches" RUN:
+# they touch web/ + index.html only, so the object cache stays valid.
 
 # Build for sm_110a (same gencode as upstream). Host driver/libs are NOT used:
 # the binary links against the toolkit's cudart/cublas; libcuda is linked against
@@ -152,6 +147,20 @@ RUN cd upstream/pico-thor-qwen4 \
     && ldd build/pico-qwen4 > /tmp/ldd.txt || true \
     && cat /tmp/ldd.txt
 
+# EfestoAI console patches (web assets + release meta). Applied AFTER the
+# compile/link layers on purpose: the patches touch web/ + index.html only,
+# so the object cache (the make layer above) stays valid across console edits.
+ARG IMAGE_VERSION=1.1.0
+RUN cd upstream/pico-thor-qwen4 \
+    && for p in /src/patches/jetson-thor/*.patch; do \
+         [ -e "$p" ] || continue; \
+         echo "Applying patch: $p"; \
+         git apply --verbose "$p" || patch -p1 < "$p"; \
+       done \
+    && sed -i "s|<title>pico-thor</title>|<title>efestoai-thor-qwen4 ${IMAGE_VERSION}</title>|" web/index.html \
+    && sed -i "s|</title>|</title>\n<meta name=\"efestoai-release\" content=\"${IMAGE_VERSION}\">|" web/index.html \
+    && grep -n 'efestoai-release\|<title>' web/index.html
+
 # Stage runtime libraries with symlinks dereferenced (cp -L): BuildKit COPY of
 # a symlink can resolve stale targets across cached layers; staging avoids that.
 # dynamic: cudart + cublas + cublasLt (production B00 layout, unchanged).
@@ -193,7 +202,7 @@ ENV LD_LIBRARY_PATH=/usr/local/cuda/lib64 \
 ARG PICO_REF=v0.14.0
 ARG PICO_SHA=5a127b9ffb2101dd37402215681098c31b3d40ab
 ARG BUILD_SHA=unknown
-ARG IMAGE_VERSION=1.1.0-rc1
+ARG IMAGE_VERSION=1.1.0
 LABEL org.opencontainers.image.title="efestoai-thor-qwen4" \
       org.opencontainers.image.description="Pico Qwen4 35B-A3B inference engine — containerized port for NVIDIA Jetson AGX Thor (upstream pico-thor-qwen4)" \
       org.opencontainers.image.licenses="MIT" \

@@ -1,0 +1,82 @@
+--- a/web/app.js	2026-12-26 22:49:40.263968045 +0100
++++ b/web/app.js	2026-12-26 22:49:40.291968222 +0100
+@@ -20,8 +20,10 @@
+ const shortCpu = s => String(s || "").replace(/\((R|TM)\)/gi, "").replace(/\s+\d+-Core Processor$/i, "")
+   .replace(/\s+CPU\s+@.*$/i, "").replace(/\s+Processor$/i, "").replace(/\s+/g, " ").trim();
+ 
+-const storeGet = k => { try { return sessionStorage.getItem(k); } catch (_) { return null; } };
+-const storeSet = (k, v) => { try { sessionStorage.setItem(k, v); } catch (_) { /* private mode */ } };
++const storeGet = k => { try { return localStorage.getItem(k) ?? sessionStorage.getItem(k); } catch (_) { return null; } };
++const storeSet = (k, v) => { try { localStorage.setItem(k, v); } catch (_) { try { sessionStorage.setItem(k, v); } catch (_) { /* private mode */ } } };
++// EfestoAI: release shown in place of the bare engine version (meta injected by the Dockerfile).
++const efestoaiRelease = () => { try { const m = document.querySelector('meta[name="efestoai-release"]'); return m && m.content ? m.content : ""; } catch (_) { return ""; } };
+ let apiKey = storeGet("pico-thor.key") || "";
+ let M = null;          // the last combined state snapshot
+ 
+@@ -752,7 +754,7 @@
+       [esc(BTI18N.t('gpu.slots')), esc(slotsStr)],
+       [esc(BTI18N.t('gpu.precision')), esc(prec)],
+       [esc(BTI18N.t('hardware.uptime')), esc(uptime())],
+-      eng.version ? [esc(eng.name || "pico-thor"), `${esc(eng.version)}${eng.commit ? ` <span class="u">${esc(eng.commit)}</span>` : ""}`] : null,
++      (efestoaiRelease() || eng.version) ? [esc(eng.name || "efestoai-thor-qwen4"), `${esc(efestoaiRelease() || eng.version)}${eng.version ? ` <span class="u">${efestoaiRelease() ? "engine " : ""}${esc(eng.version)}${eng.commit ? ` ${esc(eng.commit)}` : ""}</span>` : ""}`] : null,
+     ]);
+     html($("#p-hw"), `<div class="hw-gpu-only"><div class="gpu one"><div class="gh"><span class="gn">${esc(title)}</span><span class="gm">${gpuMeta(g)}</span></div>`
+       + charts
+@@ -777,7 +779,7 @@
+     [esc(BTI18N.t('gpu.slots')), esc(slotsStr)],
+     eng.interconnect ? ["Ring", esc(eng.interconnect)] : [esc(BTI18N.t('gpu.precision')), esc(prec)],
+     [esc(BTI18N.t('hardware.uptime')), esc(uptime())],
+-    eng.version ? [esc(eng.name || "pico-thor"), `${esc(eng.version)}${eng.commit ? ` <span class="u">${esc(eng.commit)}</span>` : ""}`] : null,
++    (efestoaiRelease() || eng.version) ? [esc(eng.name || "efestoai-thor-qwen4"), `${esc(efestoaiRelease() || eng.version)}${eng.version ? ` <span class="u">${efestoaiRelease() ? "engine " : ""}${esc(eng.version)}${eng.commit ? ` ${esc(eng.commit)}` : ""}</span>` : ""}`] : null,
+   ]);
+ 
+   const cards = G.map(g => {
+--- a/web/monitor.js	2026-12-26 22:49:40.263968045 +0100
++++ b/web/monitor.js	2026-12-26 22:49:40.291968222 +0100
+@@ -3,8 +3,8 @@
+ const $ = s => document.querySelector(s);
+ const VIEWS = [["read", BTI18N.t('monitor.read')], ["tools", BTI18N.t('monitor.tools')], ["input", BTI18N.t('monitor.request')], ["response", BTI18N.t('monitor.response')]];
+ const FOLD = 900;                      // turns longer than this many characters start folded
+-const storeGet = k => { try { return sessionStorage.getItem(k) || ""; } catch (_) { return ""; } };
+-const storeSet = (k, v) => { try { sessionStorage.setItem(k, v); } catch (_) { /* private mode */ } };
++const storeGet = k => { try { return localStorage.getItem(k) || sessionStorage.getItem(k) || ""; } catch (_) { return ""; } };
++const storeSet = (k, v) => { try { localStorage.setItem(k, v); } catch (_) { try { sessionStorage.setItem(k, v); } catch (_) { /* private mode */ } } };
+ let apiKey = storeGet("pico-thor.key");
+ let picked = false;                    // the newest request opens once, on a wide screen
+ let records = [], capacity = 0, inFlight = 0, selected = null, detail = null, view = "read", filter = "all";
+--- a/web/bench.js	2026-12-26 22:49:40.263968045 +0100
++++ b/web/bench.js	2026-12-26 22:49:40.291968222 +0100
+@@ -44,7 +44,7 @@
+ 
+   function authHeaders() {
+     let k = "";
+-    try { k = sessionStorage.getItem("pico-thor.key") || ""; } catch (_) {}
++    try { k = localStorage.getItem("pico-thor.key") || sessionStorage.getItem("pico-thor.key") || ""; } catch (_) {}
+     return {
+       "Content-Type": "application/json",
+       ...(k ? { Authorization: `Bearer ${k}` } : {}),
+--- a/web/api-hub.js	2026-12-26 22:49:40.263968045 +0100
++++ b/web/api-hub.js	2026-12-26 22:49:40.291968222 +0100
+@@ -7,7 +7,7 @@
+   const t = (k, p) => (window.BTI18N ? window.BTI18N.t(k, p) : k);
+ 
+   function getUiAuthKey() {
+-    try { return sessionStorage.getItem("pico-thor.key") || ""; } catch (_) { return ""; }
++    try { return localStorage.getItem("pico-thor.key") || sessionStorage.getItem("pico-thor.key") || ""; } catch (_) { return ""; }
+   }
+ 
+   function adminHeaders(jsonBody) {
+--- a/web/app.css	2026-12-26 22:49:40.263968045 +0100
++++ b/web/app.css	2026-12-26 22:49:40.291968222 +0100
+@@ -979,3 +979,11 @@
+     font-size: 16px;
+   }
+ }
++
++/* EfestoAI: single-column Requests workspace on phones (restores the v0.12
++   layout the v0.14 console dropped) + internal table scroll instead of spill. */
++@media (max-width: 760px) {
++  .rq { grid-template-columns: minmax(0, 1fr); gap: 22px; }
++  .rq-tbl-wrap { max-height: 340px; overflow: auto; }
++  .rq table th:nth-child(4), .rq table td:nth-child(4) { display: none; }
++}
