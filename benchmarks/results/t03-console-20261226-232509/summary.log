@@ -1,0 +1,103 @@
+=== T03 console validation against http://127.0.0.1:8000 (container efestoai-qwen4) ===
+API key: vllm_icp...(len 37)
+
+--- 1. Console root: status, type, security headers, viewport ---
+[PASS] root-html header matches 'content-type: text/html'
+[PASS] root-csp header matches 'default-src 'self''
+[PASS] root-csp-fa header matches 'frame-ancestors 'self''
+[PASS] root-xfo header matches 'x-frame-options: SAMEORIGIN'
+[PASS] root-nosniff header matches 'x-content-type-options: nosniff'
+[PASS] index.html has meta viewport (mobile/desktop layout)
+       content="width=device-width, initial-scale=1, viewport-fit=cover"
+--- 2. Static assets (?v=0140) served ---
+[PASS] asset-app.js -> HTTP 200
+[PASS] asset-api-hub.js -> HTTP 200
+[PASS] asset-bench.js -> HTTP 200
+[PASS] asset-logs.js -> HTTP 200
+[PASS] asset-monitor.js -> HTTP 200
+[PASS] asset-i18n.js -> HTTP 200
+[PASS] asset-i18n-en.js -> HTTP 200
+[PASS] asset-i18n-zh.js -> HTTP 200
+[PASS] asset-i18n-es.js -> HTTP 200
+[PASS] asset-i18n-ru.js -> HTTP 200
+[PASS] asset-app.css -> HTTP 200
+[PASS] asset-favicon.svg -> HTTP 200
+[PASS] asset-favicon-32.png -> HTTP 200
+[PASS] asset-apple-touch-icon.png -> HTTP 200
+[PASS] asset-mark.svg -> HTTP 200
+[PASS] asset-monitor.html -> HTTP 200
+[PASS] asset-font-geist -> HTTP 200
+[PASS] asset-font-geist-mono -> HTTP 200
+--- 3. Path-traversal confinement ---
+[PASS] traversal '/web/../../etc/passwd' -> HTTP 403 (confined)
+[PASS] traversal '/web/..%2f..%2fetc/passwd' -> HTTP 403 (confined)
+[PASS] traversal '/web/%2e%2e/%2e%2e/etc/passwd' -> HTTP 403 (confined)
+[PASS] traversal '/web/app.js/../../etc/passwd' -> HTTP 403 (confined)
+[PASS] traversal '/web/%2e%2e%2f%2e%2e%2fetc%2fpasswd' -> HTTP 403 (confined)
+--- 4. The 7 tabs in the SERVED assets ---
+[PASS] served-appjs -> HTTP 200
+[PASS] served-i18n-en -> HTTP 200
+[PASS] app.js draws tab 'tabs.requests'
+[PASS] app.js draws tab 'tabs.slots'
+[PASS] app.js draws tab 'tabs.hardware'
+[PASS] app.js draws tab 'tabs.logs'
+[PASS] app.js draws tab 'tabs.bench'
+[PASS] app.js draws tabs 'tabs.api' + 'tabs.monitor'
+[PASS] i18n-en has label "Requests"
+[PASS] i18n-en has label "Slots"
+[PASS] i18n-en has label "Hardware"
+[PASS] i18n-en has label "Logs"
+[PASS] i18n-en has label "Benchmark"
+[PASS] i18n-en has label "API & Key"
+[PASS] i18n-en has label "Inspector"
+[PASS] i18n-en-file -> HTTP 200
+[PASS] i18n-zh-file -> HTTP 200
+[PASS] i18n-es-file -> HTTP 200
+[PASS] i18n-ru-file -> HTTP 200
+--- 5. Console endpoint auth matrix ---
+[PASS] public_ -> HTTP 200
+[PASS] public_health -> HTTP 200
+[PASS] public_api_health -> HTTP 200
+[PASS] public_api_hello -> HTTP 200
+[PASS] public_api_extra_version -> HTTP 200
+[PASS] public_monitor -> HTTP 200
+[PASS] prot_status-nokey -> HTTP 401
+[PASS] prot_status-key -> HTTP 200
+[PASS] prot_slots-nokey -> HTTP 401
+[PASS] prot_slots-key -> HTTP 200
+[PASS] prot_get_model_info-nokey -> HTTP 401
+[PASS] prot_get_model_info-key -> HTTP 200
+[PASS] prot_get_server_info-nokey -> HTTP 401
+[PASS] prot_get_server_info-key -> HTTP 200
+[PASS] prot_metrics-nokey -> HTTP 401
+[PASS] prot_metrics-key -> HTTP 200
+[PASS] prot_v1_models-nokey -> HTTP 401
+[PASS] prot_v1_models-key -> HTTP 200
+[PASS] prot_api_monitor-nokey -> HTTP 401
+[PASS] prot_api_monitor-key -> HTTP 200
+[PASS] prot_api_logs-nokey -> HTTP 401
+[PASS] prot_api_logs-key -> HTTP 200
+[PASS] prot_api_state-nokey -> HTTP 401
+[PASS] prot_api_state-key -> HTTP 200
+[PASS] admin-apiinfo-nokey -> HTTP 401
+[PASS] admin-apiinfo-keyonly -> HTTP 403
+[PASS] admin-apiinfo-key-adm -> HTTP 200
+[PASS] querykey-rejected -> HTTP 401
+[PASS] wrongkey-slots -> HTTP 401
+--- 6. SSE streams feeding Logs / Hardware tabs ---
+[PASS] /api/state/stream delivers engine state events
+[PASS] /api/logs/stream delivers log-line events
+--- 7. Real metrics after a real request ---
+[PASS] chat-real -> HTTP 200
+[PASS] chat reply contains PONG (reasoning model: content present)
+[PASS] slots-after -> HTTP 200
+[PASS] /slots reports real prompt_tokens/ctx_used for the request just served
+[PASS] monitor-after -> HTTP 200
+[PASS] monitor-detail -> HTTP 200
+[PASS] /api/monitor?id= (Inspector) serves the transcript with the reply
+[PASS] metrics-after -> HTTP 200
+[PASS] /metrics exposes engine config (max_slots)
+--- 8. Served assets == image copy (optional, needs CONTAINER + docker) ---
+[PASS] served app.js byte-identical to efestoai-qwen4:/opt/pico/web/app.js
+
+=== Summary: 89 pass, 0 fail, 0 warn — evidence: benchmarks/results/t03-console-20261226-232509 ===

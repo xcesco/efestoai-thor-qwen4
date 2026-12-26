@@ -1,0 +1,1 @@
+{"status":"ok","engine":"pico-thor","version":"0.14.0-cpp","model":"qwen4","pp_stage":0,"orthogonal_subspace":true,"subspace_rank":2,"subspace_layers":26,"subspace_alpha":1.0,"api_key":true}
