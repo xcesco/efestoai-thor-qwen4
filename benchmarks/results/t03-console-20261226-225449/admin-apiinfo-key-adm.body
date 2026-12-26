@@ -1,0 +1,1 @@
+{"engine":"pico-thor","version":"0.14.0-cpp","model":"qwen4","api_key":"vllm_icpN0pGgXWt7mH57mlO4X4OzJdWn4Cxl","api_key_enabled":true,"editable":false,"pd_policy":{"supported":false,"editable":false},"protocols":["openai_chat","openai_completions","openai_responses","anthropic_messages","sglang_ops"]}
