@@ -68,7 +68,7 @@
    function adminHeaders(jsonBody) {
 --- a/web/app.css	2026-12-26 22:49:40.263968045 +0100
 +++ b/web/app.css	2026-12-26 22:49:40.291968222 +0100
-@@ -979,3 +979,11 @@
+@@ -979,3 +979,20 @@
      font-size: 16px;
    }
  }
@@ -79,4 +79,13 @@
 +  .rq { grid-template-columns: minmax(0, 1fr); gap: 22px; }
 +  .rq-tbl-wrap { max-height: 340px; overflow: auto; }
 +  .rq table th:nth-child(4), .rq table td:nth-child(4) { display: none; }
++}
++
++/* EfestoAI: in the stacked regimes (<=1180px wide or <=739px tall) the pane
++   grows with the page, but .rq-rec and .cx-hist keep flex-basis 0 and collapse
++   to zero height, spilling the table and the chart over the cards below (the
++   phone "overlap" report). Let them size to content instead. */
++@media (max-width: 1180px), (max-height: 739px) {
++  .rq-rec { flex: none; }
++  .rq-side.chart .cx-hist { flex: none; }
 +}
