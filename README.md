@@ -89,7 +89,7 @@ See [API usage](#api-usage) for client examples.
 | Concurrent sessions | 4 |
 | DFlash2 drafter | `agentic-fp8` |
 | Dense weights / KV cache | FP8 / FP8 |
-| Vision / uncensored LoRA | Enabled / enabled |
+| Vision / uncensored rank-2 abliteration | Enabled / enabled |
 
 Choose 1, 2, 4 or 8 concurrent sessions according to available memory. Measured
 GPU memory subtotals at startup for the reference configuration are 24.47,
@@ -115,7 +115,10 @@ curl -fsSL https://raw.githubusercontent.com/xcesco/efestoai-thor-qwen4/main/ins
 
 Updates and reconfiguration verify artifacts before stopping the service and
 roll back automatically if startup or smoke tests fail. Unchanged model files
-and the existing API key are preserved. Use `--dry-run` to preview a change.
+and the existing API key are preserved. When upgrading from 1.0.x to 1.1.0,
+the installer reuses the pinned base model and drafter, downloads the new
+rank-2 asset and retains the former LoRA adapter for rollback. Use `--dry-run`
+to preview a change.
 For all options, including unattended installation, `--slots`, `--drafter`,
 `--port`, `--bind` and `--version`, run:
 
@@ -194,6 +197,7 @@ Compose service in each deployment, with no profiles.
 | `PICO_MAX_CONTEXT` | Maximum context length per session |
 | `PICO_DENSE_DTYPE` | Dense weight precision |
 | `PICO_KV_DTYPE` | KV cache precision |
+| `PICO_QWEN4_SUBSPACE` | Rank-2 abliteration: empty for auto-detection (default), `off` for the standard model, or an explicit asset path inside the container |
 | `PICO_API_KEY` | API authentication key |
 
 For installer-managed deployments, use `--configure` to update settings
@@ -251,9 +255,7 @@ The default configuration uses these checkpoints:
 
 - Base model: [RadixArk/Qwen4-35B-A3B-NVFP4](https://huggingface.co/RadixArk/Qwen4-35B-A3B-NVFP4).
 - Drafter: [dari-ai/Qwen4-35B-A3B-DFlash2-Agent](https://huggingface.co/dari-ai/Qwen4-35B-A3B-DFlash2-Agent).
-- The v0.14 engine is LoRA-free: the rank-2 abliteration subspace ships
-  with the upstream release. The old uncensored LoRA adapter is no
-  longer required (kept on disk by previous installs for rollback).
+- Uncensored rank-2 abliteration: [qwen4-abliteration_edit.safetensors](https://github.com/tu95/pico-thor/releases/download/v0.14.0/qwen4-abliteration_edit.safetensors) (421 KiB on disk, approximately 416 KiB of GPU memory). The installer downloads it from the Pico Thor release, verifies its SHA-256 checksum against the manifest and saves it as `models/Qwen4-35B-A3B-NVFP4/abliteration_edit.safetensors` (relative to the default installation directory). Pico auto-detects the file at startup. The old 138 MB LoRA adapter is no longer required and remains on disk after an upgrade for rollback.
 
 The installer supports other drafter variants; see the pinned revisions,
 checksums and experimental status in [install-manifest.json](install-manifest.json).
@@ -268,7 +270,7 @@ and [release 1.0.1 validation report](reports/cuda-library-pruning/REPORT.md).
 ## Documentation
 
 - [Platform inventory](docs/platform-inventory.md) and [porting plan](docs/porting-plan.md)
-- [Reference configuration](docs/config-production-20261221.md) and [risk register](docs/risk-register.md)
+- [Historical reference configuration (2026-12-21)](docs/config-production-20261221.md), [Pico v0.14 runtime contract](docs/contratto-runtime-v014-20261226.md) and [risk register](docs/risk-register.md)
 - [Installer design and validation](reports/one-command-installer/REPORT.md)
 - [Benchmark workloads](benchmarks/workloads/README.md) and [benchmark results](benchmarks/results/)
 - [Project roadmap](ROADMAP.md), [changelog](CHANGELOG.md) and [GitHub releases](https://github.com/xcesco/efestoai-thor-qwen4/releases)
