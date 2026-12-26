@@ -1,0 +1,13 @@
+keyfile-mode                       expect=600 got=600
+health-apikey                      expect=200 got=200
+warm-1                             expect=200 got=200
+warm-2                             expect=200 got=200
+console-rotate                     got=400
+rotated-oldkey                     expect=401 got=401
+rotated-newkey                     expect=200 got=200
+keyfile-mode-after-rotation        expect=600 got=600
+kv-after-rotation                  expect=200 got=200
+log-orig-key-count                 expect=0 got=0
+pid1-argv-key-count                expect=0 got=0
+restore-oldkey                     expect=200 got=200
+restore-newkey                     expect=401 got=401
