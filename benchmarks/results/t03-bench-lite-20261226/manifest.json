@@ -1,0 +1,8 @@
+{
+  "run_id": "t03-bench-lite",
+  "started_utc": "2026-12-26T20:38:10Z",
+  "base_url": "http://127.0.0.1:8011",
+  "full_matrix": 1,
+  "git_commit": "1db152f1ff3fab17f6c306c97a8a3d6e6a94ac4d",
+  "upstream_ref": "5a127b9ffb2101dd37402215681098c31b3d40ab"
+}

@@ -2,7 +2,8 @@
 """API validation suite (Phase 4) for efestoai-thor-qwen4.
 
 Tests: health, model list, chat completions, Anthropic messages, SSE streaming,
-usage/token counts, tool calling, structured output (JSON), cancellation.
+usage/token counts, tool calling, structured output (JSON), OpenAI Responses
+API (/v1/responses), cancellation.
 Every test records a real PASS/FAIL with evidence; nothing is assumed.
 """
 import argparse
@@ -165,6 +166,25 @@ class Suite:
         except Exception as e:
             self.record("structured_output_json", False, e)
 
+    def t_responses(self, model):
+        """OpenAI Responses API (POST /v1/responses) — v0.14 engine route."""
+        try:
+            s, b = self._post("/v1/responses", {
+                "model": model,
+                "input": "Reply with exactly: PONG",
+                "max_output_tokens": 512, "temperature": 0})
+            d = json.loads(b)
+            text = ""
+            for item in d.get("output", []):
+                if item.get("type") == "message":
+                    for c in item.get("content", []):
+                        if c.get("type") in ("output_text", "text"):
+                            text += c.get("text", "")
+            ok = s == 200 and d.get("object") == "response" and "PONG" in text.upper()
+            self.record("responses_api", ok, f"status={d.get('status')} text={text[:40]!r}")
+        except Exception as e:
+            self.record("responses_api", False, e)
+
     def run_all(self):
         self.t_health()
         model = self.t_models()
@@ -173,6 +193,7 @@ class Suite:
         self.t_anthropic(model)
         self.t_tool_calling(model)
         self.t_structured_output(model)
+        self.t_responses(model)
         return self.results
 
 

@@ -14,6 +14,7 @@ Saves every SSE event verbatim; prints the `result` events.
 """
 import argparse
 import json
+import os
 import sys
 import time
 import urllib.request
@@ -28,9 +29,15 @@ def main():
     args = ap.parse_args()
 
     json.loads(args.body)  # fail fast on malformed body
+    # v0.14: /api/bench is authenticated (401 without key) — Bearer from
+    # PICO_API_KEY when set (T03/issue #23).
+    headers = {"Content-Type": "application/json"}
+    key = os.environ.get("PICO_API_KEY", "")
+    if key:
+        headers["Authorization"] = f"Bearer {key}"
     req = urllib.request.Request(
         args.base_url.rstrip("/") + "/api/bench",
-        args.body.encode(), {"Content-Type": "application/json"})
+        args.body.encode(), headers)
 
     events = []
     ev = "message"

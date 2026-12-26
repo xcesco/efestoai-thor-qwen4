@@ -9,6 +9,14 @@
 #   - safe defaults vs explicit LAN config (compose defaults + live bind);
 #   - secrets in logs (container log + docker inspect, key masked).
 #
+# v0.14 adaptations (T03/issue #23, engine 0.14.0-cpp):
+#   - /metrics is authenticated from 0.14 on (401 without key; 200 with it) —
+#     the expectation is derived from the engine version reported by /health;
+#   - the key travels via --api-key-file (never in PID1 argv) when the engine
+#     is 0.14+, so the argv key-occurrence check asserts 0 there;
+#   - the client-config port check is informational when the run targets a
+#     non-production port (e.g. the T03 candidate on :8011).
+#
 # Usage: ./scripts/test-security.sh [port]
 # Env:   PICO_API_KEY  (optional; falls back to <repo>/.env, same pattern as
 #          run-benchmark.sh; empty = service runs without auth)
@@ -33,6 +41,19 @@ KEY="${PICO_API_KEY:-}"
 WRONG_KEY="t07-wrong-key-000"
 # Masked form for logs (never print the raw key in summary.log).
 if [ -n "$KEY" ]; then MASK="${KEY:0:8}...(len ${#KEY})"; else MASK="<empty>"; fi
+
+# Engine version (from /health): drives the v0.14-aware expectations below
+# (/metrics authenticated, key-file argv hygiene). KEYFILE_MODE=1 => engine
+# >= 0.14, i.e. the key travels via --api-key-file and never reaches argv.
+VER=$(curl -s -m 5 "$BASE/health" | python3 -I -c "import json,sys; print(json.load(sys.stdin).get('version',''))" 2>/dev/null || echo "")
+KEYFILE_MODE=0
+VM=$(printf '%s' "$VER" | sed -n 's/[^0-9]*\([0-9]\+\)\.\([0-9]\+\).*/\1 \2/p')
+if [ -n "$VM" ]; then
+    MAJ=${VM% *}; MIN=${VM#* }
+    if [ "$MAJ" -gt 0 ] 2>/dev/null || { [ "$MAJ" -eq 0 ] 2>/dev/null && [ "$MIN" -ge 14 ] 2>/dev/null; }; then
+        KEYFILE_MODE=1
+    fi
+fi
 
 PASS=0; FAIL=0; WARN=0
 MATRIX="$OUT/matrix.log"; SUMMARY="$OUT/summary.log"
@@ -121,9 +142,17 @@ req admin-flush_cache-nokey 401 -X POST "$BASE/flush_cache" "${J[@]}" -d '{}'
 req admin-flush_cache-key   200 -X POST "$BASE/flush_cache" "${AK[@]}" "${J[@]}" -d '{}'
 
 log "--- 6. Public endpoints (no auth required) ---"
-for ep in /health /api/health /metrics /api/hello; do
+for ep in /health /api/health /api/hello; do
     req "public${ep//\//_}" 200 "$BASE$ep"
 done
+# /metrics: public on <=0.12, authenticated from 0.14 on (contract v0.14).
+log "engine version: ${VER:-<unknown>} (key-file mode: $KEYFILE_MODE)"
+METRICS_EXPECT=200; [ "$KEYFILE_MODE" = "1" ] && METRICS_EXPECT=401
+req public_metrics "$METRICS_EXPECT" "$BASE/metrics"
+if [ "$KEYFILE_MODE" = "1" ]; then
+    req metrics-key 200 "$BASE/metrics" "${AK[@]}"
+    pass "/metrics authenticated on engine $VER (v0.14 contract: 401 nokey, 200 with key)"
+fi
 
 log "--- 7. Unload endpoint (admin) ---"
 # Engine 0.12.0-cpp is a single-model dedicated server: upstream
@@ -141,8 +170,11 @@ if [ -f "$CS" ]; then
     CM=$(grep -o '"ANTHROPIC_MODEL": *"[^"]*"' "$CS" | head -1 | sed 's/.*: *"//;s/"//')
     CT=$(grep -o '"ANTHROPIC_AUTH_TOKEN": *"[^"]*"' "$CS" | head -1 | sed 's/.*: *"//;s/"//')
     log "settings.json: ANTHROPIC_BASE_URL=$BU ANTHROPIC_MODEL=$CM ANTHROPIC_AUTH_TOKEN=${CT:0:8}...(len ${#CT})"
-    case "$BU" in *":$PORT"*) pass "ANTHROPIC_BASE_URL points at the service port ($PORT)";;
-                  *) fail "ANTHROPIC_BASE_URL ($BU) does not point at port $PORT";; esac
+    case "$BU" in
+        *":$PORT"*) pass "ANTHROPIC_BASE_URL points at the service port ($PORT)";;
+        *:8000*)    warn "ANTHROPIC_BASE_URL points at the production baseline :8000 (this run targets :$PORT — informational)";;
+        *)          fail "ANTHROPIC_BASE_URL ($BU) does not point at port $PORT";;
+    esac
     [ "$CM" = "qwen4" ] && pass "ANTHROPIC_MODEL matches served alias 'qwen4'" \
                         || fail "ANTHROPIC_MODEL ($CM) != served alias 'qwen4'"
     if [ -n "$KEY" ]; then
@@ -163,14 +195,24 @@ if command -v docker >/dev/null 2>&1; then
     [ "$NLOG" = "0" ] && pass "container log: key occurrences = 0" \
                       || fail "container log: key occurrences = $NLOG"
     # docker inspect surface (env + argv): record masked, for the report.
+    # grep '^PICO_API_KEY' catches both PICO_API_KEY= and PICO_API_KEY_FILE=.
     docker inspect -f '{{range .Config.Env}}{{println .}}{{end}}' "$CONTAINER" 2>/dev/null \
-        | grep '^PICO_API_KEY=' | sed "s/$KEY/$MASK/" > "$OUT/inspect-env.txt"
+        | grep '^PICO_API_KEY' | sed "s/$KEY/$MASK/" > "$OUT/inspect-env.txt"
     docker inspect -f '{{join .Config.Entrypoint " "}} {{join .Config.Cmd " "}}' "$CONTAINER" 2>/dev/null \
         | sed "s/$KEY/$MASK/" > "$OUT/inspect-cmd.txt"
-    # PID1 argv (the engine process): the entrypoint passes the key via
-    # --api-key, so it is visible here (docker inspect shows the env above).
+    # PID1 argv: <=0.12 passes the key via --api-key (visible by design);
+    # >=0.14 passes --api-key-file only -> the key must NOT appear in argv.
     docker exec "$CONTAINER" sh -c 'tr "\0" " " < /proc/1/cmdline' 2>/dev/null \
         | sed "s/$KEY/$MASK/" > "$OUT/inspect-proc1-cmdline.txt"
+    if [ -n "$KEY" ]; then
+        NARGV=$(docker exec "$CONTAINER" sh -c 'tr "\0" " " < /proc/1/cmdline' 2>/dev/null | grep -cF "$KEY" || true)
+        if [ "$KEYFILE_MODE" = "1" ]; then
+            [ "$NARGV" = "0" ] && pass "PID1 argv: key occurrences = 0 (--api-key-file mode: key never in argv)" \
+                               || fail "PID1 argv: $NARGV occurrences of the key (expected 0 in key-file mode)"
+        else
+            log "PID1 argv carries the key via --api-key (pre-0.14 mode): occurrences = $NARGV"
+        fi
+    fi
     log "inspect surface (masked): env -> $(cat "$OUT/inspect-env.txt")"
     log "entrypoint/cmd (masked): $(cat "$OUT/inspect-cmd.txt")"
     log "PID1 argv (masked): $(cat "$OUT/inspect-proc1-cmdline.txt")"

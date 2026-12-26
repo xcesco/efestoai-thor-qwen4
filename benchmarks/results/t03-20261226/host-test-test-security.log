@@ -1,0 +1,181 @@
+make: Entering directory '/home/odino/git/wt-epic21/t03/upstream/pico-thor-qwen4'
+g++ -O1 -g -std=c++20 -Wall -Wextra -Wno-unused-parameter -pthread -fsanitize=address,undefined \
+	-Isrc -Ithird_party \
+	src/http/tokenizer.cpp src/http/qwen4_chat.cpp src/http/vision_prep.cpp \
+	src/http/metrics_store.cpp src/http/http_server.cpp tests/test_security_and_webui.cpp \
+	-o build/test_security
+In file included from src/http/vision_prep.cpp:6:
+src/http/../../third_party/stb_image.h: In function ‘stbi_info_res stbi__info2_main(stbi__context*)’:
+src/http/../../third_party/stb_image.h:1154:28: warning: statement has no effect [-Wunused-value]
+ 1154 |    #define stbi__err(x,y)  0
+      |                            ^
+src/http/../../third_party/stb_image.h:7434:4: note: in expansion of macro ‘stbi__err’
+ 7434 |    stbi__err("unknown image type", "Image not of any known type, or corrupt");
+      |    ^~~~~~~~~
+src/http/../../third_party/stb_image.h: In function ‘stbi_info_res stbi_info2(const char*)’:
+src/http/../../third_party/stb_image.h:1154:28: warning: statement has no effect [-Wunused-value]
+ 1154 |    #define stbi__err(x,y)  0
+      |                            ^
+src/http/../../third_party/stb_image.h:7475:7: note: in expansion of macro ‘stbi__err’
+ 7475 |       stbi__err("can't fopen", "Unable to open file");
+      |       ^~~~~~~~~
+In file included from /usr/include/c++/13/functional:59,
+                 from src/http/../../third_party/json.hpp:23,
+                 from src/http/qwen4_chat.hpp:4,
+                 from src/http/vision_prep.hpp:3,
+                 from src/http/vision_prep.cpp:1:
+In constructor ‘std::function<_Res(_ArgTypes ...)>::function(std::function<_Res(_ArgTypes ...)>&&) [with _Res = bool; _ArgTypes = {char}]’,
+    inlined from ‘std::__detail::_State<_Char_type>::_State(std::__detail::_State<_Char_type>&&) [with _Char_type = char]’ at /usr/include/c++/13/bits/regex_automaton.h:149:4,
+    inlined from ‘std::__detail::_StateIdT std::__detail::_NFA<_TraitsT>::_M_insert_alt(std::__detail::_StateIdT, std::__detail::_StateIdT, bool) [with _TraitsT = std::__cxx11::regex_traits<char>]’ at /usr/include/c++/13/bits/regex_automaton.h:251:24,
+    inlined from ‘void std::__detail::_Compiler<_TraitsT>::_M_disjunction() [with _TraitsT = std::__cxx11::regex_traits<char>]’ at /usr/include/c++/13/bits/regex_compiler.tcc:103:18:
+/usr/include/c++/13/bits/std_function.h:405:42: warning: ‘*(std::function<bool(char)>*)((char*)&__tmp + offsetof(std::__detail::_StateT, std::__detail::_State<char>::<unnamed>.std::__detail::_State_base::<unnamed>)).std::function<bool(char)>::_M_invoker’ may be used uninitialized [-Wmaybe-uninitialized]
+  405 |       : _Function_base(), _M_invoker(__x._M_invoker)
+      |                                      ~~~~^~~~~~~~~~
+In file included from /usr/include/c++/13/regex:65,
+                 from src/http/../../third_party/httplib.h:252,
+                 from src/http/security.hpp:17,
+                 from src/http/vision_prep.cpp:2:
+/usr/include/c++/13/bits/regex_automaton.h: In member function ‘void std::__detail::_Compiler<_TraitsT>::_M_disjunction() [with _TraitsT = std::__cxx11::regex_traits<char>]’:
+/usr/include/c++/13/bits/regex_automaton.h:246:17: note: ‘__tmp’ declared here
+  246 |         _StateT __tmp(_S_opcode_alternative);
+      |                 ^~~~~
+In member function ‘bool std::_Function_base::_M_empty() const’,
+    inlined from ‘std::function<_Res(_ArgTypes ...)>::operator bool() const [with _Res = bool; _ArgTypes = {char}]’ at /usr/include/c++/13/bits/std_function.h:574:25,
+    inlined from ‘std::function<_Res(_ArgTypes ...)>::function(std::function<_Res(_ArgTypes ...)>&&) [with _Res = bool; _ArgTypes = {char}]’ at /usr/include/c++/13/bits/std_function.h:407:6,
+    inlined from ‘std::__detail::_State<_Char_type>::_State(std::__detail::_State<_Char_type>&&) [with _Char_type = char]’ at /usr/include/c++/13/bits/regex_automaton.h:149:4,
+    inlined from ‘std::__detail::_StateIdT std::__detail::_NFA<_TraitsT>::_M_insert_alt(std::__detail::_StateIdT, std::__detail::_StateIdT, bool) [with _TraitsT = std::__cxx11::regex_traits<char>]’ at /usr/include/c++/13/bits/regex_automaton.h:251:24,
+    inlined from ‘void std::__detail::_Compiler<_TraitsT>::_M_disjunction() [with _TraitsT = std::__cxx11::regex_traits<char>]’ at /usr/include/c++/13/bits/regex_compiler.tcc:103:18:
+/usr/include/c++/13/bits/std_function.h:247:37: warning: ‘*(const std::_Function_base*)((char*)&__tmp + offsetof(std::__detail::_StateT, std::__detail::_State<char>::<unnamed>.std::__detail::_State_base::<unnamed>)).std::_Function_base::_M_manager’ may be used uninitialized [-Wmaybe-uninitialized]
+  247 |     bool _M_empty() const { return !_M_manager; }
+      |                                     ^~~~~~~~~~
+/usr/include/c++/13/bits/regex_automaton.h: In member function ‘void std::__detail::_Compiler<_TraitsT>::_M_disjunction() [with _TraitsT = std::__cxx11::regex_traits<char>]’:
+/usr/include/c++/13/bits/regex_automaton.h:246:17: note: ‘__tmp’ declared here
+  246 |         _StateT __tmp(_S_opcode_alternative);
+      |                 ^~~~~
+In file included from /usr/include/c++/13/functional:59,
+                 from src/http/../../third_party/json.hpp:23,
+                 from src/http/qwen4_chat.hpp:4,
+                 from src/http/vision_prep.hpp:3,
+                 from src/http/engine_bridge.hpp:4,
+                 from src/http/metrics_store.hpp:3,
+                 from src/http/metrics_store.cpp:1:
+In constructor ‘std::function<_Res(_ArgTypes ...)>::function(std::function<_Res(_ArgTypes ...)>&&) [with _Res = bool; _ArgTypes = {char}]’,
+    inlined from ‘std::__detail::_State<_Char_type>::_State(std::__detail::_State<_Char_type>&&) [with _Char_type = char]’ at /usr/include/c++/13/bits/regex_automaton.h:149:4,
+    inlined from ‘std::__detail::_StateIdT std::__detail::_NFA<_TraitsT>::_M_insert_alt(std::__detail::_StateIdT, std::__detail::_StateIdT, bool) [with _TraitsT = std::__cxx11::regex_traits<char>]’ at /usr/include/c++/13/bits/regex_automaton.h:251:24,
+    inlined from ‘void std::__detail::_Compiler<_TraitsT>::_M_disjunction() [with _TraitsT = std::__cxx11::regex_traits<char>]’ at /usr/include/c++/13/bits/regex_compiler.tcc:103:18:
+/usr/include/c++/13/bits/std_function.h:405:42: warning: ‘*(std::function<bool(char)>*)((char*)&__tmp + offsetof(std::__detail::_StateT, std::__detail::_State<char>::<unnamed>.std::__detail::_State_base::<unnamed>)).std::function<bool(char)>::_M_invoker’ may be used uninitialized [-Wmaybe-uninitialized]
+  405 |       : _Function_base(), _M_invoker(__x._M_invoker)
+      |                                      ~~~~^~~~~~~~~~
+In file included from /usr/include/c++/13/regex:65,
+                 from src/http/../../third_party/httplib.h:252,
+                 from src/http/security.hpp:17,
+                 from src/http/metrics_store.cpp:2:
+/usr/include/c++/13/bits/regex_automaton.h: In member function ‘void std::__detail::_Compiler<_TraitsT>::_M_disjunction() [with _TraitsT = std::__cxx11::regex_traits<char>]’:
+/usr/include/c++/13/bits/regex_automaton.h:246:17: note: ‘__tmp’ declared here
+  246 |         _StateT __tmp(_S_opcode_alternative);
+      |                 ^~~~~
+In member function ‘bool std::_Function_base::_M_empty() const’,
+    inlined from ‘std::function<_Res(_ArgTypes ...)>::operator bool() const [with _Res = bool; _ArgTypes = {char}]’ at /usr/include/c++/13/bits/std_function.h:574:25,
+    inlined from ‘std::function<_Res(_ArgTypes ...)>::function(std::function<_Res(_ArgTypes ...)>&&) [with _Res = bool; _ArgTypes = {char}]’ at /usr/include/c++/13/bits/std_function.h:407:6,
+    inlined from ‘std::__detail::_State<_Char_type>::_State(std::__detail::_State<_Char_type>&&) [with _Char_type = char]’ at /usr/include/c++/13/bits/regex_automaton.h:149:4,
+    inlined from ‘std::__detail::_StateIdT std::__detail::_NFA<_TraitsT>::_M_insert_alt(std::__detail::_StateIdT, std::__detail::_StateIdT, bool) [with _TraitsT = std::__cxx11::regex_traits<char>]’ at /usr/include/c++/13/bits/regex_automaton.h:251:24,
+    inlined from ‘void std::__detail::_Compiler<_TraitsT>::_M_disjunction() [with _TraitsT = std::__cxx11::regex_traits<char>]’ at /usr/include/c++/13/bits/regex_compiler.tcc:103:18:
+/usr/include/c++/13/bits/std_function.h:247:37: warning: ‘*(const std::_Function_base*)((char*)&__tmp + offsetof(std::__detail::_StateT, std::__detail::_State<char>::<unnamed>.std::__detail::_State_base::<unnamed>)).std::_Function_base::_M_manager’ may be used uninitialized [-Wmaybe-uninitialized]
+  247 |     bool _M_empty() const { return !_M_manager; }
+      |                                     ^~~~~~~~~~
+/usr/include/c++/13/bits/regex_automaton.h: In member function ‘void std::__detail::_Compiler<_TraitsT>::_M_disjunction() [with _TraitsT = std::__cxx11::regex_traits<char>]’:
+/usr/include/c++/13/bits/regex_automaton.h:246:17: note: ‘__tmp’ declared here
+  246 |         _StateT __tmp(_S_opcode_alternative);
+      |                 ^~~~~
+In file included from /usr/include/c++/13/functional:59,
+                 from src/http/../../third_party/json.hpp:23,
+                 from src/http/qwen4_chat.hpp:4,
+                 from src/http/vision_prep.hpp:3,
+                 from src/http/engine_bridge.hpp:4,
+                 from src/http/http_server.hpp:3,
+                 from src/http/http_server.cpp:2:
+In constructor ‘std::function<_Res(_ArgTypes ...)>::function(std::function<_Res(_ArgTypes ...)>&&) [with _Res = bool; _ArgTypes = {char}]’,
+    inlined from ‘std::__detail::_State<_Char_type>::_State(std::__detail::_State<_Char_type>&&) [with _Char_type = char]’ at /usr/include/c++/13/bits/regex_automaton.h:149:4,
+    inlined from ‘std::__detail::_StateIdT std::__detail::_NFA<_TraitsT>::_M_insert_alt(std::__detail::_StateIdT, std::__detail::_StateIdT, bool) [with _TraitsT = std::__cxx11::regex_traits<char>]’ at /usr/include/c++/13/bits/regex_automaton.h:251:24,
+    inlined from ‘void std::__detail::_Compiler<_TraitsT>::_M_disjunction() [with _TraitsT = std::__cxx11::regex_traits<char>]’ at /usr/include/c++/13/bits/regex_compiler.tcc:103:18:
+/usr/include/c++/13/bits/std_function.h:405:42: warning: ‘*(std::function<bool(char)>*)((char*)&__tmp + offsetof(std::__detail::_StateT, std::__detail::_State<char>::<unnamed>.std::__detail::_State_base::<unnamed>)).std::function<bool(char)>::_M_invoker’ may be used uninitialized [-Wmaybe-uninitialized]
+  405 |       : _Function_base(), _M_invoker(__x._M_invoker)
+      |                                      ~~~~^~~~~~~~~~
+In file included from /usr/include/c++/13/regex:65,
+                 from src/http/../../third_party/httplib.h:252,
+                 from src/http/security.hpp:17,
+                 from src/http/http_server.cpp:3:
+/usr/include/c++/13/bits/regex_automaton.h: In member function ‘void std::__detail::_Compiler<_TraitsT>::_M_disjunction() [with _TraitsT = std::__cxx11::regex_traits<char>]’:
+/usr/include/c++/13/bits/regex_automaton.h:246:17: note: ‘__tmp’ declared here
+  246 |         _StateT __tmp(_S_opcode_alternative);
+      |                 ^~~~~
+In member function ‘bool std::_Function_base::_M_empty() const’,
+    inlined from ‘std::function<_Res(_ArgTypes ...)>::operator bool() const [with _Res = bool; _ArgTypes = {char}]’ at /usr/include/c++/13/bits/std_function.h:574:25,
+    inlined from ‘std::function<_Res(_ArgTypes ...)>::function(std::function<_Res(_ArgTypes ...)>&&) [with _Res = bool; _ArgTypes = {char}]’ at /usr/include/c++/13/bits/std_function.h:407:6,
+    inlined from ‘std::__detail::_State<_Char_type>::_State(std::__detail::_State<_Char_type>&&) [with _Char_type = char]’ at /usr/include/c++/13/bits/regex_automaton.h:149:4,
+    inlined from ‘std::__detail::_StateIdT std::__detail::_NFA<_TraitsT>::_M_insert_alt(std::__detail::_StateIdT, std::__detail::_StateIdT, bool) [with _TraitsT = std::__cxx11::regex_traits<char>]’ at /usr/include/c++/13/bits/regex_automaton.h:251:24,
+    inlined from ‘void std::__detail::_Compiler<_TraitsT>::_M_disjunction() [with _TraitsT = std::__cxx11::regex_traits<char>]’ at /usr/include/c++/13/bits/regex_compiler.tcc:103:18:
+/usr/include/c++/13/bits/std_function.h:247:37: warning: ‘*(const std::_Function_base*)((char*)&__tmp + offsetof(std::__detail::_StateT, std::__detail::_State<char>::<unnamed>.std::__detail::_State_base::<unnamed>)).std::_Function_base::_M_manager’ may be used uninitialized [-Wmaybe-uninitialized]
+  247 |     bool _M_empty() const { return !_M_manager; }
+      |                                     ^~~~~~~~~~
+/usr/include/c++/13/bits/regex_automaton.h: In member function ‘void std::__detail::_Compiler<_TraitsT>::_M_disjunction() [with _TraitsT = std::__cxx11::regex_traits<char>]’:
+/usr/include/c++/13/bits/regex_automaton.h:246:17: note: ‘__tmp’ declared here
+  246 |         _StateT __tmp(_S_opcode_alternative);
+      |                 ^~~~~
+tests/test_security_and_webui.cpp: In function ‘int {anonymous}::run_demo_server(int, const std::string&)’:
+tests/test_security_and_webui.cpp:729:30: warning: ignoring return value of ‘ssize_t write(int, const void*, size_t)’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+  729 |                 (void)::write(fd, s.data(), s.size());
+      |                       ~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~
+In file included from /usr/include/c++/13/functional:59,
+                 from src/http/../../third_party/json.hpp:23,
+                 from src/http/qwen4_chat.hpp:4,
+                 from src/http/vision_prep.hpp:3,
+                 from src/http/engine_bridge.hpp:4,
+                 from src/http/http_server.hpp:3,
+                 from tests/test_security_and_webui.cpp:16:
+In constructor ‘std::function<_Res(_ArgTypes ...)>::function(std::function<_Res(_ArgTypes ...)>&&) [with _Res = bool; _ArgTypes = {char}]’,
+    inlined from ‘std::__detail::_State<_Char_type>::_State(std::__detail::_State<_Char_type>&&) [with _Char_type = char]’ at /usr/include/c++/13/bits/regex_automaton.h:149:4,
+    inlined from ‘std::__detail::_StateIdT std::__detail::_NFA<_TraitsT>::_M_insert_alt(std::__detail::_StateIdT, std::__detail::_StateIdT, bool) [with _TraitsT = std::__cxx11::regex_traits<char>]’ at /usr/include/c++/13/bits/regex_automaton.h:251:24,
+    inlined from ‘void std::__detail::_Compiler<_TraitsT>::_M_disjunction() [with _TraitsT = std::__cxx11::regex_traits<char>]’ at /usr/include/c++/13/bits/regex_compiler.tcc:103:18:
+/usr/include/c++/13/bits/std_function.h:405:42: warning: ‘*(std::function<bool(char)>*)((char*)&__tmp + offsetof(std::__detail::_StateT, std::__detail::_State<char>::<unnamed>.std::__detail::_State_base::<unnamed>)).std::function<bool(char)>::_M_invoker’ may be used uninitialized [-Wmaybe-uninitialized]
+  405 |       : _Function_base(), _M_invoker(__x._M_invoker)
+      |                                      ~~~~^~~~~~~~~~
+In file included from /usr/include/c++/13/regex:65,
+                 from src/http/../../third_party/httplib.h:252,
+                 from src/http/security.hpp:17,
+                 from tests/test_security_and_webui.cpp:17:
+/usr/include/c++/13/bits/regex_automaton.h: In member function ‘void std::__detail::_Compiler<_TraitsT>::_M_disjunction() [with _TraitsT = std::__cxx11::regex_traits<char>]’:
+/usr/include/c++/13/bits/regex_automaton.h:246:17: note: ‘__tmp’ declared here
+  246 |         _StateT __tmp(_S_opcode_alternative);
+      |                 ^~~~~
+In member function ‘bool std::_Function_base::_M_empty() const’,
+    inlined from ‘std::function<_Res(_ArgTypes ...)>::operator bool() const [with _Res = bool; _ArgTypes = {char}]’ at /usr/include/c++/13/bits/std_function.h:574:25,
+    inlined from ‘std::function<_Res(_ArgTypes ...)>::function(std::function<_Res(_ArgTypes ...)>&&) [with _Res = bool; _ArgTypes = {char}]’ at /usr/include/c++/13/bits/std_function.h:407:6,
+    inlined from ‘std::__detail::_State<_Char_type>::_State(std::__detail::_State<_Char_type>&&) [with _Char_type = char]’ at /usr/include/c++/13/bits/regex_automaton.h:149:4,
+    inlined from ‘std::__detail::_StateIdT std::__detail::_NFA<_TraitsT>::_M_insert_alt(std::__detail::_StateIdT, std::__detail::_StateIdT, bool) [with _TraitsT = std::__cxx11::regex_traits<char>]’ at /usr/include/c++/13/bits/regex_automaton.h:251:24,
+    inlined from ‘void std::__detail::_Compiler<_TraitsT>::_M_disjunction() [with _TraitsT = std::__cxx11::regex_traits<char>]’ at /usr/include/c++/13/bits/regex_compiler.tcc:103:18:
+/usr/include/c++/13/bits/std_function.h:247:37: warning: ‘*(const std::_Function_base*)((char*)&__tmp + offsetof(std::__detail::_StateT, std::__detail::_State<char>::<unnamed>.std::__detail::_State_base::<unnamed>)).std::_Function_base::_M_manager’ may be used uninitialized [-Wmaybe-uninitialized]
+  247 |     bool _M_empty() const { return !_M_manager; }
+      |                                     ^~~~~~~~~~
+/usr/include/c++/13/bits/regex_automaton.h: In member function ‘void std::__detail::_Compiler<_TraitsT>::_M_disjunction() [with _TraitsT = std::__cxx11::regex_traits<char>]’:
+/usr/include/c++/13/bits/regex_automaton.h:246:17: note: ‘__tmp’ declared here
+  246 |         _StateT __tmp(_S_opcode_alternative);
+      |                 ^~~~~
+./build/test_security
+[srv] API key updated atomically and hot-reloaded live
+[srv] Prefix cache flushed via /flush_cache
+[srv] path=/v1/chat/completions stream=0 prompt=130 cached=0 imgs=1 comp=2 pf=2ms dec=4ms fin=stop wall=0.01s
+[srv] path=/v1/messages stream=0 prompt=64 cached=0 comp=2 pf=2ms dec=4ms fin=end_turn wall=0.00s
+[srv] path=/v1/responses stream=0 prompt=64 cached=0 comp=2 pf=2ms dec=4ms fin=completed wall=0.00s
+=== pico-thor v0.14.0 ASan+UBSan Security & WebUI Verification Suite ===
+  [PASS] 1. SHA-256 vectors, constant-time auth, 0600 O_NOFOLLOW key-file & PP=2 handshake
+  [PASS] 2. IPv4/IPv6/v4-mapped SSRF & cloud-metadata address blocking
+  [PASS] 3. Strict CSP/headers, CORS isolation & O_NOFOLLOW symlink-safe static confinement
+  [PASS] 4. Auth gate (/metrics JSON, ?key= rejected) & zero-restart 0600 live key rotation
+  [PASS] 5. Multi-layer CSRF defense (415 Content-Type, 403 Sec-Fetch-Site/Origin/null, x-pico-admin)
+  [PASS] 6. DoS bounds (SseLease 429 cap, 10 MiB/depth-64 JSON pruning, log & token bounds)
+  [PASS] 7. Multimodal SSRF, LFI, 30000x30000 PNG bomb, 64-image cap & 144 MP 429 semaphore
+  [PASS] 8. Host path redaction & multi-protocol rootless SDK aliases
+=== ALL 8 SECURITY & WEBUI TEST SUITES PASSED (0 ASan/UBSan findings) ===
+make: Leaving directory '/home/odino/git/wt-epic21/t03/upstream/pico-thor-qwen4'
+RC=0

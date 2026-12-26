@@ -1,0 +1,1 @@
+PICO_API_KEY_FILE=/run/secrets/api-key

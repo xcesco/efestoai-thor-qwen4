@@ -1,0 +1,1 @@
+{"error":{"message":"Image dimension exceeds 16384 px safety limit","type":"invalid_request_error","code":"invalid_image"}}
