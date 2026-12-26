@@ -1,16 +1,32 @@
 # efestoai-thor-qwen4 — inference service (repo checkout: dev + production)
 #
+# T02 ALIGNMENT (issue #24, Epic #21, 2026-12-26) — Pico v0.14 runtime:
+#   - single default service/container `efestoai-qwen4` (epic #21: "un solo
+#     servizio e container di default efestoai-qwen4"); the historical name
+#     efestoai-thor-qwen4 keeps identifying the RUNNING 1.0.1 baseline
+#     container until the T04 cut-over (historical scripts, gpu-mutex and
+#     docker-compose.mutex.yml still reference it — kept as evidence).
+#   - abliteration: the v0.14 engine REMOVED --lora; the rank-2 orthogonal
+#     subspace file (qwen4-abliteration_edit.safetensors, 421 KiB) replaces
+#     the LoRA. PICO_LORA_DIR is retired (a legacy .env value still works:
+#     the entrypoint warns and ignores it). See
+#     docs/contratto-runtime-v014-20261226.md.
+#   - PICO_MAX_SLOTS default 8 -> 4 (epic #21 candidate default; 1/2/4/8 are
+#     the validated options — the 8-slot preset stays a .env override).
+#   - healthcheck start_period 480s -> 900s (cold model load 431.97 s +
+#     cuBLASLt warmup; T01 measured ~16-17 min under contention).
+#
 # COMPOSE SIMPLIFICATION (issue #15, 2026-12-24): the three profiles
 # (pico-standard / pico-uncensored / pico-production), their mutual-exclusion
 # guards and the x-pico-base anchor are RETIRED — one service. The defaults
 # ARE the validated production preset (campaign 7U, 2026-12-21: fp8 dense/kv,
-# abliteration LoRA, 8 slots x 262144 ctx, vision on; 322.0 tok/s aggregate at
-# 8 concurrent sessions) and every knob stays env-overridable from the local
-# .env, so the retired profiles are now plain variable combinations:
+# abliteration, 262144 ctx, vision on; 322.0 tok/s aggregate at 8 concurrent
+# sessions) and every knob stays env-overridable from the local .env, so the
+# retired profiles are now plain variable combinations:
 #
-#   standard   -> PICO_LORA_DIR="" PICO_MAX_SLOTS=4 ... (no LoRA)
-#   uncensored -> PICO_LORA_DIR=/models/<lora> (the default below)
-#   production -> the defaults as written (8 slots, fp8/fp8)
+#   standard   -> PICO_QWEN4_SUBSPACE=off PICO_MAX_SLOTS=4 ... (no subspace)
+#   uncensored -> the defaults below (subspace auto-detected in the model dir)
+#   production -> the defaults + PICO_MAX_SLOTS=8 (the 1.0.x preset)
 #
 # DEPLOYMENT VARS: EFESTOAI_* (written by install.sh, issue #15) win over the
 # legacy PICO_* deployment vars; the nested `EFESTOAI_* :- PICO_* :- default`
@@ -35,11 +51,13 @@
 # without a key). The local .env on Odino uses 0.0.0.0 + key.
 
 # Explicit compose project name: stable across checkouts (the directory name
-# would otherwise leak in, e.g. "t01" in a worktree).
-name: ${EFESTOAI_PROJECT_NAME:-efestoai-thor-qwen4}
+# would otherwise leak in, e.g. "t02" in a worktree). T02: aligned with the
+# installer default (DEF_PROJECT=efestoai-qwen4) — the running 1.0.1 baseline
+# keeps the historical project/container name until the T04 cut-over.
+name: ${EFESTOAI_PROJECT_NAME:-efestoai-qwen4}
 
 services:
-  efestoai-thor-qwen4:
+  efestoai-qwen4:
     build:
       context: .
       target: runtime
@@ -56,7 +74,7 @@ services:
     # select an alternative image (e.g. a rollback tag) without editing this
     # file. Install.sh-generated installs pin repo@digest instead.
     image: ${EFESTOAI_IMAGE:-${PICO_IMAGE:-efestoai-thor-qwen4:runtime}}
-    container_name: ${EFESTOAI_CONTAINER_NAME:-${PICO_CONTAINER_NAME:-efestoai-thor-qwen4}}
+    container_name: ${EFESTOAI_CONTAINER_NAME:-${PICO_CONTAINER_NAME:-efestoai-qwen4}}
     restart: unless-stopped
     ports:
       # host bind : host port : container-internal port. The internal port is
@@ -73,22 +91,54 @@ services:
       # under the host models mount). Defaults = production preset.
       PICO_MODEL_DIR: /models/${PICO_MODEL_NAME:-Qwen4-35B-A3B-NVFP4}
       PICO_DFLASH2_DIR: /models/${PICO_DFLASH2_NAME:-Qwen4-35B-A3B-DFlash2-Agent}
-      # Abliteration LoRA (rank-2 orthogonal subspace projection, 26 layers
-      # 8-33; docs/phase7a-uncensored.md). The retired `standard` profile set
-      # this to "" — now a plain .env override (PICO_LORA_DIR=).
-      PICO_LORA_DIR: /models/${PICO_LORA_NAME:-Qwen4-35B-A3B-Uncensored-LoRA}
+      # Abliteration LoRA (rank-2 orthogonal projection, 26 layers 8-33;
+      # docs/phase7a-uncensored.md). RETIRED by the v0.14 engine (--lora
+      # removed): the default is now EMPTY so a fresh start does not warn —
+      # a legacy .env that still sets it keeps working (the entrypoint warns
+      # and ignores it) and the 132 MiB LoRA checkpoint stays on disk for
+      # rollback. Superseded by PICO_QWEN4_SUBSPACE below.
+      PICO_LORA_DIR: ${PICO_LORA_DIR:-}
+      # v0.14 abliteration subspace (LoRA-free rank-2 orthogonal projection,
+      # asset qwen4-abliteration_edit.safetensors). Empty (default) = the
+      # entrypoint auto-detects $PICO_MODEL_DIR/abliteration_edit.safetensors
+      # (installed by install.sh / download-models.sh); "off"/"none" FORCES
+      # the standard mode (wins over auto-detection). EFESTOAI_* wins over
+      # PICO_* (same nested pattern as the deployment vars above).
+      PICO_QWEN4_SUBSPACE: ${EFESTOAI_QWEN4_SUBSPACE:-${PICO_QWEN4_SUBSPACE:-${PICO_SUBSPACE:-}}}
+      # Subspace strength multiplier (engine default 1.0); only passed through
+      # when non-empty.
+      PICO_QWEN4_SUBSPACE_ALPHA: ${EFESTOAI_QWEN4_SUBSPACE_ALPHA:-${PICO_QWEN4_SUBSPACE_ALPHA:-${PICO_SUBSPACE_ALPHA:-}}}
       # Served model name: 'qwen4' by default — the name the retired vLLM
       # service used, preserved since the 2026-12-21 switchover.
       PICO_ALIAS: ${PICO_ALIAS:-qwen4}
-      # Engine configuration: defaults = production preset (campaign 7U:
-      # 322.0 tok/s aggregate at 8 slots). Env-overridable — the retired
-      # production profile pinned these; they are now the defaults.
-      PICO_MAX_SLOTS: ${PICO_MAX_SLOTS:-8}
+      # Engine configuration. T02 (issue #24): PICO_MAX_SLOTS default 8 -> 4
+      # (epic #21 candidate default; the entrypoint default is already 4).
+      # Validated options: 1 / 2 / 4 / 8 — the 1.0.x production preset
+      # (campaign 7U: 322.0 tok/s aggregate at 8 slots, 44.35 GiB GPU-subtotal
+      # incl. weights) stays available as a .env override: PICO_MAX_SLOTS=8.
+      PICO_MAX_SLOTS: ${PICO_MAX_SLOTS:-4}
       PICO_MAX_CONTEXT: ${PICO_MAX_CONTEXT:-262144}
       PICO_DENSE_DTYPE: ${PICO_DENSE_DTYPE:-fp8}
       PICO_KV_DTYPE: ${PICO_KV_DTYPE:-fp8}
       PICO_KV_RAM_CACHE_GB: ${PICO_KV_RAM_CACHE_GB:-0}
       PICO_API_KEY: ${PICO_API_KEY:-}
+      # v0.14 gateway: API key file (0600; atomic rename = hot rotation
+      # without restart and without KV-cache loss; preferred over the env
+      # key). install.sh manages <install-dir>/secrets/api-key mounted at
+      # /run/secrets (see deploy/docker-compose.yml); empty = env key only.
+      PICO_API_KEY_FILE: ${EFESTOAI_API_KEY_FILE:-${PICO_API_KEY_FILE:-}}
+      # Explicit CORS origin for the web console (empty = the gateway's
+      # per-surface defaults; upstream reads the same name natively —
+      # upstream's own script uses PICO_CORS_ALLOW_ORIGIN, the EfestoAI
+      # contract standardises on PICO_CORS_ORIGIN).
+      PICO_CORS_ORIGIN: ${EFESTOAI_CORS_ORIGIN:-${PICO_CORS_ORIGIN:-}}
+      # Gateway limits (read natively by src/http/security.hpp; empty =
+      # upstream defaults). T03-annotated boundary: the console/security
+      # knobs belong to T03, the pass-through is added here so the compose
+      # does not need a second edit round.
+      PICO_ALLOW_REMOTE_IMAGE_URLS: ${EFESTOAI_ALLOW_REMOTE_IMAGE_URLS:-${PICO_ALLOW_REMOTE_IMAGE_URLS:-}}
+      PICO_MAX_BODY_MB: ${EFESTOAI_MAX_BODY_MB:-${PICO_MAX_BODY_MB:-}}
+      PICO_MAX_SSE_CLIENTS: ${EFESTOAI_MAX_SSE_CLIENTS:-${PICO_MAX_SSE_CLIENTS:-}}
       # Memory-tight shared mode knobs (risk R-03): PLE userspace cache is
       # host RAM (safetensors.cpp, 0..8192 MiB, default 2048) — it does NOT
       # consume GPU VRAM; use PICO_EXTRA_ARGS (e.g. --no-vision) for VRAM.
@@ -134,6 +184,10 @@ services:
       retries: ${EFESTOAI_HEALTH_RETRIES:-5}
       # start_period covers the documented COLD model load (~6 min, single-core
       # dequant; T04/T05 measurement 2026-12-23): the engine binds the port only
-      # after "Engine ready", so /health fails during load. 480s (T06) so the
-      # first healthy check lands after a full cold load.
-      start_period: ${EFESTOAI_HEALTH_START_PERIOD:-480s}
+      # after "Engine ready", so /health fails during load. T02 (issue #24):
+      # raised 480s -> 900s — the v0.14 candidate measures 431.97 s of weights
+      # load alone (T01 smoke) and ~16-17 min end-to-end under GPU contention
+      # (weights + cuBLASLt warmup). Failures inside start_period do not count
+      # towards `retries`, so 900s + 5x60s of post-period slack covers the
+      # observed window with margin.
+      start_period: ${EFESTOAI_HEALTH_START_PERIOD:-900s}
