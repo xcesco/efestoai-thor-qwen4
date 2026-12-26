@@ -1,0 +1,6 @@
+g++ -O3 -std=c++20 -Wall -Wextra -Wno-unused-parameter -pthread -ffile-prefix-map=/home/odino/git/pico-qwen4/upstream/pico-thor-qwen4=. -Isrc tests/test_spec_tree.cpp -o build/test_spec_tree
+./build/test_spec_tree
+[PASS] test_p1_draft_vocab
+[PASS] test_p2_suffix_automaton
+[PASS] test_p2_p3_tree_fusion_and_width (max_d=15, pick_high=16, pick_hard_b6=4, pick_easy_b6=10)
+ALL test_spec_tree PASSED!
