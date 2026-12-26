@@ -130,7 +130,7 @@ run_phase() {
     fi
     local rdir="$OUT/$phase"
     if BENCH_FULL=1 BENCH_REPLICATES="$REPLICATES" BENCH_WARMUP="$WARMUP" \
-       PICO_PORT="$PORT" \
+       PICO_PORT="$PORT" PICO_API_KEY="$AB_KEY" \
        ./scripts/run-benchmark.sh "$rdir" "$RUN_ID-$phase" >> "$LOG" 2>&1; then
         log "FASE $phase: benchmark OK -> $rdir"
     else
