@@ -161,7 +161,7 @@ def run_unit_mock(server, prompts, concurrency=1, api_key="", timeout=5.0,
 
 def test_variable_chunks_tokens_come_from_usage(server):
     MOCK.update(mode="ok", require_auth=False, delay=0.0)
-    res, agg = run_unit_mock(server, [("p0", "hello world")])
+    res, agg = run_unit_mock(server, ["hello world"])
     r = res["records"][0]
     # 4 SSE deltas but usage says 7 completion tokens: usage wins
     assert r["n_deltas"] == 3
@@ -178,7 +178,7 @@ def test_variable_chunks_tokens_come_from_usage(server):
 
 def test_tpot_and_ttft_defined(server):
     MOCK.update(mode="ok")
-    res, agg = run_unit_mock(server, [("p0", "x")])
+    res, agg = run_unit_mock(server, ["x"])
     r = res["records"][0]
     assert r["ttft_s"] is not None and r["ttft_s"] >= 0
     assert r["e2e_s"] >= r["ttft_s"]
@@ -190,7 +190,7 @@ def test_tpot_and_ttft_defined(server):
 
 def test_http_error_recorded(server):
     MOCK.update(mode="http500")
-    res, agg = run_unit_mock(server, [("p0", "x"), ("p1", "y")])
+    res, agg = run_unit_mock(server, ["x", "y"])
     assert agg["n_error"] == 2 and agg["n_ok"] == 0
     assert all("HTTP 500" in r["error"] for r in res["records"])
     assert agg["output_tok_s"] == 0 or agg["total_completion_tokens"] == 0
@@ -198,7 +198,7 @@ def test_http_error_recorded(server):
 
 def test_timeout_error_recorded(server):
     MOCK.update(mode="ok", delay=1.0)
-    res, agg = run_unit_mock(server, [("p0", "x")], timeout=0.2)
+    res, agg = run_unit_mock(server, ["x"], timeout=0.2)
     assert agg["n_error"] == 1
     err = res["records"][0]["error"].lower()
     assert "timeout" in err or "timed out" in err
@@ -206,9 +206,9 @@ def test_timeout_error_recorded(server):
 
 def test_auth_required_and_key_sent(server):
     MOCK.update(mode="ok", require_auth=True)
-    res, agg = run_unit_mock(server, [("p0", "x")], api_key="")
+    res, agg = run_unit_mock(server, ["x"], api_key="")
     assert agg["n_error"] == 1 and "401" in res["records"][0]["error"]
-    res, agg = run_unit_mock(server, [("p0", "x")], api_key="secretkey")
+    res, agg = run_unit_mock(server, ["x"], api_key="secretkey")
     assert agg["n_ok"] == 1
     assert MOCK["auth_seen"][-1] == "Bearer secretkey"
     assert JB.mask("secretkey") == "secr...ey"
@@ -217,7 +217,7 @@ def test_auth_required_and_key_sent(server):
 
 def test_usage_missing_not_counted_as_tokens(server):
     MOCK.update(mode="cut")
-    res, agg = run_unit_mock(server, [("p0", "x")])
+    res, agg = run_unit_mock(server, ["x"])
     # stream cut: no usage -> tokens not invented, explicit counter
     assert agg["usage_missing"] == 1
     assert agg["total_completion_tokens"] == 0
@@ -229,7 +229,7 @@ def test_reasoning_delta_counts_as_delta(server):
     reasoning_content): reasoning deltas must set TTFT and feed n_deltas/ITL
     — same treatment for both runtimes; tokens still come from usage."""
     MOCK.update(mode="reasoning_field")
-    res, agg = run_unit_mock(server, [("p0", "x")])
+    res, agg = run_unit_mock(server, ["x"])
     r = res["records"][0]
     assert r["n_deltas"] == 2
     assert r["ttft_s"] is not None  # first delta is the reasoning chunk
@@ -247,7 +247,7 @@ def test_percentiles_known_values():
 
 def test_concurrency_continuous_arrivals(server):
     MOCK.update(mode="ok", delay=0.05)
-    prompts = [(f"p{i}", "x") for i in range(8)]
+    prompts = ["x"] * 8
     res, agg = run_unit_mock(server, prompts, concurrency=4)
     assert agg["n_ok"] == 8
     # window must be shorter than fully-sequential (8 * 0.05s delay)
@@ -410,3 +410,13 @@ def test_longctx_all_probe_errors_counted(server, tmp_path):
     assert len(units) == 2  # probe-1 and probe-2 both recorded
     assert {u["phase"] for u in units} == {"probe-1", "probe-2"}
     assert all(u["n_error"] == 1 for u in units)
+
+def test_loaders_return_plain_prompt_strings():
+    """T02 regression: i loader devono restituire stringhe nude di prompt.
+    La vecchia forma (id, prompt) viene serializzata come array JSON e i
+    server stretti (vLLM) la rifiutano con HTTP 400 (ValidatorIterator)."""
+    prompts = JB.load_throughput_prompts()
+    assert prompts and all(isinstance(p, str) for p in prompts)
+    for subset in ("writing", "summarization"):
+        recs = JB.load_speedbench(subset)
+        assert recs and all(isinstance(p, str) for p in recs)

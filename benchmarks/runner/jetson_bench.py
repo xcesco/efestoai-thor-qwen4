@@ -338,7 +338,10 @@ def load_speedbench(subset: str) -> list:
     with open(p, encoding="utf-8") as f:
         for line in f:
             rec = json.loads(line)
-            out.append((rec["question_id"], rec["prompt"]))
+            # plain prompt string: run_unit puts it verbatim into the request
+            # body (T02 fix — the old (question_id, prompt) tuple was
+            # serialized as a JSON array and rejected by strict servers).
+            out.append(rec["prompt"])
     return out
 
 
@@ -347,7 +350,8 @@ def load_throughput_prompts() -> list:
         raise SystemExit(f"missing frozen prompts {THROUGHPUT_PROMPTS} "
                          "(run benchmarks/runner/gen_throughput_prompts.py)")
     doc = json.loads(THROUGHPUT_PROMPTS.read_text())
-    return [(f"tp{i:03d}", p["text"]) for i, p in enumerate(doc["prompts"])]
+    # plain prompt strings (see load_speedbench: no id/tuple wrapper).
+    return [p["text"] for p in doc["prompts"]]
 
 
 def resolve_longctx_workload(size: int) -> dict:
