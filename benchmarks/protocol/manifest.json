@@ -1,0 +1,74 @@
+{
+  "schema": 1,
+  "name": "jetson-ai-lab-protocol-T01",
+  "generated_utc": "2026-12-27T00:17:33+00:00",
+  "git_commit": "5974e7bae98c96f5771e91ac2bdf9a7812c99f07",
+  "client": "benchmarks/runner/jetson_bench.py",
+  "launcher": "scripts/run-jetson-bench.sh",
+  "repeatable_commands": {
+    "full_protocol_pico": "./scripts/run-jetson-bench.sh benchmarks/results/<run-id> --suites throughput,speedbench,longctx --concurrency 1,8 --replicates 3",
+    "c4_extension": "./scripts/run-jetson-bench.sh benchmarks/results/<run-id>-c4 --suites throughput --concurrency 4 --replicates 3",
+    "vllm_official": "PICO_PORT=<port> JB_RUNTIME=vllm JB_MODEL=<served-id> ./scripts/run-jetson-bench.sh benchmarks/results/<run-id>-vllm --suites throughput,speedbench,longctx --concurrency 1,8 --replicates 3",
+    "freeze_speedbench": "python3 benchmarks/runner/freeze_speedbench.py --qualitative-parquet <sb.parquet> --cnn-test-parquet <cnn.parquet> --outdir benchmarks/workloads/speedbench",
+    "regen_throughput_prompts": "python3 benchmarks/runner/gen_throughput_prompts.py --seed 42 --num-prompts 50 --input-tokens 2048 --out benchmarks/workloads/throughput/throughput_random_seed42.json",
+    "tests": "python3 -m pytest tests/jetson-bench -v"
+  },
+  "checksums": {
+    "benchmarks/workloads/speedbench/writing.jsonl": {
+      "sha256": "48996d9f77fb86ec39382129045e51d00b75f83c911318f3e80338ca6c9380b3",
+      "bytes": 282032
+    },
+    "benchmarks/workloads/speedbench/summarization.jsonl": {
+      "sha256": "e1d3aa743c4554927669d64003f349407041a0d6ed67dfa56c685741f116a90a",
+      "bytes": 247119
+    },
+    "benchmarks/workloads/speedbench/FREEZE-MANIFEST.json": {
+      "sha256": "aed05662b1e5fd1d9a2d3240e7eb2b7ecfb3bca563f0fc841dff6ebd02281bdd",
+      "bytes": 1210
+    },
+    "benchmarks/workloads/throughput/throughput_random_seed42.json": {
+      "sha256": "9ddbf764551176bf71c2cf0404a2391e0b878986012b127321a68eb8a62d728d",
+      "bytes": 523486
+    },
+    "benchmarks/workloads/longctx_32768.json": {
+      "sha256": "beebc2357c47e168bf990e5331675b3755f379cfe16f57fb52ad063cf75fc4ea",
+      "bytes": 133232
+    },
+    "benchmarks/workloads/longctx_131072.json": {
+      "sha256": "f0684dfb791887e9da94922fa44e01050366051b8c087f5cea81ed8b10d1447e",
+      "bytes": 527470
+    },
+    "benchmarks/workloads/longctx_255000_seed7_p25.json": {
+      "sha256": "8155befd985cb49d0b5e7c949f6bd7e04b12636b5036c4173870a1bdf6bda6db",
+      "bytes": 1261471
+    },
+    "benchmarks/workloads/longctx_8192.json": {
+      "sha256": "bf63a608f26df32c46104251a29f0f8b643e9ebd7a7bac7d3ee15e6e69eb535f",
+      "bytes": 33868
+    },
+    "benchmarks/runner/jetson_bench.py": {
+      "sha256": "7014fe1461b45fe173009b42a639c2789d5f6858fc456adb6e5201c703e143fa",
+      "bytes": 34711
+    },
+    "benchmarks/runner/freeze_speedbench.py": {
+      "sha256": "97e618d04079a21a288a08d68e6a28d9f7f789d3c129a716bcaef2e2af68a38e",
+      "bytes": 6277
+    },
+    "benchmarks/runner/gen_throughput_prompts.py": {
+      "sha256": "413cc9f301140fa6f600129f008468bc09c243dcf0c14b93344bfc8c76346b81",
+      "bytes": 5045
+    },
+    "benchmarks/runner/gen_long_context.py": {
+      "sha256": "ede194b0ee185cc3b67d9edd1c4a29dac9d0d2442cc6069a1c4d9a4d410526f0",
+      "bytes": 5199
+    },
+    "scripts/run-jetson-bench.sh": {
+      "sha256": "731d795b6e50669b6b5c8228a8c5a1ed925f1a07b9387e64a2916d416cd4f74c",
+      "bytes": 2237
+    },
+    "tests/jetson-bench/test_jetson_bench.py": {
+      "sha256": "f6506f97d6584de621b2ac289c244076305b5be3d5a32bd4306aa0e2a67f5842",
+      "bytes": 13545
+    }
+  }
+}
