@@ -67,6 +67,13 @@ class MockHandler(BaseHTTPRequestHandler):
             self.wfile.write(b"boom")
             return
 
+        if mode == "fail_first" and MOCK["requests"] == 1:
+            # only the very first request fails (probe-1 error, probe-2 ok)
+            self.send_response(500)
+            self.end_headers()
+            self.wfile.write(b"boom")
+            return
+
         self.send_response(200)
         self.send_header("Content-Type", "text/event-stream")
         self.end_headers()
@@ -334,3 +341,39 @@ def test_longctx_workload_resolver():
     assert wl["context_target_tokens"] >= 250000
     wl = JB.resolve_longctx_workload(131072)
     assert wl["context_target_tokens"] == 131072
+
+
+def _run_longctx_cli(server, out, mode):
+    MOCK.update(mode=mode)
+    return subprocess.run(
+        [sys.executable, str(CLIENT), "--base-url", server,
+         "--model", "qwen4", "--suites", "longctx",
+         "--longctx-sizes", "32768", "--longctx-output-tokens", "4",
+         "--replicates", "1", "--output-dir", str(out)],
+        capture_output=True, text=True, timeout=120)
+
+
+def test_longctx_probe1_error_drives_exit1(server, tmp_path):
+    """T02 defect fix: a probe-1 failure must surface in n_err_total /
+    exit 1 even when probe-2 succeeds (errors never disappear)."""
+    out = tmp_path / "longctx-p1err"
+    r = _run_longctx_cli(server, out, "fail_first")
+    assert r.returncode == 1, r.stdout + r.stderr
+    summary = json.loads((out / "summary.json").read_text())
+    assert summary["n_request_errors"] == 1  # only probe-1 failed
+
+
+def test_longctx_all_probe_errors_counted(server, tmp_path):
+    """Both probes failing: the unit contributes 2 errors (probe-1 +
+    probe-2), both probe unit summaries are recorded."""
+    out = tmp_path / "longctx-allerr"
+    r = _run_longctx_cli(server, out, "http500")
+    assert r.returncode == 1, r.stdout + r.stderr
+    summary = json.loads((out / "summary.json").read_text())
+    assert summary["n_request_errors"] == 2
+    raw = [json.loads(l) for l in
+           (out / "raw-results.jsonl").read_text().splitlines()]
+    units = [x for x in raw if x.get("kind") == "unit_summary"]
+    assert len(units) == 2  # probe-1 and probe-2 both recorded
+    assert {u["phase"] for u in units} == {"probe-1", "probe-2"}
+    assert all(u["n_error"] == 1 for u in units)

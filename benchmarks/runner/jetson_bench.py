@@ -705,8 +705,12 @@ def run_longctx_unit(state, wl, size, replicate):
                              "concurrency": c, "replicate": replicate,
                              "phase": probe, "index": i, **r})
         out.append((cache_state, agg))
-    # the unit's reported aggregate = probe-2 (warm expected); both recorded
-    return out[-1][1]
+    # the unit's reported aggregate = probe-2 (warm expected); both recorded.
+    # Error policy: BOTH probes feed the run-level error total, so a probe-1
+    # failure still drives exit 1 even when probe-2 succeeds (T02 defect fix).
+    agg = dict(out[-1][1])
+    agg["n_error"] = sum(a.get("n_error", 0) for _, a in out)
+    return agg
 
 
 # ---------------------------------------------------------------- outputs
