@@ -82,6 +82,9 @@ PICO_PORT=8000 ./scripts/run-jetson-bench.sh benchmarks/results/20261227-t06-ab-
   --suites throughput --concurrency 4 --replicates 3
 PICO_PORT=8001 ./scripts/run-jetson-bench.sh benchmarks/results/20261227-t06-ab-cand-c4 \
   --suites throughput --concurrency 4 --replicates 3
+# baseline-warm (re-run completo post-chain, GPU+engine già caldi)
+PICO_PORT=8000 ./scripts/run-jetson-bench.sh benchmarks/results/20261227-t06-ab-warm \
+  --suites throughput,speedbench,longctx --concurrency 1,8 --replicates 3
 ```
 
 - **Ordine**: baseline prima, candidate dopo, nella stessa finestra; entrambi gli
@@ -91,6 +94,12 @@ PICO_PORT=8001 ./scripts/run-jetson-bench.sh benchmarks/results/20261227-t06-ab-
 - **Contesa**: la sessione Claude Code transita su `:8000` durante tutta la
   finestra (come in #26, `activity.log` requests_in_flight); sul candidate non
   c'è altro traffico. Asimmetria documentata, non corredata.
+- **Cold start baseline-v1**: il servizio è idle ~11.6 h pre-finestra (4
+  request nel log 03:39→15:15Z) → clock GPU a idle; i primi ~17 min del bench
+  (throughput c1/c8, writing c1 r0-r1) misurano in ramp di clock verso regime
+  (§3.0). Rimedio: **baseline-warm** — re-run completo dopo la chain, con GPU
+  e engine già caldi; è la baseline primaria del join (§3.1). baseline-v1
+  resta artefatto di coerenza #26 (coda = #26 ±3%) e stima di varianza tra run.
 - **Denominatori #26** (riferimento esterno): C1 TPOT p50 6.2–7.3 ms, TTFT
   109.8–296.6 ms; longctx warm TPOT 4.90–7.30 ms, warm TTFT 0.372–1.101 s
   (32K–255K); preset produzione 322.0 tok/s aggregate a 8 slot.
@@ -123,10 +132,30 @@ istanza. Il client esegue longctx **solo a C1** (nessuna unit longctx/c8 né
 | `longctx/255000/c1/probe-1` | 1.1033 | 7.30 | 26.4 |
 | `longctx/255000/c1/probe-2` | 1.0998 | 7.40 | 26.4 |
 
-**Coerenza baseline rimesata**: la baseline T06 (stesso servizio, boot
-corrente, cache calda da traffico sessione) va confrontata con questi numeri —
-delta atteso <5% per unit; oltre → investigate (contesa/clock/cache) prima del
-join candidate.
+**Coerenza baseline rimesata — esito (misurato 15:49Z, run completo 33 min,
+rc=0, 0 errori, nrep=3 per unit)**: 9/12 unit entro ±3% — longctx ×6 ≤1.4%;
+summarization c1/c8 ≤+2.8% TTFT / +1.6% TPOT; writing c8 ≤1.1%. **3 unit
+iniziali gonfiati**: throughput c1 TTFT +23.5% / TPOT +46.0% / tok-s −32.9%;
+throughput c8 +106.1% / +69.8% / −44.0%; writing c1 +29.5% / +67.1% / −40.4%.
+
+**Meccanismo (cold start, non kernel)**: il servizio è idle ~11.6 h
+pre-finestra (4 request nel log 03:39→15:15Z) → clock GPU a idle; il bench li
+rampa in ~17 min di load sostenuta. Timeline per-rep (approssimata da
+`window_s` cumulativi, chain 15:15:49Z): throughput c1 r0/r1/r2 TPOT p50
+10.2/6.4/9.2 ms (15:16–15:20); throughput c8 43.4/42.1/28.3 (15:20–15:23);
+writing c1 12.3/12.2/**8.3** (15:23–15:36 — r2 già a regime); writing c8
+25.5/25.1/25.1 (15:35–15:38) = #26 (25.2) esatto; da qui in poi tutto = #26.
+Controprova: #26 pico-8slot avviò **caldo** (post-campaign) e ha i rep flat
+già da r0 (anche il suo r0 throughput c1 = 7.6 ms vs 6.3 di r1/r2). Workload
+identico: ctok per unit uguali (6400/20480/17493/17300/36), 1427≈1416 record
+raw, 0 errori.
+
+**Decisione**: re-run completo della baseline a regime caldo
+(`20261227-t06-ab-warm`, §6) → **join primario candidate × baseline-warm**.
+baseline-v1 = artefatto di coerenza #26 (coda = #26 ±3%) e stima di varianza
+tra run. Il candidate (avviato 15:49Z con GPU già calda dalla chain) non
+richiede re-run: l'eventuale transient di engine-fresh sul primo unit è
+assorbito dalla fase warmup per unit — da verificare sui dati.
 
 **Anchor C4 #26** (run `pico-4slot`, stesso servizio ricreato con
 `PICO_MAX_SLOTS=4` via `phase-4slot-and-restore.sh`, poi restore a 8 slot;
@@ -195,8 +224,16 @@ PICO_PORT=8000 ./scripts/run-jetson-bench.sh benchmarks/results/20261227-t06-ab-
   --suites throughput --concurrency 4 --replicates 3
 PICO_PORT=8001 ./scripts/run-jetson-bench.sh benchmarks/results/20261227-t06-ab-cand-c4 \
   --suites throughput --concurrency 4 --replicates 3
+# baseline-warm: parte da sola appena muore la chain 1 (/tmp/t06-warm.sh,
+# log /tmp/t06-warm.log; attende pid 2399614 con kill -0 + sleep 30)
+PICO_PORT=8000 ./scripts/run-jetson-bench.sh benchmarks/results/20261227-t06-ab-warm \
+  --suites throughput,speedbench,longctx --concurrency 1,8 --replicates 3
 ```
 
+- **Baseline-warm**: re-run completo (~35 min) della chain 1 appena conclusa
+  (~16:30Z → ~17:05Z): GPU e engine del live già caldi → tutti gli unit a
+  regime, senza il cold start di baseline-v1 (§3.0). Outdir distinto, stesso
+  protocol hash, run fresh (niente resume).
 - **Resume nativo**: stesso comando + stessa output dir + protocol hash
   combaciante → i request già completati vengono saltati (`checkpoints.json`;
   `--force`/`--no-resume` per rifare). Il resume ha recuperato i primi ~8 min
@@ -234,6 +271,11 @@ PICO_PORT=8001 ./scripts/run-jetson-bench.sh benchmarks/results/20261227-t06-ab-
    TPOT/cap-256 noti; l'anchor C4 #26 è a 4 slot (§3.0), diverso dal live
    (8) e dal candidate (2); il paragone dentro la finestra (baseline rimesata)
    è il primario, i numeri #26 sono contesto.
+9. **Cold-start residuo**: baseline-v1 misurata in ramp di clock sui primi
+   ~17 min (§3.0); il re-run warm lo corregge, ma il candidate resta una
+   engine **fresh** (prima run, idle ~45 min post-load) vs baseline engine
+   warm da ~80 min — sul primo unit del candidate è possibile un transient a
+   favore del baseline. Da evidenziare sui dati, non mediare via.
 
 ## 8. Artefatti e riferimenti
 
