@@ -68,6 +68,23 @@ LM `…125744Z`/`…125830Z`/`…125946Z`/`…125950Z`/`…130226Z`; QSA t1
 `…134953Z`, shkv `…134955Z`, tree `…134535Z`, A/B `…134611Z`–`…134614Z`
 + `…135751Z`.
 
+## T05 — report comparativo e raccomandazioni
+
+Report completo (criteri a–e di #35):
+[`docs/report-t05.md`](docs/report-t05.md) (italiano) e
+[`docs/report-t05.en.md`](docs/report-t05.en.md) (sintesi inglese).
+Figure: [`docs/assets/fig-t05-candidates.png`](docs/assets/fig-t05-candidates.png)
+(delta per fase: decode / verify / prefill) e
+[`docs/assets/fig-t05-amdahl.png`](docs/assets/fig-t05-amdahl.png) (scenario
+Amdahl teorico sul decode step); script: `fig/gen_t05_figs.py`.
+
+Verdetto in una riga: i candidati vincono al microbench (GDN −4.7…−7.3%,
+MoE DN −8.4…−10.9%, LM head −14.8…−18.9% su M≥24, QSA t1 −9.4%, DFlash2
+−22.6…−24.9% su B=1) ma l'Amdahl teorico sul decode B=1 è ~1–3%; i levers
+migliori sono prefill/TTFT. Sette candidati sotto feature flag con
+rilevamento hardware a runtime e fallback upstream; nessun default promosso
+senza finestra A/B full-model autorizzata (§6 del report).
+
 ## Struttura
 
 ```
