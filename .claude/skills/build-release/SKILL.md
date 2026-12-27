@@ -21,8 +21,8 @@ ai:ready e il completamento dell'ultima issue non autorizza alcun rilascio.
 
 ## Sviluppo per issue
 
-Per ogni build di sviluppo usa solo il tag locale `dev-<numero issue>`, anche
-quando l'issue appartiene a una milestone. Nessun tag Git, push, release o
+Per ogni build di sviluppo usa il tag `dev-<numero issue>`, anche
+quando l'issue appartiene a una milestone. Nessun tag Git, nota di rilascio, release o
 incremento di versione. Aggiorna Unreleased e la documentazione interessata.
 Registra commit, eventuali modifiche locali, ID dell'immagine e test prima di
 riutilizzare il tag. Esempio Bash per la issue 41:
@@ -42,6 +42,17 @@ riutilizzare il tag. Esempio Bash per la issue 41:
 
 Gli override valgono solo nella subshell. Evita build senza tag esplicito e
 non cambiare il servizio attivo per eseguire le prove.
+
+### Pubblicazione eccezionale di una dev
+
+Mantieni le immagini dev locali per default. Non eseguire push automatici
+dopo build, test, merge, verifica della issue o pubblicazione della milestone.
+Solo se l'utente richiede esplicitamente di pubblicare una build dev, applica
+i controlli C04 e i test previsti in AGENTS.md per le immagini da pubblicare.
+Se necessario ricostruisci con C04 e ripeti i test sulla nuova immagine.
+Pubblica esclusivamente il tag `dev-<numero issue>` autorizzato nel registry
+previsto. Non usare `--all-tags`, non aggiornare `latest` o la stabile e non
+creare una GitHub Release. L'autorizzazione vale solo per la build indicata.
 
 ## Build cumulativa da milestone
 
