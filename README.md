@@ -1,5 +1,13 @@
 # EfestoAI — Thor Qwen4
 
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/efestoai-logo-dark.png" />
+    <source media="(prefers-color-scheme: light)" srcset="docs/assets/efestoai-logo.png" />
+    <img src="docs/assets/efestoai-logo.png" alt="EfestoAI logo" width="224" height="224" />
+  </picture>
+</p>
+
 EfestoAI is a family of hardware-specific local AI inference deployments. Thor
 Qwen4 is a containerized port of [Pico Thor](https://github.com/tu95/pico-thor)
 for **NVIDIA Jetson AGX Thor T5000** (Blackwell SM110/SM110a, 128 GB unified
@@ -72,9 +80,12 @@ docker compose ps
 curl -fsS http://127.0.0.1:8000/health
 ```
 
-Open [http://127.0.0.1:8000/](http://127.0.0.1:8000/) for the web console.
-The default model alias is `qwen4`. Your API key is stored in the local
-`.env` file as `PICO_API_KEY`; never commit or share this file.
+Open [http://127.0.0.1:8000/](http://127.0.0.1:8000/) on Thor, or
+`http://<Thor-LAN-IP>:8000/` from another trusted device. The installer binds
+to `0.0.0.0` by default (all IPv4 interfaces); use the actual IP address, not
+`0.0.0.0`, in client URLs. The default model alias is `qwen4`. Your API key
+is stored in the private `secrets/api-key` file (mode 0600); never commit
+or share this file.
 See [API usage](#api-usage) for client examples.
 
 ### Installer defaults
@@ -83,13 +94,13 @@ See [API usage](#api-usage) for client examples.
 | --- | --- |
 | Installation directory | `./efestoai-thor-qwen4` |
 | Container and Compose project name | `efestoai-qwen4` |
-| API and web console | `127.0.0.1:8000` |
+| Host bind / HTTP port | `0.0.0.0:8000` (all IPv4 interfaces) |
 | Model alias | `qwen4` |
 | Maximum context per session | 262,144 tokens |
 | Concurrent sessions | 4 |
 | DFlash2 drafter | `agentic-fp8` |
 | Dense weights / KV cache | FP8 / FP8 |
-| Vision / uncensored LoRA | Enabled / enabled |
+| Vision / uncensored rank-2 abliteration | Enabled / enabled |
 
 Choose 1, 2, 4 or 8 concurrent sessions according to available memory. Measured
 GPU memory subtotals at startup for the reference configuration are 24.47,
@@ -115,7 +126,14 @@ curl -fsSL https://raw.githubusercontent.com/xcesco/efestoai-thor-qwen4/main/ins
 
 Updates and reconfiguration verify artifacts before stopping the service and
 roll back automatically if startup or smoke tests fail. Unchanged model files
-and the existing API key are preserved. Use `--dry-run` to preview a change.
+and the existing API key are preserved, as is the previously configured host
+bind. To change an existing localhost-only installation to LAN access, use
+`--configure --bind 0.0.0.0 --non-interactive -y`. For a localhost-only
+installation, use `--bind 127.0.0.1`.
+When upgrading from 1.0.x to 1.1.0,
+the installer reuses the pinned base model and drafter, downloads the new
+rank-2 asset and retains the former LoRA adapter for rollback. Use `--dry-run`
+to preview a change.
 For all options, including unattended installation, `--slots`, `--drafter`,
 `--port`, `--bind` and `--version`, run:
 
@@ -186,7 +204,7 @@ Compose service in each deployment, with no profiles.
 | Variable | Purpose |
 | --- | --- |
 | `EFESTOAI_PORT` | Host HTTP port (default 8000) |
-| `EFESTOAI_BIND` | Host bind address (default 127.0.0.1) |
+| `EFESTOAI_BIND` | Host bind address (installer default `0.0.0.0`; source Compose fallback `127.0.0.1`) |
 | `EFESTOAI_CONTAINER_NAME` | Container name |
 | `EFESTOAI_MODELS_DIR` | Host path to model files |
 | `PICO_ALIAS` | Served model name |
@@ -194,6 +212,7 @@ Compose service in each deployment, with no profiles.
 | `PICO_MAX_CONTEXT` | Maximum context length per session |
 | `PICO_DENSE_DTYPE` | Dense weight precision |
 | `PICO_KV_DTYPE` | KV cache precision |
+| `PICO_QWEN4_SUBSPACE` | Rank-2 abliteration: empty for auto-detection (default), `off` for the standard model, or an explicit asset path inside the container |
 | `PICO_API_KEY` | API authentication key |
 
 For installer-managed deployments, use `--configure` to update settings
@@ -202,19 +221,24 @@ the configuration reference. Deployment-only Compose configuration is in
 [deploy/docker-compose.yml](deploy/docker-compose.yml); source builds use
 [docker-compose.yml](docker-compose.yml).
 
-The service binds to localhost by default. To expose it on a trusted LAN,
-set `EFESTOAI_BIND=0.0.0.0` and configure a strong API key. The installer
-generates a key by default; the source checkout disables API authentication
-if the key is empty. Public liveness and metrics endpoints do not require
-authentication, so restrict network access accordingly. Do not expose the
-service directly to the Internet.
+New installer-managed deployments bind to all IPv4 interfaces (`0.0.0.0`)
+by default and require an API key, generated automatically if not supplied.
+Restrict access to a trusted LAN using the host/network firewall. For
+localhost-only access, set `EFESTOAI_BIND=127.0.0.1` (or install with
+`--bind 127.0.0.1`). A source checkout without installer-managed credentials
+retains its localhost-only fallback; to enable trusted LAN access, explicitly
+set `EFESTOAI_BIND=0.0.0.0` and configure a strong `PICO_API_KEY` before starting.
+Public liveness and metrics endpoints do not require authentication. Do not
+expose the service directly to the Internet.
 
 ## API usage
 
 OpenAI-compatible and Anthropic clients use the same host and port.
 For authenticated requests, set the shell variable `PICO_API_KEY` to the
-key from your private configuration. Adjust the host, port and model alias
-if you changed them.
+key from your private configuration (installer-managed: `secrets/api-key`).
+The examples below run on Thor itself. From a trusted LAN client, replace
+`127.0.0.1` with Thor’s actual LAN IP. Adjust the port and model alias if you
+changed them.
 
 ### OpenAI-compatible Chat Completions
 
@@ -291,9 +315,7 @@ The default configuration uses these checkpoints:
 
 - Base model: [RadixArk/Qwen4-35B-A3B-NVFP4](https://huggingface.co/RadixArk/Qwen4-35B-A3B-NVFP4).
 - Drafter: [dari-ai/Qwen4-35B-A3B-DFlash2-Agent](https://huggingface.co/dari-ai/Qwen4-35B-A3B-DFlash2-Agent).
-- The v0.14 engine is LoRA-free: the rank-2 abliteration subspace ships
-  with the upstream release. The old uncensored LoRA adapter is no
-  longer required (kept on disk by previous installs for rollback).
+- Uncensored rank-2 abliteration: [qwen4-abliteration_edit.safetensors](https://github.com/tu95/pico-thor/releases/download/v0.14.0/qwen4-abliteration_edit.safetensors) (421 KiB on disk, approximately 416 KiB of GPU memory). The installer downloads it from the Pico Thor release, verifies its SHA-256 checksum against the manifest and saves it as `models/Qwen4-35B-A3B-NVFP4/abliteration_edit.safetensors` (relative to the default installation directory). Pico auto-detects the file at startup. The old 138 MB LoRA adapter is no longer required and remains on disk after an upgrade for rollback.
 
 The installer supports other drafter variants; see the pinned revisions,
 checksums and experimental status in [install-manifest.json](install-manifest.json).
@@ -312,7 +334,7 @@ and [release 1.0.1 validation report](reports/cuda-library-pruning/REPORT.md).
 ## Documentation
 
 - [Platform inventory](docs/platform-inventory.md) and [porting plan](docs/porting-plan.md)
-- [Reference configuration](docs/config-production-20261221.md) and [risk register](docs/risk-register.md)
+- [Historical reference configuration (2026-12-21)](docs/config-production-20261221.md), [Pico v0.14 runtime contract](docs/contratto-runtime-v014-20261226.md) and [risk register](docs/risk-register.md)
 - [Installer design and validation](reports/one-command-installer/REPORT.md)
 - [Benchmark workloads](benchmarks/workloads/README.md) and [benchmark results](benchmarks/results/)
 - [Jetson AI Lab benchmark guide](docs/benchmarks-jetson-ai-lab.md) and [detail report (Italian)](reports/jetson-ai-lab-benchmark/REPORT.md)

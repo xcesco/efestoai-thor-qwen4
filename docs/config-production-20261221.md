@@ -1,5 +1,7 @@
 # Configurazione «production» — U-fp8 uncensored, 8 slot × 256K, vision
 
+> **Aggiornamento 2026-12-27 — documento storico.** Per le nuove installazioni di EfestoAI 1.1.0 (Pico v0.14.0), seguire il [README corrente](../README.md): il profilo `production` e il parametro `PICO_LORA_DIR` non sono più necessari. La Quick Install usa 4 slot di default e l'abliteration Rank-2 senza LoRA. L'installer riutilizza i pesi e il drafter già presenti e scarica/verifica il file `abliteration_edit.safetensors` (421 KiB) nella directory del modello. Configurazioni e misure sottostanti restano quelle del 21 dicembre.
+
 **Data**: 2026-12-21 · **Stato**: **in servizio permanente** (dal cut-over del 2026-12-21, porta 8000 — `docs/switchover-qwen4-pico-20261221.md`); preparata e validata live · **Evidenze**:
 `benchmarks/results/config-production-20261221/`
 
