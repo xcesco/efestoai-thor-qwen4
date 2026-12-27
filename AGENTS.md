@@ -15,6 +15,10 @@ leggi e applica [build-release](.claude/skills/build-release/SKILL.md).
 - Build cumulativa: perimetro e versione derivano dalla milestone GitHub.
   Verifica i commit inclusi e lo stato `ai:verified` di tutte le issue prima
   della RC locale `X.Y.Z-rc.N`. Applica sempre C04 alla RC.
+- Prima di ogni build da milestone crea o aggiorna le note di rilascio in
+  `reports/releases/release-notes-X.Y.Z.md`. Per ogni issue risolta includi
+  numero con link GitHub, titolo e breve descrizione del risultato verificato.
+  Usa le stesse note per la pubblicazione autorizzata.
 - Completare una issue o richiedere una build non autorizza mai una release.
   Tag Git, pubblicazione e aggiornamento di `latest` solo su richiesta
   esplicita di rilascio. Il deploy su Odino è separato.
