@@ -33,6 +33,30 @@ Progetto: porting containerizzato e validato di **pico-thor-qwen4 v0.12.0**
 9. Commit git piccoli e descrittivi; baseline prima di ogni modifica significativa.
 10. Se una fase è bloccata, procedere con le fasi indipendenti e documentare il blocco (vedi `docs/risk-register.md`).
 
+## Pruning CUDA obbligatorio per le immagini Docker da pubblicare
+
+Per ogni build runtime destinata alla pubblicazione su qualsiasi registry, incluse
+release candidate, ricostruzioni e aggiornamenti di tag, applicare il profilo C04
+di [issue #14](reports/cuda-library-pruning/REPORT.md). Passare esplicitamente
+questi argomenti di build anche se i default locali o di Compose sono diversi:
+
+```sh
+--build-arg LINK_MODE=static \
+--build-arg PRUNE_CUBLAS=sm110 \
+--build-arg PRUNE_LT=sm110
+```
+
+Prima del push verificare nei log della build che entrambi gli archivi cuBLAS
+e cuBLASLt siano stati sottoposti a `nvprune` per `sm_110` e `sm_110a` e che
+il linker usi gli archivi ridotti. Controllare che il binario finale non dipenda
+da `libcublas.so` o `libcublasLt.so`. La dipendenza da `libcudart.so.13` è prevista.
+Eseguire i test di release sulla stessa immagine da pubblicare e registrarne
+l'identificativo e gli esiti. Se il pruning manca, fallisce o non è verificabile,
+fermare la pubblicazione e segnalare il problema. Non ripiegare sul linking dinamico.
+
+Le build locali di sviluppo e benchmark possono usare altri profili. Prima di
+promuoverle a release, ricostruirle e validarle con C04 se non già conformi.
+
 ## Layout
 
 - `upstream/pico-thor-qwen4/` — submodule git fissato a v0.12.0 (`6b747da`).
