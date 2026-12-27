@@ -55,10 +55,16 @@ Altri bit rilevanti: 256 nodq_inter, 16384 alias_u, 1048576 stacked_tk,
 4194304 conv_prep_v3, 1024 macro_chunks=8, 8192 conv_prep_fused, 2048 conv_v4.
 `PICO_GDN_MACRO_CHUNKS` default **10** (640 token/macro;Wave-28A).
 
-**Ipotesi T02** (da verificare, non assumere): la variante V2 32 CTA con
-80 KiB SMEM e 256 col TMEM può residente 2 CTA/SM → su 20 SM la grid da 32 CTA
-completa in mezza wave (16 SM) contro la one-wave-14-CTA della 2.5-head;
-da misurare risorse realmente residenti (TMEM: 2×256=512 ≤ 512?) e timing.
+**Esito T02** (2026-12-27, `lab_gdn.cu`): l'ipotesi 2 CTA/SM della V2 è
+**SMENTITA** — occupanza API = 1 block/SM anche con smem=0 (limite registri:
+206 reg × 128 thr); test empirico di residenza t32/t20 = 1.83 ≈ 2 → 32 CTA
+= 2 wave. Ciononostante la V2 (32 CTA, 1 head/CTA) batte wave1_2p5
+(14 CTA, 2–2.5 head/CTA) di **−4.7% (nc=4) e −6.8/−7.3% (nc=10)** con
+output **bit-exact**: il pipelining delle 2 wave su 20 SM costa meno della
+chain da 2.5 head su 14 SM. A livello percorso completo
+(`run_gdn_chunk64_tiled`): −2.6% (T=8K), −0.9% (T=32K), fingerprint
+out_v identici. Candidato: solo maschera `PICO_GDN_OPT_MASK=240150335`
+(clear bit 524288), zero modifiche al codice.
 
 ### 3.2 MoE NVFP4 persistente (`moe_nvfp4.cu`, 8809 righe)
 

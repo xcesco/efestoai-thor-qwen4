@@ -1,0 +1,13 @@
+family,mode,cfg,variant,rep,ms_or_val,aux1,aux2,aux3,note
+gdn,path,8192,default,5.271680,0.023767,-1133.299522,0.921875,,
+gdn,path,8192,rep,0,5.002368,,,,
+gdn,path,8192,rep,1,5.270752,,,,
+gdn,path,8192,rep,2,5.271680,,,,
+gdn,path,8192,rep,3,5.277568,,,,
+gdn,path,8192,rep,4,5.296160,,,,
+gdn,path,32768,default,19.940512,0.003495,-1708.525872,1.000000,,
+gdn,path,32768,rep,0,19.914177,,,,
+gdn,path,32768,rep,1,19.932287,,,,
+gdn,path,32768,rep,2,19.940512,,,,
+gdn,path,32768,rep,3,20.048096,,,,
+gdn,path,32768,rep,4,20.061855,,,,
