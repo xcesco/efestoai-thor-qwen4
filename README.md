@@ -51,7 +51,8 @@ were published in the NVIDIA catalog at the time of the campaign.
 
 [Full benchmark report, C1/C4/C8 and long context](reports/jetson-ai-lab-benchmark/REPORT.en.md) ·
 [Reproduce the benchmark](docs/benchmarks-jetson-ai-lab.md) ·
-[CSV/JSON results](reports/jetson-ai-lab-benchmark/data/)
+[CSV/JSON results](reports/jetson-ai-lab-benchmark/data/) ·
+[Benchmark release 1.2.1 (8 slots, C1/C4/C8) vs the official recipe](reports/efestoai-1.2.1-vs-official-recipe/REPORT.en.md)
 
 *Note (release 1.2.0):* the figures above come from the 2026-12-27 Jetson AI
 Lab campaign, measured on the **1.1.0** engine. Re-running the same protocol

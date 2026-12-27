@@ -52,7 +52,8 @@ Al momento della campagna non erano pubblicati risultati Qwen4 nel catalogo NVID
 
 [Report completo, C1/C4/C8 e contesti lunghi](reports/jetson-ai-lab-benchmark/REPORT.md) ·
 [Riprodurre i benchmark](docs/benchmarks-jetson-ai-lab.it.md) ·
-[Risultati CSV/JSON](reports/jetson-ai-lab-benchmark/data/)
+[Risultati CSV/JSON](reports/jetson-ai-lab-benchmark/data/) ·
+[Benchmark release 1.2.1 (8 slot, C1/C4/C8) vs la ricetta ufficiale](reports/efestoai-1.2.1-vs-official-recipe/REPORT.md)
 
 *Nota (release 1.2.0):* i numeri sopra vengono dalla campagna Jetson AI Lab
 del 2026-12-27, misurata sul motore **1.1.0**. Rifacendo lo stesso protocollo
