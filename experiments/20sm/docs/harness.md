@@ -19,8 +19,8 @@ experiments/20sm/
   lab/lab_df2.cu      banco DFlash2 (T04, già attivo: smoke T01)
   lab/lab_gdn.cu      banco GDN            (T02 — attivo)
   lab/lab_moe.cu      banco MoE            (T03 — attivo)
-  lab/lab_qsa.cu      banco QSA            (T04 — da scrivere)
-  lab/lab_lm.cu       banco LM Head        (T04 — da scrivere)
+  lab/lab_qsa.cu      banco QSA            (T04 — attivo)
+  lab/lab_lm.cu       banco LM Head        (T04 — attivo)
   runner/run_lab.sh   runner con lock GPU e monitoraggio servizio
   results/<RUN_ID>-<famiglia>/   CSV + manifest + log
   docs/kernel-inventory.md        mappa assunzioni 14 SM
@@ -76,6 +76,29 @@ experiments/20sm/
    file sovrascritti (RUN_ID univoco).
 6. Occupancy dichiarata via `--occupancy` (`cudaOccupancyMaxActiveBlocksPerMultiprocessor`),
    risorse da `build/ptxas/*.ptxas.log`.
+7. **Recupero clock dopo il riferimento host** (lezione T04/qsa, 2026-12-27):
+   il reference host fp32 lascia la GPU idle per secondi → il clock Thor
+   cala → il bench (warm-up ~ms) misura a clock basso (shkv: 2.1× più lento
+   con cv stretto, quindi non evidente dal solo cv). Fix in `lab_qsa.cu`:
+   `lab::gpu_warmup(150)` dopo il ref e prima del loop di bench. Il regime
+   warm è quello rappresentativo della produzione (i layer QSA seguono
+   back-to-back nello step di verify). I run senza ref (tree, modalità A/B)
+   non ne sono toccati — sempre validi; le run isolation che provano la
+   diagnosi: `results/20261227T134715Z-qsa` (no-ref, 0.3187/0.3117 ms) vs
+   `…134716Z` (con-ref, 0.6633/0.6479 ms).
+8. **CSV: config pipe-separated**: le stringhe di configurazione nei CSV
+   usano `|` come separatore interno (`surf=t1|B=8|pos0=4097|S=10`) per
+   mantenere pulite le 15 colonne {family,config,variant,kind,rep,ms,
+   median_ms,mean_ms,sd_ms,cv,min_ms,max_ms,reps_valid,reps_total,
+   contaminated}; il precedent `lab_df2.cu`/`lab_lm.cu` usa virgole
+   dentro config → colonne shiftate (estrazione awk più difensiva).
+   Estrazione canonica qsa: `awk -F, '$4=="stats" && $3 ~ /^[0-9]+$/ {print $2,$3,$7,$10*100,$13,$14,$15}'`.
+9. **Collisione RUN_ID** (fix `run_lab.sh`, 2026-12-27): RUN_ID ha
+   risoluzione al secondo; due run consecutivi nello stesso secondo
+   condividono il direttorio e il secondo troncava CSV/manifest del primo
+   (campagna A/B qsa: 5 run → 4 direttori; il run t1 B=1/511 perse i
+   propri dati, recuperati con re-run `…135751Z`). Fix: suffisso `r2`,
+   `r3`, … se il direttorio esiste già.
 
 ## 4. Stato smoke (T01) — `results/smoke-t01/`
 
@@ -101,3 +124,15 @@ experiments/20sm/
 Regole condivise: ogni banco esce con (a) CSV+manifest, (b) verdetto
 per-kernel ≥ 5% / < 5%, (c) limitazioni esplicite (budget memoria, interferenza
 servizio, cv), (d) riga nel report comparativo T05 (#35).
+
+**Stato (2026-12-27): tutti e quattro i banchi attivi.** Esiti in
+`kernel-inventory.md` §3.1–3.4. Run canonici QSA (reps 7, clock warm):
+t1 `results/20261227T134953Z-qsa`, shkv `…134955Z-qsa`, tree `…134535Z-qsa`;
+A/B (reps 9): `…134611Z`/`…134612Z`/`…134613Z`/`…134614Z` + `…135751Z`
+(t1 B=1/511, re-run post-collisione RUN_ID); sanity post-patch `…135806Z`.
+Run canonici LM head: sweep `…125744Z-lm`, A/B `…125830Z`, conferme 15-rep
+`…125946Z`/`…125950Z`, default-rule/reduced `…130226Z`. Run isolation
+clock-drop: `…134715Z`/`…134716Z`. I direttori superseded (low-clock
+`…134240Z`/`…134529Z`/`…134530Z`) e smoke (`…133951Z`/`…134221Z`/
+`…134231Z`) sono preservati per il protocollo dati grezzi ma non citati
+negli esiti.

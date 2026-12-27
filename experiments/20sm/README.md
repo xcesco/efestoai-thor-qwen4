@@ -43,6 +43,31 @@ prefill `PICO_MOE_M9_TC_CTAS=20` (−5.7…−16.6% a T≥1024, overlap).
 Run canonici in `results/` (decode `…120537Z`/`…120916Z`, prefill
 `…122330Z`/`…122503Z`).
 
+## Riprodurre T04 (LM Head + QSA)
+
+```bash
+cd experiments/20sm
+# LM head: sweep canonico, A/B 56v80, default-rule (4xSM), reduced-plan
+./runner/run_lab.sh lm
+./runner/run_lab.sh lm --ab 56,80 --reps 9
+./runner/run_lab.sh lm --blks 0 --occupancy
+./runner/run_lab.sh lm --plan reduced
+# QSA: tre superfici (t1 decode, sharedkv/tree verify), poi A/B vicini
+./runner/run_lab.sh qsa --surface t1 --b 1,8 --pos0 511,4097 --splits 1,7,10,14,20,28
+./runner/run_lab.sh qsa --surface shkv --u 512,0 --splits 1,7,10,14,20
+./runner/run_lab.sh qsa --surface tree --splits 1,7,10,14
+./runner/run_lab.sh qsa --surface t1 --b 8 --pos0 4097 --ab 7,10 --reps 9
+```
+
+Atti (dettagli in `docs/kernel-inventory.md` §3.3–3.4): LM head — regola
+runtime 4×SM (80 CTA su Thor) −15…−19% sugli epiloghi fused M≥24, default
+effettivo 80 con fallback 56; QSA — S=10 candidato per verify B≥2 e t1
+sparse (−9.4% A/B t1 B=8/4097; −1.9/−2.6% sharedkv/tree), default
+invariati (7 verify / 14 t1 B≥2 / 28 B=1 long-context). Run canonici:
+LM `…125744Z`/`…125830Z`/`…125946Z`/`…125950Z`/`…130226Z`; QSA t1
+`…134953Z`, shkv `…134955Z`, tree `…134535Z`, A/B `…134611Z`–`…134614Z`
++ `…135751Z`.
+
 ## Struttura
 
 ```

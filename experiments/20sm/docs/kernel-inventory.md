@@ -128,6 +128,22 @@ calibrare GU e DN separatamente poi combinare; 1 vs 2 warp/CTA via
   `PICO_FP8_AUTOTUNE`, `PICO_DENSE_N64`, `PICO_PREF16`.
 - **Ipotesi T04**: provare 56/60 (3×20) /80 (4×20) adeguando insieme stride,
   buffer, merge e launcher; tie-breaking e top-1/top-k corretti.
+- **Esito T04** (2026-12-27, `lab_lm.cu`; sweep canonico
+  `results/20261227T125744Z-lm` PASS, A/B 56v80 `…125830Z`, conferme
+  15-rep `…125946Z`/`…125950Z`, default-rule + occupancy `…130226Z`,
+  reduced-plan `…130226Z`): **80 = 4×20 SM vince −15…−19%** sugli epiloghi
+  fused (EPI1/2/3, M≥24) e −15.9% su EPI0 M=64; parità a M≤16; **60 (3×20)
+  dominato** e scartato; il reduced-plan (righe top-k ristrette) favorisce
+  56 (meno partial da mergeare). Bit-exact cross-blks (tol 0/0) + reference
+  host fp32 PASS su tutti i casi.
+- **Patch** submodule `ae5ad76` (dense.cu:1727-1766): knob in-process
+  `g_lm_persist_blocks` (lab A/B) > env `PICO_LM_PERSIST_BLOCKS` >
+  **regola candidata T04: 4×SM count rilevata a runtime** (`cudaDeviceGetAttribute`
+  → 80 su Thor 20 SM) > fallback `kLmPersistBlocks=56` (rilevamento
+  fallito = percorso bit-a-bit v0.14.0). Il valore è risolto su HOST e
+  passato ai kernel come argomento `blks`: stride tile, stride partial e
+  merge/resta coerenti per costruzione. Default effettivo su Thor: **80**.
+  Il servizio live non è aggiornato (decisione deploy in T05).
 
 ### 3.4 QSA — Qwen Sparse Attention (10 layer, `qsa.cu`, 21878 righe)
 
@@ -142,6 +158,65 @@ calibrare GU e DN separatamente poi combinare; 1 vs 2 warp/CTA via
   (i kernel t1 usano ~10.9 KiB SMEM → 6+ CTA/SM; la quantizzazione a onde non
   è il collo di bottiglia per griglie 14–56 CTA). Candidati T04: 10/20 e
   alternative giustificate, con whitelist/template/dispatch/scratch coerenti.
+- **Esito T04** (2026-12-27, `lab_qsa.cu`, superfici t1/shkv/tree; campaign
+  canoniche warm-clock reps 7: t1 `results/20261227T134953Z-qsa`, shkv
+  `…134955Z-qsa`, tree `…134535Z-qsa`; A/B alternati reps 9: t1 B=8/4097
+  `…134611Z`, t1 B=8/511 `…134612Z`, t1 B=1/511 `…135751Z`, shkv `…134613Z`,
+  tree `…134614Z`; sanity post-patch `…135806Z`; ref host fp32 + base-cmp +
+  top-1 100% su tutte le configurazioni):
+
+  Mediane (ms, clock warm — vedi harness.md §3.1 per l'anomalia clock-drop):
+
+  | Configurazione | S=1 | S=7 | S=10 | S=14 | S=20 | S=28 |
+  |---|---|---|---|---|---|---|
+  | t1 B=1 pos0=511 (dense) | 0.0515 | 0.0179 | **0.0164** | 0.0179 | 0.0163 (cv!) | 0.0174 |
+  | t1 B=1 pos0=4097 (sparse) | 0.1833 | 0.0390 | 0.0304 | 0.0319 | 0.0264 | **0.0261** |
+  | t1 B=8 pos0=511 (dense) | 0.0541 | **0.0406** | 0.0416 | 0.0468 | 0.0486 | 0.0628 |
+  | t1 B=8 pos0=4097 (sparse) | 0.1888 | 0.1067 | **0.0978** | 0.1100 | 0.1091 | 0.1172 |
+  | shkv U=512 B=8 blk=8 | 0.3688 | 0.3194 | **0.3153** | 0.3440 | 0.3838 | — |
+  | shkv U=0 (dense) | 0.3573 | 0.3166 | **0.3113** | 0.3415 | 0.3830 | — |
+  | tree U=512 B=8 blk=8 | 0.4003 | 0.3313 | **0.3218** | 0.3574 | — | — |
+
+  A/B (9 rep, ordine alternato, equivalenza PASS): t1 B=8/4097 S=10
+  **−9.4%** (0.0962 vs 0.1062); t1 B=8/511 S=10 +2.9% (regressione dense,
+  confermato); t1 B=1/511 S=28 +7.3/+8.1% vs S=10 (ab-vs bit-identico
+  max|d|=0); shkv S=10 −1.9%; tree S=10 −2.6%.
+
+- **Verdetto**: S=10 = candidato stabile (verify −1.3…−2.9%; t1 B≥2 sparse
+  −8.3/−9.4%); S=14 = peggior fallback ovunque; S=28 = default B=1
+  long-context confermato (−14% vs S=10 a pos0=4097); S=7 = best B=8 dense;
+  S=1 = 2–3× peggiore ovunque (ancora di correttezza).
+- **Spiegazione (wave quantization, t1)**: griglia t1_2w = 2·S·B CTA,
+  `launch_bounds(128,4)` → 4 CTA/SM → onda di 80 CTA. B=8: S=7 = 112 CTA =
+  1.4 onde (coda sprecona); S=10 = 160 = 2.0 onde esatte (vince −9%);
+  S=14 = 224 = 2.8 (peggiore); S=20 = 320 = 4.0 (merge overhead). B=1:
+  2·S CTA ≪ 80 → più split aiutano fino al costo di merge (S=20/28 vincono
+  a contesto lungo). Tensione con Fase 6: l'effetto a livello kernel è reale
+  a B≥2 ma Fase 6 (knob end-to-end 7→14) non aveva mostrato effetti su
+  decode tok/s → il kernel QSA è una frazione piccola del decode; T05 deve
+  validare end-to-end prima di promuovere.
+- **Patch** submodule (qsa.cu, questo commit): whitelist `PICO_QSA_VER_SPLITS`
+  estesa a {1,2,3,4,7,**10**,14} su entrambe le path verify (tree `sp_tr` +
+  smallt `sp_ver`) con `cudaFuncSetAttribute` MaxDynamicSharedMemorySize per
+  `k_qsa_attn_tree_split1_batch<10>` / `k_qsa_attn_sharedkv_mma_split1_batch<10>`
+  e `case 10` nei due switch; percorso blk==1: nuovo ramo `b_splits == 10`
+  (4w32/2w/mma `<10>` + `split2<10>`) che **corregge il trap**
+  `PICO_QSA_BSPLITS=10` → `<kQsaSplits=14>` silenzioso; `qsa_register_pdl`:
+  `split2<10>` (mod_bit 2) + carveout `4w32<10>`. **Default invariati**
+  (7 verify; 14 t1 B≥2; 28 B=1): stesso schema del patch DFlash2.
+  Knob: `PICO_QSA_VER_SPLITS=10`, `PICO_QSA_BSPLITS=10`.
+- **Scratch coerente**: `split_o`/`split_ml` dimensionati
+  `kMaxSlots*kDfBlock*kQsaQHeads*kQsaSplits(14)*kQsaHeadDim` (engine.cu:778)
+  con stride SPLITS nel kernel → S=10 (e qualsiasi S≤28 nel percorso t1)
+  senza riallocazioni. Nessun valore non supportato residuo: le whitelist
+  coprono {1,2,3,4,7,10,14} (verify) e {7,10,14,28} (t1 via env).
+- **Limitazioni**: microbenchmark per-kernel (non end-to-end); unions
+  riempite direttamente dal banco (nessun builder hist/topk) → il rumore
+  residuo è solo l'ordine di accumulo fp32 ai confini di split, assorbito
+  da `tol_ab` 0.016/0.01 (ab-vs max|d| ≤ 0.25 su output bf16 di magnitudine
+  ~128 = 1 ULP, rms ~1e-3; i kernel attn split sono atomic-free →
+  deterministici a parità di S); max_ctx 4608 nel banco vs 256K nel
+  servizio (la superficie sparse usa pos0=4097 ≈ regime kIdxBudget=2048).
 
 ### 3.5 DFlash2 drafter (`dflash2.cu`, 1767 righe)
 
@@ -171,6 +246,26 @@ calibrare GU e DN separatamente poi combinare; 1 vs 2 warp/CTA via
 - `engine.cu:7289`:LM head "64 tiles across 56 CTAs".
 - `ple.cu`, `vision.cu`, `kv_l2_cache.cu`: nessuna costante 14-SM dedicata
   rilevata da grep (verifica completa in T05 se servisse).
+
+**Classificazione T04 (#33 item 5, 2026-12-27)** — inventario esteso delle
+geometrie rigide residue e decisione sui test limitati:
+
+| Geometria | File:riga | Classificazione | Test |
+|---|---|---|---|
+| `kLmPersistBlocks=56` (4×14) | dense.cu:1727 | costante wave LM head | **fatto** (§3.3): regola runtime 4×SM → 80 su Thor |
+| `k_fp8_lmhead_m1_argmax_v8` 56 CTA persistent | dense.cu:1807 | **morto**: definito + PDL-registered (dense.cu:2335) ma mai launchato | nessuno — candidato rimozione upstream |
+| `k_argmax_m1_stage1` <<<28,256>>> + stage2 | dense.cu:6576-6582 | fast path M=1 (28=2×14); 256t, risorse ~0 → una wave su 20 SM anche a 28 CTA; kernel µs-scale | nessuno — frazione trascurabile vs LM head |
+| `kTopKBlocks=64` / `kFastTopKBlocks=128` | dense.cu:4826-4827 | sampler top-K: grid (64/128, M), 512/32t; chunk = ceil(V/blocks) shape-derived; una volta per step | nessuno — non wave-bound |
+| `k_topk_radix_stage1` n_splits=ceil(V/8192)=31 | dense.cu:4376-4388 | shape-derived (tile 8192 colonne, V=248320) | nessuno |
+| QSA idx-score `dim3(56,B)` | qsa.cu:20872+, 20954, 21053 | 56=4×14 legacy; **grid-stride loop** → corretto a ogni valore; B=1: 56 CTA × 128t, smem 2 KiB → capienza ≫ 56 → una wave, non wave-bound | nessuno — kernel piccolo vs attn (µs vs 0.1–0.4 ms) |
+| `k_qsa_idx_tcgen05_filter_v2/v3/v4`, `kTokPerCta`=32/64/56 | qsa.cu:3406/3796/4277 | costanti di **block-layout** (un thread per token; `launch_bounds(320/576/960,1)` = 1 CTA/SM per la pipeline tcgen05/TMEM); grid ceil(tc/kTokPerCta) ≤ 2 CTA | nessuno — pipeline tcgen05, non knob wave |
+| `kQsaSplitsT1=28` | qsa.cu:7701 | costante wave t1 decode | **fatto** (§3.4): best B=1 long-context, default confermato |
+| hc4.cu grids (kHidden/64, /32, /16; T·kHC; n_down_ctas; kHCRank/4) | hc4.cu:2656-2790 | shape-derived (kHidden=4096 → 64/128/256 CTA): non costanti wave arbitrarie | nessuno — HC4 coperto da epic precedenti |
+| engine self-test (`run_kernel_selftests`) | engine.cu / main.cu:744 | test kernel PTX (non geometria di production) | n/a |
+
+Conclusione: le uniche geometrie **wave-bound** residue erano già coperte dai
+patch T04 (LM head, QSA splits, DFlash2 splits); tutto il resto è
+shape-derived, block-layout, morto o sotto-soglia di impatto.
 
 ## 4. Risorse misurate da ptxas (v0.14.0, sm_110a, `-Xptxas -v`)
 
