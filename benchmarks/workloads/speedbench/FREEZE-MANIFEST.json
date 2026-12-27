@@ -1,0 +1,32 @@
+{
+  "generated_by": "benchmarks/runner/freeze_speedbench.py",
+  "generated_utc": "2026-12-27T00:08:53+00:00",
+  "sources": {
+    "speedbench": {
+      "repo": "nvidia/SPEED-Bench",
+      "revision": "9a5e0b3efca111030a2c0fbaa05180d33f06d0d4",
+      "config": "qualitative",
+      "split": "test",
+      "file": "qualitative/test-00000-of-00001.parquet",
+      "sha256": "bb5ddc59123d0d3aebfb5bd70654dd6b56dde00a44b27153f408616073d08afb",
+      "rows": 880
+    },
+    "cnn_dailymail": {
+      "repo": "abisee/cnn_dailymail",
+      "revision": "96df5e686bee6baa90b8bee7c28b81fa3fa6223d",
+      "config": "1.0.0",
+      "split": "test",
+      "file": "test-00000-of-00001.parquet",
+      "sha256": "c039e9a26d4a7f71ab2ae18ff31a8d31b04744c41ef47086f1b31e45512c342f"
+    }
+  },
+  "freezing_rules": [
+    "dataset order preserved verbatim (80 per category)",
+    "turn 0 only as request prompt; n_turns/multiturn recorded",
+    "placeholder marker stripped, {article} substituted with cnn_dailymail text"
+  ],
+  "checksums": {
+    "writing.jsonl": "48996d9f77fb86ec39382129045e51d00b75f83c911318f3e80338ca6c9380b3",
+    "summarization.jsonl": "e1d3aa743c4554927669d64003f349407041a0d6ed67dfa56c685741f116a90a"
+  }
+}
