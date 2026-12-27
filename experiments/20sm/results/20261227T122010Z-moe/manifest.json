@@ -1,0 +1,19 @@
+{
+  "family": "moe",
+  "git_sha": "235b33870611973fcabeef396e1a063724e9d8f2",
+  "git_branch": "epic30/lab",
+  "pico_pin": "5a127b9ffb2101dd37402215681098c31b3d40ab",
+  "nvcc": "CUDA 13.2",
+  "cuda_runtime": 13020,
+  "device": {
+    "name": "NVIDIA Thor",
+    "sms": 20,
+    "cc": "11.0",
+    "clock_mhz": 1048.58,
+    "l2_mib": 32,
+    "smem_per_sm_kib": 228,
+    "cuda_free_gib": 5.00637,
+    "cuda_total_gib": 122.74
+  },
+  "extra": {"ts": "1,8,16", "pctas": "336,280,400,480", "reps": "15", "warmup": "4", "seed": "42", "tol": "0.020000/0.020000", "mem_gate": "ok", "stage": "prefill", "pt": "256,1024,2048", "pfctas": "12,14,16,18,20"}
+}
