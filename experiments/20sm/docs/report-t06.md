@@ -91,9 +91,16 @@ PICO_PORT=8000 ./scripts/run-jetson-bench.sh benchmarks/results/20261227-t06-ab-
   endpoint restano up per tutta la finestra (side-by-side) e il candidate è idle
   durante la baseline. Sequenziale perché i 20 SM sono condivisi: bench
   concorrenti distorcerebbero entrambi.
-- **Contesa**: la sessione Claude Code transita su `:8000` durante tutta la
-  finestra (come in #26, `activity.log` requests_in_flight); sul candidate non
-  c'è altro traffico. Asimmetria documentata, non corredata.
+- **Contesa**: la sessione Claude Code transita su `:8000` (le chiamate
+  modello dell'agent loop) per tutta la finestra: **21 request** nella sola
+  finestra candidate (15:49–16:03Z), incluso un decode da 134 s. Modelli di
+  contesa diversi: su baseline (bench e sessione su :8000) = code same-engine;
+  su candidate (bench :8001, sessione :8000) = contesa SM sui 20 SM
+  condivisi. Evidenza: throughput c1 del candidate a 12.5–13.7 ms uniformi
+  (TTFT ~580 ms) vs ~6.4 ms / ~310 ms del live a regime — i request del
+  candidate si sovrappongono ai decode pesanti della sessione (il warmup r0,
+  precedente a essi, era a 6.1 ms). Mitigazione: agent loop leggero nelle
+  finestre; sul candidate non c'è altro traffico oltre la sessione.
 - **Cold start baseline-v1**: il servizio è idle ~11.6 h pre-finestra (4
   request nel log 03:39→15:15Z) → clock GPU a idle; i primi ~17 min del bench
   (throughput c1/c8, writing c1 r0-r1) misurano in ramp di clock verso regime
