@@ -9,9 +9,12 @@ upstream del motore è distinta dalla versione di EfestoAI.
 Prima di assegnare una milestone, creare una build o preparare una release,
 leggi e applica [build-release](.claude/skills/build-release/SKILL.md).
 
-- Sviluppo per issue: solo tag Docker locale `dev-<numero issue>`. Usa gli
+- Sviluppo per issue: tag Docker `dev-<numero issue>` locale per default. Usa gli
   override della skill anche per i test. Mantieni la versione ufficiale e
   registra le modifiche in `Unreleased`.
+- Nessun push automatico delle immagini dev. Solo su richiesta esplicita
+  dell'utente pubblica il tag dev indicato, con pruning C04 e test. Questo
+  permesso non si estende alle build successive, a `latest` o alle release.
 - Build cumulativa: perimetro e versione derivano dalla milestone GitHub.
   Verifica i commit inclusi e lo stato `ai:verified` di tutte le issue prima
   della RC locale `X.Y.Z-rc.N`. Applica sempre C04 alla RC.
@@ -20,7 +23,7 @@ leggi e applica [build-release](.claude/skills/build-release/SKILL.md).
   numero con link GitHub, titolo e breve descrizione del risultato verificato.
   Usa le stesse note per la pubblicazione autorizzata.
 - Completare una issue o richiedere una build non autorizza mai una release.
-  Tag Git, pubblicazione e aggiornamento di `latest` solo su richiesta
+  Tag Git, pubblicazione della stabile e aggiornamento di `latest` solo su richiesta
   esplicita di rilascio. Il deploy su Odino è separato.
 
 ## Regole operative (vincolanti)
