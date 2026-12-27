@@ -44,8 +44,12 @@ timeout 600 s/request configurabile.
 - **TPOT** = (e2e − TTFT) / (completion_tokens − 1) per richiesta; è la
   stima di decode puro consentita (il campo storico `decode_tps` di
   `bench_runner.py` NON viene riciclato come decode puro).
-- **E2E**, successi/errori, token reali (`usage`), percentili p50/p95/p99,
-  `finish_reasons`, `cached_tokens`, `reasoning_tokens`.
+- **E2E**, successi/errori, token reali (`usage`), `finish_reasons`,
+  `cached_tokens`, `reasoning_tokens`.
+- **Percentili (convenzione congelata T01)**: TTFT ha mean/p50/p95/p99;
+  TPOT, ITL ed E2E hanno mean/p50/p99 — il p95 è calcolato solo per TTFT
+  (per le altre metriche il campione per-request è esiguo e la convenzione
+  T01 non viene mutata a T02).
 - I conteggi token vengono **sempre** dai campi `usage` (mai dal numero di
   eventi SSE); `stream_options.include_usage=true`.
 
@@ -71,10 +75,11 @@ timeout 600 s/request configurabile.
   e2e_s`.
 - `kind="unit_summary"`: una per unità (suite × subset × concurrency ×
   replica) più `window_s, n_ok, n_error, output_tok_s, req_tok_s,
-  total_completion_tokens, cached/reasoning totals, ttft/tpot/itl/e2e con
-  mean/p50/p95/p99, finish_reasons, usage_missing`; per longctx anche
-  `workload_id` e `observed_cache` (cold/warm **osservato** via
-  `cached_tokens`, mai assunto).
+  total_completion_tokens, cached/reasoning totals, finish_reasons,
+  usage_missing`; per longctx anche `workload_id` e `observed_cache`
+  (cold/warm **osservato** via `cached_tokens`, mai assunto). Percentili
+  per unità: `ttft_s` mean/p50/p95/p99; `tpot_s`/`itl_s`/`e2e_s`
+  mean/p50/p99 (p95 solo TTFT — vedi "Definizione metriche").
 
 Riepiloghi: `summary.json` (mediane per unità su repliche), `summary.csv`
 (una riga per unità), `manifest.json` (protocollo + checksum workload +
