@@ -1,0 +1,69 @@
+{
+  "campaign": "20261227-t02-campaign",
+  "generated_utc": "2026-12-27T04:07:51+00:00",
+  "generator": "scripts/jetson-bench-report-data.py",
+  "canonical_runs": [
+    "vllm-recipe-r3",
+    "pico-8slot",
+    "pico-4slot"
+  ],
+  "negative_runs_kept_for_provenance": [
+    "vllm-recipe",
+    "vllm-recipe-r2"
+  ],
+  "counts": {
+    "PASS": 8,
+    "FAIL": 0,
+    "INFO": 0
+  },
+  "checks": [
+    {
+      "id": "R1",
+      "name": "Median recompute raw -> outcomes-matrix.csv",
+      "status": "PASS",
+      "detail": "252 cells compared over 63 matrix rows (18 warmup unit groups skipped: the client excludes them from medians_by_unit, so no matrix row exists for them)"
+    },
+    {
+      "id": "R2",
+      "name": "Token identity (usage sum and tok/window)",
+      "status": "PASS",
+      "detail": "162 unit summaries checked against their own request records"
+    },
+    {
+      "id": "R3",
+      "name": "Error and unit-count identity",
+      "status": "PASS",
+      "detail": "3 runs; n_units_measured vllm-recipe-r3=45, pico-8slot=36, pico-4slot=27"
+    },
+    {
+      "id": "R4",
+      "name": "Warmup present in raw and excluded from medians",
+      "status": "PASS",
+      "detail": "18 warmup unit summaries found in raw; no warmup key, value or replicate appears in medians_by_unit"
+    },
+    {
+      "id": "R5",
+      "name": "No truncated/failed unit feeds a published delta",
+      "status": "PASS",
+      "detail": "all canonical measured units are complete"
+    },
+    {
+      "id": "R6",
+      "name": "Workload checksums and protocol identical across runs",
+      "status": "PASS",
+      "detail": "workload checksums equal for all 5 manifests (throughput 9ddbf764..., writing 48996d9f..., summarization e1d3aa74...); protocol_hash per run: vllm-recipe-r3=fbac536f7885a10e, pico-8slot=b725b3a73f77edb9, pico-4slot=cf8a6ed39414214c, vllm-recipe=93127582a96669fc, vllm-recipe-r2=fbac536f7885a10e"
+    },
+    {
+      "id": "R7",
+      "name": "Measured EfestoAI build == published release 1.1.0 digest",
+      "status": "PASS",
+      "detail": "digest e2592c0813f6... present in post-restore evidence: True; PICO_MAX_SLOTS=8 restored: True; service healthy: True"
+    },
+    {
+      "id": "R8",
+      "name": "Resource peaks recomputed from tegrastats logs",
+      "status": "PASS",
+      "detail": "nvidia-vllm-phase [primary]: RAM 63525.0 MB, SWAP 694.0 MB, tj 70.093 C, CPU 65.843 C, VDD_GPU 56147.0 mW, VIN 156094.0 mW (7275 samples); efestoai-pico-phase [primary]: RAM 58821.0 MB, SWAP 694.0 MB, tj 67.531 C, CPU 63.000 C, VDD_GPU 55362.0 mW, VIN 167628.0 mW (3310 samples); nvidia-vllm-phase [T02 section 9 scope]: RAM 63690.0 MB, SWAP 694.0 MB, tj 70.093 C, CPU 65.843 C, VDD_GPU 56147.0 mW, VIN 159342.0 mW (9584 samples)"
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+label,runtime,started_utc,size_tokens,workload_id,sessions,n_error,wall_s,ttft_p50_s,ttft_per_session_s,ttft_increment_per_session_s,generation_tokens,prompt_tokens,prefix_cache_hit_pct,prefix_cache_hits,prefix_cache_queries,admission_rejections
+vllm-recipe-r3 (warm),vllm-recipe,2026-12-27T02:51:52Z,32768,longctx-32k-seed7,4,0,0.95,0.18849484200472943,"[0.187, 0.185, 0.188, 0.19]","[-0.002, 0.004, 0.001]",212.0,107528.0,100.0,107520.0,107528.0,0.0
+vllm-recipe-r3 (warm),vllm-recipe,2026-12-27T02:51:52Z,131072,longctx-128k-seed7,4,0,1.29,0.37328284498653375,"[0.37, 0.371, 0.375, 0.373]","[0.001, 0.004, -0.002]",215.0,427836.0,100.0,427808.0,427836.0,0.0
+"vllm-recipe-r3 (cold, post-restart)",vllm-recipe,2026-12-27T02:55:08Z,32768,longctx-32k-seed7,4,0,6.01,5.296404492983129,"[5.29, 5.296, 5.296, 5.298]","[0.006, -0.001, 0.002]",212.0,107528.0,75.0,80640.0,107528.0,0.0
+"vllm-recipe-r3 (cold, post-restart)",vllm-recipe,2026-12-27T02:55:08Z,131072,longctx-128k-seed7,4,0,24.96,19.964179571019486,"[19.964, 19.964, 19.968, 19.962]","[0.0, 0.003, -0.005]",213.0,427836.0,60.7,320856.0,528580.0,0.0
+pico-4slot,pico-4slot,2026-12-27T03:38:09Z,32768,longctx-32k-seed7,4,0,2.6,1.83299763200921,"[0.911, 1.197, 1.833, 2.391]","[0.286, 0.636, 0.558]",144.0,107528.0,83.8,90112.0,107528.0,
+pico-4slot,pico-4slot,2026-12-27T03:38:09Z,131072,longctx-128k-seed7,4,0,47.91,36.710469982994255,"[12.58, 24.634, 36.71, 47.694]","[12.054, 12.077, 10.984]",144.0,427836.0,0.0,0.0,427836.0,

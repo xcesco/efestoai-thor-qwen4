@@ -1,0 +1,62 @@
+{
+  "campaign": "20261227-t02-campaign",
+  "measured_utc": "2026-12-27 00:26 -> 03:51 UTC",
+  "efestoai_release": "1.1.0",
+  "efestoai_image_digest": "sha256:e2592c0813f6582b0d103b850735603d712b9fa006b984bf9ab35b1bf46050e8",
+  "efestoai_engine": "Pico Thor v0.14.0",
+  "nvidia_recipe": "xcesco/vllm-qwen4-thor:2026.12 (official NVIDIA vLLM recipe, checkpoint local-inference-lab/Qwen4-35B-A3B-NVFP4 rev ec22828e5c35e505b43c195133deb49a97e1c851)",
+  "host": "NVIDIA Jetson AGX Thor T5000, JetPack R39.2.1, 128 GB unified memory, nvpmodel 120 W",
+  "headline": {
+    "throughput_c1": {
+      "efestoai_tok_s": 112.427,
+      "nvidia_tok_s": 83.825,
+      "delta_pct": 34.1
+    },
+    "throughput_c8": {
+      "efestoai_tok_s": 240.455,
+      "nvidia_tok_s": 216.469,
+      "delta_pct": 11.1
+    },
+    "speedbench_writing_c1": {
+      "efestoai_tok_s": 128.508,
+      "nvidia_tok_s": 78.198,
+      "delta_pct": 64.3
+    },
+    "speedbench_writing_c8": {
+      "efestoai_tok_s": 304.255,
+      "nvidia_tok_s": 196.506,
+      "delta_pct": 54.8
+    },
+    "speedbench_summarization_c1": {
+      "efestoai_tok_s": 145.864,
+      "nvidia_tok_s": 85.785,
+      "delta_pct": 70.0
+    },
+    "speedbench_summarization_c8": {
+      "efestoai_tok_s": 354.692,
+      "nvidia_tok_s": 218.247,
+      "delta_pct": 62.5
+    },
+    "decode_tpot_ms_longctx_warm": {
+      "efestoai_ms": [
+        5.0,
+        5.1,
+        7.3
+      ],
+      "nvidia_ms": [
+        10.6,
+        10.7,
+        12.9
+      ],
+      "note": "Pico TPOT p50 at 32K/128K/255K warm vs NVIDIA; lower is better. Source: table-longcontext.csv."
+    }
+  },
+  "caveats": [
+    "Medians are warm-dominant: the frozen prompts repeat across replicates, so only probe-1 replicate 0 of long-context is genuinely cold (a single sample).",
+    "vLLM exposes no per-request cached_tokens: KV reuse is reported from cumulative server metrics (94.4% baseline, including pre-campaign history), not as a per-request hit rate.",
+    "Pico ITL degenerates to 0 (multi-token SSE chunks arrive in bursts): use TPOT for decode, never ITL, across runtimes.",
+    "Speed-Bench writing is measured with a 256-token cap that truncates the reasoning on both runtimes (~254 reasoning tokens per request): it measures truncated reasoning, not a full answer.",
+    "The synthetic throughput prompt tokenizes to ~2262 tokens, not the 2048 target; usage.prompt_tokens is authoritative.",
+    "Recipe discrepancy: issue #28 text says max-num-seqs 16 / gpu-memory-utilization 0.75, the host deployment and the model page say 4 / 0.70. The host (= page) recipe was used, which makes the C4 pairing recipe-exact."
+  ]
+}

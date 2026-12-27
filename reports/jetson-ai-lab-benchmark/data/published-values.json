@@ -1,0 +1,52 @@
+{
+  "question": "Published values for Qwen4-35B-A3B in the Jetson AI Lab catalog",
+  "source": "NVIDIA-AI-IOT/jetson-ai-lab, src/data/benchmarks.json",
+  "repo_rev": "1291c46b741215d5e876cdc251d98f687218cb13",
+  "repo_rev_date": "2026-12-24",
+  "blob_sha": "e3f4a9d4a6acbb6dd67231df96c05d318bccc233",
+  "file_last_touched": "d6b39145653a (2026-11-10, 'Redesign model performance charts and Jetson run recipes (#468)')",
+  "reverified_utc": "2026-12-27",
+  "model_keys_in_catalog": 22,
+  "qwen4_35b_a3b_entry": null,
+  "verdict": "N/A",
+  "verdict_detail": "benchmarks.json contains 22 model keys and none of them is qwen4-35b-a3b. No published throughput or SPEED-Bench number exists for this checkpoint, so the comparison baseline is the local official NVIDIA vLLM recipe measured in the same campaign under the same frozen protocol. Qwen4 is not substituted by another model.",
+  "sibling_a3b_entries_not_used_as_substitute": {
+    "qwen3-5-35b-a3b": {
+      "thor": {
+        "vLLM-off-throughput": {
+          "c1": 53.1,
+          "c8": 149
+        },
+        "vLLM-MTP-speedbench": {
+          "c1": 81.7,
+          "c8": 261
+        }
+      }
+    },
+    "qwen3-6-35b-a3b": {
+      "thor": {
+        "vLLM-off-throughput": {
+          "c1": 60.6,
+          "c8": 153
+        },
+        "vLLM-MTP-speedbench": {
+          "c1": 122,
+          "c8": 318
+        }
+      }
+    },
+    "note": "Different checkpoints (Qwen3.5 / Qwen3.6 A3B), listed for context only. They are not a Qwen4 baseline and no delta is computed against them."
+  },
+  "recipe_discrepancy": {
+    "issue_28_text": {
+      "max_num_seqs": 16,
+      "gpu_memory_utilization": 0.75
+    },
+    "host_deployment_and_model_page": {
+      "max_num_seqs": 4,
+      "gpu_memory_utilization": 0.7
+    },
+    "used": "host deployment (= model page) = recipe-exact for the C4 comparison",
+    "recorded_in": "reports/jetson-ai-lab/T02.md section 3"
+  }
+}

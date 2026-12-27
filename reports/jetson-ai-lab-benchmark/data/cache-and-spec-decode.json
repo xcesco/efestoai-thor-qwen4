@@ -1,0 +1,86 @@
+{
+  "note": "vLLM exposes no per-request cached_tokens, so KV reuse is reported from cumulative server metrics; the 94.4% baseline includes pre-campaign history. Pico exposes per-request cached_tokens.",
+  "vllm_server_metrics_baseline": {
+    "prefix_cache_hits_total": 1994672,
+    "prefix_cache_queries_total": 2113930,
+    "prefix_cache_hit_pct_cumulative": 94.4,
+    "spec_decode_num_drafts_total": 6713,
+    "spec_decode_num_draft_tokens_total": 20139,
+    "source": "vllm-metrics-baseline.txt"
+  },
+  "vllm_server_metrics_final_post_restart": {
+    "note": "counters reset by the 02:52:58Z docker restart, so this snapshot is not cumulative for the campaign",
+    "spec_decode_num_drafts_total": 146,
+    "spec_decode_num_draft_tokens_total": 438,
+    "spec_decode_num_accepted_tokens_total": 279,
+    "source": "vllm-metrics-final.txt"
+  },
+  "vllm_bench_serve_acceptance": {
+    "c1_pct": 32.31,
+    "c1_accepted_length": 1.97,
+    "c1_per_position_pct": [
+      52.51,
+      28.36,
+      16.06
+    ],
+    "c8_pct": 34.34,
+    "c8_accepted_length": 2.03,
+    "c8_per_position_pct": [
+      55.67,
+      30.15,
+      17.19
+    ],
+    "source": "crosscheck/vllm-bench-serve-c{1,8}.txt"
+  },
+  "pico_per_request_cached_tokens": {
+    "needle_probe_32k": "22528/26882 (83.8%)",
+    "needle_probe_128k": "104448/106959 (97.7%)",
+    "needle_probe_255k": "247808/256025 (96.8%)",
+    "campaign_longctx_32k": "84% warm",
+    "campaign_longctx_128k": "98% warm",
+    "stress_32k": "90112/107528 (83.8%)",
+    "stress_128k": "0/427836 (0% — the 255K workload evicted the 128K blocks from the 512 MB PLE cache)"
+  },
+  "vllm_bench_serve_raw_lines": {
+    "c1": {
+      "line": [
+        "Request throughput (req/s):              0.43",
+        "Output token throughput (tok/s):         55.47",
+        "Mean TTFT (ms):                          390.89",
+        "Median TTFT (ms):                        408.19",
+        "P99 TTFT (ms):                           481.77",
+        "Mean TPOT (ms):                          15.09",
+        "Median TPOT (ms):                        14.66",
+        "P99 TPOT (ms):                           25.50",
+        "Mean ITL (ms):                           29.47",
+        "Median ITL (ms):                         29.46",
+        "P99 ITL (ms):                            31.52",
+        "Mean E2EL (ms):                          2306.83",
+        "Median E2EL (ms):                        2215.87",
+        "P99 E2EL (ms):                           3662.72",
+        "Acceptance rate (%):                     32.31",
+        "Acceptance length:                       1.97"
+      ]
+    },
+    "c8": {
+      "line": [
+        "Request throughput (req/s):              1.34",
+        "Output token throughput (tok/s):         171.74",
+        "Mean TTFT (ms):                          2828.96",
+        "Median TTFT (ms):                        2955.74",
+        "P99 TTFT (ms):                           4505.20",
+        "Mean TPOT (ms):                          22.39",
+        "Median TPOT (ms):                        21.63",
+        "P99 TPOT (ms):                           40.84",
+        "Mean ITL (ms):                           45.09",
+        "Median ITL (ms):                         44.76",
+        "P99 ITL (ms):                            55.10",
+        "Mean E2EL (ms):                          5672.28",
+        "Median E2EL (ms):                        5610.68",
+        "P99 E2EL (ms):                           8108.09",
+        "Acceptance rate (%):                     34.34",
+        "Acceptance length:                       2.03"
+      ]
+    }
+  }
+}
