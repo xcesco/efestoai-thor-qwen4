@@ -10,6 +10,35 @@ Tutte le modifiche significative a questo progetto sono documentate in questo fi
 ## [1.1.0] — 2026-12-26
 
 ### Released
+- **Campagna benchmark Jetson AI Lab — EfestoAI 1.1.0 vs recipe NVIDIA vLLM
+  (Epic #26, issue #26–#29; post-release: stesso tag 1.1.0, immagine Docker
+  Hub invariata)** (2026-12-27, branch `epic26/t01-runner` → `epic26/t03-report`,
+  merge `0981703`): protocollo NVIDIA Jetson AI Lab riprodotto end-to-end su
+  Odino con runner dedicato (`benchmarks/runner/jetson_bench.py`, protocollo
+  congelato con checksum `benchmarks/protocol/`): throughput sintetico
+  2048-in/128-out × 50 richieste a C1/C4/C8, SPEED-Bench writing/summarization
+  (output ≤256 token), estensioni long-context 32K/128K/256K, stress
+  multi-sessione C4 e needle probe. Confronto: EfestoAI Pico v0.14.0
+  (`1.1.0`, digest `sha256:e2592c0813f6`, 8 slot) vs vLLM della recipe NVIDIA
+  (container `qwen4`, max-num-seqs 4 / gpu-memory-utilization 0.70), stessa
+  GPU con lock esclusivo, mediana di 3 repliche. Headline (mediane, delta
+  EfestoAI vs NVIDIA): throughput **C1 +34.1%** (83.8 → 112.4 tok/s),
+  **C8 +11.1%** (216.5 → 240.5), C4 recipe-exact **−6.5%** (4 slot vs 4
+  sequenze ammesse, meccanismo diverso); SPEED-Bench **writing C1 +64.3% /
+  C8 +54.8%**, **summarization C1 +70.0% / C8 +62.5%**; TPOT inferiore a
+  C1 e nei long-context (~1.4–2.1×; a C4 inferiore ma con valori assoluti
+  più elevati — REPORT §5), prefill cold long-context 1.64–1.74×;
+  svantaggio su TTFT warm (block cache vLLM ~100% vs PLE 84–98%), decode
+  per-token a C8 (TPOT ratio 1.19–1.42) e stress C4 128K con prefill
+  sovrapposto; needle 3/3 su entrambi i runtime. Verdetto (REPORT §14):
+  EfestoAI vince nel regime agentico (decode-bound, concorrenza
+  basso-media, ammissione 8 sessioni reali dove vLLM mette in coda); vLLM
+  prefilla più in fretta su prompt lunghi a cache calda. Evidenze canoniche
+  run-id `20261227-t02-campaign` (matrice esiti 63 righe); report
+  `reports/jetson-ai-lab-benchmark/REPORT.md` (16 sezioni + 4 figure; EN:
+  `REPORT.en.md`), guide `docs/benchmarks-jetson-ai-lab.md` / `.it.md`,
+  sezione README «Performance on Jetson AGX Thor» / «Prestazioni su Jetson
+  AGX Thor». Verifica indipendente: T01/T02/T03 ed epic tutte `ai:verified`.
 - **Console web — fix post-release (stesso tag 1.1.0)**: chiave UI persistita
   in localStorage (prima sessionStorage: su mobile la chiave si perdeva alla
   chiusura del tab → 401 su `/api/monitor` e admin); il tab Hardware mostra la

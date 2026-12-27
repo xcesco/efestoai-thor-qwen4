@@ -2,6 +2,22 @@
 
 > **Nota 2026-12-27 — assetto corrente:** EfestoAI **1.1.0**, motore Pico Thor **v0.14.0**, servizio unico `efestoai-qwen4`, porta 8000, 4 slot di default nella Quick Install e abliteration Rank-2 senza LoRA. L'aggiornamento riutilizza i checkpoint del modello e del drafter e scarica/verifica il nuovo asset da 421 KiB. Per installazione e configurazione attuali, consultare il [README](README.md) e il [manifest](install-manifest.json). Le note datate e le fasi successive documentano l'evoluzione storica.
 
+> **Nota 2026-12-27 (Epic #26) — campagna benchmark Jetson AI Lab:**
+> protocollo NVIDIA Jetson AI Lab riprodotto end-to-end su Odino
+> (throughput 2048-in/128-out C1/C4/C8, SPEED-Bench writing/summarization,
+> long-context 32K/128K/256K, stress multi-sessione C4, needle probe):
+> EfestoAI **1.1.0** (Pico v0.14.0, immagine invariata) vs recipe vLLM
+> NVIDIA per Qwen4-35B-A3B (stessa GPU, lock esclusivo, mediane su 3
+> repliche). Headline: throughput C1 +34.1% / C8 +11.1%, SPEED-Bench
+> writing C1 +64.3% e summarization C1 +70.0%; EfestoAI vince il regime
+> agentico (decode-bound, concorrenza basso-media), vLLM prefilla più in
+> fretta su prompt lunghi a cache calda. Il confronto vLLM head-to-head
+> atteso da 7H/R-14 (config KD03/R20 assenti sulla macchina) trova ora una
+> controendenza ufficiale: la recipe NVIDIA è misurata end-to-end e i tok/s
+> del vLLM `qwen4` sono documentati per la prima volta. Report
+> `reports/jetson-ai-lab-benchmark/REPORT.md`, guida EN
+> `docs/benchmarks-jetson-ai-lab.md`, addendum `CHANGELOG.md` `[1.1.0]`.
+
 Porting di [pico-thor-qwen4](https://github.com/tu95/pico-thor-qwen4) v0.10.0 (commit `8368e68`) su NVIDIA Jetson AGX Thor T5000 ("Odino").
 
 > **Nota 2026-12-23 (Epic #1, T10)** — la tabella sottostante è la *storia*
