@@ -67,6 +67,17 @@ class MockHandler(BaseHTTPRequestHandler):
             self.wfile.write(b"boom")
             return
 
+        if mode == "reasoning_field":
+            # vLLM-style streaming: reasoning under delta.reasoning
+            send({"choices": [{"delta": {"reasoning": "think"}, "index": 0,
+                               "finish_reason": None}]})
+            send({"choices": [{"delta": {"content": "ans"}, "index": 0,
+                               "finish_reason": "stop"}]})
+            send({"choices": [], "usage": {"prompt_tokens": 3,
+                                           "completion_tokens": 5}})
+            self.wfile.write(b"data: [DONE]\n\n")
+            return
+
         if mode == "fail_first" and MOCK["requests"] == 1:
             # only the very first request fails (probe-1 error, probe-2 ok)
             self.send_response(500)
@@ -202,6 +213,19 @@ def test_usage_missing_not_counted_as_tokens(server):
     assert agg["usage_missing"] == 1
     assert agg["total_completion_tokens"] == 0
     assert agg["n_ok"] == 1  # stream itself did not fail
+
+
+def test_reasoning_delta_counts_as_delta(server):
+    """vLLM streams reasoning under delta.reasoning (Pico uses
+    reasoning_content): reasoning deltas must set TTFT and feed n_deltas/ITL
+    — same treatment for both runtimes; tokens still come from usage."""
+    MOCK.update(mode="reasoning_field")
+    res, agg = run_unit_mock(server, [("p0", "x")])
+    r = res["records"][0]
+    assert r["n_deltas"] == 2
+    assert r["ttft_s"] is not None  # first delta is the reasoning chunk
+    assert len(r["itls_s"]) == 1
+    assert agg["total_completion_tokens"] == 5  # from usage, not deltas
 
 
 def test_percentiles_known_values():

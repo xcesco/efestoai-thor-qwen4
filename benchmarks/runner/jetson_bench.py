@@ -149,7 +149,13 @@ def stream_request(base_url: str, path: str, payload: dict, api_key: str,
                 if isinstance(delta, str):
                     text = delta
                 elif isinstance(delta, dict):
-                    text = delta.get("content") or delta.get("reasoning_content") or ""
+                    # reasoning deltas count as deltas (TTFT/ITL = first delta
+                    # of ANY kind). Field name differs per runtime: Pico
+                    # streams "reasoning_content", the official vLLM build
+                    # streams "reasoning" (verified live 2026-12-27).
+                    text = (delta.get("content")
+                            or delta.get("reasoning_content")
+                            or delta.get("reasoning") or "")
                 if text:
                     rec["n_deltas"] += 1
                     if rec["ttft_s"] is None:
