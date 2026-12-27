@@ -124,7 +124,31 @@ PICO_PORT=8001 ./scripts/run-jetson-bench.sh benchmarks/results/20261227-t06-ab-
 
 ## 6. Riproduzione
 
-<!-- TODO: comandi esatti + sha256 dei results dir + come rigenerare le figure. -->
+Chain completa (4 run sequenziali; entrambi gli endpoint restano up per tutta la
+finestra — side-by-side):
+
+```bash
+# chain distaccata: /tmp/t06-chain.sh, log /tmp/t06-chain.log
+PICO_PORT=8000 ./scripts/run-jetson-bench.sh benchmarks/results/20261227-t06-ab \
+  --suites throughput,speedbench,longctx --concurrency 1,8 --replicates 3
+PICO_PORT=8001 ./scripts/run-jetson-bench.sh benchmarks/results/20261227-t06-ab-cand \
+  --suites throughput,speedbench,longctx --concurrency 1,8 --replicates 3
+PICO_PORT=8000 ./scripts/run-jetson-bench.sh benchmarks/results/20261227-t06-ab-c4 \
+  --suites throughput --concurrency 4 --replicates 3
+PICO_PORT=8001 ./scripts/run-jetson-bench.sh benchmarks/results/20261227-t06-ab-cand-c4 \
+  --suites throughput --concurrency 4 --replicates 3
+```
+
+- **Resume nativo**: stesso comando + stessa output dir + protocol hash
+  combaciante → i request già completati vengono saltati (`checkpoints.json`;
+  `--force`/`--no-resume` per rifare). Il resume ha recuperato i primi ~8 min
+  della baseline interrotta e riavviata dalla chain.
+- **Riavvio candidate** (se necessario): `docker run` con image
+  `efestoai-thor-qwen4:1.2.0-rc1` e `/tmp/candidate.env` (rigenerabile: inspect
+  del live + 4 override + 4 knob, §1.1–1.2); models `:ro`, `--shm-size 64m`,
+  health `curl -fsS http://127.0.0.1:8001/health`.
+- **Figure**: delta per metrica (TTFT/TPOT/tok-s, C1/C4/C8, longctx) con palette
+  validata T05 — TODO con i dati.
 
 ## 7. Limitazioni
 
