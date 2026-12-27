@@ -19,9 +19,9 @@ L'obiettivo è ottenere prestazioni di inferenza locale superiori alla
 per Qwen4-35B-A3B, soprattutto nei workload interattivi e agentici, mantenendo
 il supporto a contesti lunghi, immagini e API OpenAI e Anthropic.
 
-**Release:** [1.1.0](https://github.com/xcesco/efestoai-thor-qwen4/releases/tag/1.1.0) ·
-**Motore:** Pico Thor v0.14.0 ·
-**Immagine:** [`xcesco/efestoai-thor-qwen4:1.1.0`](https://hub.docker.com/r/xcesco/efestoai-thor-qwen4/tags) ·
+**Release:** [1.2.0](https://github.com/xcesco/efestoai-thor-qwen4/releases/tag/1.2.0) ·
+**Motore:** Pico Thor v0.14.0 + patch della campagna 20 SM ·
+**Immagine:** [`xcesco/efestoai-thor-qwen4:1.2.0`](https://hub.docker.com/r/xcesco/efestoai-thor-qwen4/tags) ·
 **Piattaforma:** `linux/arm64`, CUDA 13.5.1
 
 ## Prestazioni su Jetson AGX Thor
@@ -54,13 +54,46 @@ Al momento della campagna non erano pubblicati risultati Qwen4 nel catalogo NVID
 [Riprodurre i benchmark](docs/benchmarks-jetson-ai-lab.it.md) ·
 [Risultati CSV/JSON](reports/jetson-ai-lab-benchmark/data/)
 
+*Nota (release 1.2.0):* i numeri sopra vengono dalla campagna Jetson AI Lab
+del 2026-12-27, misurata sul motore **1.1.0**. Rifacendo lo stesso protocollo
+sulla configurazione promossa a 20 SM della 1.2.0 si arriva a **117,7 /
+117,8 tok/s** sulle unità C1 pulite (+4,8% rispetto all'ancora da 112,4
+tok/s): metodo della finestra ed eccezioni documentate nella sezione 1.2.0
+qui sotto.
+
+### 1.2.0 — configurazione nativa a 20 SM (Epic #30)
+
+I default del motore upstream sono calibrati per la Thor DRIVE a 14 SM, mentre
+la Thor T5000 espone 20 SM. La campagna 1.2.0 ha rimisurato i kernel su un
+banco dedicato a 20 SM, poi ha eseguito una finestra A/B nello stesso giorno
+con un container candidato accanto al servizio in produzione (intatto durante
+la finestra, spento al termine). Verdetto sulle unità C1 pulite: **parità o
+meglio** — TPOT a contesto 255K **−11,0% / −12,3%**, throughput di output C1
+**+10,9%** (TPOT −6,5%), TTFT invariato (−0,05% / −1,8%, dentro la banda di
+rumore ±2%) e le altre unità C1 entro ±2,0%. Eccezioni documentate: TPOT a
+131K +5,9% (caveat sugli split QSA, follow-up QSA S=28) e C4/C8, che misurano
+la coda degli slot (2 contro 8) e non la configurazione. I valori promossi sono
+i default della release (`PICO_DF_SPLITS=10`, `PICO_QSA_BSPLITS=10`,
+`PICO_GDN_OPT_MASK`, `PICO_MOE_PCTAS_DN`, `PICO_MOE_WARPS_DN`,
+`PICO_MOE_M9_TC_CTAS`); il motore li legge senza guard hardware, quindi una
+Thor con un numero di SM diverso deve rimisurare invece di ereditarli.
+
+[Report T06 (sintesi inglese)](experiments/20sm/docs/report-t06.en.md) ·
+[Report T06 (italiano, completo)](experiments/20sm/docs/report-t06.md) ·
+[Banco kernel 20 SM](experiments/20sm/README.md)
+
 ## Funzionalità
 
 - Input nativo di immagini, fino a 262.144 token per sessione e 1/2/4/8 sessioni configurabili.
 - Chat Completions compatibile con OpenAI e Anthropic Messages nativa, streaming e tool calling.
 - Modello NVFP4, pesi dense e cache KV FP8, decodifica speculativa DFlash2 agentica; abliteration rank-2 opzionale (abilitata di default).
 - Console web di monitoraggio e API autenticate.
-- Runtime Docker compatto: circa 366 MiB compressi / 0,58 GiB estratti, esclusi i pesi.
+- Runtime Docker compatto: **530 MiB compressi / 0,77 GiB estratti** per la
+  1.2.0 (build a link dinamico: esattamente il layout misurato nella campagna
+  20 SM), esclusi i pesi. La 1.0.1/1.1.0 usavano una build più piccola con
+  pruning C04 statico (~366 MiB / 0,58 GiB): lo stesso motore si può ricostruire
+  così con override degli build-arg del compose (`LINK_MODE=static`,
+  `PRUNE_CUBLAS=sm110`, `PRUNE_LT=sm110`).
 
 ## Installazione rapida
 
@@ -214,8 +247,8 @@ fissate, checksum e drafter sperimentali sono nel [manifest](install-manifest.js
 
 ## Documentazione
 
-- [Protocollo benchmark](benchmarks/protocol/README.md) · [Workload](benchmarks/workloads/README.md) · [Riferimento storico](docs/config-riferimento-7ub-20261221.md) · [Validazione della release 1.1.0](reports/pico-v0.14.0/T04.md)
-- [Note della release 1.1.0 (inglese)](reports/pico-v0.14.0/release-notes-1.1.0.md) · [Changelog](CHANGELOG.md) · [Roadmap](ROADMAP.md)
+- [Protocollo benchmark](benchmarks/protocol/README.md) · [Workload](benchmarks/workloads/README.md) · [Riferimento storico](docs/config-riferimento-7ub-20261221.md) · [Validazione della release 1.1.0](reports/pico-v0.14.0/T04.md) · [Banco 20 SM e report T06](experiments/20sm/README.md)
+- [Note della release 1.2.0 (inglese)](reports/pico-v0.14.0/release-notes-1.2.0.md) · [Note della release 1.1.0 (inglese)](reports/pico-v0.14.0/release-notes-1.1.0.md) · [Changelog](CHANGELOG.md) · [Roadmap](ROADMAP.md)
 - [Inventario piattaforma](docs/platform-inventory.md) · [Piano di porting](docs/porting-plan.md) · [Configurazione storica](docs/config-production-20261221.md) · [Contratto runtime Pico v0.14](docs/contratto-runtime-v014-20261226.md) · [Registro rischi](docs/risk-register.md)
 - [Workflow agentico GitHub](docs/github-workflow.md)
 

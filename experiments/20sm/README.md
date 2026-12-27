@@ -9,7 +9,12 @@ fra i banco, dati grezzi preservati per ogni run.
   invariata (solo `web/app.js`).
 - **Documentazione**: `docs/kernel-inventory.md` (assunzioni 14 SM per
   kernel), `docs/harness.md` (architettura e protocollo di misura).
-- **Ramo**: `epic30/lab` (niente merge/deploy senza autorizzazione).
+- **Ramo**: `epic30/lab` — **merged in `main` e released come 1.2.0**
+  (2026-12-27, directiva utente; merge FF `9def80b`, commit release `f9c3e43`,
+  immagine pubblicata su Docker Hub `xcesco/efestoai-thor-qwen4:1.2.0`,
+  digest `sha256:74a978a6c9a1433c644dcc98544d9d6026354b0bed16ebd9a13717c9d5709d0b`).
+  Il branch resta pubblicato per tracciabilità; i pin del repo puntano a
+  `epic30/lab @ 638188b` (`make verify-pins`).
 
 ## Riprodurre lo smoke T01
 
@@ -96,8 +101,14 @@ endpoint, poi spegnimento del candidate. Report:
 [`docs/report-t06.en.md`](docs/report-t06.en.md) (sintesi inglese). Verdetto
 in una riga: **promote** della config combinata sui C1 puliti (longctx 255K
 TPOT −11.0/−12.3%, throughput c1 +10.9%; regressioni confinate: 131K +5.9%,
-C4/C8 = confound slot 2-vs-8); rollback = image `1.0.1`, nessun deploy in
-finestra. Tooling: `runner/gen_t06_tables.py` (join baseline×candidate →
+C4/C8 = confound slot 2-vs-8); rollback = image `1.1.0`/`1.0.1` o i knob a 7.
+**Post-finestra (2026-12-27)**: la config è stata promossa — merge in `main`,
+release **1.2.0** (immagine Docker Hub pubblicata, `install-manifest.json`
+`stable: 1.2.0`, knob promossi nei default del compose e nel `.env` generato
+da `install.sh` per release ≥ 1.2.0). Il live è stato riavviato sulla 1.2.0
+con 4 slot; dettagli e addendum in [`docs/report-t06.md`](docs/report-t06.md)
+§9 e in [`reports/pico-v0.14.0/release-notes-1.2.0.md`](../../reports/pico-v0.14.0/release-notes-1.2.0.md).
+Tooling: `runner/gen_t06_tables.py` (join baseline×candidate →
 tabelle markdown, `--longctx-from` per le righe longctx) e `fig/gen_t06_figs.py`
 (figure delta, palette T05). Dati grezzi: `benchmarks/results/
 20261227-t06-ab{,-cand,-c4,-cand-c4,-warm,-cand-quiet,-cand-lc}/`.

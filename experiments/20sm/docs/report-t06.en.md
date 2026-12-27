@@ -129,3 +129,55 @@ stopping the candidate: `benchmarks/results/20261227-t06-window/` (candidate
 full log; live log filtered to the window). Branch `epic30/lab`;
 submodule pin `638188b`. Issues #31–#35 `ai:verified`; #36 this report;
 epic #30 (open, closing separate/authorized).
+
+## Post-release addendum (2026-12-27)
+
+User directive: proceed with the merge, take the version to 1.2.0, create the
+tag, and update the documentation and Docker Hub. Outcome, in order:
+
+- **Merged** `epic30/lab` → `main` (fast-forward `cc2d42c` → `9def80b`). The
+  submodule pin is the campaign branch `epic30/lab` @ `638188b` (upstream
+  v0.14.0 + the four patches); `make verify-pins` PASS=9 FAIL=0 WARN=1 (the
+  `python:3.12-slim` tag moved downstream — re-pin optional). The branch is
+  still **unpushed** on the `tu95/pico-thor` remote, so the gitlink is
+  reachable only from the local SHA until it is pushed.
+- **Release metadata** (commit `f9c3e43`): the promoted knobs are the compose
+  defaults, and `install.sh` emits them in the generated `.env` for releases
+  ≥ 1.2.0 only (the deploy-only compose has no defaults). The installer suite
+  gained an S13 section for that version gate: **228 PASS / 0 FAIL / 1 SKIP**.
+- **Rebuilt and published**: the first build landed on the `1.1.0` tag (the
+  compose resolved `image:` through `.env`) → retagged (`1.1.0` =
+  `e2592c0813f6` restored, `1.2.0` = `74a978a6c9a1`) and pushed to Docker Hub
+  `xcesco/efestoai-thor-qwen4:1.2.0`, digest
+  `sha256:74a978a6c9a1433c644dcc98544d9d6026354b0bed16ebd9a13717c9d5709d0b`
+  (remote index digest == local image ID, single-arch arm64). Engine
+  equivalence check: candidate vs release binary 24,076,488 B with **5
+  differing bytes**, all inside nvcc `tmpxft_…cudafe1.cpp` temp-file
+  identifiers (build-order artifact) → same engine code. In-image engine gate
+  **82/0**.
+- **Footprint, honestly**: 1.2.0 ships the **dynamic-link unpruned** layout
+  (`LINK_MODE=dynamic`, `PRUNE_*=none`) — the exact layout the window
+  measured — so 530 MiB compressed / 0.77 GiB extracted (+31.6% extracted vs
+  the C04-pruned 1.1.0; `benchmarks/results/measure-120/`, of which
+  679,817,552 B is `/usr/local/cuda/lib64` alone). The C04 static rebuild
+  stays available as a compose build-arg override; both numbers are in the
+  READMEs and the release notes.
+- **Manifest**: 1.2.0 entry in `install-manifest.json` (weights and subspace
+  reused from 1.0.1/1.1.0, no re-download) and `stable: 1.2.0`.
+- **Live cut-over**: the `efestoai-qwen4` service moved from 1.1.0 to 1.2.0
+  with `PICO_MAX_SLOTS` 8 → **4** (user directive: slots are parallel KV
+  contexts, ~3.1 GiB each at 262144 fp8). `docker compose up -d
+  --force-recreate`: ~12 s downtime (20:07:55Z → container started
+  20:08:06.99Z), engine ready 20:08:41Z with a **7.95 s** weight load (warm
+  page cache — the retired 1.1.0 container had just warmed the safetensors;
+  a cold container load is still ~6 min). Smoke 5/5 as expected (health 200,
+  OpenAI 200, Anthropic 200, wrong-key 401, console 200 with the 1.2.0
+  header); KV arena 12.50 GiB, GPU free 49.00 / 122.74 GiB; evidence
+  `benchmarks/results/cutover-120-20261227-2008/`.
+- **Caveats that stand**: no hardware guard on the promoted knobs (plain
+  `getenv`, `max(14, atoi(...))` floor on the MoE knobs) → a Thor with a
+  different SM count must re-measure; at 4 slots the maximum batch is B=4, so
+  the DFlash2 B=8/511 regression (+9.96%) cannot trigger (B=4 unmeasured);
+  131K TPOT +5.88% and the C4/C8 slot confound remain as documented in §4/§5
+  (Italian report). Rollback: the `1.1.0`/`1.0.1` images (local and on Hub)
+  or the upstream knob values, no rebuild.

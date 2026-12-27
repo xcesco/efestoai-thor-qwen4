@@ -1,0 +1,42 @@
+=== cutover live -> 1.2.0 (Epic #30) 2026-12-27T20:08:58Z ===
+compose start 2026-12-27T20:07:55Z ; container started 2026-12-27T20:08:06.990853193Z
+--- inspect ---
+image=efestoai-thor-qwen4:1.2.0 id=sha256:74a978a6c9a1433c644dcc98544d9d6026354b0bed16ebd9a13717c9d5709d0b health=healthy restarts=0 started=2026-12-27T20:08:06.990853193Z
+xcesco/efestoai-thor-qwen4:1.2.0 sha256:74a978a6c9a1433c644dcc98544d9d6026354b0bed16ebd9a13717c9d5709d0b
+efestoai-thor-qwen4:1.2.0 sha256:74a978a6c9a1433c644dcc98544d9d6026354b0bed16ebd9a13717c9d5709d0b
+efestoai-thor-qwen4:1.2.0-rc1 sha256:e546ad4882b4ad878dae596b75badc2120dfeec764decdf1bc2f874730159404
+--- engine ready line ---
+[pico-entrypoint] starting pico-qwen4: model=/models/Qwen4-35B-A3B-NVFP4 dflash2=/models/Qwen4-35B-A3B-DFlash2-Agent subspace=/models/Qwen4-35B-A3B-NVFP4/abliteration_edit.safetensors alpha=1.0 keyfile=no slots=4 ctx=262144 port=8000
+[pico-qwen4] Weights loaded directly from safetensors in 7.95s: 21.34 GiB GPU VRAM (dense=fp8, dflash2=on, vision=on, subspace=26L)
+[pico-qwen4] Engine ready: 4 slots x 262144 ctx (kv=fp8, vision=bf16-vit, ckpts=2+4, slots=12.50 GiB, l2_ram=0.00 GiB), GPU free=49.00 / 122.74 GiB
+--- resolved knobs (docker compose config) ---
+      PICO_DF_SPLITS: "10"
+      PICO_GDN_OPT_MASK: "240150335"
+      PICO_MAX_CONTEXT: "262144"
+      PICO_MAX_SLOTS: "4"
+      PICO_MOE_PCTAS_DN: "400"
+      PICO_MOE_WARPS_DN: "2"
+      PICO_QSA_BSPLITS: "10"
+      PICO_QSA_VER_SPLITS: "7"
+--- smoke ---
+  health -> HTTP 200
+  openai -> HTTP 200
+  anthropic -> HTTP 200
+  wrongkey -> HTTP 401
+  console -> HTTP 200
+=== esiti ===
+  health     200
+  openai     200
+  anthropic  200
+  wrongkey   401
+  console    200
+--- smoke (ripetizione con max_tokens=64: il modello spende i token in reasoning) ---
+  openai64 -> HTTP 200
+--- esito ---
+  downtime compose->start: 20:07:55Z -> 20:08:06.99Z = ~12 s
+  health healthy: 20:08:41Z (load pesi 7.95 s, page cache calda)
+  arena KV 4 slot: 12.50 GiB (GPU free 49.00 / 122.74 GiB)
+  console: title 'efestoai-thor-qwen4 1.2.0', meta efestoai-release=1.2.0
+  nota: risposte con finish_reason=length e reasoning_content (modello reasoner:
+  16/96 token consumati in reasoning) -> il check misura HTTP 200 + JSON valido,
+  non la qualità del testo.

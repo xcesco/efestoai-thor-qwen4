@@ -456,4 +456,67 @@ PICO_PORT=8001 ./scripts/run-jetson-bench.sh benchmarks/results/20261227-t06-ab-
   15:15:00→17:47:30Z).
 - Immagine candidate: `efestoai-thor-qwen4:1.2.0-rc1` (build locale, non pushata);
   env file `/tmp/candidate.env` (rigenerabile dall'inspect del live).
+
+## 9. Addendum post-finestra — merge, release 1.2.0 e cut-over (2026-12-27)
+
+Directiva utente: «procedi con merge. Porta versione a v1.2.0, crea tag e
+aggiorna documentazione e dockerhub anche nella documentazione». Cosa è
+seguito, in ordine:
+
+1. **Merge** `epic30/lab` → `main` in fast-forward (`cc2d42c` → `9def80b`);
+   il branch del sottomodulo resta `epic30/lab` @ `638188b` (v0.14.0 + i
+   quattro patch) e i pin del repo (`scripts/verify-pins.sh`, ARG/label OCI
+   del Dockerfile, build-arg del compose) puntano a quel commit —
+   `make verify-pins` PASS=9 FAIL=0 WARN=1 (il tag `python:3.12-slim` è
+   spostato a valle: re-pin opzionale). Il branch `epic30/lab` **non è
+   ancora pushato** sul remote `tu95/pico-thor`: finché non lo è il gitlink
+   è raggiungibile solo dallo SHA locale.
+2. **Release metadata** (commit `f9c3e43`): default del compose e
+   `install.sh` allineati ai knob promossi (`PICO_DF_SPLITS=10`,
+   `PICO_QSA_BSPLITS=10`, `PICO_QSA_VER_SPLITS=7`, `PICO_GDN_OPT_MASK=
+   240150335`, `PICO_MOE_PCTAS_DN=400`, `PICO_MOE_WARPS_DN=2`,
+   `PICO_MOE_M9_TC_CTAS=20`); `install.sh` emette il blocco solo per
+   release ≥ 1.2.0 (il compose deploy-only non ha default: `env_file` è la
+   sola sorgente runtime) e copre le release vecchie con i default v0.14.0.
+3. **Rebuild + pubblicazione**: prima build finita sul tag `1.1.0` (il
+   compose risolveva `image:` tramite `.env`) → retag `1.1.0` =
+   `e2592c0813f6` ripristinato e `1.2.0` = `74a978a6c9a1`, poi push su Docker
+   Hub `xcesco/efestoai-thor-qwen4:1.2.0` (digest remoto
+   `sha256:74a978a6c9a1433c644dcc98544d9d6026354b0bed16ebd9a13717c9d5709d0b`
+   = image ID locale, build single-arch arm64). Verifica di equivalenza del
+   motore: binario candidate-vs-release 24,076,488 B con **5 byte diversi**,
+   tutti dentro identificativi temporanei `tmpxft_…cudafe1.cpp` di nvcc
+   (artefatto di ordine di build) → stesso codice motore.
+   Gate in-immagine `82/0` (`PICO_TEST_IMAGE=efestoai-thor-qwen4:1.2.0
+   ./scripts/test-engine.sh`), suite installer `228/0/1` (nuova sezione S13
+   sul gate di versione dei knob).
+4. **Footprint onesto**: la 1.2.0 è la build a **link dinamico non potato**
+   (`LINK_MODE=dynamic`, `PRUNE_*=none`) — cioè il layout misurato in
+   finestra — quindi 530 MiB compressi / 0,77 GiB estratti (+31,6% estratto
+   rispetto al layout C04 della 1.1.0: 366 MiB / 0,58 GiB;
+   `benchmarks/results/measure-120/`, di cui 679,817,552 B solo
+   `/usr/local/cuda/lib64`). La rebuild C04 resta disponibile come override
+   degli build-arg del compose; README e release notes riportano entrambi i
+   numeri.
+5. **Manifest**: entry `1.2.0` in `install-manifest.json` (pesi e subspace
+   riusati da 1.0.1/1.1.0, nessun re-download; `disk.min_free_gib` 52.6) e
+   `stable: 1.2.0`.
+6. **Cut-over live** (autorevolezza: il servizio `efestoai-qwen4` passa dalla
+   1.1.0 alla 1.2.0): `.env` → `PICO_IMAGE=efestoai-thor-qwen4:1.2.0` e
+   `PICO_MAX_SLOTS` 8 → **4** (direttiva utente: gli slot sono contesti KV in
+   parallelo, ~3.1 GiB l'uno a 262144 fp8). `docker compose up -d
+   --force-recreate`: downtime ~12 s (20:07:55Z → container started
+   20:08:06.99Z), motore pronto 20:08:41Z con load pesi **7.95 s** (page
+   cache calda — il container 1.1.0 aveva appena scaldato i safetensors; la
+   load cold del container resta ~6 min). Smoke 5/5 attesi: health 200,
+   OpenAI 200, Anthropic 200, chiave errata 401, console 200 (title
+   `efestoai-thor-qwen4 1.2.0`); arena KV 12.50 GiB, GPU free 49.00 /
+   122.74 GiB; evidenze `benchmarks/results/cutover-120-20261227-2008/`.
+7. **Caveat che restano**: i knob promossi non hanno guard hardware (il
+   sottomodulo usa `getenv` puro, pavimento `max(14, atoi(...))` sui knob
+   MoE) → su un Thor con SM diversi vanno rimisurati; a 4 slot il batch
+   massimo è B=4, quindi la regressione DFlash2 B=8/511 (+9.96%) non può
+   attivarsi (B=4 non misurato); il 131K TPOT +5.88% e il confound C4/C8
+   restano come documentati in §4/§5. Rollback: immagine `1.1.0`/`1.0.1`
+   (locali e su Hub) oppure i valori upstream nei knob, senza rebuild.
 - Rollback: image `1.0.1` (ferma, intatta).

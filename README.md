@@ -19,9 +19,9 @@ Its goal is to deliver faster local inference for Qwen4-35B-A3B than the
 particularly for interactive and agentic workloads, while supporting long contexts,
 images and both OpenAI and Anthropic APIs.
 
-**Release:** [1.1.0](https://github.com/xcesco/efestoai-thor-qwen4/releases/tag/1.1.0) ·
-**Engine:** Pico Thor v0.14.0 ·
-**Image:** [`xcesco/efestoai-thor-qwen4:1.1.0`](https://hub.docker.com/r/xcesco/efestoai-thor-qwen4/tags) ·
+**Release:** [1.2.0](https://github.com/xcesco/efestoai-thor-qwen4/releases/tag/1.2.0) ·
+**Engine:** Pico Thor v0.14.0 + 20-SM campaign patches ·
+**Image:** [`xcesco/efestoai-thor-qwen4:1.2.0`](https://hub.docker.com/r/xcesco/efestoai-thor-qwen4/tags) ·
 **Platform:** `linux/arm64`, CUDA 13.5.1
 
 ## Performance on Jetson AGX Thor
@@ -53,13 +53,44 @@ were published in the NVIDIA catalog at the time of the campaign.
 [Reproduce the benchmark](docs/benchmarks-jetson-ai-lab.md) ·
 [CSV/JSON results](reports/jetson-ai-lab-benchmark/data/)
 
+*Note (release 1.2.0):* the figures above come from the 2026-12-27 Jetson AI
+Lab campaign, measured on the **1.1.0** engine. Re-running the same protocol
+on 1.2.0's promoted 20-SM configuration reached **117.7 / 117.8 tok/s** on the
+clean concurrency-1 units (+4.8% over the 112.4 tok/s anchor) — see the 1.2.0
+section below for the window method and the documented exceptions.
+
+### 1.2.0 — native 20-SM configuration (Epic #30)
+
+The upstream engine defaults are calibrated for the 14-SM DRIVE Thor, while the
+Thor T5000 exposes 20 SM. The 1.2.0 campaign re-measured the kernels on a
+dedicated 20-SM bench, then ran a same-day A/B window with a candidate container
+beside the production service (untouched during the window, shut down after it).
+Verdict on the clean concurrency-1 units: **parity or better** — 255K-context
+TPOT **−11.0% to −12.3%**, C1 output throughput **+10.9%** (TPOT −6.5%), TTFT
+flat (−0.05% to −1.8%, inside the ±2% noise band) and the remaining C1 units
+within ±2.0%. Documented exceptions: 131K TPOT +5.9% (QSA split caveat,
+follow-up QSA S=28) and C4/C8, which measure the slot queue (2 vs 8 slots)
+rather than the configuration. The promoted values are the release defaults
+(`PICO_DF_SPLITS=10`, `PICO_QSA_BSPLITS=10`, `PICO_GDN_OPT_MASK`,
+`PICO_MOE_PCTAS_DN`, `PICO_MOE_WARPS_DN`, `PICO_MOE_M9_TC_CTAS`); the engine
+reads them without a hardware guard, so a Thor with a different SM count must
+re-measure instead of inheriting them.
+
+[T06 report (English synthesis)](experiments/20sm/docs/report-t06.en.md) ·
+[T06 report (Italian, complete)](experiments/20sm/docs/report-t06.md) ·
+[20-SM kernel bench](experiments/20sm/README.md)
+
 ## Features
 
 - Native image input, up to 262,144 tokens per session, configurable 1/2/4/8 sessions.
 - OpenAI-compatible Chat Completions and native Anthropic Messages, streaming and tool calling.
 - NVFP4 model, FP8 dense weights and KV cache, DFlash2 agentic speculative decoding; optional rank-2 abliteration (enabled by default).
 - Web monitoring console and authenticated API.
-- Compact Docker runtime: ~366 MiB compressed / 0.58 GiB extracted, excluding model weights.
+- Compact Docker runtime: **530 MiB compressed / 0.77 GiB extracted** for 1.2.0
+  (dynamic-link build — the exact layout the 20-SM campaign measured), excluding
+  model weights. 1.0.1/1.1.0 shipped a smaller static + C04-pruned build
+  (~366 MiB / 0.58 GiB); the same engine can be rebuilt that way with compose
+  build-arg overrides (`LINK_MODE=static`, `PRUNE_CUBLAS=sm110`, `PRUNE_LT=sm110`).
 
 ## Quick install
 
@@ -212,7 +243,7 @@ checksums and alternate experimental drafters are in [install-manifest.json](ins
 ## Documentation
 
 - [Benchmark protocol](benchmarks/protocol/README.en.md) · [Workloads](benchmarks/workloads/README.en.md) · [Historical benchmark evidence](docs/benchmark-history.en.md)
-- [Release 1.1.0 notes](reports/pico-v0.14.0/release-notes-1.1.0.md) · [Changelog](CHANGELOG.md) · [Roadmap](ROADMAP.md)
+- [Release 1.2.0 notes](reports/pico-v0.14.0/release-notes-1.2.0.md) · [Release 1.1.0 notes](reports/pico-v0.14.0/release-notes-1.1.0.md) · [Changelog](CHANGELOG.md) · [Roadmap](ROADMAP.md)
 - [GitHub agentic workflow (Italian)](docs/github-workflow.md) · [Italian documentation and technical archive](README.it.md)
 
 ## License and acknowledgments

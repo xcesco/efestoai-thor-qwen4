@@ -1,6 +1,22 @@
 # ROADMAP — efestoai-thor-qwen4
 
-> **Nota 2026-12-27 — assetto corrente:** EfestoAI **1.1.0**, motore Pico Thor **v0.14.0**, servizio unico `efestoai-qwen4`, porta 8000, 4 slot di default nella Quick Install e abliteration Rank-2 senza LoRA. L'aggiornamento riutilizza i checkpoint del modello e del drafter e scarica/verifica il nuovo asset da 421 KiB. Per installazione e configurazione attuali, consultare il [README](README.md) e il [manifest](install-manifest.json). Le note datate e le fasi successive documentano l'evoluzione storica.
+> **Nota 2026-12-27 — assetto corrente:** EfestoAI **1.2.0**, motore Pico Thor **v0.14.0** più i patch della campagna 20 SM (branch `epic30/lab` @ `638188b`), servizio unico `efestoai-qwen4`, porta 8000, 4 slot di default (Quick Install e compose) e abliteration Rank-2 senza LoRA. Il servizio live è migrato dalla 1.1.0 alla 1.2.0 con `PICO_MAX_SLOTS` 8 → 4 (cut-over 2026-12-27, downtime ~12 s, smoke 5/5; evidenze `benchmarks/results/cutover-120-20261227-2008/`). L'aggiornamento 1.1.0 → 1.2.0 riusa i checkpoint del modello e del drafter e l'asset subspace già installato (nessun download). Per installazione e configurazione attuali, consultare il [README](README.md), il [manifest](install-manifest.json) e le [note della release](reports/pico-v0.14.0/release-notes-1.2.0.md). Le note datate e le fasi successive documentano l'evoluzione storica.
+
+> **Nota 2026-12-27 (Epic #30) — release 1.2.0, banco 20 SM:** campagna
+> «Native 20-SM optimization for Jetson AGX Thor T5000» (issue #30–#36,
+> branch `epic30/lab`): microbenchmark di kernel su banco dedicato
+> (`experiments/20sm/`, GPU in lock esplicito) e poi finestra A/B
+> full-model candidate-vs-live con il servizio in produzione intatto e
+> spento il candidato a fine finestra. Quattro patch sul sottomodulo
+> (MoE `ddf3b59`, LM head `ae5ad76`, DFlash2 `fcb4430`, QSA `638188b`) e
+> sei knob promossi nei default della release. Verdetto T06: **promote**
+> sulle unità C1 pulite (TPOT longctx 255K −10.96/−12.33%, throughput C1
+> tok-s +10.86%), regressioni documentate a 131K (+5.88%, caveat QSA S=10
+> → follow-up QSA S=28) e C4/C8 = confound del numero di slot (2 vs 8),
+> non della configurazione. Rollback: immagini `1.1.0`/`1.0.1` intatte.
+> Report `experiments/20sm/docs/report-t06.md` (+ sintesi `.en.md`),
+> changelog `[1.2.0]`, immagine
+> `xcesco/efestoai-thor-qwen4:1.2.0` su Docker Hub.
 
 > **Nota 2026-12-27 (Epic #26) — campagna benchmark Jetson AI Lab:**
 > protocollo NVIDIA Jetson AI Lab riprodotto end-to-end su Odino
