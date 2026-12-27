@@ -1,8 +1,8 @@
 {
   "schema": 1,
   "name": "jetson-ai-lab-protocol-T01",
-  "generated_utc": "2026-12-27T00:25:13+00:00",
-  "git_commit": "cbaa68ae4acfceb6aa80271af8afa848bb1fb78f",
+  "generated_utc": "2026-12-27T00:32:26+00:00",
+  "git_commit": "354312c0b354269cceb399ad728c2ad12bef4ce4",
   "client": "benchmarks/runner/jetson_bench.py",
   "launcher": "scripts/run-jetson-bench.sh",
   "repeatable_commands": {
@@ -51,8 +51,8 @@
       "bytes": 33868
     },
     "benchmarks/runner/jetson_bench.py": {
-      "sha256": "7462728ca1d857043cdeb7833e2f6744eb6e299c7adc1434ab08589198959a9f",
-      "bytes": 34950
+      "sha256": "4dbbf38720818136b079820f85625a312be712c20dc5da37b3cabe4436fa2af6",
+      "bytes": 35331
     },
     "benchmarks/runner/freeze_speedbench.py": {
       "sha256": "97e618d04079a21a288a08d68e6a28d9f7f789d3c129a716bcaef2e2af68a38e",
@@ -71,8 +71,8 @@
       "bytes": 2237
     },
     "tests/jetson-bench/test_jetson_bench.py": {
-      "sha256": "651705c1b8c75997e5ac79d8b271e5aeace5659e39b89e49f3c3aad5624afa85",
-      "bytes": 15434
+      "sha256": "7b00e0aec926565d6f6c5c4e3419891b6e37efe982351f1b7461d8b68547ea6a",
+      "bytes": 16600
     }
   }
 }
