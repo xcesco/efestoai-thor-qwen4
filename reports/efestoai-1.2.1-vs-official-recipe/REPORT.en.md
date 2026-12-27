@@ -63,7 +63,7 @@ units (−13.1% to −57.0% warm tok/s) while EfestoAI's cold prefill is
 | speedbench/writing C1 | 128.451 | 78.198 | +64.3% |
 | speedbench/writing C4 | 242.686 | 194.971 | +24.5% |
 | speedbench/writing C8 | 314.720 | 196.506 | +60.2% |
-| speedbench/summarization C1 | 145.020 | 85.785 | +69.0% |
+| speedbench/summarization C1 | 145.020 | 85.785 | +69.1% |
 | speedbench/summarization C4 | 278.609 | 217.484 | +28.1% |
 | speedbench/summarization C8 | 366.098 | 218.247 | +67.7% |
 
@@ -178,7 +178,7 @@ replicates; dispersion is reported as the replicate min–max spread.
 | speedbench/writing | 1 | 128.451 | 78.198 | +64.3% | 1.73% | 108.7 / 58.5 | 7.40 / 12.5 | 2.025 / 3.252 |
 | speedbench/writing | 4 | 242.686 | 194.971 | +24.5% | 1.64% | 163.2 / 140.0 | 15.80 / 19.7 | 4.230 / 5.168 |
 | speedbench/writing | 8 | 314.720 | 196.506 | +60.2% | 0.84% | 196.2 / 5194.2 | 24.10 / 19.6 | 6.438 / 10.181 |
-| speedbench/summarization | 1 | 145.020 | 85.785 | +69.0% | 2.33% | 114.6 / 60.3 | 6.20 / 11.3 | 1.535 / 2.795 |
+| speedbench/summarization | 1 | 145.020 | 85.785 | +69.1% | 2.33% | 114.6 / 60.3 | 6.20 / 11.3 | 1.535 / 2.795 |
 | speedbench/summarization | 4 | 278.609 | 217.484 | +28.1% | 0.92% | 158.1 / 138.9 | 13.20 / 17.6 | 3.131 / 4.326 |
 | speedbench/summarization | 8 | 366.098 | 218.247 | +67.7% | 0.83% | 216.7 / 4221.4 | 20.30 / 17.7 | 4.905 / 8.119 |
 
