@@ -245,6 +245,46 @@ The model supports text and images as input and text as output. The engine
 accepts up to 32 images per request; video can be submitted as a sequence of
 images, but native video decoding and audio input are not supported.
 
+## Benchmarks on Jetson AGX Thor
+
+Measured on **2026-12-27** (campaign `20261227-t02-campaign`) on an NVIDIA
+Jetson AGX Thor T5000 (JetPack R39.2.1, 128 GB unified memory, `nvpmodel`
+120 W) with **EfestoAI Pico Thor v0.14.0** (release 1.1.0, image digest
+`e2592c0813f6`) against the **official NVIDIA vLLM Qwen4-35B-A3B recipe**
+(`max-num-seqs 4`, `gpu-memory-utilization 0.70`) in the same container host
+under the same frozen protocol (temperature 0, seed 42, three replicates;
+medians of replicates reported).
+
+| Workload | Concurrency | EfestoAI Pico | NVIDIA vLLM recipe | Delta |
+|---|---|---|---|---|
+| Synthetic throughput (2048-in target / 128-out) | 1 | 112.4 tok/s | 83.8 tok/s | **+34.1%** |
+| Synthetic throughput | 8 | 240.5 tok/s | 216.5 tok/s | **+11.1%** |
+| SPEED-Bench writing | 1 | 128.5 tok/s | 78.2 tok/s | **+64.3%** |
+| SPEED-Bench writing | 8 | 304.3 tok/s | 196.5 tok/s | **+54.8%** |
+| SPEED-Bench summarization | 1 | 145.9 tok/s | 85.8 tok/s | **+70.0%** |
+| SPEED-Bench summarization | 8 | 354.7 tok/s | 218.2 tok/s | **+62.5%** |
+
+Aggregate output tokens per second over the whole request window (TTFT
+included). Delta = (EfestoAI / NVIDIA − 1) × 100. C1 is like-for-like; C4 and
+C8 are *configuration-different* (NVIDIA `max-num-seqs 4` admits at most four
+sequences, so C8 queues, while EfestoAI allocates 4 or 8 per-session slots)
+and the C4 pairing is the closest recipe-exact one (4 slots vs
+`max-num-seqs 4`). Where EfestoAI does **not** win: the recipe-exact C4
+throughput case (194.0 vs 207.4 tok/s, −6.5%), the 4-session stress case
+with NVIDIA's overlapped prefill (Pico TTFT grows ~12 s per session), and
+warm TTFT on long contexts. Pico wins per-token decode (TPOT) at C1 and C4
+and loses it at C8.
+
+Full tables, charts, resource peaks, anomalies, limitations and the
+repeatable procedure:
+[reports/jetson-ai-lab-benchmark/REPORT.md](reports/jetson-ai-lab-benchmark/REPORT.md);
+reproduction guide:
+[docs/benchmarks-jetson-ai-lab.md](docs/benchmarks-jetson-ai-lab.md);
+exported data (CSV/JSON):
+[reports/jetson-ai-lab-benchmark/data/](reports/jetson-ai-lab-benchmark/data/).
+The NVIDIA Jetson AI Lab catalog has **no published Qwen4-35B-A3B entry**, so
+the local official-recipe measurement is the baseline (see the report).
+
 ## Models and validation
 
 The default configuration uses these checkpoints:
@@ -260,8 +300,12 @@ checksums and experimental status in [install-manifest.json](install-manifest.js
 
 The 8-slot reference profile was measured at **324.5 tokens/s aggregate**
 in campaign 7UB-RIF on the Jetson AGX Thor T5000 (eight concurrent sessions,
-64K-context test configuration). This historical result is not a single-session speed or a guarantee for
-every workload or release.
+64K-context test configuration). *Historical label:* that campaign predates
+release 1.1.0 and used a different workload (64K-context, 7UB-RIF harness),
+so it is neither comparable to the
+[Benchmark on Jetson AGX Thor](#benchmarks-on-jetson-agx-thor) table nor a
+single-session speed or a guarantee for every workload or release; it is
+kept for provenance, not replaced without new evidence.
 See the [reference configuration and benchmark evidence](docs/config-riferimento-7ub-20261221.md)
 and [release 1.0.1 validation report](reports/cuda-library-pruning/REPORT.md).
 
@@ -271,6 +315,7 @@ and [release 1.0.1 validation report](reports/cuda-library-pruning/REPORT.md).
 - [Reference configuration](docs/config-production-20261221.md) and [risk register](docs/risk-register.md)
 - [Installer design and validation](reports/one-command-installer/REPORT.md)
 - [Benchmark workloads](benchmarks/workloads/README.md) and [benchmark results](benchmarks/results/)
+- [Jetson AI Lab benchmark guide](docs/benchmarks-jetson-ai-lab.md) and [detail report (Italian)](reports/jetson-ai-lab-benchmark/REPORT.md)
 - [Project roadmap](ROADMAP.md), [changelog](CHANGELOG.md) and [GitHub releases](https://github.com/xcesco/efestoai-thor-qwen4/releases)
 - [GitHub Agentic Workflow](docs/github-workflow.md)
 
