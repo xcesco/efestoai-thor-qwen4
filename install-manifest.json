@@ -4,8 +4,8 @@
   "description": "Versioned release manifest for the one-command installer/updater (issue #15). Authoritative pins: stable release, ARM64 image digest, checkpoint revisions, per-file sha256, prerequisites, per-slot memory. The installer resolves the release from here (GitHub release + Docker Hub coherence checked at generation time); --version selects an entry; an unknown/incomplete release fails explicitly.",
   "generated_at": "2026-12-24",
   "generator": "issue #15 (manual, from models/MANIFEST.json + GitHub release 1.0.1 + docker manifest inspect)",
-  "updated_at": "2026-12-27 (Epic #30: 1.2.0 entry added and promoted to stable — native 20-SM campaign image published on Docker Hub, engine pins moved to the campaign branch epic30/lab @ 638188b, promoted knobs are release defaults; 1.1.0 kept as the rollback target)",
-  "stable": "1.2.0",
+  "updated_at": "2026-12-27 (1.2.1 entry added and promoted to stable — same campaign engine as 1.2.0 with the C04 pruned NVIDIA-library layout as the build DEFAULT: static link + nvprune sm_110/sm_110a on cuBLAS/cuBLASLt, 366 MiB compressed / 0.58 GiB extracted; 1.2.0 dynamic-link layout kept as a compose build-arg override and 1.1.0/1.0.1 as rollback images)",
+  "stable": "1.2.1",
   "compose_file": "deploy/docker-compose.yml",
   "compose_sha256": "d6c6bd5a286a0ca6f61620fe5d036ee6a45c3307759f9d8ccba34d9fc68a9ed0",
   "prerequisites": {
@@ -31,6 +31,47 @@
     "notes": "No clone/build, no global Python/PyTorch/HF CLI: weights are fetched with curl from huggingface.co at the pinned revisions."
   },
   "releases": {
+    "1.2.1": {
+      "image_repo": "xcesco/efestoai-thor-qwen4",
+      "image_tag": "1.2.1",
+      "image_digest": "sha256:7d049851af99416f76800acb4da5b51db27187373f932434622ca8c9dd8a4ffb",
+      "image_arch": "linux/arm64",
+      "pico_version": "v0.14.0 + 4 campaign patches (epic30/lab @ 638188b)",
+      "released": "2026-12-27",
+      "candidate": false,
+      "github_release": "https://github.com/xcesco/efestoai-thor-qwen4/releases/tag/1.2.1",
+      "image_note": "PUBLISHED on Docker Hub 2026-12-27: remote index digest equals the local image ID (single-arch arm64 build). SAME campaign engine as 1.2.0 (epic30/lab @ 638188b, promoted knobs unchanged); the change is the NVIDIA-library layout — variant C04 of experiment #14 (reports/cuda-library-pruning/REPORT.md) becomes the build DEFAULT: static linkage + nvprune sm_110/sm_110a on cuBLAS and cuBLASLt + strip. The Dockerfile ARGs and compose build args now default to LINK_MODE=static / PRUNE_CUBLAS=sm110 / PRUNE_LT=sm110 (the 1.2.0 dynamic-link UNPRUNED layout stays available as an override: LINK_MODE=dynamic PRUNE_CUBLAS=none PRUNE_LT=none). /usr/local/cuda/lib64 ships only libcudart.so.13 (802,096 B); ldd resolves no libcublas/libcublasLt. Engine gate 79 PASS / 0 FAIL in-image (scripts/test-engine.sh --docker); host-mode gate 82 PASS / 0 FAIL (benchmarks/results/engine-test-20261227-220807/). Build notes: changing an ARG VALUE invalidates the builder cache downstream (full recompile of the 20 objects); with a repo .env pinning PICO_IMAGE, compose/make build tags the fresh image with that value — tag a new release explicitly.",
+      "models_from": "1.0.1",
+      "models_note": "Checkpoint revisions identical to 1.0.1/1.2.0 (pins unchanged since 2026-12-23): the release REUSES the same pinned weights and the already-installed subspace asset (no re-download).",
+      "release_assets": {
+        "subspace": {
+          "source": "github-release",
+          "url": "https://github.com/tu95/pico-thor/releases/download/v0.14.0/qwen4-abliteration_edit.safetensors",
+          "dest": "Qwen4-35B-A3B-NVFP4/abliteration_edit.safetensors",
+          "size": 430552,
+          "sha256": "0c8bee07c3b941e46b3753a43eaf9fa176d2911f044cdff8e45c41022a0dffc3",
+          "note": "Rank-2 orthogonal abliteration subspace (26 layers L8-L33, ~416 KiB VRAM), LoRA-free; identical asset in upstream v0.13.0 and v0.14.0. Unchanged since T02: 1.2.1 reuses the same asset (engine unchanged vs 1.2.0). Installed INSIDE the base checkpoint directory so the v0.14 entrypoint auto-detects it (models/ is mounted :ro)."
+        }
+      },
+      "disk": {
+        "weights_gib": 44.56,
+        "image_compressed_gib": 0.36,
+        "image_extracted_gib": 0.58,
+        "temp_headroom_gib": 6.77,
+        "min_free_gib": 52.4
+      },
+      "disk_note": "exp-measure-image.sh (issue #14 method, benchmarks/results/measure-121/): contentstore 383,946,495 B (366.2 MiB compressed), extracted rootfs 626,569,216 B (0.584 GiB) = -30.91% compressed / -24.01% extracted vs 1.2.0 (555,707,900 / 824,578,048 B) and within 0.01% of the 1.1.0 C04 layout (383,961,927 / 626,503,680 B) — same layout. /usr/local/cuda/lib64 = 802,096 B (libcudart.so.13 only).",
+      "notes": "C04 pruning as the default build layout (user directive 2026-12-27, follow-up to Epic #30): footprint back to the 1.1.0/1.0.1 C04 level with the FULL campaign engine (20-SM promoted knobs) that only 1.2.0's dynamic-link layout had shipped. Prune neutrality was proven in experiment #14 (paired re-runs within +-4%, benefit dimension-only) and re-confirmed on the campaign engine by a paired A/B window (1.2.1 candidate on :8001 at 1 slot beside the live 1.2.0 on :8000 at 4 slots, protocol #26, C1, 3 replicates, both engines warmed first per the T06 quiet-window pattern): all six long-context C1 units within +-2.4% tok/s (131K +1.7/+1.9%, 255K -1.9/-2.4%, 32K +1.8/+1.9%; TTFT within +-2.5%; TPOT 0% at 131K, -4% at 32K, +11% at 255K = 7.3->8.1 ms), inside the +-4% band; the throughput C1 median-to-median -38% is a DFlash2/DDTree bimodal-state artifact (candidate reps [52.8, 52.7, 100.9] tok/s — its high-mode rep is +12% over the live arm's best rep; the same bimodality is documented in experiment #14 section 6.1 and reproduced by T06: the same binary measured 54.3 as-run vs 117.7 quiet). Rollback: 1.2.0 (sha256:74a978a6c9a1) dynamic-link, 1.1.0 (sha256:e2592c0813f6) or 1.0.1 (sha256:438b0a05), or the knob-level upstream values.",
+      "required_models": {
+        "base": "Qwen4-35B-A3B-NVFP4",
+        "drafter_by_variant": {
+          "agentic-fp8": "Qwen4-35B-A3B-DFlash2-Agent",
+          "standard-fp8": "Qwen4-35B-A3B-Dflash2",
+          "agentic-nvfp4": "Qwen4-35B-A3B-DFlash2-Agent",
+          "standard-nvfp4": "Qwen4-35B-A3B-Dflash2"
+        }
+      }
+    },
     "1.2.0": {
       "image_repo": "xcesco/efestoai-thor-qwen4",
       "image_tag": "1.2.0",

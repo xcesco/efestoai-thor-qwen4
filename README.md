@@ -19,9 +19,9 @@ Its goal is to deliver faster local inference for Qwen4-35B-A3B than the
 particularly for interactive and agentic workloads, while supporting long contexts,
 images and both OpenAI and Anthropic APIs.
 
-**Release:** [1.2.0](https://github.com/xcesco/efestoai-thor-qwen4/releases/tag/1.2.0) ·
+**Release:** [1.2.1](https://github.com/xcesco/efestoai-thor-qwen4/releases/tag/1.2.1) ·
 **Engine:** Pico Thor v0.14.0 + 20-SM campaign patches ·
-**Image:** [`xcesco/efestoai-thor-qwen4:1.2.0`](https://hub.docker.com/r/xcesco/efestoai-thor-qwen4/tags) ·
+**Image:** [`xcesco/efestoai-thor-qwen4:1.2.1`](https://hub.docker.com/r/xcesco/efestoai-thor-qwen4/tags) ·
 **Platform:** `linux/arm64`, CUDA 13.5.1
 
 ## Performance on Jetson AGX Thor
@@ -80,17 +80,37 @@ re-measure instead of inheriting them.
 [T06 report (Italian, complete)](experiments/20sm/docs/report-t06.md) ·
 [20-SM kernel bench](experiments/20sm/README.md)
 
+### 1.2.1 — C04 pruned NVIDIA libraries as the default build
+
+1.2.1 ships the **same campaign engine** as 1.2.0 (same patches, same
+promoted knobs) with the **C04 layout** of experiment #14 as the build
+default: cuBLAS and cuBLASLt statically linked and `nvprune`d to
+sm_110/sm_110a, then stripped. The runtime image no longer carries the two
+large cuBLAS shared libraries — only `libcudart.so.13` remains in
+`/usr/local/cuda/lib64`. Footprint: **366 MiB compressed / 0.58 GiB
+extracted** (−30.9% / −24.0% vs the 1.2.0 dynamic-link layout, and within
+0.01% of the 1.1.0 C04 layout). Prune neutrality was proven in experiment
+#14 (±4%) and re-confirmed on the campaign engine by a paired A/B window
+(1.2.1 candidate beside the live 1.2.0, concurrency-1 protocol, three
+replicates, both engines warmed first): all six long-context units within
+±2.4% — numbers in the [release notes](reports/pico-v0.14.0/release-notes-1.2.1.md).
+The 1.2.0 dynamic-link layout stays available as a compose build-arg
+override (`LINK_MODE=dynamic PRUNE_CUBLAS=none PRUNE_LT=none`).
+
 ## Features
 
 - Native image input, up to 262,144 tokens per session, configurable 1/2/4/8 sessions.
 - OpenAI-compatible Chat Completions and native Anthropic Messages, streaming and tool calling.
 - NVFP4 model, FP8 dense weights and KV cache, DFlash2 agentic speculative decoding; optional rank-2 abliteration (enabled by default).
 - Web monitoring console and authenticated API.
-- Compact Docker runtime: **530 MiB compressed / 0.77 GiB extracted** for 1.2.0
-  (dynamic-link build — the exact layout the 20-SM campaign measured), excluding
-  model weights. 1.0.1/1.1.0 shipped a smaller static + C04-pruned build
-  (~366 MiB / 0.58 GiB); the same engine can be rebuilt that way with compose
-  build-arg overrides (`LINK_MODE=static`, `PRUNE_CUBLAS=sm110`, `PRUNE_LT=sm110`).
+- Compact Docker runtime: **366 MiB compressed / 0.58 GiB extracted** for 1.2.1
+  (static + C04-pruned cuBLAS/cuBLASLt — the default build since 1.2.1),
+  excluding model weights. 1.2.0 shipped the larger dynamic-link unpruned
+  layout (530 MiB / 0.77 GiB — the exact layout the 20-SM campaign measured);
+  it stays available as a compose build-arg override (`LINK_MODE=dynamic`,
+  `PRUNE_CUBLAS=none`, `PRUNE_LT=none`), and the pruned layout can be
+  re-selected explicitly (`LINK_MODE=static`, `PRUNE_CUBLAS=sm110`,
+  `PRUNE_LT=sm110`).
 
 ## Quick install
 
@@ -233,6 +253,14 @@ in the entrypoint and in the installer: a slot is a parallel KV context
 (`PICO_MAX_SLOTS=8`). Source Compose defaults to localhost; set
 `EFESTOAI_BIND=0.0.0.0` and a strong key deliberately if LAN access is needed.
 
+Two build notes: Compose resolves `image:` as `EFESTOAI_IMAGE` →
+`PICO_IMAGE` → `efestoai-thor-qwen4:1.2.1`, so with a `.env` pinning
+`PICO_IMAGE`, `make build` tags the freshly built image with that value —
+tag a new release explicitly (`docker tag <image-id>
+efestoai-thor-qwen4:<release>`). And changing the *value* of a Dockerfile
+ARG (e.g. `LINK_MODE`) invalidates the builder cache downstream: expect a
+full engine recompile.
+
 ```bash
 make up
 make logs
@@ -258,7 +286,7 @@ checksums and alternate experimental drafters are in [install-manifest.json](ins
 ## Documentation
 
 - [Benchmark protocol](benchmarks/protocol/README.en.md) · [Workloads](benchmarks/workloads/README.en.md) · [Historical benchmark evidence](docs/benchmark-history.en.md)
-- [Release 1.2.0 notes](reports/pico-v0.14.0/release-notes-1.2.0.md) · [Release 1.1.0 notes](reports/pico-v0.14.0/release-notes-1.1.0.md) · [Changelog](CHANGELOG.md) · [Roadmap](ROADMAP.md)
+- [Release 1.2.1 notes](reports/pico-v0.14.0/release-notes-1.2.1.md) · [Release 1.2.0 notes](reports/pico-v0.14.0/release-notes-1.2.0.md) · [Release 1.1.0 notes](reports/pico-v0.14.0/release-notes-1.1.0.md) · [Changelog](CHANGELOG.md) · [Roadmap](ROADMAP.md)
 - [GitHub agentic workflow (Italian)](docs/github-workflow.md) · [Italian documentation and technical archive](README.it.md)
 
 ## License and acknowledgments

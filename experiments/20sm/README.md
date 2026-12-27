@@ -12,7 +12,9 @@ fra i banco, dati grezzi preservati per ogni run.
 - **Ramo**: `epic30/lab` — **merged in `main` e released come 1.2.0**
   (2026-12-27, directiva utente; merge FF `9def80b`, commit release `f9c3e43`,
   immagine pubblicata su Docker Hub `xcesco/efestoai-thor-qwen4:1.2.0`,
-  digest `sha256:74a978a6c9a1433c644dcc98544d9d6026354b0bed16ebd9a13717c9d5709d0b`).
+  digest `sha256:74a978a6c9a1433c644dcc98544d9d6026354b0bed16ebd9a13717c9d5709d0b`);
+  la release corrente del repo è **1.2.1** (stesso motore della campagna,
+  layout C04 potato di default — vedi la nota in coda a questa sezione).
   I pin del repo puntano a `epic30/lab @ 638188b`. Il branch del sottomodulo
   è **solo locale**: il remote `tu95/pico-thor` è in sola lettura per
   l'account GitHub corrente (push 403), quindi `make verify-pins` lo segnala
@@ -116,6 +118,30 @@ Tooling: `runner/gen_t06_tables.py` (join baseline×candidate →
 tabelle markdown, `--longctx-from` per le righe longctx) e `fig/gen_t06_figs.py`
 (figure delta, palette T05). Dati grezzi: `benchmarks/results/
 20261227-t06-ab{,-cand,-c4,-cand-c4,-warm,-cand-quiet,-cand-lc}/`.
+
+## Post-release 1.2.0 — release 1.2.1 (layout C04 di default)
+
+**2026-12-27, directiva utente**: il layout **C04** dell'esperimento #14
+(`reports/cuda-library-pruning/REPORT.md` — link statico + `nvprune`
+sm_110/sm_110a su cuBLAS e cuBLASLt + strip) diventa il **default di build**
+del repo: `ARG LINK_MODE=static`, `PRUNE_CUBLAS=sm110`, `PRUNE_LT=sm110` nel
+Dockerfile e nei build-arg del compose (l'override 1.2.0 resta documentato:
+`LINK_MODE=dynamic PRUNE_CUBLAS=none PRUNE_LT=none`). L'immagine di release
+**1.2.1** (`xcesco/efestoai-thor-qwen4:1.2.1`) monta lo **stesso motore**
+della campagna (`epic30/lab @ 638188b`, stessi knob promossi): cambia solo
+il layout delle librerie NVIDIA — `/usr/local/cuda/lib64` contiene solo
+`libcudart.so.13`, `ldd` non risolve libcublas/libcublasLt. Footprint:
+**366 MiB compressi / 0,58 GiB estratti** (−30,9% / −24,0% rispetto alla
+1.2.0 dynamic-link; pari entro lo 0,01% al layout C04 della 1.1.0;
+`benchmarks/results/measure-121/`). La parità prestazionale del prune era
+già dimostrata nell'esperimento #14 (±4%); una finestra A/B accoppiata
+1.2.1-vs-1.2.0 (stesso protocollo #26, C1, 3 repliche) la riconferma sul
+motore della campagna — dati in
+[`reports/pico-v0.14.0/release-notes-1.2.1.md`](../../reports/pico-v0.14.0/release-notes-1.2.1.md).
+Nota di build: cambiare il **valore** di un `ARG` invalida la cache dei
+layer a valle (ricompilazione completa dei 20 object); con un `.env` che
+pinna `PICO_IMAGE`, `make build` taga la build con quel valore — per una
+nuova release taggare esplicitamente (`docker tag <id> efestoai-thor-qwen4:1.2.1`).
 
 ## Struttura
 

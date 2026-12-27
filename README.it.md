@@ -19,9 +19,9 @@ L'obiettivo è ottenere prestazioni di inferenza locale superiori alla
 per Qwen4-35B-A3B, soprattutto nei workload interattivi e agentici, mantenendo
 il supporto a contesti lunghi, immagini e API OpenAI e Anthropic.
 
-**Release:** [1.2.0](https://github.com/xcesco/efestoai-thor-qwen4/releases/tag/1.2.0) ·
+**Release:** [1.2.1](https://github.com/xcesco/efestoai-thor-qwen4/releases/tag/1.2.1) ·
 **Motore:** Pico Thor v0.14.0 + patch della campagna 20 SM ·
-**Immagine:** [`xcesco/efestoai-thor-qwen4:1.2.0`](https://hub.docker.com/r/xcesco/efestoai-thor-qwen4/tags) ·
+**Immagine:** [`xcesco/efestoai-thor-qwen4:1.2.1`](https://hub.docker.com/r/xcesco/efestoai-thor-qwen4/tags) ·
 **Piattaforma:** `linux/arm64`, CUDA 13.5.1
 
 ## Prestazioni su Jetson AGX Thor
@@ -82,17 +82,37 @@ Thor con un numero di SM diverso deve rimisurare invece di ereditarli.
 [Report T06 (italiano, completo)](experiments/20sm/docs/report-t06.md) ·
 [Banco kernel 20 SM](experiments/20sm/README.md)
 
+### 1.2.1 — librerie NVIDIA potate C04 come build di default
+
+La 1.2.1 monta lo **stesso motore della campagna** della 1.2.0 (stessi
+patch, stessi knob promossi) con il **layout C04** dell'esperimento #14
+come default di build: cuBLAS e cuBLASLt linkati staticamente e `nvprune`
+su sm_110/sm_110a, poi strippati. L'immagine runtime non contiene più le
+due grandi shared library cuBLAS — in `/usr/local/cuda/lib64` resta solo
+`libcudart.so.13`. Footprint: **366 MiB compressi / 0,58 GiB estratti**
+(−30,9% / −24,0% rispetto al layout dynamic-link della 1.2.0 e entro lo
+0,01% dal layout C04 della 1.1.0). La neutralità prestazionale del prune
+era già dimostrata nell'esperimento #14 (±4%) ed è stata riconfermata sul
+motore della campagna da una finestra A/B accoppiata (candidato 1.2.1
+accanto al live 1.2.0, protocollo a concorrenza 1, tre repliche, entrambi
+i motori riscaldati prima della misura): tutte e sei le unità long-context
+entro ±2,4% — numeri nelle [note della release](reports/pico-v0.14.0/release-notes-1.2.1.md).
+Il layout dynamic-link della 1.2.0 resta disponibile come override degli
+build-arg del compose (`LINK_MODE=dynamic PRUNE_CUBLAS=none PRUNE_LT=none`).
+
 ## Funzionalità
 
 - Input nativo di immagini, fino a 262.144 token per sessione e 1/2/4/8 sessioni configurabili.
 - Chat Completions compatibile con OpenAI e Anthropic Messages nativa, streaming e tool calling.
 - Modello NVFP4, pesi dense e cache KV FP8, decodifica speculativa DFlash2 agentica; abliteration rank-2 opzionale (abilitata di default).
 - Console web di monitoraggio e API autenticate.
-- Runtime Docker compatto: **530 MiB compressi / 0,77 GiB estratti** per la
-  1.2.0 (build a link dinamico: esattamente il layout misurato nella campagna
-  20 SM), esclusi i pesi. La 1.0.1/1.1.0 usavano una build più piccola con
-  pruning C04 statico (~366 MiB / 0,58 GiB): lo stesso motore si può ricostruire
-  così con override degli build-arg del compose (`LINK_MODE=static`,
+- Runtime Docker compatto: **366 MiB compressi / 0,58 GiB estratti** per la
+  1.2.1 (cuBLAS/cuBLASLt statici + pruning C04: la build di default dal 1.2.1),
+  esclusi i pesi. La 1.2.0 usava il layout più grande a link dinamico non
+  potato (530 MiB / 0,77 GiB — esattamente il layout misurato nella campagna
+  20 SM): resta disponibile come override degli build-arg del compose
+  (`LINK_MODE=dynamic`, `PRUNE_CUBLAS=none`, `PRUNE_LT=none`), e il layout
+  potato si può ri-selezionare esplicitamente (`LINK_MODE=static`,
   `PRUNE_CUBLAS=sm110`, `PRUNE_LT=sm110`).
 
 ## Installazione rapida
@@ -240,6 +260,14 @@ Il preset validato da 8 slot della 1.0.x resta disponibile come override nel
 default; imposta esplicitamente `EFESTOAI_BIND=0.0.0.0` e una chiave robusta
 per l'accesso LAN.
 
+Due note di build: il Compose risolve `image:` come `EFESTOAI_IMAGE` →
+`PICO_IMAGE` → `efestoai-thor-qwen4:1.2.1`, quindi con un `.env` che pinna
+`PICO_IMAGE` la `make build` taga la build appena prodotta con quel valore —
+per una nuova release tagga esplicitamente (`docker tag <image-id>
+efestoai-thor-qwen4:<release>`). E cambiare il *valore* di un `ARG` del
+Dockerfile (es. `LINK_MODE`) invalida la cache dei layer a valle:
+aspettarsi una ricompilazione completa del motore.
+
 ```bash
 make up
 make logs
@@ -265,7 +293,7 @@ fissate, checksum e drafter sperimentali sono nel [manifest](install-manifest.js
 ## Documentazione
 
 - [Protocollo benchmark](benchmarks/protocol/README.md) · [Workload](benchmarks/workloads/README.md) · [Riferimento storico](docs/config-riferimento-7ub-20261221.md) · [Validazione della release 1.1.0](reports/pico-v0.14.0/T04.md) · [Banco 20 SM e report T06](experiments/20sm/README.md)
-- [Note della release 1.2.0 (inglese)](reports/pico-v0.14.0/release-notes-1.2.0.md) · [Note della release 1.1.0 (inglese)](reports/pico-v0.14.0/release-notes-1.1.0.md) · [Changelog](CHANGELOG.md) · [Roadmap](ROADMAP.md)
+- [Note della release 1.2.1 (inglese)](reports/pico-v0.14.0/release-notes-1.2.1.md) · [Note della release 1.2.0 (inglese)](reports/pico-v0.14.0/release-notes-1.2.0.md) · [Note della release 1.1.0 (inglese)](reports/pico-v0.14.0/release-notes-1.1.0.md) · [Changelog](CHANGELOG.md) · [Roadmap](ROADMAP.md)
 - [Inventario piattaforma](docs/platform-inventory.md) · [Piano di porting](docs/porting-plan.md) · [Configurazione storica](docs/config-production-20261221.md) · [Contratto runtime Pico v0.14](docs/contratto-runtime-v014-20261226.md) · [Registro rischi](docs/risk-register.md)
 - [Workflow agentico GitHub](docs/github-workflow.md)
 

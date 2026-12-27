@@ -1,7 +1,9 @@
 # efestoai-thor-qwen4 — engine configuration defaults
 # These values are consumed by docker-compose.yml / scripts via environment
 # variables (see .env.example). Kept as documentation of the validated profile.
-# Aligned to the CURRENT default (release 1.2.0, Epic #30, cut-over 2026-12-27):
+# Aligned to the CURRENT default (release 1.2.0, Epic #30, cut-over 2026-12-27;
+# image layout updated by 1.2.1, 2026-12-27 — C04 static + nvpruned cuBLAS/
+# cuBLASLt is the build default; the ENGINE configuration below is unchanged):
 # the default profile of `make up` — Pico v0.14.0 + the 20-SM campaign patches,
 # fp8 dense/KV, 4 slots x 262144 ctx, DFlash2-Agent drafter, LoRA-free rank-2
 # abliteration subspace, vision on, service on port 8000. The historical 8-slot
