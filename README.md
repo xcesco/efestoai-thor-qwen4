@@ -196,6 +196,18 @@ export ANTHROPIC_AUTH_TOKEN="$PICO_API_KEY"
 Up to 32 images per request are supported; video can be submitted as frames.
 Native video decoding and audio input are not supported.
 
+## Web console
+
+The built-in console shows live throughput, cache hit rate, memory, temperature
+and per-slot context usage.
+
+<p align="center">
+  <img src="docs/assets/efestoai-web-console.webp" alt="Pico Thor web console showing the Qwen4 service on Thor, eight configured slots with one active, decode throughput and cache statistics" width="560" />
+</p>
+
+*Live example with 8 configured slots (1 active), not the installer default
+or a controlled benchmark measurement.*
+
 ## Setup from source
 
 For development or local builds, install Git and Make in addition to the

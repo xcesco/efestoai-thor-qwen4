@@ -201,6 +201,18 @@ export ANTHROPIC_AUTH_TOKEN="$PICO_API_KEY"
 Sono supportate fino a 32 immagini per richiesta; i video possono essere
 inviati come sequenze di frame. Decodifica video nativa e input audio non sono supportati.
 
+## Console web
+
+La console integrata mostra throughput in tempo reale, cache hit rate, memoria,
+temperatura e utilizzo del contesto per slot.
+
+<p align="center">
+  <img src="docs/assets/efestoai-web-console.webp" alt="Console web di Pico Thor con il servizio Qwen4 su Thor, otto slot configurati (uno attivo), velocità di decode e statistiche della cache" width="560" />
+</p>
+
+*Esempio operativo con 8 slot configurati (1 attivo), non la configurazione
+predefinita dell'installer né una misura di benchmark controllata.*
+
 ## Installazione da sorgente
 
 Per lo sviluppo o la compilazione locale, installa Git e Make oltre ai
