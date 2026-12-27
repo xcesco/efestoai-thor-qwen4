@@ -100,9 +100,36 @@ PICO_PORT=8001 ./scripts/run-jetson-bench.sh benchmarks/results/20261227-t06-ab-
 
 ## 3. Risultati
 
-<!-- TODO: tabelle per endpoint/run-id: TTFT p50/p95, TPOT p50, decode tok/s,
-     acceptance, per C1/C4/C8 e longctx 32K/128K/255K; mediana + cv + rep valide;
-     delta candidate vs baseline e vs denominatori #26. -->
+### 3.0 Denominatori #26 (run canonico `pico-8slot`, finished 2026-12-27T03:24:16Z, 36 unit, 0 errori, nrep=3)
+
+Stesso image/config del live ma **boot precedente** (il servizio corrente è
+riavviato alle 03:39:01Z, post-campaign): anchor di coerenza, non stessa
+istanza. Il client esegue longctx **solo a C1** (nessuna unit longctx/c8 né
+8192 nel full protocol); C4 è estensione separata.
+
+| unit | TTFT p50 s | TPOT p50 ms | tok/s |
+|---|---|---|---|
+| `throughput/-/c1` | 0.2966 | 6.30 | 112.4 |
+| `throughput/-/c8` | 0.5986 | 24.80 | 240.5 |
+| `speedbench/writing/c1` | 0.1098 | 7.30 | 128.5 |
+| `speedbench/writing/c8` | 0.2046 | 25.20 | 304.3 |
+| `speedbench/summarization/c1` | 0.1151 | 6.20 | 145.9 |
+| `speedbench/summarization/c8` | 0.2207 | 21.10 | 354.7 |
+| `longctx/32768/c1/probe-1` | 0.5211 | 4.90 | 51.8 |
+| `longctx/32768/c1/probe-2` | 0.5218 | 4.90 | 51.8 |
+| `longctx/131072/c1/probe-1` | 0.3716 | 5.10 | 65.3 |
+| `longctx/131072/c1/probe-2` | 0.3715 | 5.10 | 65.4 |
+| `longctx/255000/c1/probe-1` | 1.1033 | 7.30 | 26.4 |
+| `longctx/255000/c1/probe-2` | 1.0998 | 7.40 | 26.4 |
+
+**Coerenza baseline rimesata**: la baseline T06 (stesso servizio, boot
+corrente, cache calda da traffico sessione) va confrontata con questi numeri —
+delta atteso <5% per unit; oltre → investigate (contesa/clock/cache) prima del
+join candidate.
+
+<!-- TODO 3.1: tabelle join baseline×candidate (parser gen_t06_tables.py):
+     TTFT p50, TPOT p50 ms, tok/s con cv e rep valide; C4 estensioni;
+     delta vs baseline rimesata E vs denominatori #26 (§3.0). -->
 
 ## 4. Verdetto promote / keep
 
