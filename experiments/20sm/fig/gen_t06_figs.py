@@ -93,11 +93,17 @@ def main() -> None:
     ap.add_argument("cand_dir")
     ap.add_argument("--c4-base")
     ap.add_argument("--c4-cand")
+    ap.add_argument("--longctx-from", help="dir il cui summary sovrascrive le righe longctx del candidate primario (as-run pulito o re-run mirato)")
     ap.add_argument("--out", default="experiments/20sm/docs/assets/fig-t06-ab-delta.png")
     args = ap.parse_args()
 
     b = aggregate_units(load_summary(args.base_dir))
     c = aggregate_units(load_summary(args.cand_dir))
+    if args.longctx_from:
+        lc = aggregate_units(load_summary(args.longctx_from))
+        for k, v in lc.items():
+            if k.startswith("longctx/"):
+                c[k] = v
     b4 = aggregate_units(load_summary(args.c4_base)) if args.c4_base else {}
     c4 = aggregate_units(load_summary(args.c4_cand)) if args.c4_cand else {}
 
@@ -115,6 +121,8 @@ def main() -> None:
     fig.suptitle("T06 A/B full-model — candidate 20 SM vs live (:8001 vs :8000)",
                  color=INK, fontsize=12, fontweight="bold")
 
+    CAP = {"ttft": 50.0, "tpot": 70.0, "tok_s": 50.0}
+    clipped_any = False
     for ax, (metric, title, _unit) in zip(axes, panels):
         labels, vals = [], []
         for key, _lab in rows + c4_rows:
@@ -127,9 +135,13 @@ def main() -> None:
                 continue
             labels.append(key.replace("/", " / "))
             vals.append(d)
+        cap = CAP[metric]
+        cvs = [max(-cap, min(cap, v)) for v in vals]
+        clipped = any(abs(v) > cap for v in vals)
+        clipped_any = clipped_any or clipped
         y = range(len(labels))
         colors = [BLUE if (v <= 0 if metric != "tok_s" else v >= 0) else GRAY for v in vals]
-        ax.barh(list(y), vals, color=colors, height=0.62, edgecolor="none")
+        ax.barh(list(y), cvs, color=colors, height=0.62, edgecolor="none")
         ax.set_yticks(list(y))
         ax.set_yticklabels(labels, fontsize=8, color=INK)
         ax.invert_yaxis()
@@ -141,16 +153,24 @@ def main() -> None:
         ax.spines["bottom"].set_color(GRID)
         ax.tick_params(colors=INK, labelsize=8)
         ax.set_title(title, fontsize=9.5, color=INK, pad=8)
-        for yi, v in zip(y, vals):
-            ax.text(v + (0.25 if v >= 0 else -0.25), yi, f"{v:+.2f}%",
-                    va="center", ha="left" if v >= 0 else "right",
+        for yi, v, cv in zip(y, vals, cvs):
+            lab = f"{v:+.2f}%" if abs(v) <= cap else f"{v:+.0f}% ▸"
+            ax.text(cv + (0.6 if cv >= 0 else -0.6), yi, lab,
+                    va="center", ha="left" if cv >= 0 else "right",
                     fontsize=7.5, color=INK)
-        lo = min(vals + [0])
-        hi = max(vals + [0])
-        pad = (hi - lo) * 0.18 + 0.5
-        ax.set_xlim(lo - pad, hi + pad)
+        if clipped:
+            ax.set_xlim(-cap - 8, cap + 8)
+        else:
+            lo = min(cvs + [0])
+            hi = max(cvs + [0])
+            pad = (hi - lo) * 0.18 + 2.0
+            ax.set_xlim(lo - pad, hi + pad)
 
-    fig.tight_layout(rect=(0, 0, 1, 0.94))
+    if clipped_any:
+        fig.text(0.5, 0.02,
+                 "Barre oltre il cap del pannello troncate (▸); il valore reale è etichettato.",
+                 ha="center", fontsize=7.5, color=GRAY)
+    fig.tight_layout(rect=(0, 0.07, 1, 0.94))
     out = Path(args.out)
     out.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(out, dpi=150, facecolor="white")

@@ -1,0 +1,198 @@
+{
+  "schema": 1,
+  "run_id": "20261227-t06-ab-cand-quiet",
+  "finished_utc": "2026-12-27T17:37:48+00:00",
+  "runtime_label": "pico",
+  "base_url": "http://127.0.0.1:8001",
+  "model": "qwen4",
+  "n_units_measured": 36,
+  "n_request_errors": 0,
+  "medians_by_unit": {
+    "longctx/131072/c1/probe-1": {
+      "n_replicates": 3,
+      "output_tok_s_median": 64.689,
+      "output_tok_s_per_replicate": [
+        3.118,
+        64.8,
+        64.689
+      ],
+      "ttft_s_p50_median": 0.3657,
+      "ttft_s_p99_median": 0.3657,
+      "tpot_s_p50_median": 0.0054,
+      "itl_s_p50_median": 0.0,
+      "e2e_s_p50_median": 0.5541,
+      "n_error_total": 0
+    },
+    "longctx/131072/c1/probe-2": {
+      "n_replicates": 3,
+      "output_tok_s_median": 64.592,
+      "output_tok_s_per_replicate": [
+        64.978,
+        64.592,
+        64.441
+      ],
+      "ttft_s_p50_median": 0.3674,
+      "ttft_s_p99_median": 0.3674,
+      "tpot_s_p50_median": 0.0054,
+      "itl_s_p50_median": 0.0,
+      "e2e_s_p50_median": 0.5555,
+      "n_error_total": 0
+    },
+    "longctx/255000/c1/probe-1": {
+      "n_replicates": 3,
+      "output_tok_s_median": 12.543,
+      "output_tok_s_per_replicate": [
+        0.854,
+        12.543,
+        12.576
+      ],
+      "ttft_s_p50_median": 2.365,
+      "ttft_s_p99_median": 2.365,
+      "tpot_s_p50_median": 0.0143,
+      "itl_s_p50_median": 0.0,
+      "e2e_s_p50_median": 2.8662,
+      "n_error_total": 0
+    },
+    "longctx/255000/c1/probe-2": {
+      "n_replicates": 3,
+      "output_tok_s_median": 12.642,
+      "output_tok_s_per_replicate": [
+        12.673,
+        12.642,
+        12.36
+      ],
+      "ttft_s_p50_median": 2.344,
+      "ttft_s_p99_median": 2.344,
+      "tpot_s_p50_median": 0.0141,
+      "itl_s_p50_median": 0.0,
+      "e2e_s_p50_median": 2.8437,
+      "n_error_total": 0
+    },
+    "longctx/32768/c1/probe-1": {
+      "n_replicates": 3,
+      "output_tok_s_median": 50.0,
+      "output_tok_s_per_replicate": [
+        12.122,
+        51.094,
+        50.0
+      ],
+      "ttft_s_p50_median": 0.5391,
+      "ttft_s_p99_median": 0.5391,
+      "tpot_s_p50_median": 0.0051,
+      "itl_s_p50_median": 0.0,
+      "e2e_s_p50_median": 0.7192,
+      "n_error_total": 0
+    },
+    "longctx/32768/c1/probe-2": {
+      "n_replicates": 3,
+      "output_tok_s_median": 52.353,
+      "output_tok_s_per_replicate": [
+        52.353,
+        49.759,
+        52.459
+      ],
+      "ttft_s_p50_median": 0.5167,
+      "ttft_s_p99_median": 0.5167,
+      "tpot_s_p50_median": 0.0049,
+      "itl_s_p50_median": 0.0,
+      "e2e_s_p50_median": 0.687,
+      "n_error_total": 0
+    },
+    "speedbench/summarization/c1": {
+      "n_replicates": 3,
+      "output_tok_s_median": 145.503,
+      "output_tok_s_per_replicate": [
+        143.169,
+        145.738,
+        145.503
+      ],
+      "ttft_s_p50_median": 0.1143,
+      "ttft_s_p99_median": 0.2717,
+      "tpot_s_p50_median": 0.0062,
+      "itl_s_p50_median": 0.0,
+      "e2e_s_p50_median": 1.5288,
+      "n_error_total": 0
+    },
+    "speedbench/summarization/c8": {
+      "n_replicates": 3,
+      "output_tok_s_median": 206.032,
+      "output_tok_s_per_replicate": [
+        206.032,
+        206.751,
+        205.608
+      ],
+      "ttft_s_p50_median": 6.4811,
+      "ttft_s_p99_median": 7.7485,
+      "tpot_s_p50_median": 0.0091,
+      "itl_s_p50_median": 0.0,
+      "e2e_s_p50_median": 8.5872,
+      "n_error_total": 0
+    },
+    "speedbench/writing/c1": {
+      "n_replicates": 3,
+      "output_tok_s_median": 127.799,
+      "output_tok_s_per_replicate": [
+        125.807,
+        127.799,
+        128.017
+      ],
+      "ttft_s_p50_median": 0.1089,
+      "ttft_s_p99_median": 0.3916,
+      "tpot_s_p50_median": 0.0074,
+      "itl_s_p50_median": 0.0,
+      "e2e_s_p50_median": 2.0243,
+      "n_error_total": 0
+    },
+    "speedbench/writing/c8": {
+      "n_replicates": 3,
+      "output_tok_s_median": 179.983,
+      "output_tok_s_per_replicate": [
+        180.67,
+        179.538,
+        179.983
+      ],
+      "ttft_s_p50_median": 8.627,
+      "ttft_s_p99_median": 9.9131,
+      "tpot_s_p50_median": 0.0105,
+      "itl_s_p50_median": 0.0,
+      "e2e_s_p50_median": 11.2561,
+      "n_error_total": 0
+    },
+    "throughput/-/c1": {
+      "n_replicates": 3,
+      "output_tok_s_median": 117.733,
+      "output_tok_s_per_replicate": [
+        58.445,
+        117.785,
+        117.733
+      ],
+      "ttft_s_p50_median": 0.2923,
+      "ttft_s_p99_median": 0.3084,
+      "tpot_s_p50_median": 0.0058,
+      "itl_s_p50_median": 0.0,
+      "e2e_s_p50_median": 1.0241,
+      "n_error_total": 0
+    },
+    "throughput/-/c8": {
+      "n_replicates": 3,
+      "output_tok_s_median": 152.751,
+      "output_tok_s_per_replicate": [
+        152.751,
+        144.768,
+        156.852
+      ],
+      "ttft_s_p50_median": 5.2582,
+      "ttft_s_p99_median": 6.4317,
+      "tpot_s_p50_median": 0.0092,
+      "itl_s_p50_median": 0.0,
+      "e2e_s_p50_median": 6.5363,
+      "n_error_total": 0
+    }
+  },
+  "notes": [
+    "output_tok_s = total generated tokens / window duration (NVIDIA tutorial definition, includes TTFT)",
+    "tpot_s = (e2e - ttft)/(completion_tokens - 1): per-request decode estimate; pure decode claimed only via this field",
+    "itl_s is chunk-level (a chunk may carry several tokens)",
+    "token counts from usage fields only, never SSE event counts"
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "run_id": "20261227-t06-ab-cand-c4",
+  "finished_utc": "2026-12-27T16:38:05+00:00",
+  "runtime_label": "pico",
+  "base_url": "http://127.0.0.1:8001",
+  "model": "qwen4",
+  "n_units_measured": 3,
+  "n_request_errors": 0,
+  "medians_by_unit": {
+    "throughput/-/c4": {
+      "n_replicates": 3,
+      "output_tok_s_median": 114.829,
+      "output_tok_s_per_replicate": [
+        71.639,
+        114.829,
+        157.37
+      ],
+      "ttft_s_p50_median": 2.1399,
+      "ttft_s_p99_median": 5.4968,
+      "tpot_s_p50_median": 0.0114,
+      "itl_s_p50_median": 0.0,
+      "e2e_s_p50_median": 3.5146,
+      "n_error_total": 0
+    }
+  },
+  "notes": [
+    "output_tok_s = total generated tokens / window duration (NVIDIA tutorial definition, includes TTFT)",
+    "tpot_s = (e2e - ttft)/(completion_tokens - 1): per-request decode estimate; pure decode claimed only via this field",
+    "itl_s is chunk-level (a chunk may carry several tokens)",
+    "token counts from usage fields only, never SSE event counts"
+  ]
+}

@@ -57,6 +57,23 @@ def fdelta(v: float, nd: int = 2) -> str:
     return f"{sign}{v:.{nd}f}%"
 
 
+def override_longctx(c: dict, lc: dict) -> dict:
+    """Sostituisce le chiavi longctx/* (len(parts)>=4) di c con i valori di lc.
+
+    Usato quando il run candidate primario ha i longctx contaminati (es. decode
+    della compaction o l'agent loop sovrapposti): le righe longctx vengono
+    prese dal dir indicato (as-run pulito o re-run mirato), le altre dal run
+    primario.
+    """
+    out = dict(c)
+    mu = dict(c.get("medians_by_unit", {}))
+    for unit, m in lc.get("medians_by_unit", {}).items():
+        if len(unit.split("/")) >= 4:
+            mu[unit] = m
+    out["medians_by_unit"] = mu
+    return out
+
+
 def unit_rows(b: dict, c: dict) -> list[tuple[str, dict | None, dict | None]]:
     bu = b.get("medians_by_unit", {})
     cu = c.get("medians_by_unit", {})
@@ -107,9 +124,14 @@ def main() -> None:
     ap.add_argument("cand_dir")
     ap.add_argument("--c4-base")
     ap.add_argument("--c4-cand")
+    ap.add_argument("--longctx-from", help="dir il cui summary sovrascrive le righe longctx del candidate primario (as-run pulito o re-run mirato)")
     args = ap.parse_args()
 
     b, c = load_summary(args.base_dir), load_summary(args.cand_dir)
+    if args.longctx_from:
+        lc = load_summary(args.longctx_from)
+        c = override_longctx(c, lc)
+        print(f"<!-- longctx rows sourced from {args.longctx_from} (run {lc.get('run_id')}) -->")
     print("## Metadata\n")
     print(meta_line("baseline", b))
     print(meta_line("candidate", c))
