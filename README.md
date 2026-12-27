@@ -205,8 +205,9 @@ and per-slot context usage.
   <img src="docs/assets/efestoai-web-console.webp" alt="Pico Thor web console showing the Qwen4 service on Thor, eight configured slots with one active, decode throughput and cache statistics" width="560" />
 </p>
 
-*Live example with 8 configured slots (1 active), not the installer default
-or a controlled benchmark measurement.*
+*Live example captured at 8 configured slots (1 active) — the 1.2.0 cut-over
+runs the service at 4 slots (see the release notes). Not the installer default
+and not a controlled benchmark measurement.*
 
 ## Setup from source
 

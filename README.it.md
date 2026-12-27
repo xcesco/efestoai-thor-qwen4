@@ -210,8 +210,10 @@ temperatura e utilizzo del contesto per slot.
   <img src="docs/assets/efestoai-web-console.webp" alt="Console web di Pico Thor con il servizio Qwen4 su Thor, otto slot configurati (uno attivo), velocità di decode e statistiche della cache" width="560" />
 </p>
 
-*Esempio operativo con 8 slot configurati (1 attivo), non la configurazione
-predefinita dell'installer né una misura di benchmark controllata.*
+*Esempio operativo catturato con 8 slot configurati (1 attivo): il cut-over
+della 1.2.0 esegue il servizio a 4 slot (vedi le note della release). Non è la
+configurazione predefinita dell'installer né una misura di benchmark
+controllata.*
 
 ## Installazione da sorgente
 
