@@ -7,7 +7,14 @@
 
 ## 0. Verdetto
 
-<!-- TODO: una riga — promote / keep / no-promote + delta dominante -->
+**Promote** della configurazione combinata candidate (20 SM, image
+`1.2.0-rc1`). Sui unit C1 puliti: parity-or-better — throughput c1 +10.9%
+tok/s sulla mediana join (rep0 contaminata dall'agent loop; le reps pulite
+117.7/117.8 tok/s = +4.8% sul run #26), longctx 255K TPOT **−11.0/−12.3%**
+(vittoria QSA a contesto lungo), summarization/writing/32K c1 entro ±2%.
+Regressioni confinate e documentate: 131K TPOT +5.9% (caveat QSA S=10 a
+B=1) e C4/C8 = confound numero slot (2 vs 8), non kernel. Rollback = image
+`1.0.1` (ferma, intatta); nessun deploy in questa finestra. Dettagli §4.
 
 ## 1. Setup della finestra
 
@@ -85,6 +92,13 @@ PICO_PORT=8001 ./scripts/run-jetson-bench.sh benchmarks/results/20261227-t06-ab-
 # baseline-warm (re-run completo post-chain, GPU+engine già caldi)
 PICO_PORT=8000 ./scripts/run-jetson-bench.sh benchmarks/results/20261227-t06-ab-warm \
   --suites throughput,speedbench,longctx --concurrency 1,8 --replicates 3
+# candidate-quiet (re-run completo del candidate a loop leggero, dopo baseline-warm)
+PICO_PORT=8001 ./scripts/run-jetson-bench.sh benchmarks/results/20261227-t06-ab-cand-quiet \
+  --suites throughput,speedbench,longctx --concurrency 1,8 --replicates 3
+# re-run mirato longctx del candidate (engine caldo; in contesa continua →
+# artefatto di quantificazione della contesa, §3.0)
+PICO_PORT=8001 ./scripts/run-jetson-bench.sh benchmarks/results/20261227-t06-ab-cand-lc \
+  --suites longctx --concurrency 1 --replicates 3
 ```
 
 - **Ordine**: baseline prima, candidate dopo, nella stessa finestra; entrambi gli
@@ -101,6 +115,15 @@ PICO_PORT=8000 ./scripts/run-jetson-bench.sh benchmarks/results/20261227-t06-ab-
   candidate si sovrappongono ai decode pesanti della sessione (il warmup r0,
   precedente a essi, era a 6.1 ms). Mitigazione: agent loop leggero nelle
   finestre; sul candidate non c'è altro traffico oltre la sessione.
+  **Episodi misurati (log docker dei due container)**: (i) finestra as-run
+  15:49–16:03Z (21 request, decode 134 s); (ii) candquiet throughput c1 rep0
+  17:05:30–17:07:10Z (turn 56 s + 38.9 s) → rep0 a 58.4 tok/s vs 117.7/117.8
+  delle reps pulite; (iii) candquiet 255K dentro il decode della compaction
+  della sessione 17:37:12–17:38:59Z (106 s, 10397 token) → pf 2.3 s /
+  13.7 ms/tok vs 1.05 s / 6.3 ms/tok puliti; (iv) re-run mirato longctx
+  17:39:30–17:46:43Z: cinque turn consecutivi (39–142 s) = contesa continua,
+  tutta la suite longctx ~2× (cold prefill 255K 57.2 s vs 26.4 s = 2.2×).
+  Da qui la sourcing delle righe longctx del join primario (§3.0–3.1).
 - **Cold start baseline-v1**: il servizio è idle ~11.6 h pre-finestra (4
   request nel log 03:39→15:15Z) → clock GPU a idle; i primi ~17 min del bench
   (throughput c1/c8, writing c1 r0-r1) misurano in ramp di clock verso regime
@@ -176,6 +199,22 @@ kernel (§5/§7.2). **Quindi re-run del candidate "quiet"**
 isolare i knob dagli effetti di contesa su throughput/writing c1; **join
 primario = candidate-quiet × baseline-warm** (entrambi a loop leggero).
 
+**Esito del re-run quiet** (rc=0, 36 unit, 0 errori, finished 17:37:48Z):
+throughput/writing/summarization c1 come atteso — reps 1-2 pulite a 117.7/
+117.8 tok/s (rep0 a 58.4, contaminata dall'agent loop, §2-ii). Due
+contaminazioni restano però dentro il re-run: (a) l'unit 255K è caduto dentro
+il decode della compaction della sessione (106 s, §2-iii) → pf 2.3 s /
+13.7 ms/tok vs 1.05 s / 6.3 ms/tok puliti; (b) il re-run mirato longctx
+(`20261227-t06-ab-cand-lc`, engine già caldo) è risultato **integralmente in
+contesa** (§2-iv) → conservato come artefatto di quantificazione della
+contesa, non nel join. **Le righe longctx del join primario provengono
+quindi dall'as-run** — in particolare il 255K misurato 16:31:33–40Z con agent
+loop quieto fino a 16:32:13Z; docker-verificato: 32K dec 169–181 ms ≈ warm
+~180 (parità), 255K dec 225–228 ms = 6.3 ms/tok vs 7.3 del live. Meccanismo
+`--longctx-from` in `gen_t06_tables.py`/`gen_t06_figs.py` (§6). La 131K
++5.9% TPOT è invece **confermata da due misurazioni candidate indipendenti**
+(as-run e candquiet entrambi a 5.40 ms vs 5.10 del live).
+
 **Anchor C4 #26** (run `pico-4slot`, stesso servizio ricreato con
 `PICO_MAX_SLOTS=4` via `phase-4slot-and-restore.sh`, poi restore a 8 slot;
 finished 2026-12-27T03:38:09Z, nrep=3, 0 errori):
@@ -194,9 +233,60 @@ vs 8 del live e 2 del candidate — il paragone C4 di T06 resta **interno alla
 finestra** (baseline-c4 vs candidate-c4); i valori #26 fungono da sanity
 check esterno, non da termine di paragone primario.
 
-<!-- TODO 3.1: tabelle join baseline×candidate (parser gen_t06_tables.py):
-     TTFT p50, TPOT p50 ms, tok/s con cv e rep valide; C4 estensioni;
-     delta vs baseline rimesata E vs denominatori #26 (§3.0). -->
+### 3.1 Join primario: candidate-quiet × baseline-warm (longctx dall'as-run)
+
+Parser `experiments/20sm/runner/gen_t06_tables.py` (comando in §6). **Righe
+longctx sovrascritte dall'as-run pulito** (`--longctx-from
+benchmarks/results/20261227-t06-ab-cand`): il re-run quiet aveva contaminato
+il 255K (compaction, §2-iii) e il re-run mirato cand-lc era integralmente in
+contesa (§2-iv, §3.0). Metadata: baseline run `20261227-t06-ab-warm`
+(finished 17:04:47Z, 36 unit, 0 errori), candidate run
+`20261227-t06-ab-cand-quiet` (finished 17:37:48Z, 36 unit, 0 errori);
+longctx dall'as-run. cv% = pstdev/mean tra repliche; il rep0 basso dei
+longctx è artefatto di protocollo presente in tutti i run (#26 incluso) →
+cv gonfiato sulle probe-1, mediane robuste.
+
+| unit | n_rep b/c | TTFT p50 s (b→c, Δ) | TPOT p50 s (b→c, Δ) | tok/s (b→c, Δ; cv b/c) | err b/c |
+|---|---|---|---|---|---|
+| `longctx/131072/c1/probe-1` | 3/3 | 0.369→0.367 (-0.49%) | 5.10→5.40 ms (+5.88%) | 65.4→64.7 (-1.16%; 65.8/65.7%) | 0/0 |
+| `longctx/131072/c1/probe-2` | 3/3 | 0.369→0.363 (-1.79%) | 5.10→5.40 ms (+5.88%) | 65.5→65.2 (-0.42%; 0.6/0.5%) | 0/0 |
+| `longctx/255000/c1/probe-1` | 3/3 | 1.103→1.102 (-0.05%) | 7.30→6.50 ms (-10.96%) | 26.4→27.0 (+2.13%; 65.8/65.6%) | 0/0 |
+| `longctx/255000/c1/probe-2` | 3/3 | 1.098→1.100 (+0.19%) | 7.30→6.40 ms (-12.33%) | 26.5→27.1 (+1.95%; 2.9/0.1%) | 0/0 |
+| `longctx/32768/c1/probe-1` | 3/3 | 0.519→0.519 (+0.02%) | 5.00→4.90 ms (-2.00%) | 52.0→52.2 (+0.20%; 48.6/53.1%) | 0/0 |
+| `longctx/32768/c1/probe-2` | 3/3 | 0.520→0.515 (-0.83%) | 4.90→4.80 ms (-2.04%) | 51.9→52.5 (+1.09%; 0.1/0.1%) | 0/0 |
+| `speedbench/summarization/c1` | 3/3 | 0.116→0.114 (-1.12%) | 6.30→6.20 ms (-1.59%) | 145.0→145.5 (+0.34%; 1.0/0.8%) | 0/0 |
+| `speedbench/summarization/c8` | 3/3 | 0.220→6.481 (+2843.28%) | 21.20→9.10 ms (-57.08%) | 351.5→206.0 (-41.38%; 1.0/0.2%) | 0/0 |
+| `speedbench/writing/c1` | 3/3 | 0.110→0.109 (-0.73%) | 7.40→7.40 ms (+0.00%) | 128.1→127.8 (-0.22%; 1.0/0.8%) | 0/0 |
+| `speedbench/writing/c8` | 3/3 | 0.204→8.627 (+4126.85%) | 25.40→10.50 ms (-58.66%) | 304.0→180.0 (-40.79%; 0.9/0.3%) | 0/0 |
+| `throughput/-/c1` | 3/3 | 0.297→0.292 (-1.45%) | 6.20→5.80 ms (-6.45%) | 106.2→117.7 (+10.86%; 2.8/28.5%) | 0/0 |
+| `throughput/-/c8` | 3/3 | 0.596→5.258 (+781.95%) | 24.70→9.20 ms (-62.75%) | 240.4→152.8 (-36.47%; 0.1/3.3%) | 0/0 |
+
+**Lettura**: C1 puliti = parity-or-better — writing/summarization/32K entro
+±2.04% su tutte le metriche; throughput c1 TPOT −6.45% / tok-s +10.86% (cv
+28.5% = rep0 contaminata; reps pulite 117.7/117.8 = +4.8% sul #26 112.4).
+255K TPOT −10.96/−12.33% = vittoria QSA long-ctx (coerente con T05).
+**131K TPOT +5.88%** = regressione reale, confermata da due misurazioni
+candidate indipendenti (§3.0, §5). C4/C8 = **confound numero slot**
+(candidate 2 slot vs live 8): TTFT esplode (coda da slot), TPOT per-stream
+−57…−63% (stream 2-wide più veloci), aggregate tok-s −36…−41% — non verdict
+kernel (§7.2).
+
+**C4 (estensione interna alla finestra)** — run `20261227-t06-ab-c4` /
+`20261227-t06-ab-cand-c4` (3 unit, 0 errori, finished 16:34:13Z / 16:38:05Z):
+
+| unit | n_rep b/c | TTFT p50 s (b→c, Δ) | TPOT p50 s (b→c, Δ) | tok/s (b→c, Δ; cv b/c) | err b/c |
+|---|---|---|---|---|---|
+| `throughput/-/c4` | 3/3 | 0.526→2.140 (+306.59%) | 19.80→11.40 ms (-42.42%) | 150.7→114.8 (-23.80%; 3.0/30.5%) | 0/0 |
+
+Confound slot anche qui (candidate 2 slot vs live 8 a concurrency 4); l'anchor
+#26 a 4 slot (194.0 tok/s, §3.0) è contesto esterno: il baseline-c4 della
+finestra (150.7) sta −22% sotto l'anchor per stato engine/clock a metà
+chain, non per kernel.
+
+**Figura**: `experiments/20sm/docs/assets/fig-t06-ab-delta.png`
+(`gen_t06_figs.py`, stessi input + `--longctx-from`): delta % per metrica;
+blu = candidate meglio, grigio = candidate peggio; barre oltre il cap del
+pannello troncate (▸) con il valore reale etichettato.
 
 ## 4. Verdetto promote / keep
 
@@ -214,13 +304,48 @@ Criteri (fissati prima dei dati, issue #36):
   paragone primario; i numeri #26 (C1 TPOT 6.2–7.3 ms, ecc.) sono contesto,
   non soglia (cross-campaign: warm-median caveat, §7.8).
 
-<!-- TODO verdict: una riga + tabella per candidato con delta e motivate. -->
+**Verdetto finestra: PROMOTE** della configurazione combinata (criteri
+sopra: ≥2% sulla metrica primaria senza regressione di qualità sui workload
+congelati). Evidenza a supporto: 255K TPOT −10.96/−12.33% (≥2% ✓, vittoria
+QSA long-ctx); throughput c1 TPOT −6.45% / tok-s +10.86% ✓; resto dei C1
+puliti entro ±2.04% (parity-or-better, nessun unit oltre il criterio di
+rework); qualità proxy (writing/summarization/throughput/longctx congelati)
+parity-or-better ✓. Regressioni documentate, non mediate via: 131K TPOT
++5.88% (caveat QSA S=10 a B=1, §5) e appiattimento DF a B alto (T05, non
+isolabile qui per il confound slot). Il numero di slot della finestra (2) è
+scelta di deployment, non di kernel: l'immagine supporta 1/2/4/8 — in
+produzione il promote va accompagnato da una scelta di slot esplicita.
+Rollback = image `1.0.1` (ferma, intatta).
+
+**Per candidato** — attribuzione onesta: il full-model misura la config
+combinata (§1.2), non isola i knob; l'attribuzione per candidato poggia sui
+delta kernel T05 (source of truth dei candidati) + assenza di regressione
+full-model:
+
+| candidato | delta T05 (kernel) | T06 full-model (C1 puliti) | verdetto |
+|---|---|---|---|
+| GDN mask `240150335` | −4.67/−6.83% | nessuna regressione C1 (≤±2%) | **promote** |
+| MoE DN `PCTAS_DN=400` | −8.90/−10.23% | idem; throughput c1 coerente | **promote** |
+| MoE DN `WARPS_DN=2` | −6.09…−6.29% | idem | **promote** |
+| MoE prefill `M9_TC_CTAS=20` | −6.41…−16.58% | TTFT c1 −1.45% | **promote** |
+| LM head 4×SM→80 (patch `ae5ad76`) | −18.66…−18.94% (M=56) | dentro i win TTFT/prefill | **promote** |
+| QSA `BSPLITS=10` | −9.43% (t1 B=8) | 255K −11.0/−12.3%; **131K +5.9%**; 32K parità | **promote con caveat 131K** |
+| DFlash2 `DF_SPLITS=10` | B=1 −22.63/−24.93%; B=8/511 +9.96% | decode c1 parity; B=8 non isolabile (slot) | **promote B=1, caveat B=8** |
+| QSA `VER_SPLITS=7` (kept) | −1.86/−2.61% (<2%) | — | keep (kept-default) |
+| `PCTAS_GU` 336 (kept) | <2% | — | keep (kept-default) |
 
 ## 5. Regressioni e caveat attesi
 
 - `PICO_DF_SPLITS=10` appiattisce il picker B-aware del patch `fcb4430`
   (whitelist S=10): la regressione B=8/511 (+9.96%) misurata in T05 potrebbe
   emergere a C4/C8 — da evidenziare, non mediare via.
+- **131K TPOT +5.9% misurato** (as-run e candquiet entrambi a 5.40 ms vs 5.10
+  del live, §3.0–3.1): regressione reale a B=1/131K della config combinata;
+  **non prevista** dai delta kernel T05 (QSA S=10 indicava win a B=1
+  long-ctx) → osservazione nuova dell'A/B full-model; QSA S=10 come
+  contributore principale, non isolato. Il 255K vince −11…−12% → netto
+  positivo ma da evidenziare. Follow-up: A/B QSA S=28 (vince long-ctx in T05)
+  sul candidate.
 - C4/C8 sul candidate: 2 slot → code; l'aggregate C8 non è comparabile one-to-one
   con gli 8 slot del live (confound numero slot, non kernel).
 - Contesa Claude Code su `:8000` (asimmetria baseline/candidate).
@@ -247,6 +372,15 @@ PICO_PORT=8001 ./scripts/run-jetson-bench.sh benchmarks/results/20261227-t06-ab-
 # log /tmp/t06-warm.log; attende pid 2399614 con kill -0 + sleep 30)
 PICO_PORT=8000 ./scripts/run-jetson-bench.sh benchmarks/results/20261227-t06-ab-warm \
   --suites throughput,speedbench,longctx --concurrency 1,8 --replicates 3
+# candidate-quiet (chain distaccata /tmp/t06-candquiet.sh, log
+# /tmp/t06-candquiet.log; attende prima la chain 1 (pid 2399614), poi
+# baseline-warm (pid 2492117))
+PICO_PORT=8001 ./scripts/run-jetson-bench.sh benchmarks/results/20261227-t06-ab-cand-quiet \
+  --suites throughput,speedbench,longctx --concurrency 1,8 --replicates 3
+# re-run mirato longctx del candidate (lanciato a mano, engine già caldo;
+# integralmente in contesa → artefatto di quantificazione, §3.0)
+PICO_PORT=8001 ./scripts/run-jetson-bench.sh benchmarks/results/20261227-t06-ab-cand-lc \
+  --suites longctx --concurrency 1 --replicates 3
 ```
 
 - **Baseline-warm**: re-run completo (~35 min) della chain 1 appena conclusa
@@ -261,8 +395,13 @@ PICO_PORT=8000 ./scripts/run-jetson-bench.sh benchmarks/results/20261227-t06-ab-
   `efestoai-thor-qwen4:1.2.0-rc1` e `/tmp/candidate.env` (rigenerabile: inspect
   del live + 4 override + 4 knob, §1.1–1.2); models `:ro`, `--shm-size 64m`,
   health `curl -fsS http://127.0.0.1:8001/health`.
-- **Figure**: delta per metrica (TTFT/TPOT/tok-s, C1/C4/C8, longctx) con palette
-  validata T05 — TODO con i dati.
+- **Figure/tabelle del join**: `experiments/20sm/runner/gen_t06_tables.py`
+  (tabelle §3.1) e `experiments/20sm/fig/gen_t06_figs.py` →
+  `experiments/20sm/docs/assets/fig-t06-ab-delta.png` (delta % per metrica;
+  blu = candidate meglio, grigio = peggio; barre oltre il cap troncate ▸ con
+  valore reale etichettato). Entrambi con `--longctx-from
+  benchmarks/results/20261227-t06-ab-cand` (righe longctx dall'as-run pulito)
+  e `--c4-base`/`--c4-cand` per l'estensione C4.
 
 ## 7. Limitazioni
 
@@ -270,6 +409,11 @@ PICO_PORT=8000 ./scripts/run-jetson-bench.sh benchmarks/results/20261227-t06-ab-
    tutta la finestra (baseline) mentre il candidate non ha altro traffico;
    evidenza: load pesi 722.24 s vs 431.97 s in T01 (1.67×). Le metriche del
    baseline sono leggermente sovrastimate in latenza (più lavoro per request).
+   **Fattori misurati (log docker, §2)**: cold prefill 255K = 26.4 s (as-run
+   pulito) / 28.5 s (warm) / 41.6 s (candquiet, parziale) / 57.2 s (cand-lc,
+   contesa continua) → fino a **2.2×**; decode 255K = 6.3 ms/tok pulito vs
+   13.7 ms conteso. Episodi residui dentro il join: rep0 throughput c1 e
+   255K candquiet (§2-ii/iii) → longctx del join sourced dall'as-run (§3.0).
 2. **Slot confound a C4/C8**: il candidate ha 2 slot vs 8 del live — gli
    aggregate a concurrency 4/8 misurano anche la coda da slot, non solo i
    kernel. Il paragone pulito è C1 (e longctx C1).
@@ -300,8 +444,14 @@ PICO_PORT=8000 ./scripts/run-jetson-bench.sh benchmarks/results/20261227-t06-ab-
 
 - Issue #36 (epic #30, dipendenza #35); report candidati: `report-t05.md` /
   `report-t05.en.md`.
-- Dati grezzi: `benchmarks/results/20261227-t06-ab{,-cand,-c4,-cand-c4}/`
-  (summary.json/csv + runner.log per run).
+- Dati grezzi: `benchmarks/results/20261227-t06-ab{,-cand,-c4,-cand-c4,
+  -warm,-cand-quiet,-cand-lc}/` (summary.json/csv + runner.log per run).
+- Figura + tooling: `experiments/20sm/docs/assets/fig-t06-ab-delta.png`,
+  `experiments/20sm/fig/gen_t06_figs.py`,
+  `experiments/20sm/runner/gen_t06_tables.py`.
+- Chain distaccate (ephemeral `/tmp`): `t06-chain.sh|.log`, `t06-warm.sh|.log`,
+  `t06-candquiet.sh|.log`; evidenze contesa: `docker logs efestoai-qwen4` e
+  `docker logs efestoai-candidate` (finestra 15:15–17:47Z).
 - Immagine candidate: `efestoai-thor-qwen4:1.2.0-rc1` (build locale, non pushata);
   env file `/tmp/candidate.env` (rigenerabile dall'inspect del live).
 - Rollback: image `1.0.1` (ferma, intatta).

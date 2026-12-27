@@ -92,11 +92,15 @@ Finestra di manutenzione (issue #36, directiva utente 2026-12-27): container
 `efestoai-thor-qwen4:1.2.0-rc1` da epic30/lab @ submodule `638188b`) a fianco
 del live (`:8000`, invariato); protocollo #26 invariato su entrambi gli
 endpoint, poi spegnimento del candidate. Report:
-[`docs/report-t06.md`](docs/report-t06.md) (italiano; tabelle risultati in
-placeholder fino al termine della finestra). Tooling:
-`runner/gen_t06_tables.py` (join baseline×candidate → tabelle markdown) e
-`fig/gen_t06_figs.py` (figure delta, palette T05). Dati grezzi:
-`benchmarks/results/20261227-t06-ab{,-cand,-c4,-cand-c4}/`.
+[`docs/report-t06.md`](docs/report-t06.md) (italiano, completo) e
+[`docs/report-t06.en.md`](docs/report-t06.en.md) (sintesi inglese). Verdetto
+in una riga: **promote** della config combinata sui C1 puliti (longctx 255K
+TPOT −11.0/−12.3%, throughput c1 +10.9%; regressioni confinate: 131K +5.9%,
+C4/C8 = confound slot 2-vs-8); rollback = image `1.0.1`, nessun deploy in
+finestra. Tooling: `runner/gen_t06_tables.py` (join baseline×candidate →
+tabelle markdown, `--longctx-from` per le righe longctx) e `fig/gen_t06_figs.py`
+(figure delta, palette T05). Dati grezzi: `benchmarks/results/
+20261227-t06-ab{,-cand,-c4,-cand-c4,-warm,-cand-quiet,-cand-lc}/`.
 
 ## Struttura
 
