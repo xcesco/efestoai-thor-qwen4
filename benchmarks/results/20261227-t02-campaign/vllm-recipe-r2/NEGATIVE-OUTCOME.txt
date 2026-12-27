@@ -1,0 +1,12 @@
+ESITO PARZIALE CONSERVATO — run vllm-recipe-r2 (2026-12-27 01:00:57-01:54:07 UTC, da manifest/summary), client 9ae4a2d-pre.
+
+Le suite throughput e speedbench di questa run SONO valide (client fixato
+c301441: completion_tokens 128/256 corretti, un prompt per richiesta).
+
+Le 18 righe longctx NON sono valide: run_longctx_unit aveva un terzo sito
+del bug tuple — run_unit([(f"{size}-{probe}", prompt)]) → array JSON →
+HTTP 400 vLLM su tutte le sonde (32768/131072/255000 × probe-1/2 × rep0-2).
+Fix: commit 9ae4a2d + guardia nel mock di test; manifest ba612de.
+
+Reeruzione completa (tutte e tre le suite, stesso protocollo):
+vllm-recipe-r3/ — unica sorgente per la matrice esiti vLLM.

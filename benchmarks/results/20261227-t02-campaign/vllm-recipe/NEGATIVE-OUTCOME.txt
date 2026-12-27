@@ -1,0 +1,18 @@
+ESITO NEGATIVO CONSERVATO — run vllm-recipe (2026-12-27 00:35-00:52 UTC), client 49ed67e
+
+Motivo: bug nel client congelato (jetson_bench.py, introduzione T01).
+load_speedbench/load_throughput_prompts restituivano tuple (id, prompt)
+che run_unit inseriva verbatim nel body: serializzate come array JSON
+["tp000", "<testo>"] / ["<question_id>", "<prompt>"].
+
+Effetti:
+- speedbench + longctx (chat): HTTP 400 su TUTTE le richieste
+  (ValidatorIterator: "Input should be a valid dictionary") → 978 errori, exit 1.
+- throughput (/v1/completions): 200 OK ma vLLM ha interpretato l'array
+  come 2 prompt per richiesta → completion_tokens 256 invece di 128,
+  prompt_tokens ~2266 invece di ~2053 → output_tok_s GONFIATI ~2x
+  (i valori 91/205 tok/s NON sono validi come misura).
+
+Fix: commit c301441 (loader → stringhe nude) + test di regressione;
+manifest rigenerato bdbdcc8. Reeruzione: vllm-recipe-r2/ (stesso protocollo,
+concurrency 1,4,8). Questo directory NON va usato per la matrice esiti.
