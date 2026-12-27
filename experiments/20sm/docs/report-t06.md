@@ -158,11 +158,23 @@ identico: ctok per unit uguali (6400/20480/17493/17300/36), 1427≈1416 record
 raw, 0 errori.
 
 **Decisione**: re-run completo della baseline a regime caldo
-(`20261227-t06-ab-warm`, §6) → **join primario candidate × baseline-warm**.
-baseline-v1 = artefatto di coerenza #26 (coda = #26 ±3%) e stima di varianza
-tra run. Il candidate (avviato 15:49Z con GPU già calda dalla chain) non
-richiede re-run: l'eventuale transient di engine-fresh sul primo unit è
-assorbito dalla fase warmup per unit — da verificare sui dati.
+(`20261227-t06-ab-warm`, §6). baseline-v1 = artefatto di coerenza #26 (coda
+= #26 ±3%) e stima di varianza tra run.
+
+**Candidate as-run (15:49–16:2xZ) — osservazione**: i primi unit del candidate
+(throughput c1 **+98.4%**, writing c1 +9.6% su TPOT p50 vs #26) sono
+**contaminati dalla contesa** della sessione (§2): il candidate girò
+sovrapposto ai decode pesanti dell'agent loop (throughput c1 a 12.5–13.7 ms
+uniformi, TTFT ~580 ms, vs ~6.4 ms / ~310 ms del live a regime). Gli unit
+puliti — eseguiti con loop leggero — mostrano parity-or-better: summarization
+c1 = #26 ±0%; longctx 32K parità; longctx 131K +5.9%; longctx 255K
+**−11…−13.5% migliore** (coerente con T05: QSA a contesto lungo). A c8 il
+candidate ha 2 slot vs 8 del live: TPOT −57% (stream 2-wide più veloci) ma
+aggregate tok-s −41% (meno stream concurrenti) = **confound numero slot**, non
+kernel (§5/§7.2). **Quindi re-run del candidate "quiet"**
+(`20261227-t06-ab-cand-quiet`, dopo baseline-warm, agent loop leggero) per
+isolare i knob dagli effetti di contesa su throughput/writing c1; **join
+primario = candidate-quiet × baseline-warm** (entrambi a loop leggero).
 
 **Anchor C4 #26** (run `pico-4slot`, stesso servizio ricreato con
 `PICO_MAX_SLOTS=4` via `phase-4slot-and-restore.sh`, poi restore a 8 slot;
