@@ -43,12 +43,27 @@ verrebbero interpretati `atoi("")=0` → mask 0 / 14 CTA (flip involontario): pe
 questo il candidate usa `docker run --env-file` con override espliciti, senza
 toccare il compose del live.
 
-### 1.3 Memoria unificata
+### 1.3 Memoria unificata e load (misurati)
 
 - Pre-finestra: `cudaMemGetInfo` free 5.25 GiB / total 122.74 GiB (live ≈ 117.5 GiB
   tra pesi e arena KV 8×256K fp8); page cache ~60 GiB ripiegabile.
-- Candidate atteso ≈ 48 GiB (pesi ~25 + arena 2×256K ~23): headroom effettiva
-  ~60–65 GiB → fit con cache evictable. Probe post-load: `/tmp/memprobe` (TODO).
+- Durante il load del candidate: free 23.10 → 25.51 GiB (il kernel ha reclaimato la
+  page cache: buff/cache ~60 → 11 GiB; swap 793 MiB, nessun thrashing).
+- Load pesi: **722.24 s**, VRAM **21.34 GiB** (dense=fp8, dflash2=on, vision=on,
+  subspace 26L rank=2 auto-rilevato = identico al live); ViT 851.8 MiB BF16.
+- Arena: `Engine ready: 2 slots x 262144 ctx (kv=fp8, vision=bf16-vit, ckpts=2+4,
+  slots=6.25 GiB, l2_ram=0.00 GiB), GPU free=25.23 / 122.74 GiB` — l'arena 2 slot
+  è **6.25 GiB** (la stima ~24 GiB era sovrastimata: il live aveva rilasciato la
+  propria arena idle). Nessun fallback 1 slot necessario.
+- Rapporto load: 722.24 s vs 431.97 s misurati in T01 = **1.67×** — contesa
+  (traffico sessione su :8000 + dequant single-core); da leggere anche nei bench
+  come cold-cache asimmetrica a favore del live.
+- Health candidate: `{"status":"ok","engine":"pico-thor","version":"0.14.0-cpp",
+  "model":"qwen4","orthogonal_subspace":true,"subspace_rank":2,
+  "subspace_layers":26,"subspace_alpha":1.0,"api_key":true}` su :8001;
+  docker healthcheck `healthy` (start_period 900 s non esaurito).
+- Nota: `memprobe` (cudaMemGetInfo da processo esterno) si blocca durante
+  l'allocazione dell'arena (driver lock) — ritorna dopo il `Engine ready`.
 
 ## 2. Metodo
 
