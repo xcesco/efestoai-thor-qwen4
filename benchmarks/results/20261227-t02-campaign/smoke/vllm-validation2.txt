@@ -1,0 +1,33 @@
+## Raw chat stream (max_tokens 64, prompt 'Say PONG.') — primi chunk
+data: {"id":"chatcmpl-9ebba543fe41ea03","object":"chat.completion.chunk","created":1798331425,"model":"qwen4","choices":[{"index":0,"delta":{"role":"assistant","content":""},"logprobs":null,"finish_reason":null}],"prompt_token_ids":null,"prompt_text":null}
+
+data: {"id":"chatcmpl-9ebba543fe41ea03","object":"chat.completion.chunk","created":1798331425,"model":"qwen4","choices":[{"index":0,"delta":{"reasoning":"The"},"logprobs":null,"finish_reason":null,"token_ids":null}],"kv_transfer_params":null}
+
+data: {"id":"chatcmpl-9ebba543fe41ea03","object":"chat.completion.chunk","created":1798331425,"model":"qwen4","choices":[{"index":0,"delta":{"reasoning":" user just"},"logprobs":null,"finish_reason":null,"token_ids":null}],"kv_transfer_params":null}
+
+data: {"id":"chatcmpl-9ebba543fe41ea03","object":"chat.completion.chunk","created":1798331425,"model":"qwen4","choices":[{"index":0,"delta":{"reasoning":" says \"Say"},"logprobs":null,"finish_reason":null,"token_ids":null}],"kv_transfer_params":null}
+
+
+## Chat max_tokens 256: compare content vs reasoning (prompt 'Say PONG.')
+finish: stop
+content: 'PONG!'
+reasoning_content len: 0
+reasoning_content head: ''
+usage: {"prompt_tokens": 26, "total_tokens": 63, "completion_tokens": 37, "completion_tokens_details": {"reasoning_tokens": 32}}
+
+## /metrics prefix-cache counters
+# HELP vllm:spec_decode_num_drafts_total Number of spec decoding drafts.
+# TYPE vllm:spec_decode_num_drafts_total counter
+vllm:spec_decode_num_drafts_total{engine="0",model_name="qwen4"} 2059.0
+# HELP vllm:spec_decode_num_drafts_created Number of spec decoding drafts.
+# TYPE vllm:spec_decode_num_drafts_created gauge
+vllm:spec_decode_num_drafts_created{engine="0",model_name="qwen4"} 1.7983313230342746e+09
+# HELP vllm:spec_decode_num_draft_tokens_total Number of draft tokens.
+# TYPE vllm:spec_decode_num_draft_tokens_total counter
+vllm:spec_decode_num_draft_tokens_total{engine="0",model_name="qwen4"} 6177.0
+# HELP vllm:spec_decode_num_draft_tokens_created Number of draft tokens.
+# TYPE vllm:spec_decode_num_draft_tokens_created gauge
+vllm:spec_decode_num_draft_tokens_created{engine="0",model_name="qwen4"} 1.7983313230343087e+09
+# HELP vllm:spec_decode_num_accepted_tokens_total Number of accepted tokens.
+# TYPE vllm:spec_decode_num_accepted_tokens_total counter
+vllm:spec_decode_num_accepted_tokens_total{engine="0",model_name="qwen4"} 3217.0

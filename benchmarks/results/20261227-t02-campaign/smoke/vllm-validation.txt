@@ -1,0 +1,75 @@
+{
+  "chat_stream_usage": {
+    "n_chunks": 16,
+    "usage": {
+      "prompt_tokens": 26,
+      "total_tokens": 58,
+      "completion_tokens": 32,
+      "completion_tokens_details": {
+        "reasoning_tokens": 32
+      }
+    },
+    "finish": "length",
+    "ttft_s": null,
+    "text": "",
+    "reasoning_len": 0,
+    "e2e_s": 0.487
+  },
+  "completions_stream_usage": {
+    "n_chunks": 8,
+    "usage": {
+      "prompt_tokens": 5,
+      "total_tokens": 21,
+      "completion_tokens": 16
+    },
+    "finish": "length",
+    "ttft_s": null,
+    "text": "",
+    "reasoning_len": 0,
+    "e2e_s": 0.237
+  },
+  "ignore_eos": {
+    "n_chunks": 14,
+    "usage": {
+      "prompt_tokens": 5,
+      "total_tokens": 37,
+      "completion_tokens": 32
+    },
+    "finish": "length",
+    "ttft_s": null,
+    "text": "",
+    "reasoning_len": 0,
+    "e2e_s": 0.391
+  },
+  "seed_determinism": {
+    "same_text": true,
+    "text_a": "",
+    "text_b": ""
+  },
+  "prefix_cache": {
+    "run1_cached": null,
+    "run2_cached": null,
+    "run1_prompt_tokens": 1601,
+    "run1_usage": {
+      "prompt_tokens": 1601,
+      "total_tokens": 1609,
+      "completion_tokens": 8
+    },
+    "run2_usage": {
+      "prompt_tokens": 1601,
+      "total_tokens": 1609,
+      "completion_tokens": 8
+    }
+  },
+  "chat_reasoning": {
+    "reasoning_len": 0,
+    "usage": {
+      "prompt_tokens": 26,
+      "total_tokens": 58,
+      "completion_tokens": 32,
+      "completion_tokens_details": {
+        "reasoning_tokens": 32
+      }
+    }
+  }
+}

@@ -1,0 +1,250 @@
+[2026-12-27T03:26:21Z] 4SLOT PHASE START
+[2026-12-27T03:26:21Z] recreating efestoai-qwen4 with PICO_MAX_SLOTS=4
+ Container efestoai-qwen4  Recreate
+ Container efestoai-qwen4  Recreated
+ Container efestoai-qwen4  Starting
+ Container efestoai-qwen4  Started
+containerID=b9c55c750aa0064f0ef218e8a58829ddea4bd55a31873712df5ca7ee9b3316bc StartedAt=2026-12-27T03:26:22.943314316Z RestartCount=0
+PICO_MAX_SLOTS=4
+[2026-12-27T03:26:33Z] 4-slot container health=healthy after ~20s
+[2026-12-27T03:26:33Z] pico-4slot campaign start (throughput+speedbench C4, longctx C1, rep3)
+[run ] throughput:-:4:rep0
+[run ] throughput:-:4:rep1
+[run ] throughput:-:4:rep2
+[run ] speedbench:writing:4:rep0
+[run ] speedbench:writing:4:rep1
+[run ] speedbench:writing:4:rep2
+[run ] speedbench:summarization:4:rep0
+[run ] speedbench:summarization:4:rep1
+[run ] speedbench:summarization:4:rep2
+[run ] longctx:32768:1:rep0
+[run ] longctx:32768:1:rep1
+[run ] longctx:32768:1:rep2
+[run ] longctx:131072:1:rep0
+[run ] longctx:131072:1:rep1
+[run ] longctx:131072:1:rep2
+[run ] longctx:255000:1:rep0
+[run ] longctx:255000:1:rep1
+[run ] longctx:255000:1:rep2
+OK: run pico-4slot finished (0 errors)
+>>> Bench finished. Results in /home/odino/git/wt-epic26/t02/benchmarks/results/20261227-t02-campaign/pico-4slot (summary.json / summary.csv)
+[2026-12-27T03:38:09Z] pico-4slot campaign exit=0
+[2026-12-27T03:38:09Z] C4 longctx stress start (4-slot profile)
+{
+  "runtime": "pico-4slot",
+  "base_url": "http://127.0.0.1:8000",
+  "sessions": 4,
+  "started_utc": "2026-12-27T03:38:09Z",
+  "sizes": {
+    "32768": {
+      "sessions": [
+        {
+          "status": "ok",
+          "error": null,
+          "ttft_s": 0.9113592620124109,
+          "e2e_s": 2.169733577000443,
+          "n_deltas": 34,
+          "usage": {
+            "prompt_tokens": 26882,
+            "completion_tokens": 36,
+            "total_tokens": 26918,
+            "prompt_tokens_details": {
+              "cached_tokens": 22528
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 20
+            }
+          },
+          "finish_reason": "stop",
+          "output_tok_s": 16.592,
+          "tpot_s": 0.03595
+        },
+        {
+          "status": "ok",
+          "error": null,
+          "ttft_s": 1.1970099449972622,
+          "e2e_s": 2.2062177099869587,
+          "n_deltas": 34,
+          "usage": {
+            "prompt_tokens": 26882,
+            "completion_tokens": 36,
+            "total_tokens": 26918,
+            "prompt_tokens_details": {
+              "cached_tokens": 22528
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 20
+            }
+          },
+          "finish_reason": "stop",
+          "output_tok_s": 16.318,
+          "tpot_s": 0.02883
+        },
+        {
+          "status": "ok",
+          "error": null,
+          "ttft_s": 1.83299763200921,
+          "e2e_s": 2.4996658299933188,
+          "n_deltas": 34,
+          "usage": {
+            "prompt_tokens": 26882,
+            "completion_tokens": 36,
+            "total_tokens": 26918,
+            "prompt_tokens_details": {
+              "cached_tokens": 22528
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 20
+            }
+          },
+          "finish_reason": "stop",
+          "output_tok_s": 14.402,
+          "tpot_s": 0.01905
+        },
+        {
+          "status": "ok",
+          "error": null,
+          "ttft_s": 2.390950075001456,
+          "e2e_s": 2.5989480660064146,
+          "n_deltas": 34,
+          "usage": {
+            "prompt_tokens": 26882,
+            "completion_tokens": 36,
+            "total_tokens": 26918,
+            "prompt_tokens_details": {
+              "cached_tokens": 22528
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 20
+            }
+          },
+          "finish_reason": "stop",
+          "output_tok_s": 13.852,
+          "tpot_s": 0.00594
+        }
+      ],
+      "wall_s": 2.6,
+      "workload_id": "longctx-32k-seed7",
+      "metrics_delta": {
+        "vllm:prompt_tokens_total": 107528.0,
+        "vllm:generation_tokens_total": 144.0,
+        "vllm:prefix_cache_hits_total": 90112.0,
+        "vllm:prefix_cache_queries_total": 107528.0,
+        "vllm:prompt_tokens_cached_total": 90112.0
+      },
+      "n_ok": 4,
+      "n_error": 0,
+      "ttft_s_p50": 1.83299763200921
+    },
+    "131072": {
+      "sessions": [
+        {
+          "status": "ok",
+          "error": null,
+          "ttft_s": 12.579862495011184,
+          "e2e_s": 13.74817230500048,
+          "n_deltas": 34,
+          "usage": {
+            "prompt_tokens": 106959,
+            "completion_tokens": 36,
+            "total_tokens": 106995,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 20
+            }
+          },
+          "finish_reason": "stop",
+          "output_tok_s": 2.619,
+          "tpot_s": 0.03338
+        },
+        {
+          "status": "ok",
+          "error": null,
+          "ttft_s": 24.633660113991937,
+          "e2e_s": 25.809412300004624,
+          "n_deltas": 34,
+          "usage": {
+            "prompt_tokens": 106959,
+            "completion_tokens": 36,
+            "total_tokens": 106995,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 20
+            }
+          },
+          "finish_reason": "stop",
+          "output_tok_s": 1.395,
+          "tpot_s": 0.03359
+        },
+        {
+          "status": "ok",
+          "error": null,
+          "ttft_s": 36.710469982994255,
+          "e2e_s": 37.89179550201516,
+          "n_deltas": 34,
+          "usage": {
+            "prompt_tokens": 106959,
+            "completion_tokens": 36,
+            "total_tokens": 106995,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 20
+            }
+          },
+          "finish_reason": "stop",
+          "output_tok_s": 0.95,
+          "tpot_s": 0.03375
+        },
+        {
+          "status": "ok",
+          "error": null,
+          "ttft_s": 47.694009037018986,
+          "e2e_s": 47.90760036400752,
+          "n_deltas": 34,
+          "usage": {
+            "prompt_tokens": 106959,
+            "completion_tokens": 36,
+            "total_tokens": 106995,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 20
+            }
+          },
+          "finish_reason": "stop",
+          "output_tok_s": 0.751,
+          "tpot_s": 0.0061
+        }
+      ],
+      "wall_s": 47.91,
+      "workload_id": "longctx-128k-seed7",
+      "metrics_delta": {
+        "vllm:prompt_tokens_total": 427836.0,
+        "vllm:generation_tokens_total": 144.0,
+        "vllm:prefix_cache_hits_total": 0.0,
+        "vllm:prefix_cache_queries_total": 427836.0,
+        "vllm:prompt_tokens_cached_total": 0.0
+      },
+      "n_ok": 4,
+      "n_error": 0,
+      "ttft_s_p50": 36.710469982994255
+    }
+  },
+  "finished_utc": "2026-12-27T03:39:00Z"
+}
+[2026-12-27T03:39:00Z] C4 stress exit=0
+[2026-12-27T03:39:00Z] final restore: docker compose up -d (PICO_MAX_SLOTS=8 via .env)
+ Container efestoai-qwen4  Recreate
+ Container efestoai-qwen4  Recreated
+ Container efestoai-qwen4  Starting
+ Container efestoai-qwen4  Started
+[2026-12-27T03:39:12Z] final restore health=healthy after ~20s
+[2026-12-27T03:39:12Z] restore verification #2 written (/home/odino/git/wt-epic26/t02/benchmarks/results/20261227-t02-campaign/inventory/service-efestoai-post2.txt)
+[2026-12-27T03:39:12Z] 4SLOT PHASE + FINAL RESTORE COMPLETE

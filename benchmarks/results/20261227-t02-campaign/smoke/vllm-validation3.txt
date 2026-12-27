@@ -1,0 +1,75 @@
+## Seed determinism (completions, campo delta 'text')
+'\n(A) 1 2 3 4 5 (B) 1 2 3 4'
+'\n(A) 1 2 3 4 5 (B) 1 2 3 4'
+
+## Prefix cache su CHAT: stesso prompt lungo 2 volte, usage + TTFT
+Traceback (most recent call last):
+  File "<string>", line 3, in <module>
+  File "/usr/lib/python3.12/json/__init__.py", line 293, in load
+    return loads(fp.read(),
+           ^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/json/__init__.py", line 346, in loads
+    return _default_decoder.decode(s)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/json/decoder.py", line 337, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/json/decoder.py", line 355, in raw_decode
+    raise JSONDecodeError("Expecting value", s, err.value) from None
+json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+Traceback (most recent call last):
+  File "<string>", line 3, in <module>
+  File "/usr/lib/python3.12/json/__init__.py", line 293, in load
+    return loads(fp.read(),
+           ^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/json/__init__.py", line 346, in loads
+    return _default_decoder.decode(s)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/json/decoder.py", line 337, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/json/decoder.py", line 355, in raw_decode
+    raise JSONDecodeError("Expecting value", s, err.value) from None
+json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+
+## Tutti i nomi metriche vllm (cache/spec/served)
+http_request_duration_highr_seconds
+http_request_duration_highr_seconds_created
+http_request_duration_seconds
+http_request_duration_seconds_created
+http_requests_created
+http_request_size_bytes
+http_request_size_bytes_created
+http_requests_total
+http_response_size_bytes
+http_response_size_bytes_created
+process_cpu_seconds_total
+process_max_fds
+process_open_fds
+process_resident_memory_bytes
+process_start_time_seconds
+process_virtual_memory_bytes
+python_gc_collections_total
+python_gc_objects_collected_total
+python_gc_objects_uncollectable_total
+python_info
+vllm:admission_rejections_created
+vllm:admission_rejections_total
+vllm:cache_config_info
+vllm:e2e_request_latency_seconds
+vllm:e2e_request_latency_seconds_created
+vllm:engine_sleep_state
+vllm:estimated_flops_per_gpu_created
+vllm:estimated_flops_per_gpu_total
+vllm:estimated_read_bytes_per_gpu_created
+vllm:estimated_read_bytes_per_gpu_total
+vllm:estimated_write_bytes_per_gpu_created
+vllm:estimated_write_bytes_per_gpu_total
+vllm:external_prefix_cache_hits_created
+vllm:external_prefix_cache_hits_total
+vllm:external_prefix_cache_queries_created
+vllm:external_prefix_cache_queries_total
+vllm:generation_tokens_created
+vllm:generation_tokens_total
+vllm:inter_token_latency_seconds
+vllm:inter_token_latency_seconds_created

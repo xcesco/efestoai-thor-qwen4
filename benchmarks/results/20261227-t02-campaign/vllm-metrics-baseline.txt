@@ -1,0 +1,9 @@
+vllm:spec_decode_num_drafts_total{engine="0",model_name="qwen4"} 6713.0
+vllm:spec_decode_num_draft_tokens_total{engine="0",model_name="qwen4"} 20139.0
+vllm:prefix_cache_queries_total{engine="0",model_name="qwen4"} 2.11393e+06
+vllm:prefix_cache_hits_total{engine="0",model_name="qwen4"} 1.994672e+06
+vllm:prompt_tokens_total{engine="0",model_name="qwen4"} 2.11393e+06
+vllm:prompt_tokens_cached_total{engine="0",model_name="qwen4"} 1.994672e+06
+vllm:generation_tokens_total{engine="0",model_name="qwen4"} 16802.0
+vllm:admission_rejections_total{model_name="qwen4",reason="max_num_queued_reqs"} 0.0
+vllm:admission_rejections_total{model_name="qwen4",reason="max_num_queued_tokens"} 0.0

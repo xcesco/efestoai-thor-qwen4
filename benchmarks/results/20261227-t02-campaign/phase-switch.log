@@ -1,0 +1,201 @@
+[2026-12-27T02:52:56Z] PHASE SWITCH START
+[2026-12-27T02:52:56Z] restarting qwen4 (fresh prefix cache for cold C4 stress)
+qwen4
+[2026-12-27T02:55:08Z] qwen4 health=200 after ~140s
+[2026-12-27T02:55:08Z] cold C4 stress start
+{
+  "runtime": "vllm-recipe",
+  "base_url": "http://127.0.0.1:8000",
+  "sessions": 4,
+  "started_utc": "2026-12-27T02:55:08Z",
+  "sizes": {
+    "32768": {
+      "sessions": [
+        {
+          "status": "ok",
+          "error": null,
+          "ttft_s": 5.290212998021161,
+          "e2e_s": 5.9660236760100815,
+          "n_deltas": 18,
+          "usage": {
+            "prompt_tokens": 26882,
+            "total_tokens": 26935,
+            "completion_tokens": 53,
+            "completion_tokens_details": {
+              "reasoning_tokens": 37
+            }
+          },
+          "finish_reason": "stop",
+          "output_tok_s": 8.884,
+          "tpot_s": 0.013
+        },
+        {
+          "status": "ok",
+          "error": null,
+          "ttft_s": 5.296404492983129,
+          "e2e_s": 6.002665932988748,
+          "n_deltas": 18,
+          "usage": {
+            "prompt_tokens": 26882,
+            "total_tokens": 26935,
+            "completion_tokens": 53,
+            "completion_tokens_details": {
+              "reasoning_tokens": 37
+            }
+          },
+          "finish_reason": "stop",
+          "output_tok_s": 8.829,
+          "tpot_s": 0.01358
+        },
+        {
+          "status": "ok",
+          "error": null,
+          "ttft_s": 5.295854163006879,
+          "e2e_s": 6.003047058999073,
+          "n_deltas": 18,
+          "usage": {
+            "prompt_tokens": 26882,
+            "total_tokens": 26935,
+            "completion_tokens": 53,
+            "completion_tokens_details": {
+              "reasoning_tokens": 37
+            }
+          },
+          "finish_reason": "stop",
+          "output_tok_s": 8.829,
+          "tpot_s": 0.0136
+        },
+        {
+          "status": "ok",
+          "error": null,
+          "ttft_s": 5.297938617004547,
+          "e2e_s": 6.005607472994598,
+          "n_deltas": 18,
+          "usage": {
+            "prompt_tokens": 26882,
+            "total_tokens": 26935,
+            "completion_tokens": 53,
+            "completion_tokens_details": {
+              "reasoning_tokens": 37
+            }
+          },
+          "finish_reason": "stop",
+          "output_tok_s": 8.825,
+          "tpot_s": 0.01361
+        }
+      ],
+      "wall_s": 6.01,
+      "workload_id": "longctx-32k-seed7",
+      "metrics_delta": {
+        "vllm:admission_rejections_total": 0.0,
+        "vllm:prompt_tokens_total": 107528.0,
+        "vllm:generation_tokens_total": 212.0,
+        "vllm:prefix_cache_hits_total": 80640.0,
+        "vllm:prefix_cache_queries_total": 107528.0,
+        "vllm:prompt_tokens_cached_total": 80640.0
+      },
+      "n_ok": 4,
+      "n_error": 0,
+      "ttft_s_p50": 5.296404492983129
+    },
+    "131072": {
+      "sessions": [
+        {
+          "status": "ok",
+          "error": null,
+          "ttft_s": 19.964033911994193,
+          "e2e_s": 20.684213955973973,
+          "n_deltas": 18,
+          "usage": {
+            "prompt_tokens": 106959,
+            "total_tokens": 107012,
+            "completion_tokens": 53,
+            "completion_tokens_details": {
+              "reasoning_tokens": 37
+            }
+          },
+          "finish_reason": "stop",
+          "output_tok_s": 2.562,
+          "tpot_s": 0.01385
+        },
+        {
+          "status": "ok",
+          "error": null,
+          "ttft_s": 19.964179571019486,
+          "e2e_s": 22.145734195015393,
+          "n_deltas": 18,
+          "usage": {
+            "prompt_tokens": 106959,
+            "total_tokens": 107012,
+            "completion_tokens": 53,
+            "completion_tokens_details": {
+              "reasoning_tokens": 37
+            }
+          },
+          "finish_reason": "stop",
+          "output_tok_s": 2.393,
+          "tpot_s": 0.04195
+        },
+        {
+          "status": "ok",
+          "error": null,
+          "ttft_s": 19.967616727022687,
+          "e2e_s": 24.953698305005673,
+          "n_deltas": 19,
+          "usage": {
+            "prompt_tokens": 106959,
+            "total_tokens": 107013,
+            "completion_tokens": 54,
+            "completion_tokens_details": {
+              "reasoning_tokens": 38
+            }
+          },
+          "finish_reason": "stop",
+          "output_tok_s": 2.164,
+          "tpot_s": 0.09408
+        },
+        {
+          "status": "ok",
+          "error": null,
+          "ttft_s": 19.962450557999546,
+          "e2e_s": 24.951589406991843,
+          "n_deltas": 19,
+          "usage": {
+            "prompt_tokens": 106959,
+            "total_tokens": 107012,
+            "completion_tokens": 53,
+            "completion_tokens_details": {
+              "reasoning_tokens": 37
+            }
+          },
+          "finish_reason": "stop",
+          "output_tok_s": 2.124,
+          "tpot_s": 0.09594
+        }
+      ],
+      "wall_s": 24.96,
+      "workload_id": "longctx-128k-seed7",
+      "metrics_delta": {
+        "vllm:admission_rejections_total": 0.0,
+        "vllm:prompt_tokens_total": 427836.0,
+        "vllm:generation_tokens_total": 213.0,
+        "vllm:prefix_cache_hits_total": 320856.0,
+        "vllm:prefix_cache_queries_total": 528580.0,
+        "vllm:prompt_tokens_cached_total": 320856.0
+      },
+      "n_ok": 4,
+      "n_error": 0,
+      "ttft_s_p50": 19.964179571019486
+    }
+  },
+  "finished_utc": "2026-12-27T02:55:40Z"
+}
+[2026-12-27T02:55:40Z] cold C4 stress exit=0
+[2026-12-27T02:55:40Z] metrics snapshot saved (740 lines)
+[2026-12-27T02:55:40Z] stopping qwen4 (vLLM measured phase end)
+qwen4
+[2026-12-27T02:55:50Z] starting efestoai-qwen4 (production restore begin)
+efestoai-qwen4
+[2026-12-27T02:56:11Z] efestoai-qwen4 health=healthy after ~30s
+[2026-12-27T02:56:11Z] tegrastats swapped to pico phase (pid 1781787)
+[2026-12-27T02:56:11Z] PHASE SWITCH COMPLETE (vLLM -> Pico production)

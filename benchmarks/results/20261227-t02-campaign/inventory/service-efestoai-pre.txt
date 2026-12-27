@@ -1,0 +1,55 @@
+# Inventario servizio produzione efestoai-qwen4 (PRE-stop T02) — 2026-12-27T00:26:11Z
+
+Container: /efestoai-qwen4
+Image (config): efestoai-thor-qwen4:1.1.0
+ImageID: sha256:e2592c0813f6582b0d103b850735603d712b9fa006b984bf9ab35b1bf46050e8
+State: running (health=healthy) started=2026-12-26T22:48:50.063162235Z
+RestartCount: 0
+Compose project: efestoai-qwen4 (/home/odino/git/pico-qwen4/docker-compose.yml)
+Pico upstream: v0.14.0 rev 5a127b9ffb2101dd37402215681098c31b3d40ab
+Image version label: 1.1.0 rev 764df90a90a4f1ff2a334ff15aa8d4506875503c
+PortBindings: {"8000/tcp":[{"HostIp":"0.0.0.0","HostPort":"8000"}]}
+Mounts: bind /home/odino/git/pico-qwen4/models -> /models (ro) 
+Restart policy: unless-stopped
+## RepoDigests (immagine)
+["efestoai-thor-qwen4@sha256:e2592c0813f6582b0d103b850735603d712b9fa006b984bf9ab35b1bf46050e8","xcesco/efestoai-thor-qwen4@sha256:e2592c0813f6582b0d103b850735603d712b9fa006b984bf9ab35b1bf46050e8"]
+## Env (chiavi mascherate)
+
+LD_LIBRARY_PATH=/usr/local/cuda/lib64
+PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+PICO_ALIAS=qwen4
+PICO_ALLOW_REMOTE_IMAGE_URLS=
+PICO_API_KEY_FILE=
+PICO_API_KEY=*******
+PICO_CORS_ORIGIN=
+PICO_DDTREE=auto
+PICO_DENSE_DTYPE=fp8
+PICO_DF2_NVFP4=
+PICO_DFLASH2_DIR=/models/Qwen4-35B-A3B-DFlash2-Agent
+PICO_DF_SPLITS=7
+PICO_EXTRA_ARGS=
+PICO_GDN_DEFER_M=4
+PICO_GDN_L2_OUTFP8=1
+PICO_HOST=0.0.0.0
+PICO_KV_DTYPE=fp8
+PICO_KV_RAM_CACHE_GB=0
+PICO_L2_PIN_GDN=
+PICO_LORA_DIR=
+PICO_MAX_BODY_MB=
+PICO_MAX_CONTEXT=262144
+PICO_MAX_SLOTS=8
+PICO_MAX_SSE_CLIENTS=
+PICO_MODEL_DIR=/models/Qwen4-35B-A3B-NVFP4
+PICO_MOE_FUSE_HC4=0
+PICO_PLE_CACHE_MB=512
+PICO_PORT=8000
+PICO_QSA_BSPLITS=7
+PICO_QSA_VER_SPLITS=7
+PICO_QWEN4_SUBSPACE=
+PICO_QWEN4_SUBSPACE_ALPHA=
+PICO_WEB_DIR=/opt/pico/web
+## Health check recente
+Status: healthy FailingStreak: 0
+2026-12-27T01:24:04.061225349+01:00 0
+2026-12-27T01:25:04.149031692+01:00 0
+2026-12-27T01:26:04.226268518+01:00 0

@@ -1,0 +1,64 @@
+{
+  "runtime": "pico-8slot",
+  "base_url": "http://127.0.0.1:8000",
+  "needle": "ZULU-7-7902699B",
+  "results": [
+    {
+      "workload": "longctx-32k-seed7",
+      "file": "longctx_32768.json",
+      "needle_found": true,
+      "e2e_s": 0.72,
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 26882,
+        "completion_tokens": 36,
+        "total_tokens": 26918,
+        "prompt_tokens_details": {
+          "cached_tokens": 22528
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 20
+        }
+      },
+      "output_head": "ZULU-7-7902699BThe secret access code is ZULU-7-7902699B."
+    },
+    {
+      "workload": "longctx-128k-seed7",
+      "file": "longctx_131072.json",
+      "needle_found": true,
+      "e2e_s": 0.55,
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 106959,
+        "completion_tokens": 36,
+        "total_tokens": 106995,
+        "prompt_tokens_details": {
+          "cached_tokens": 104448
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 20
+        }
+      },
+      "output_head": "ZULU-7-7902699BThe secret access code is ZULU-7-7902699B."
+    },
+    {
+      "workload": "longctx-249k-seed7",
+      "file": "longctx_255000_seed7_p25.json",
+      "needle_found": true,
+      "e2e_s": 1.36,
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 256025,
+        "completion_tokens": 36,
+        "total_tokens": 256061,
+        "prompt_tokens_details": {
+          "cached_tokens": 247808
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 20
+        }
+      },
+      "output_head": "ZULU-7-7902699BThe secret access code is ZULU-7-7902699B."
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+# Environment vLLM fase T02 — 2026-12-27T00:33:05Z
+image=xcesco/vllm-qwen4-thor:2026.12 imageid=sha256:0020f3d8a7169302312410a589dc5f02a2ec9df2f1d6acb8761096049a977d29 base=vllm/vllm-openai@sha256:63a160daa7b2c7eac713d2097c6d84d52d4ccf9a935788acdd610a563d39d286 build_commit=f247de72ba79b767ef778ec3b8ae042f77f56c13
+vllm 0.1.dev26393+gf247de72b
+torch 2.14.0+cu132 cuda 13.2

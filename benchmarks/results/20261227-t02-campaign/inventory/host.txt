@@ -1,0 +1,48 @@
+# Inventario host Odino — T02 (Epic #26, issue #28) — 2026-12-27T00:25:53Z
+
+## Identità host
+odino
+Linux odino 6.8.12-1029-tegra #1 SMP PREEMPT Thu Nov 12 22:18:33 PST 2026 aarch64 aarch64 aarch64 GNU/Linux
+# R39 (release), REVISION: 2.2, GCID: 48648412, BOARD: generic, EABI: aarch64, DATE: Fri Nov 13 07:17:33 AM UTC 2026
+
+## Potenza / orologio
+NV Power Mode: 120W
+1
+-- jetson_clocks --show:
+SOC family:tegra264  Machine:NVIDIA Jetson AGX Thor Developer Kit
+Error: Run this script(/usr/bin/jetson_clocks) as a root user
+(jetson_clocks richiede root; nessun sudo disponibile: profilo nvpmodel + frequenze via tegrastats)
+
+## CPU freq istantanee (tegrastats 3 campioni, 1s)
+12-27-2026 01:25:54 RAM 81389/125686MB (lfb 311x4MB) SWAP 692/32768MB (cached 220MB) CPU [2%@972,3%@972,0%@972,0%@972,0%@972,1%@972,0%@972,0%@972,2%@972,2%@972,0%@972,0%@972,0%@1620,1%@1620] cpu@50.156C/50.156C tj@51.625C/51.625C soc012@49.906C/49.906C gpu@51.625C/51.625C soc345@49.781C/49.781C VDD_GPU 7079mW/7079mW/7079mW VDD_CPU_SOC_MSS 7469mW/7469mW/7469mW VIN_SYS_5V0 7145mW/7145mW/7145mW VIN 23614mW/11807mW/23614mW oc1_event_cnt 0 oc2_event_cnt 593 oc3_event_cnt 52807
+12-27-2026 01:25:55 RAM 81389/125686MB (lfb 311x4MB) SWAP 692/32768MB (cached 220MB) CPU [3%@972,1%@972,2%@972,0%@972,0%@972,0%@972,0%@972,0%@972,2%@972,0%@972,0%@972,1%@972,0%@972,1%@972] cpu@49.562C/50.156C tj@51.125C/51.625C soc012@49.562C/49.906C gpu@51.125C/51.625C soc345@49.375C/49.781C VDD_GPU 4326mW/6161mW/7079mW VDD_CPU_SOC_MSS 6683mW/7207mW/7469mW VIN_SYS_5V0 6139mW/6810mW/7145mW VIN 23752mW/14793mW/23752mW oc1_event_cnt 0 oc2_event_cnt 593 oc3_event_cnt 52807
+12-27-2026 01:25:56 RAM 81389/125686MB (lfb 311x4MB) SWAP 692/32768MB (cached 220MB) CPU [3%@972,0%@972,2%@972,3%@972,1%@972,0%@972,5%@972,1%@972,0%@972,1%@972,1%@972,0%@972,0%@972,0%@972] cpu@49.093C/50.156C tj@50.593C/51.625C soc012@49.093C/49.906C gpu@50.593C/51.625C soc345@49.062C/49.781C VDD_GPU 2752mW/5479mW/7079mW VDD_CPU_SOC_MSS 6683mW/7102mW/7469mW VIN_SYS_5V0 6028mW/6653mW/7145mW VIN 22304mW/16045mW/23752mW oc1_event_cnt 0 oc2_event_cnt 593 oc3_event_cnt 52807
+
+## Thermal (/sys thermal_zone)
+/sys/devices/virtual/thermal/thermal_zone0/temp: 50312 mC
+/sys/devices/virtual/thermal/thermal_zone1/temp: 50375 mC
+/sys/devices/virtual/thermal/thermal_zone2/temp: 48843 mC
+/sys/devices/virtual/thermal/thermal_zone3/temp: 48968 mC
+/sys/devices/virtual/thermal/thermal_zone4/temp: 48656 mC
+
+## RAM / swap
+               total        used        free      shared  buff/cache   available
+Mem:           122Gi        54Gi        10Gi       267Mi        33Gi        68Gi
+Swap:           31Gi       692Mi        31Gi
+MemTotal:       128702720 kB
+MemAvailable:   71330124 kB
+SwapTotal:      33554428 kB
+
+## Disco
+/dev/nvme0n1p1  936G  672G  217G  76% /
+
+## Docker
+29.1.3
+
+## Container up al momento dell'inventario
+efestoai-qwen4	efestoai-thor-qwen4:1.1.0	Up 2 hours (healthy)
+xmoney-xmoney-frontend-1	xmoney-xmoney-frontend	Up 7 hours (healthy)
+xmoney-xmoney-backend-1	xmoney-xmoney-backend	Up 7 hours (healthy)
+buildx_buildkit_arm64-odino	moby/buildkit:v0.35.1	Up 2 days
+buildx_buildkit_odino-node	moby/buildkit:buildx-stable-1	Up 2 days
+portainer	portainer/portainer-ce:latest	Up 2 days

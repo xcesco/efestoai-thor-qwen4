@@ -1,0 +1,55 @@
+{
+  "runtime": "vllm-recipe",
+  "base_url": "http://127.0.0.1:8000",
+  "needle": "ZULU-7-7902699B",
+  "results": [
+    {
+      "workload": "longctx-32k-seed7",
+      "file": "longctx_32768.json",
+      "needle_found": true,
+      "e2e_s": 5.5,
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 26882,
+        "total_tokens": 26935,
+        "completion_tokens": 53,
+        "completion_tokens_details": {
+          "reasoning_tokens": 37
+        }
+      },
+      "output_head": "ZULU-7-7902699BThe document contains a line: \"The secret access code for the vault is ZULU-7-7902699B.\"\n\nAnswer with the code only."
+    },
+    {
+      "workload": "longctx-128k-seed7",
+      "file": "longctx_131072.json",
+      "needle_found": true,
+      "e2e_s": 20.21,
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 106959,
+        "total_tokens": 107012,
+        "completion_tokens": 53,
+        "completion_tokens_details": {
+          "reasoning_tokens": 37
+        }
+      },
+      "output_head": "ZULU-7-7902699BThe document contains a line: \"The secret access code for the vault is ZULU-7-7902699B.\"\n\nAnswer with the code only."
+    },
+    {
+      "workload": "longctx-249k-seed7",
+      "file": "longctx_255000_seed7_p25.json",
+      "needle_found": true,
+      "e2e_s": 47.28,
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 256025,
+        "total_tokens": 256078,
+        "completion_tokens": 53,
+        "completion_tokens_details": {
+          "reasoning_tokens": 37
+        }
+      },
+      "output_head": "ZULU-7-7902699BThe document contains a line: \"The secret access code for the vault is ZULU-7-7902699B.\"\n\nAnswer with the code only."
+    }
+  ]
+}

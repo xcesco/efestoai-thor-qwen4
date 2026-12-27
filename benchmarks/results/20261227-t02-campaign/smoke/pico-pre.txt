@@ -1,0 +1,87 @@
+# Smoke PRE-stop servizio produzione (EfestoAI Pico 1.1.0, 8 slot) — 2026-12-27T00:26:18Z
+
+## GET /v1/models
+{
+    "object": "list",
+    "data": [
+        {
+            "id": "qwen4",
+            "display_name": "qwen4",
+            "description": "Qwen4-35B-A3B-NVFP4 on NVIDIA DRIVE Thor (pico-thor, 262K ctx, tools, vision, reasoning)",
+            "object": "model",
+            "created": 1740000000,
+            "owned_by": "pico-thor",
+            "max_model_len": 262144,
+            "root": "qwen4",
+            "capabilities": {
+                "vision": true,
+                "tools": true,
+                "reasoning": true
+            }
+        }
+    ]
+}
+
+## POST /v1/chat/completions (OpenAI-compat, non-streaming)
+{
+    "id": "chatcmpl-4978b913cfe17fa3",
+    "object": "chat.completion",
+    "created": 1798331178,
+    "model": "qwen4",
+    "choices": [
+        {
+            "index": 0,
+            "message": {
+                "role": "assistant",
+                "content": "",
+                "reasoning_content": "The user says \"Di: solo la parola PONG.\" \u2014 Italian for \""
+            },
+            "finish_reason": "length"
+        }
+    ],
+    "usage": {
+        "prompt_tokens": 30,
+        "completion_tokens": 16,
+        "total_tokens": 46,
+        "prompt_tokens_details": {
+            "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+            "reasoning_tokens": 16
+        }
+    },
+    "timings": {
+        "prompt_n": 30,
+        "prompt_ms": 41.95,
+        "prompt_per_second": 715.1,
+        "predicted_n": 16,
+        "predicted_ms": 94.56,
+        "predicted_per_second": 158.6,
+        "cache_n": 0,
+        "verify_steps": 5,
+        "think_loop_trigger": "",
+        "think_tokens_forced_at": 0
+    }
+}
+
+## POST /v1/messages (Anthropic Messages API)
+{
+    "id": "msg_06ff6e1b106e0583",
+    "type": "message",
+    "role": "assistant",
+    "model": "qwen4",
+    "content": [
+        {
+            "type": "thinking",
+            "thinking": "The user says \"Di : solo la parola PONG.\" \u2014 Italian for \""
+        }
+    ],
+    "stop_reason": "max_tokens",
+    "stop_sequence": null,
+    "usage": {
+        "input_tokens": 30,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 0,
+        "output_tokens": 16
+    }
+}

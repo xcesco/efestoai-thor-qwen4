@@ -1,0 +1,86 @@
+# Inventario container vLLM ufficiale qwen4 (PRE-start T02) — 2026-12-27T00:26:06Z
+
+template parsing error: template: :11:23: executing "" at <.HostConfig.MemLimit>: map has no entry for key "MemLimit"
+
+## Compose file (copia, secret mascherati)
+services:
+  qwen4:
+    image: xcesco/vllm-qwen4-thor:2026.12
+    container_name: qwen4
+    platform: linux/arm64
+    runtime: nvidia
+    ipc: host
+    restart: "no"
+    mem_limit: 85g
+    mem_reservation: 65g
+    memswap_limit: 85g
+    cpus: 10.0
+    pull_policy: never
+
+    environment:
+      VLLM_USE_RUST_FRONTEND: "0"
+      VLLM_MARLIN_USE_ATOMIC_ADD: "1"
+      NVIDIA_VISIBLE_DEVICES: all
+      NVIDIA_DRIVER_CAPABILITIES: compute,utility
+      HF_TOKEN: ${HF_TOKEN:-}
+      HF_HOME: /root/.cache/huggingface
+
+    volumes:
+      - huggingface:/root/.cache/huggingface
+      - triton:/root/.triton
+      - flashinfer:/root/.cache/flashinfer
+      - vllm:/root/.cache/vllm
+      - cuda:/root/.nv/ComputeCache
+      - torch:/root/.cache/torch
+
+    ports:
+      - "8000:8000"
+
+    command: >-
+      local-inference-lab/Qwen4-35B-A3B-NVFP4
+      --revision=ec22828e5c35e505b43c195133deb49a97e1c851
+      --tokenizer-revision=ec22828e5c35e505b43c195133deb49a97e1c851
+      --served-model-name=qwen4
+      --host=0.0.0.0
+      --port=8000
+      --trust-remote-code
+      --kernel-config.linear_backend cutlass
+      --moe-backend=humming
+      --engram-config '{"cpu_offload":false,"disk_offload":false}'
+      --attention-config.indexer_kv_dtype fp8
+      --max-model-len=262144
+      --max-num-seqs=4
+      --gpu-memory-utilization=0.70
+      --kv-cache-memory=15032385536
+      --kv-cache-dtype=fp8_e4m3
+      --max-num-batched-tokens=16384
+      --max-cudagraph-capture-size=32
+      --gdn-prefill-backend=cutedsl
+      --enable-prefix-caching
+      --prefix-match-unit=8
+      --enable-mamba-shared-prefix-checkpoint
+      --async-scheduling
+      --tool-call-parser=qwen4
+      --reasoning-parser=qwen4
+      --enable-auto-tool-choice
+      --speculative-config '{"method":"mtp","num_speculative_tokens":3,"index_share_for_mtp_iteration":true}'
+      --api-key "<redacted>"
+
+volumes:
+  huggingface:
+    name: qwen4-huggingface
+
+  triton:
+    name: qwen4-triton
+
+  flashinfer:
+    name: qwen4-flashinfer
+
+  vllm:
+    name: qwen4-vllm
+
+  cuda:
+    name: qwen4-cuda
+
+  torch:
+    name: qwen4-torch

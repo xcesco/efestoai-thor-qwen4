@@ -1,0 +1,15 @@
+2026-12-27T00:26:24Z efestoai-qwen4 docker stop (produzione in pausa; inizio fase vLLM) *
+2026-12-27T00:26:26Z qwen4 docker start (fase vLLM; ready ~00:29:17Z) *
+2026-12-27T02:52:58Z qwen4 docker restart (cold-cache stress prep)
+2026-12-27T02:55:50Z qwen4 docker stop (vLLM phase end)
+2026-12-27T02:55:51Z efestoai-qwen4 docker start (restore begin)
+2026-12-27T02:56:11Z efestoai-qwen4 health=healthy (restore #1; ~20s, cache caldo)
+2026-12-27T03:26:23Z efestoai-qwen4 recreate PICO_MAX_SLOTS=4 (begin)
+2026-12-27T03:26:33Z efestoai-qwen4 recreate PICO_MAX_SLOTS=4 (health=healthy)
+2026-12-27T03:39:02Z efestoai-qwen4 recreate PICO_MAX_SLOTS=8 (begin)
+2026-12-27T03:39:12Z efestoai-qwen4 recreate PICO_MAX_SLOTS=8 (health=healthy)
+
+* Etichette delle prime due righe ricostruite a posteriori (docker inspect
+  StartedAt/health + script di fase); gli timestamp grezzi erano stati
+  registrati senza etichetta all'inizio della campata. Verifica finale
+  (restore #2, 8 slot): inventory/service-efestoai-post2.txt.

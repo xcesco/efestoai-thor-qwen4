@@ -1,0 +1,18 @@
+# restore verification #2 (final, 8 slots) — 2026-12-27T03:39:12Z
+## /v1/models
+{"object":"list","data":[{"id":"qwen4","display_name":"qwen4","description":"Qwen4-35B-A3B-NVFP4 on NVIDIA DRIVE Thor (pico-thor, 262K ctx, tools, vision, reasoning)","object":"model","created":1740000000,"owned_by":"pico-thor","max_model_len":262144,"root":"qwen4","capabilities":{"vision":true,"tools":true,"reasoning":true}}]}
+## openai chat smoke
+content: PICO-RESTORE-OK | finish: stop | usage: {'prompt_tokens': 33, 'completion_tokens': 26, 'total_tokens': 59, 'prompt_tokens_details': {'cached_tokens': 0}, 'completion_tokens_details': {'reasoning_tokens': 17}}
+## anthropic messages smoke
+stop_reason: end_turn | text: ANTHROPIC-RESTORE-OK | usage: {'input_tokens': 35, 'cache_read_input_tokens': 0, 'cache_creation_input_tokens': 0, 'output_tokens': 30}
+## identity
+containerID=c914e531a1faff47a37478ecaeb4f745fb2585a057a0f37c1f72a3e0f524b7df imageID=sha256:e2592c0813f6582b0d103b850735603d712b9fa006b984bf9ab35b1bf46050e8 StartedAt=2026-12-27T03:39:01.619437392Z RestartCount=0 Health=healthy
+efestoai-thor-qwen4@sha256:e2592c0813f6582b0d103b850735603d712b9fa006b984bf9ab35b1bf46050e8
+## env PICO_MAX_SLOTS
+PICO_MAX_SLOTS=8
+PICO_PLE_CACHE_MB=512
+## mounts
+/home/odino/git/pico-qwen4/models -> /models (ro)
+
+## ports
+{"8000/tcp":[{"HostIp":"0.0.0.0","HostPort":"8000"}]}
