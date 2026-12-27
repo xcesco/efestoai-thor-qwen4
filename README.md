@@ -1,5 +1,3 @@
-# EfestoAI — Thor Qwen4
-
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/assets/efestoai-logo-dark.png" />
@@ -7,6 +5,8 @@
     <img src="docs/assets/efestoai-logo.png" alt="EfestoAI logo" width="224" height="224" />
   </picture>
 </p>
+
+# EfestoAI — Thor Qwen4
 
 <p align="center">
   <b>English</b> · <a href="README.it.md">Italiano</a>
@@ -26,9 +26,13 @@ images and both OpenAI and Anthropic APIs.
 
 ## Performance on Jetson AGX Thor
 
-On the same Thor T5000, EfestoAI delivered **+34.1% synthetic throughput,
-+64.3% on SPEED-Bench writing and +70.0% on summarization** at concurrency 1
-compared with the NVIDIA vLLM recipe run locally.
+### 1.1.0 — comparison with NVIDIA vLLM
+
+On 27 December 2026 we compared EfestoAI **1.1.0** (8 slots at C1/C8, 4 at C4) with the NVIDIA
+vLLM recipe on the same Thor T5000. With one request at a time (C1), output
+throughput increased by **34.1%** on the synthetic test, **64.3%** on
+SPEED-Bench writing and **70.0%** on summarization. Percentages use the CSV
+medians before rounding for display in the chart.
 
 ![C1 end-to-end output throughput: synthetic 112.4 vs 83.8 tok/s; writing 128.5 vs 78.2; summarization 145.9 vs 85.8.](docs/assets/benchmark-c1.en.png)
 
@@ -53,47 +57,44 @@ were published in the NVIDIA catalog at the time of the campaign.
 [Reproduce the benchmark](docs/benchmarks-jetson-ai-lab.md) ·
 [CSV/JSON results](reports/jetson-ai-lab-benchmark/data/)
 
-*Note (release 1.2.0):* the figures above come from the 2026-12-27 Jetson AI
-Lab campaign, measured on the **1.1.0** engine. Re-running the same protocol
-on 1.2.0's promoted 20-SM configuration reached **117.7 / 117.8 tok/s** on the
-clean concurrency-1 units (+4.8% over the 112.4 tok/s anchor) — see the 1.2.0
-section below for the window method and the documented exceptions.
-
 ### 1.2.0 — native 20-SM configuration (Epic #30)
 
-The upstream engine defaults are calibrated for the 14-SM DRIVE Thor, while the
-Thor T5000 exposes 20 SM. The 1.2.0 campaign re-measured the kernels on a
-dedicated 20-SM bench, then ran a same-day A/B window with a candidate container
-beside the production service (untouched during the window, shut down after it).
-Verdict on the clean concurrency-1 units: **parity or better** — 255K-context
-TPOT **−11.0% to −12.3%**, C1 output throughput **+10.9%** (TPOT −6.5%), TTFT
-flat (−0.05% to −1.8%, inside the ±2% noise band) and the remaining C1 units
-within ±2.0%. Documented exceptions: 131K TPOT +5.9% (QSA split caveat,
-follow-up QSA S=28) and C4/C8, which measure the slot queue (2 vs 8 slots)
-rather than the configuration. The promoted values are the release defaults
-(`PICO_DF_SPLITS=10`, `PICO_QSA_BSPLITS=10`, `PICO_GDN_OPT_MASK`,
-`PICO_MOE_PCTAS_DN`, `PICO_MOE_WARPS_DN`, `PICO_MOE_M9_TC_CTAS`); the engine
-reads them without a hardware guard, so a Thor with a different SM count must
-re-measure instead of inheriting them.
+T06 compared the configuration tuned for the T5000’s 20 SMs with the
+reference settings calibrated for the 14-SM DRIVE Thor. Median synthetic
+C1 throughput rose from **106.2 to 117.7 tok/s (+10.9%)** against the warmed
+baseline in that test. The two uncontended replicates reached 117.7 and
+117.8 tok/s. The first replicate ran alongside an active agent and reached
+58.4 tok/s. The 112.4 tok/s in the chart comes from the earlier campaign.
+
+Time per output token (TPOT) fell by 6.5% on synthetic C1 and by 11.0–12.3%
+at 255K, but rose by 5.9% at 131,072 tokens. At C4 and C8, queueing due to
+different slot counts (2 vs 8) prevents isolating the effect of tuning.
+
+The release uses `PICO_DF_SPLITS=10`, `PICO_QSA_BSPLITS=10`, `PICO_GDN_OPT_MASK`,
+`PICO_MOE_PCTAS_DN`, `PICO_MOE_WARPS_DN` and `PICO_MOE_M9_TC_CTAS`. The engine
+does not check the SM count. Repeat the measurements on Thor devices with
+a different number of SMs.
 
 [T06 report (English synthesis)](experiments/20sm/docs/report-t06.en.md) ·
 [T06 report (Italian, complete)](experiments/20sm/docs/report-t06.md) ·
 [20-SM kernel bench](experiments/20sm/README.md)
 
-### 1.2.1 — C04 pruned NVIDIA libraries as the default build
+### 1.2.1 — C04 pruning of NVIDIA libraries
 
-1.2.1 ships the **same campaign engine** as 1.2.0 (same patches, same
-promoted knobs) with the **C04 layout** of experiment #14 as the build
-default: cuBLAS and cuBLASLt statically linked and `nvprune`d to
-sm_110/sm_110a, then stripped. The runtime image no longer carries the two
-large cuBLAS shared libraries — only `libcudart.so.13` remains in
-`/usr/local/cuda/lib64`. Footprint: **366 MiB compressed / 0.58 GiB
-extracted** (−30.9% / −24.0% vs the 1.2.0 dynamic-link layout, and within
-0.01% of the 1.1.0 C04 layout). Prune neutrality was proven in experiment
-#14 (±4%) and re-confirmed on the campaign engine by a paired A/B window
-(1.2.1 candidate beside the live 1.2.0, concurrency-1 protocol, three
-replicates, both engines warmed first): all six long-context units within
-±2.4% — numbers in the [release notes](reports/pico-v0.14.0/release-notes-1.2.1.md).
+1.2.1 keeps the 1.2.0 engine and settings. The C04 profile from experiment
+#14 runs `nvprune` on cuBLAS and cuBLASLt for sm_110 and sm_110a, links them
+statically and strips the binary. Only `libcudart.so.13` remains in
+`/usr/local/cuda/lib64`. The image is **366 MiB compressed and 0.58 GiB
+extracted** (−30.9% and −24.0% vs 1.2.0).
+
+In the warmed C1 comparison with 1.2.0, throughput changes across the six
+long-context tests ranged from **−2.4% to +1.9%**. At 255K, TPOT rose by
+11.0%. Median synthetic throughput fell from **85.1 to 52.8 tok/s (−38.0%)**.
+The three 1.2.1 replicates ranged from 52.7 to 100.9 tok/s. With this much
+variation the test cannot isolate the effect of pruning. The
+[release notes](reports/pico-v0.14.0/release-notes-1.2.1.md) list individual
+replicates and discuss the role of DFlash2.
+
 The 1.2.0 dynamic-link layout stays available as a compose build-arg
 override (`LINK_MODE=dynamic PRUNE_CUBLAS=none PRUNE_LT=none`).
 
@@ -225,9 +226,9 @@ and per-slot context usage.
   <img src="docs/assets/efestoai-web-console.webp" alt="Pico Thor web console showing the Qwen4 service on Thor, eight configured slots with one active, decode throughput and cache statistics" width="560" />
 </p>
 
-*Live example captured at 8 configured slots (1 active) — the 1.2.0 cut-over
-runs the service at 4 slots (see the release notes). Not the installer default
-and not a controlled benchmark measurement.*
+*Live session with 8 configured slots and 1 active. The 127.4 tok/s reading
+shows decode speed at that instant. The C1 chart measures end-to-end
+throughput including TTFT. The installer defaults to 4 slots.*
 
 ## Setup from source
 

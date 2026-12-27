@@ -239,7 +239,7 @@ def fig_throughput_speedbench(data: Path, out: Path) -> Path:
         ax.set_title(titles[suite], loc="left", pad=10)
 
     title_legend(fig, "Aggregate output throughput — EfestoAI Pico vs official NVIDIA vLLM recipe",
-                 ["EfestoAI Pico (8 slots)", "NVIDIA vLLM recipe"],
+                 ["EfestoAI Pico (C1/C8: 8 slots, C4: 4)", "NVIDIA vLLM recipe"],
                  [SERIES_EFESTOAI, SERIES_NVIDIA], 2)
     rect_bottom = footer(
         fig,
@@ -290,7 +290,7 @@ def fig_latency(data: Path, out: Path) -> Path:
         ax.set_title(title, loc="left", pad=10)
 
     title_legend(fig, "Latency breakdown — EfestoAI Pico vs official NVIDIA vLLM recipe",
-                 ["EfestoAI Pico (8 slots)", "NVIDIA vLLM recipe"],
+                 ["EfestoAI Pico (C1/C8: 8 slots, C4: 4)", "NVIDIA vLLM recipe"],
                  [SERIES_EFESTOAI, SERIES_NVIDIA], 2)
     rect_bottom = footer(
         fig,
@@ -369,7 +369,7 @@ def fig_longcontext(data: Path, out: Path) -> Path:
         "probe-1 rep1..rep2 + probe-2 rep0..rep2, 5 samples. NVIDIA exposes "
         "no per-request cached_tokens, so its warm rows are inferred from the "
         "TTFT collapse, not observed. The 8-slot EfestoAI profile is plotted: "
-        "the 4-slot profile is within 1% of it at every size "
+        "warm throughput with 4 slots differs by less than 1% at each size "
         "(table-longcontext.csv). Concurrency 1 only.", W, H)
     fig.tight_layout(rect=(0, rect_bottom, 1, 1))
     p = out / "fig-longcontext.png"

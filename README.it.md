@@ -1,5 +1,3 @@
-# EfestoAI — Thor Qwen4
-
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/assets/efestoai-logo-dark.png" />
@@ -7,6 +5,8 @@
     <img src="docs/assets/efestoai-logo.png" alt="EfestoAI logo" width="224" height="224" />
   </picture>
 </p>
+
+# EfestoAI — Thor Qwen4
 
 <p align="center">
   <a href="README.md">English</a> · <b>Italiano</b>
@@ -26,9 +26,13 @@ il supporto a contesti lunghi, immagini e API OpenAI e Anthropic.
 
 ## Prestazioni su Jetson AGX Thor
 
-Sullo stesso Thor T5000, EfestoAI ha ottenuto **+34,1% nel throughput sintetico,
-+64,3% in SPEED-Bench writing e +70,0% in summarization** a concorrenza 1
-rispetto alla ricetta NVIDIA vLLM eseguita localmente.
+### 1.1.0 — confronto con NVIDIA vLLM
+
+Il 27 dicembre 2026 abbiamo confrontato EfestoAI **1.1.0** (8 slot a C1/C8, 4 a C4) con la
+ricetta NVIDIA vLLM eseguita sullo stesso Thor T5000. Con una richiesta
+alla volta (C1), il throughput di output è aumentato del **34,1%** nel test
+sintetico, del **64,3%** nella scrittura e del **70,0%** nella sintesi.
+Le percentuali usano le mediane dei CSV prima dell’arrotondamento nel grafico.
 
 ![Throughput end-to-end C1: sintetico 112,4 vs 83,8 tok/s; scrittura 128,5 vs 78,2; sintesi 145,9 vs 85,8.](docs/assets/benchmark-c1.it.png)
 
@@ -54,49 +58,46 @@ Al momento della campagna non erano pubblicati risultati Qwen4 nel catalogo NVID
 [Riprodurre i benchmark](docs/benchmarks-jetson-ai-lab.it.md) ·
 [Risultati CSV/JSON](reports/jetson-ai-lab-benchmark/data/)
 
-*Nota (release 1.2.0):* i numeri sopra vengono dalla campagna Jetson AI Lab
-del 2026-12-27, misurata sul motore **1.1.0**. Rifacendo lo stesso protocollo
-sulla configurazione promossa a 20 SM della 1.2.0 si arriva a **117,7 /
-117,8 tok/s** sulle unità C1 pulite (+4,8% rispetto all'ancora da 112,4
-tok/s): metodo della finestra ed eccezioni documentate nella sezione 1.2.0
-qui sotto.
-
 ### 1.2.0 — configurazione nativa a 20 SM (Epic #30)
 
-I default del motore upstream sono calibrati per la Thor DRIVE a 14 SM, mentre
-la Thor T5000 espone 20 SM. La campagna 1.2.0 ha rimisurato i kernel su un
-banco dedicato a 20 SM, poi ha eseguito una finestra A/B nello stesso giorno
-con un container candidato accanto al servizio in produzione (intatto durante
-la finestra, spento al termine). Verdetto sulle unità C1 pulite: **parità o
-meglio** — TPOT a contesto 255K **−11,0% / −12,3%**, throughput di output C1
-**+10,9%** (TPOT −6,5%), TTFT invariato (−0,05% / −1,8%, dentro la banda di
-rumore ±2%) e le altre unità C1 entro ±2,0%. Eccezioni documentate: TPOT a
-131K +5,9% (caveat sugli split QSA, follow-up QSA S=28) e C4/C8, che misurano
-la coda degli slot (2 contro 8) e non la configurazione. I valori promossi sono
-i default della release (`PICO_DF_SPLITS=10`, `PICO_QSA_BSPLITS=10`,
-`PICO_GDN_OPT_MASK`, `PICO_MOE_PCTAS_DN`, `PICO_MOE_WARPS_DN`,
-`PICO_MOE_M9_TC_CTAS`); il motore li legge senza guard hardware, quindi una
-Thor con un numero di SM diverso deve rimisurare invece di ereditarli.
+Il test T06 ha confrontato la configurazione per i 20 SM del T5000 con
+quella di riferimento calibrata per i 14 SM di DRIVE Thor. Nel test sintetico
+C1 la mediana è salita da **106,2 a 117,7 tok/s (+10,9%)** rispetto alla
+baseline preriscaldata dello stesso test. Le due repliche senza interferenze
+hanno raggiunto 117,7 e 117,8 tok/s. La prima, con un agente in esecuzione,
+si è fermata a 58,4 tok/s. Il valore di 112,4 tok/s nel grafico appartiene
+alla campagna precedente.
+
+Il tempo per token di output (TPOT) è diminuito del 6,5% nel test sintetico
+C1 e dell’11,0–12,3% a 255K, mentre a 131.072 token è aumentato del 5,9%.
+A C4 e C8 le code dovute ai diversi slot disponibili (2 contro 8) impediscono
+di isolare l’effetto delle ottimizzazioni.
+
+La release usa `PICO_DF_SPLITS=10`, `PICO_QSA_BSPLITS=10`, `PICO_GDN_OPT_MASK`,
+`PICO_MOE_PCTAS_DN`, `PICO_MOE_WARPS_DN` e `PICO_MOE_M9_TC_CTAS`. Il motore
+non verifica il numero di SM. Su Thor con un numero diverso di SM occorre
+ripetere le misure.
 
 [Report T06 (sintesi inglese)](experiments/20sm/docs/report-t06.en.md) ·
 [Report T06 (italiano, completo)](experiments/20sm/docs/report-t06.md) ·
 [Banco kernel 20 SM](experiments/20sm/README.md)
 
-### 1.2.1 — librerie NVIDIA potate C04 come build di default
+### 1.2.1 — pruning C04 delle librerie NVIDIA
 
-La 1.2.1 monta lo **stesso motore della campagna** della 1.2.0 (stessi
-patch, stessi knob promossi) con il **layout C04** dell'esperimento #14
-come default di build: cuBLAS e cuBLASLt linkati staticamente e `nvprune`
-su sm_110/sm_110a, poi strippati. L'immagine runtime non contiene più le
-due grandi shared library cuBLAS — in `/usr/local/cuda/lib64` resta solo
-`libcudart.so.13`. Footprint: **366 MiB compressi / 0,58 GiB estratti**
-(−30,9% / −24,0% rispetto al layout dynamic-link della 1.2.0 e entro lo
-0,01% dal layout C04 della 1.1.0). La neutralità prestazionale del prune
-era già dimostrata nell'esperimento #14 (±4%) ed è stata riconfermata sul
-motore della campagna da una finestra A/B accoppiata (candidato 1.2.1
-accanto al live 1.2.0, protocollo a concorrenza 1, tre repliche, entrambi
-i motori riscaldati prima della misura): tutte e sei le unità long-context
-entro ±2,4% — numeri nelle [note della release](reports/pico-v0.14.0/release-notes-1.2.1.md).
+La 1.2.1 mantiene il motore e le impostazioni della 1.2.0. Il profilo C04
+dell’esperimento #14 applica `nvprune` a cuBLAS e cuBLASLt per sm_110 e
+sm_110a, le collega staticamente e rimuove i simboli superflui. In
+`/usr/local/cuda/lib64` resta solo `libcudart.so.13`. L’immagine occupa
+**366 MiB compressa e 0,58 GiB estratta** (−30,9% e −24,0% rispetto alla 1.2.0).
+
+Nel confronto C1 con la 1.2.0 a motori preriscaldati, il throughput sui sei
+test a contesto lungo è variato dal **−2,4% al +1,9%**. A 255K il TPOT è
+aumentato dell’11,0%. Nel test sintetico la mediana è scesa da **85,1 a
+52,8 tok/s (−38,0%)**. Le tre repliche della 1.2.1 variavano da 52,7 a
+100,9 tok/s. Con questa variabilità il test non isola l’effetto del pruning.
+Le [note della release](reports/pico-v0.14.0/release-notes-1.2.1.md)
+riportano i valori per replica e discutono il ruolo di DFlash2.
+
 Il layout dynamic-link della 1.2.0 resta disponibile come override degli
 build-arg del compose (`LINK_MODE=dynamic PRUNE_CUBLAS=none PRUNE_LT=none`).
 
@@ -230,10 +231,10 @@ temperatura e utilizzo del contesto per slot.
   <img src="docs/assets/efestoai-web-console.webp" alt="Console web di Pico Thor con il servizio Qwen4 su Thor, otto slot configurati (uno attivo), velocità di decode e statistiche della cache" width="560" />
 </p>
 
-*Esempio operativo catturato con 8 slot configurati (1 attivo): il cut-over
-della 1.2.0 esegue il servizio a 4 slot (vedi le note della release). Non è la
-configurazione predefinita dell'installer né una misura di benchmark
-controllata.*
+*Schermata di una sessione con 8 slot configurati e 1 attivo. I 127,4 tok/s
+indicano la velocità di decodifica in quell’istante. Il grafico C1 misura
+invece il throughput end-to-end, incluso il TTFT. L’installer usa 4 slot
+per impostazione predefinita.*
 
 ## Installazione da sorgente
 
