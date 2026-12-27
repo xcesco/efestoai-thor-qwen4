@@ -1,0 +1,22 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-7.4.4, pluggy-1.4.0 -- /usr/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/odino/git/wt-epic26/t01
+plugins: anyio-4.16.0
+collecting ... collected 13 items
+
+tests/jetson-bench/test_jetson_bench.py::test_variable_chunks_tokens_come_from_usage PASSED [  7%]
+tests/jetson-bench/test_jetson_bench.py::test_tpot_and_ttft_defined PASSED [ 15%]
+tests/jetson-bench/test_jetson_bench.py::test_http_error_recorded PASSED [ 23%]
+tests/jetson-bench/test_jetson_bench.py::test_timeout_error_recorded PASSED [ 30%]
+tests/jetson-bench/test_jetson_bench.py::test_auth_required_and_key_sent PASSED [ 38%]
+tests/jetson-bench/test_jetson_bench.py::test_usage_missing_not_counted_as_tokens PASSED [ 46%]
+tests/jetson-bench/test_jetson_bench.py::test_percentiles_known_values PASSED [ 53%]
+tests/jetson-bench/test_jetson_bench.py::test_concurrency_continuous_arrivals PASSED [ 61%]
+tests/jetson-bench/test_jetson_bench.py::test_resume_skips_completed_units PASSED [ 69%]
+tests/jetson-bench/test_jetson_bench.py::test_force_reruns PASSED        [ 76%]
+tests/jetson-bench/test_jetson_bench.py::test_throughput_prompt_generator_determinism PASSED [ 84%]
+tests/jetson-bench/test_jetson_bench.py::test_freeze_speedbench_script PASSED [ 92%]
+tests/jetson-bench/test_jetson_bench.py::test_longctx_workload_resolver PASSED [100%]
+
+============================== 13 passed in 1.80s ==============================
