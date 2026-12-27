@@ -25,7 +25,6 @@ import json
 import re
 import statistics
 import sys
-from datetime import datetime, timezone
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
@@ -1000,9 +999,15 @@ def main() -> int:
     counts = {"PASS": 0, "FAIL": 0, "INFO": 0}
     for c in CHECKS:
         counts[c["status"]] += 1
+    # Deterministic provenance: the export must be byte-stable across re-runs,
+    # so the timestamp comes from the campaign (latest finished_utc), not the
+    # wall clock.
+    finished = sorted(
+        (canonical[rid]["summary"].get("finished_utc") or ""
+         for rid in canonical), reverse=True)
     (out / "reconciliation.json").write_text(json.dumps({
         "campaign": camp.name,
-        "generated_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        "source_finished_utc": finished[0] if finished and finished[0] else None,
         "generator": "scripts/jetson-bench-report-data.py",
         "canonical_runs": list(SIDES),
         "negative_runs_kept_for_provenance": NEGATIVE_RUNS,

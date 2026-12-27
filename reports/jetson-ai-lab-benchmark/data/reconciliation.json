@@ -1,6 +1,6 @@
 {
   "campaign": "20261227-t02-campaign",
-  "generated_utc": "2026-12-27T04:07:51+00:00",
+  "source_finished_utc": "2026-12-27T03:38:09+00:00",
   "generator": "scripts/jetson-bench-report-data.py",
   "canonical_runs": [
     "vllm-recipe-r3",

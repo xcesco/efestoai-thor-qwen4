@@ -139,6 +139,11 @@ python3 -I scripts/jetson-bench-report-data.py       # writes reports/jetson-ai-
 python3 -I scripts/jetson-bench-report-figures.py    # writes reports/jetson-ai-lab-benchmark/figures/
 ```
 
+Both scripts are deterministic: on the same campaign they write byte-identical
+files, so a regeneration that leaves `git status` clean means nothing drifted.
+(The reconciliation provenance timestamp is read from the campaign's
+`finished_utc`, not from the wall clock.)
+
 - `scripts/jetson-bench-report-data.py` reconciles the raw campaign against
   the aggregate matrix (checks R1–R8), recomputes every delta, dispersion,
   ratio and resource peak from the raw JSONL / manifests / tegrastats logs,
