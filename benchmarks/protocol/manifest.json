@@ -1,8 +1,8 @@
 {
   "schema": 1,
   "name": "jetson-ai-lab-protocol-T01",
-  "generated_utc": "2026-12-27T00:32:26+00:00",
-  "git_commit": "354312c0b354269cceb399ad728c2ad12bef4ce4",
+  "generated_utc": "2026-12-27T00:32:51+00:00",
+  "git_commit": "8202b57a651fb85f973b89c0505e93ddfafbe27f",
   "client": "benchmarks/runner/jetson_bench.py",
   "launcher": "scripts/run-jetson-bench.sh",
   "repeatable_commands": {
@@ -71,8 +71,8 @@
       "bytes": 2237
     },
     "tests/jetson-bench/test_jetson_bench.py": {
-      "sha256": "7b00e0aec926565d6f6c5c4e3419891b6e37efe982351f1b7461d8b68547ea6a",
-      "bytes": 16600
+      "sha256": "0c8f82a706523b63a7fca1aab5a8bbd1b9660bc80835ebb58aee25ed6af60721",
+      "bytes": 16984
     }
   }
 }
