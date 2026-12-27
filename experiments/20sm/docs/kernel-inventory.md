@@ -83,6 +83,35 @@ calibrare GU e DN separatamente poi combinare; 1 vs 2 warp/CTA via
 `PICO_MOE_WARPS`; queue dinamica via `PICO_MOE_DYNQ`; `PICO_MOE_PERSIST`,
 `PICO_MOE_CS`, `PICO_MOE_DECODE_V8`, `PICO_MOE_FORCE_MT`, `PICO_MOE_GRP_HEUR*`.
 
+**Esito T03** (2026-12-27, `lab_moe.cu`; decode reps=31 — canonici
+`results/20261227T120537Z-moe` + `…120916Z-moe`; prefill reps=15 — canonici
+`…122330Z-moe` + `…122503Z-moe`, zero righe cv!):
+- **Decode**: DN **P=400** (20×20) vs default 336: −8.4…−8.9% (T=16),
+  −10.2…−10.9% (T=64), riproducibile su entrambi i run; T=8 −8.4…−9.9%
+  (cv! in un run). GU neutro (±1.5% su tutti i P) → resta 336; P=280 debole
+  (−2.6…−3.6%), P=480 −4.4…−7.6%. In coppia GU336+DN400 (w1) solo
+  −1.9…−4.1% (l'overlap GU/DN erode il guadagno del solo DN); **DN a 2 warp**
+  (nuovo `PICO_MOE_WARPS_DN` del patch isolato) con GU 336 w1: T=64
+  −6.1…−6.7% riproducibile (≥5%), T=16 −4.1…−5.8% borderline, T=8 ~−2%.
+  Tutte le varianti bit-exact; no-dynq peggiore (dynQ confermata); T=1
+  inutilizzabile (kernel 30–60 µs, contaminazione del servizio live).
+- **Prefill mode 9** (modo effettivo: cublasLt 130401 ≥ 130400): routing
+  sintetico → **n_small=256, n_large=0** a tutti i T (soglia ibrida 96 righe
+  mai superata; il grouped cuBLASLt resta inattivo, l'overlap è con lo
+  shared expert). tc05 small experts 12/14/16/18/20 CTA × overlap (timing 0)
+  vs seriale (timing 2): **18–20 CTA in overlap** battono il default
+  (12 CTA early-overlap) di −5.7…−8.9% (T=1024) e −13.7…−16.6% (T=2048),
+  monotono in P e riproducibile; T=256 neutro (banda ±5–9%, segno non
+  riproducibile). La seriale auto (14 CTA) è già −4…−6% vs il default ma a
+  20 CTA overlap e seriale convergono (≈2.64 ms, T=2048): conta il numero di
+  CTA tc05, non l'overlap. Subprof T=2048 (burst 20 call, shared; il print
+  upstream moltiplica ×40): auto-ov 3.25 → 16-ov 2.92 → 20-ov 2.85 ms/call.
+- **Candidati**: decode `PICO_MOE_PCTAS_DN=400` (env v0.14.0) e/o
+  `PICO_MOE_WARPS_DN=2` (patch); prefill `PICO_MOE_M9_TC_CTAS=20` (nuovo env
+  del patch isolato; precedenza global lab > env > auto, default = auto
+  v0.14.0). Il patch espone inoltre `g_moe_m9_n_small/n_large/large_rows`
+  (cattura per il report) e il contatore subprof `% 20` per i burst del banco.
+
 ### 3.3 LM Head (`dense.cu`)
 
 - `kLmPersistBlocks = 56` (dense.cu:1727) — commento: "4.0 exact waves on

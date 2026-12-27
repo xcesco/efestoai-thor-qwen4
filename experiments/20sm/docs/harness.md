@@ -17,8 +17,8 @@ experiments/20sm/
   Makefile            build: *.o upstream (dense, hc4) + binari lab
   lab/lab_util.cuh    nucleo di misura (riusato da tutti i lab)
   lab/lab_df2.cu      banco DFlash2 (T04, già attivo: smoke T01)
-  lab/lab_gdn.cu      banco GDN            (T02 — da scrivere)
-  lab/lab_moe.cu      banco MoE            (T03 — da scrivere)
+  lab/lab_gdn.cu      banco GDN            (T02 — attivo)
+  lab/lab_moe.cu      banco MoE            (T03 — attivo)
   lab/lab_qsa.cu      banco QSA            (T04 — da scrivere)
   lab/lab_lm.cu       banco LM Head        (T04 — da scrivere)
   runner/run_lab.sh   runner con lock GPU e monitoraggio servizio
@@ -94,7 +94,7 @@ experiments/20sm/
 | Banco | Issue | Firma d'ingresso (dal codice upstream) | Knob da barrare |
 |---|---|---|---|
 | `lab_gdn.cu` | #32 | `run_gdn_chunk64_tiled(...)` (gdn.cu:9216+) con conv_w=nullptr | `PICO_GDN_OPT_MASK` 240674623 (wave1_2p5, 14 CTA) vs 240150335 (V2, 32 CTA); contesti 8K–256K via multi-chunk |
-| `lab_moe.cu` | #34 | `k_moe_nvfp4_gate_up/down_nosmem_v8_persist` (moe_nvfp4.cu:3210+) | `PICO_MOE_PCTAS_GU/DN` 280/336/400/480; GU e DN separatamente poi insieme; small experts 12–20 |
+| `lab_moe.cu` | #34 | `k_moe_nvfp4_gate_up/down_nosmem_v8_persist` (moe_nvfp4.cu:3210+); prefill: `run_moe_prefill_tcgen05_nvfp4` mode 9 | `PICO_MOE_PCTAS_GU/DN` 280/336/400/480 + `PICO_MOE_WARPS_DN`; stage prefill `--prefill --pt 256,1024,2048 --pfctas 12,14,16,18,20` (router+topk preparati dal banco come in moe_forward; knob `g_moe_m9_*` in-process e `PICO_MOE_M9_TC_CTAS`) |
 | `lab_qsa.cu` | #33 | path split t1 (qsa.cu:7701) e `PICO_QSA_VER_SPLITS` (qsa.cu:20880) | `kQsaSplits` 14→20; `kQsaSplitsT1` 28→40 (con coerenza whitelist/scratch) |
 | `lab_lm.cu` | #33 | `k_fp8_lmhead_mma_n128<MT,EPI>` via `kLmPersistBlocks` (dense.cu:1727) | 56 vs 60/80 (stride+buffer+merge coerenti) |
 
