@@ -69,12 +69,21 @@ class MockHandler(BaseHTTPRequestHandler):
 
         if mode == "reasoning_field":
             # vLLM-style streaming: reasoning under delta.reasoning
-            send({"choices": [{"delta": {"reasoning": "think"}, "index": 0,
-                               "finish_reason": None}]})
-            send({"choices": [{"delta": {"content": "ans"}, "index": 0,
-                               "finish_reason": "stop"}]})
-            send({"choices": [], "usage": {"prompt_tokens": 3,
-                                           "completion_tokens": 5}})
+            # (written inline: the `send` helper is defined further down)
+            self.send_response(200)
+            self.send_header("Content-Type", "text/event-stream")
+            self.end_headers()
+            for obj in (
+                {"choices": [{"delta": {"reasoning": "think"}, "index": 0,
+                             "finish_reason": None}]},
+                {"choices": [{"delta": {"content": "ans"}, "index": 0,
+                             "finish_reason": "stop"}]},
+                {"choices": [], "usage": {"prompt_tokens": 3,
+                                          "completion_tokens": 5}},
+            ):
+                self.wfile.write(b"data: " + json.dumps(obj).encode()
+                                 + b"\n\n")
+            self.wfile.flush()
             self.wfile.write(b"data: [DONE]\n\n")
             return
 
