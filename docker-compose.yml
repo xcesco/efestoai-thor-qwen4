@@ -70,19 +70,23 @@ services:
         PICO_REF: ${PICO_REF:-epic30/lab}
         PICO_SHA: ${PICO_SHA:-638188b41d0108b286f6a3a7b4ed4fc2a51db966}
         BUILD_SHA: ${BUILD_SHA:-unknown}
-        IMAGE_VERSION: ${IMAGE_VERSION:-1.2.0}
-        # C04 pruning knobs (experiment #14; default = dynamic unpruned):
-        # LINK_MODE=static PRUNE_CUBLAS=sm110 PRUNE_LT=sm110 -> 1.0.1 layout.
-        LINK_MODE: ${LINK_MODE:-dynamic}
-        PRUNE_CUBLAS: ${PRUNE_CUBLAS:-none}
-        PRUNE_LT: ${PRUNE_LT:-none}
-    # Default image = the current stable release 1.2.0 (Pico v0.14.0 + the
-    # Epic #30 campaign patches; "mettilo sempre come 1.2.0" — a bare
-    # checkout runs the stable release without a .env). EFESTOAI_IMAGE /
-    # PICO_IMAGE select an alternative image (e.g. the 1.1.0/1.0.1 rollback
-    # tags, both kept locally and on Docker Hub) without editing this file.
+        IMAGE_VERSION: ${IMAGE_VERSION:-1.2.1}
+        # C04 pruning knobs (experiment #14): DEFAULT SINCE 1.2.1 = the C04
+        # candidate itself — static link + nvprune sm_110/sm_110a on cuBLAS and
+        # cuBLASLt (the 1.0.1/1.1.0 layout, now on the campaign engine). The
+        # 1.2.0 layout (dynamic, unpruned: 530 MiB / 0.77 GiB) is one override
+        # away: LINK_MODE=dynamic PRUNE_CUBLAS=none PRUNE_LT=none.
+        LINK_MODE: ${LINK_MODE:-static}
+        PRUNE_CUBLAS: ${PRUNE_CUBLAS:-sm110}
+        PRUNE_LT: ${PRUNE_LT:-sm110}
+    # Default image = the current stable release 1.2.1 (Pico v0.14.0 + the
+    # Epic #30 campaign patches, C04 pruned layout; the 1.2.0 directive was
+    # "mettilo sempre come <release>" — a bare checkout runs the stable
+    # release without a .env). EFESTOAI_IMAGE / PICO_IMAGE select an
+    # alternative image (e.g. the 1.2.0/1.1.0/1.0.1 rollback tags, all kept
+    # locally and on Docker Hub) without editing this file.
     # Install.sh-generated installs pin repo@digest instead.
-    image: ${EFESTOAI_IMAGE:-${PICO_IMAGE:-efestoai-thor-qwen4:1.2.0}}
+    image: ${EFESTOAI_IMAGE:-${PICO_IMAGE:-efestoai-thor-qwen4:1.2.1}}
     container_name: ${EFESTOAI_CONTAINER_NAME:-${PICO_CONTAINER_NAME:-efestoai-qwen4}}
     restart: unless-stopped
     ports:

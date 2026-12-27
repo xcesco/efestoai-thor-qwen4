@@ -2,7 +2,8 @@
 #
 # Targets:
 #   builder   — CUDA toolkit (ARG CUDA_VERSION, default 13.5.1) + g++ C++20, compiles pico-qwen4 for sm_110a
-#   runtime   — minimal runtime: binary + CUDA runtime libs (cudart/cublas/cublasLt) + web UI
+#   runtime   — minimal runtime: engine binary (cublas/cuBLASLt statically
+#               linked since 1.2.1, experiment #14 C04) + libcudart + web UI
 #               (NO Python, NO PyTorch; driver libs come from the host via nvidia-container-toolkit)
 #   benchmark — Python + HTTP/bench tooling (Python allowed HERE ONLY, never in engine runtime)
 #
@@ -24,12 +25,16 @@ ARG CUDA_VERSION=13.5.1
 ARG UBUNTU_TAG=24.04
 
 # --- EXPERIMENT #14: cuBLAS/cuBLASLt specialization -----------------------
-# LINK_MODE=dynamic (default — production B00 layout) | static
-# PRUNE_CUBLAS / PRUNE_LT = none | sm110 (nvprune -> sm_110 + sm_110a cubins;
-# only meaningful in static mode: nvprune accepts static libs, not .so).
-ARG LINK_MODE=dynamic
-ARG PRUNE_CUBLAS=none
-ARG PRUNE_LT=none
+# LINK_MODE=static (default since 1.2.1: the C04 candidate of experiment #14 —
+# cuBLAS/cuBLASLt linked INTO the engine binary) | dynamic (the 1.2.0 B00
+# layout: libcudart + libcublas + libcublasLt as .so in the runtime).
+# PRUNE_CUBLAS / PRUNE_LT = sm110 (default since 1.2.1: nvprune keeps only the
+# sm_110 + sm_110a cubins Thor needs) | none; meaningful in static mode only
+# (nvprune accepts static libs, not .so). The 1.2.0 layout is one override away:
+#   LINK_MODE=dynamic PRUNE_CUBLAS=none PRUNE_LT=none
+ARG LINK_MODE=static
+ARG PRUNE_CUBLAS=sm110
+ARG PRUNE_LT=sm110
 # Pinned base-image digests (T11, verified 2026-12-23 by scripts/verify-pins.sh:
 # multi-arch manifest digests resolved with `docker buildx imagetools inspect`).
 # NOTE: when overriding CUDA_VERSION, also override CUDA_IMAGE_DIGEST /
@@ -157,7 +162,7 @@ RUN cd upstream/pico-thor-qwen4 \
 # so the object cache (the make layer above) stays valid across console edits.
 # The COPY lives here (not at the top of the builder) for the same reason.
 COPY patches/jetson-thor patches/jetson-thor
-ARG IMAGE_VERSION=1.1.0
+ARG IMAGE_VERSION=1.2.1
 RUN cd upstream/pico-thor-qwen4 \
     && for p in /src/patches/jetson-thor/*.patch; do \
          [ -e "$p" ] || continue; \
@@ -210,7 +215,7 @@ ENV LD_LIBRARY_PATH=/usr/local/cuda/lib64 \
 ARG PICO_REF=epic30/lab
 ARG PICO_SHA=638188b41d0108b286f6a3a7b4ed4fc2a51db966
 ARG BUILD_SHA=unknown
-ARG IMAGE_VERSION=1.2.0
+ARG IMAGE_VERSION=1.2.1
 LABEL org.opencontainers.image.title="efestoai-thor-qwen4" \
       org.opencontainers.image.description="Pico Qwen4 35B-A3B inference engine — containerized port for NVIDIA Jetson AGX Thor (upstream pico-thor-qwen4)" \
       org.opencontainers.image.licenses="MIT" \
