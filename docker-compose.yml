@@ -122,6 +122,9 @@ services:
       PICO_ALIAS: ${PICO_ALIAS:-qwen4}
       # Engine configuration. T02 (issue #24): PICO_MAX_SLOTS default 8 -> 4
       # (epic #21 candidate default; the entrypoint default is already 4).
+      # Release 1.2.0 (cut-over 2026-12-27): 4 is the default in Compose, in
+      # the entrypoint, in install.sh and in the live .env — slots are parallel
+      # KV contexts (~3.1 GiB each at 262144 fp8 => 12.50 GiB of arena).
       # Validated options: 1 / 2 / 4 / 8 — the 1.0.x production preset
       # (campaign 7U: 322.0 tok/s aggregate at 8 slots, 44.35 GiB GPU-subtotal
       # incl. weights) stays available as a .env override: PICO_MAX_SLOTS=8.

@@ -232,10 +232,13 @@ make models-check
 ```
 
 Controlla `.env` e configura una `PICO_API_KEY` privata e casuale
-(generala con `openssl rand -hex 32`). Imposta `PICO_MAX_SLOTS=4` per
-allinearti all'installer; il profilo di riferimento da sorgente usa 8 slot.
-Il Compose da sorgente ascolta su localhost per default; imposta
-esplicitamente `EFESTOAI_BIND=0.0.0.0` e una chiave robusta per l'accesso LAN.
+(generala con `openssl rand -hex 32`). `PICO_MAX_SLOTS=4` è il default di
+Compose, dell'entrypoint e dell'installer: uno slot è un contesto KV in
+parallelo (~3.1 GiB l'uno a 256K fp8, quindi 4 slot riservano 12.50 GiB).
+Il preset validato da 8 slot della 1.0.x resta disponibile come override nel
+`.env` (`PICO_MAX_SLOTS=8`). Il Compose da sorgente ascolta su localhost per
+default; imposta esplicitamente `EFESTOAI_BIND=0.0.0.0` e una chiave robusta
+per l'accesso LAN.
 
 ```bash
 make up

@@ -226,10 +226,12 @@ make models-check
 ```
 
 Review `.env` and configure a private random `PICO_API_KEY` (generate one
-with `openssl rand -hex 32`). Set `PICO_MAX_SLOTS=4` to match the installer
-default; the source reference profile uses 8 slots. Source Compose defaults
-to localhost; set `EFESTOAI_BIND=0.0.0.0` and a strong key deliberately
-if LAN access is needed.
+with `openssl rand -hex 32`). `PICO_MAX_SLOTS=4` is the default in Compose,
+in the entrypoint and in the installer: a slot is a parallel KV context
+(~3.1 GiB each at 256K fp8, so 4 slots reserve 12.50 GiB). The validated
+8-slot 1.0.x preset stays available as a `.env` override
+(`PICO_MAX_SLOTS=8`). Source Compose defaults to localhost; set
+`EFESTOAI_BIND=0.0.0.0` and a strong key deliberately if LAN access is needed.
 
 ```bash
 make up

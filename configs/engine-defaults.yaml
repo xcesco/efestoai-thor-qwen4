@@ -1,14 +1,16 @@
 # efestoai-thor-qwen4 — engine configuration defaults
 # These values are consumed by docker-compose.yml / scripts via environment
 # variables (see .env.example). Kept as documentation of the validated profile.
-# Aligned to the PRODUCTION preset (T02, 2026-12-23): the default profile of
-# `make up` — fp8 dense/KV, 8 slots x 262144 ctx, DFlash2-Agent drafter,
-# uncensored abliteration LoRA, vision on, service on port 8000
-# (docs/config-production-20261221.md; campaign 7U evidence in
+# Aligned to the CURRENT default (release 1.2.0, Epic #30, cut-over 2026-12-27):
+# the default profile of `make up` — Pico v0.14.0 + the 20-SM campaign patches,
+# fp8 dense/KV, 4 slots x 262144 ctx, DFlash2-Agent drafter, LoRA-free rank-2
+# abliteration subspace, vision on, service on port 8000. The historical 8-slot
+# 1.0.x "production" preset is documented in
+# docs/config-production-20261221.md (campaign 7U evidence in
 # benchmarks/results/7u-20261221/u-fp8-8slot/).
 
 profile: jetson-thor-t5000-default
-upstream_ref: v0.12.0 (6b747da37d307580f82c409b106fa0ce4ee23f9a)
+upstream_ref: v0.14.0 + 4 campaign patches (epic30/lab @ 638188b41d0108b286f6a3a7b4ed4fc2a51db966; baseline v0.14.0 = 5a127b9)
 
 model:
   dir: models/Qwen4-35B-A3B-NVFP4
@@ -25,9 +27,13 @@ drafter:
   # Alternative (original): RadixArk/Qwen4-35B-A3B-Dflash2 rev 162f0a55c9d0649a91eaf7d4514df15f6c5c95c8
 
 lora:
-  dir: models/Qwen4-35B-A3B-Uncensored-LoRA   # abliteration LoRA (rank-2, 26 layers 8-33);
-                                              # loaded by the production/uncensored profiles
-                                              # (PICO_LORA_DIR); standard profile: none.
+  dir: models/Qwen4-35B-A3B-Uncensored-LoRA   # abliteration LoRA (rank-2, 26 layers 8-33) —
+                                              # RETIRED by the v0.14 engine (--lora removed):
+                                              # the rank-2 orthogonal subspace file
+                                              # qwen4-abliteration_edit.safetensors (421 KiB)
+                                              # replaces it. The checkpoint stays on disk for
+                                              # rollback; a legacy PICO_LORA_DIR still works but
+                                              # the entrypoint warns and ignores it.
 
 # Vision tower: compiled in the binary, ON by default (ViT 27L bf16 + merger,
 # 851.8 MiB; C++ preprocessing in vision_prep.cpp — no ffmpeg/PyTorch needed).
@@ -37,9 +43,14 @@ lora:
 engine:
   dense_dtype: fp8        # lossless-on-NVFP4 defaults upstream; do NOT change without parity tests
   kv_dtype: fp8
-  max_slots: 8            # production preset (campaign 7U: 322.0 tok/s aggregate at 8 concurrent
-                          # sessions — project record); max supported 8. The `production` compose
-                          # profile pins 8/fp8/fp8 regardless of .env (reproducible reference).
+  max_slots: 4            # current default since the 1.2.0 cut-over (2026-12-27; also the
+                          # compose default, the entrypoint default and install.sh DEF_SLOTS).
+                          # Slots = parallel KV contexts: ~3.1 GiB each at 262144 fp8 on the
+                          # 122.74 GiB unified memory => 12.50 GiB of arena at 4 slots.
+                          # Validated options: 1 / 2 / 4 / 8. The 8-slot 1.0.x "production"
+                          # preset (campaign 7U: 322.0 tok/s aggregate at 8 concurrent sessions
+                          # — project record; 23.01 GiB arena) stays a .env override:
+                          # PICO_MAX_SLOTS=8.
   max_context: 262144     # 256K tokens per sequence (engine native default)
   kv_ram_cache_gb: 0      # L2 RAM prefix cache: off by default (enable per DEPLOY_AGENT guidance after baseline)
   ple_cache_mb: 512       # PICO_PLE_CACHE_MB — PLE userspace cache in HOST RAM (safetensors.cpp,
