@@ -85,6 +85,19 @@ migliori sono prefill/TTFT. Sette candidati sotto feature flag con
 rilevamento hardware a runtime e fallback upstream; nessun default promosso
 senza finestra A/B full-model autorizzata (§6 del report).
 
+## T06 — A/B full-model: candidate vs live (finestra autorizzata)
+
+Finestra di manutenzione (issue #36, directiva utente 2026-12-27): container
+`efestoai-candidate` (`127.0.0.1:8001`, 2 slot × 262144, image
+`efestoai-thor-qwen4:1.2.0-rc1` da epic30/lab @ submodule `638188b`) a fianco
+del live (`:8000`, invariato); protocollo #26 invariato su entrambi gli
+endpoint, poi spegnimento del candidate. Report:
+[`docs/report-t06.md`](docs/report-t06.md) (italiano; tabelle risultati in
+placeholder fino al termine della finestra). Tooling:
+`runner/gen_t06_tables.py` (join baseline×candidate → tabelle markdown) e
+`fig/gen_t06_figs.py` (figure delta, palette T05). Dati grezzi:
+`benchmarks/results/20261227-t06-ab{,-cand,-c4,-cand-c4}/`.
+
 ## Struttura
 
 ```
