@@ -199,6 +199,19 @@ CANDIDATE = {
             "agentic-nvfp4": AGENT, "standard-nvfp4": STD}},
 }
 
+# T06 (issue #36, Epic #30): the 1.2.0 release fixture — same engine pins as
+# the candidate (weights reused from 1.0.1, subspace asset), published (not a
+# candidate). install.sh emits the promoted 20-SM calibration for releases
+# >= 1.2.0 only, so both sides of the version gate need a fixture entry.
+RELEASE120 = dict(CANDIDATE)
+RELEASE120.update({
+    "image_tag": "1.2.0",
+    "image_digest": "sha256:74a978a6c9a1433c644dcc98544d9d6026354b0bed16ebd9a13717c9d5709d0b",
+    "released": "2026-12-27",
+    "candidate": False,
+    "notes": "fixture: 1.2.0 release (Epic #30 campaign; promoted 20-SM knobs)",
+})
+
 manifest = {
     "schema_version": 1,
     "product": "efestoai-thor-qwen4",
@@ -223,6 +236,7 @@ manifest = {
         "1.0.0": release("sha256:edfc1d670a40a99fae7afa3465787c3b76fba2d8677dc834ca18c03f86c9e811",
                          "1.0.0", REV100, "fixture older release (rollback target)"),
         "1.1.0-rc1": CANDIDATE,
+        "1.2.0": RELEASE120,
     },
     "slots_memory_gib": {
         "unit": "GiB",
@@ -1019,6 +1033,62 @@ expect_grep "subspace asset.*present \(sha256 verified\)" "S12 --check reports t
 run_inst canddry --version 1.1.0-rc1 --dry-run
 expect_rc 0 "S12 dry-run rc=0"
 expect_grep "subspace asset: would download" "S12 dry-run plans the subspace download"
+
+# ==============================================================================
+sec "S13 T06 promoted 20-SM calibration (release >= 1.2.0 gate)"
+# ==============================================================================
+# T06 (issue #36, Epic #30): release >= 1.2.0 ships the campaign image whose
+# promoted 20-SM knobs are defaults in the REPO docker-compose.yml. The
+# deploy-only compose has no defaults (env_file: .env is the single runtime
+# source), so install.sh must emit the same values. Older releases keep the
+# v0.14.0 defaults (calibrated for the 14-SM DRIVE Thor).
+run_inst knobs120 --version 1.2.0 --non-interactive -y
+expect_rc 0 "S13 installer rc=0 (--version 1.2.0)"
+expect_eq "1.2.0" "$(st_get RELEASE)" "S13 state records RELEASE=1.2.0"
+# The installer pins the image by digest (release manifest), not by tag.
+expect_eq "xcesco/efestoai-thor-qwen4@sha256:74a978a6c9a1433c644dcc98544d9d6026354b0bed16ebd9a13717c9d5709d0b" \
+    "$(env_get EFESTOAI_IMAGE)" "S13 .env EFESTOAI_IMAGE digest-pinned to the 1.2.0 image"
+expect_eq "10" "$(env_get PICO_DF_SPLITS)" "S13 .env PICO_DF_SPLITS=10 (T06 promoted)"
+expect_eq "7" "$(env_get PICO_QSA_VER_SPLITS)" "S13 .env PICO_QSA_VER_SPLITS=7 (upstream default kept)"
+expect_eq "10" "$(env_get PICO_QSA_BSPLITS)" "S13 .env PICO_QSA_BSPLITS=10 (T06 promoted)"
+expect_eq "240150335" "$(env_get PICO_GDN_OPT_MASK)" "S13 .env PICO_GDN_OPT_MASK=240150335 (T06 promoted)"
+expect_eq "400" "$(env_get PICO_MOE_PCTAS_DN)" "S13 .env PICO_MOE_PCTAS_DN=400 (T06 promoted)"
+expect_eq "2" "$(env_get PICO_MOE_WARPS_DN)" "S13 .env PICO_MOE_WARPS_DN=2 (T06 promoted)"
+expect_eq "20" "$(env_get PICO_MOE_M9_TC_CTAS)" "S13 .env PICO_MOE_M9_TC_CTAS=20 (T06 promoted)"
+# The engine reads these with plain getenv and no hardware guard, and
+# atoi("")=0 would flip two of them -> every knob must be emitted non-empty.
+expect_eq "7" "$(count_grep "$INST_DIR/.env" \
+    '^PICO_(DF_SPLITS|QSA_VER_SPLITS|QSA_BSPLITS|GDN_OPT_MASK|MOE_PCTAS_DN|MOE_WARPS_DN|MOE_M9_TC_CTAS)=.')" \
+    "S13 all seven calibration knobs emitted non-empty"
+if grep -q "T06 (issue #36, Epic #30) promoted 20-SM calibration" "$INST_DIR/.env"; then
+    ok "S13 .env carries the T06 provenance comment"
+else
+    bad "S13 .env carries the T06 provenance comment"
+fi
+
+# --- resync re-emits the same block (write_env runs on every install) ------------
+REUSE_DIR=1
+run_inst knobs120 --non-interactive -y
+REUSE_DIR=0
+expect_rc 0 "S13 resync rc=0 (release kept from state)"
+expect_eq "1.2.0" "$(st_get RELEASE)" "S13 resync keeps RELEASE=1.2.0"
+expect_eq "10" "$(env_get PICO_DF_SPLITS)" "S13 resync keeps PICO_DF_SPLITS=10"
+expect_eq "240150335" "$(env_get PICO_GDN_OPT_MASK)" "S13 resync keeps PICO_GDN_OPT_MASK"
+
+# --- legacy releases keep the v0.14.0 (14-SM) defaults ---------------------------
+run_inst knobs101 --version 1.0.1 --non-interactive -y
+expect_rc 0 "S13 installer rc=0 (--version 1.0.1)"
+expect_eq "1.0.1" "$(st_get RELEASE)" "S13 legacy state records RELEASE=1.0.1"
+expect_eq "7" "$(env_get PICO_DF_SPLITS)" "S13 legacy .env PICO_DF_SPLITS=7 (v0.14 default)"
+expect_eq "7" "$(env_get PICO_QSA_VER_SPLITS)" "S13 legacy .env PICO_QSA_VER_SPLITS=7"
+expect_eq "7" "$(env_get PICO_QSA_BSPLITS)" "S13 legacy .env PICO_QSA_BSPLITS=7"
+expect_eq "0" "$(count_grep "$INST_DIR/.env" '^PICO_(GDN_OPT_MASK|MOE_PCTAS_DN|MOE_WARPS_DN|MOE_M9_TC_CTAS)=')" \
+    "S13 legacy .env carries none of the four promoted MoE/GDN knobs"
+if grep -q "v0.14.0 SM calibration (upstream defaults" "$INST_DIR/.env"; then
+    ok "S13 legacy .env carries the v0.14.0 calibration comment"
+else
+    bad "S13 legacy .env carries the v0.14.0 calibration comment"
+fi
 
 # ==============================================================================
 sec "G compose gates (real docker)"

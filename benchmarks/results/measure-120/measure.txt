@@ -1,0 +1,31 @@
+=== measure: efestoai-thor-qwen4:1.2.0 (2026-12-27T19:59:53Z) ===
+--- docker image inspect ---
+id=sha256:74a978a6c9a1433c644dcc98544d9d6026354b0bed16ebd9a13717c9d5709d0b
+size_compressed_contentstore=555707900
+created=2026-12-27T20:58:09.005742737+01:00
+--- docker images row ---
+IMAGE                       ID             DISK USAGE   CONTENT SIZE   EXTRA
+efestoai-thor-qwen4:1.2.0   74a978a6c9a1       1.38GB          556MB   U    
+--- du estratto (container) ---
+824578048	/
+679817552	/usr/local/cuda/lib64
+24505480	/opt/pico
+total 663892
+-rw-r--r-- 1 root root  59361560 Dec 23 02:57 libcublas.so.13
+-rw-r--r-- 1 root root 619653896 Dec 23 02:57 libcublasLt.so.13
+-rw-r--r-- 1 root root    802096 Dec 23 02:57 libcudart.so.13
+--- ldd engine ---
+	linux-vdso.so.1 (0x0000ffff9c988000)
+	libcublas.so.13 => /usr/local/cuda/lib64/libcublas.so.13 (0x0000ffff97a00000)
+	libcublasLt.so.13 => /usr/local/cuda/lib64/libcublasLt.so.13 (0x0000ffff6ca00000)
+	libcuda.so.1 => not found
+	libcudart.so.13 => /usr/local/cuda/lib64/libcudart.so.13 (0x0000ffff97920000)
+	libgomp.so.1 => /lib/aarch64-linux-gnu/libgomp.so.1 (0x0000ffff9b2f0000)
+	libstdc++.so.6 => /lib/aarch64-linux-gnu/libstdc++.so.6 (0x0000ffff6c770000)
+	libm.so.6 => /lib/aarch64-linux-gnu/libm.so.6 (0x0000ffff6c6c0000)
+	libgcc_s.so.1 => /lib/aarch64-linux-gnu/libgcc_s.so.1 (0x0000ffff9b2b0000)
+	libc.so.6 => /lib/aarch64-linux-gnu/libc.so.6 (0x0000ffff6c500000)
+	/lib/ld-linux-aarch64.so.1 (0x0000ffff9c940000)
+	librt.so.1 => /lib/aarch64-linux-gnu/librt.so.1 (0x0000ffff6c4d0000)
+	libpthread.so.0 => /lib/aarch64-linux-gnu/libpthread.so.0 (0x0000ffff6c4a0000)
+	libdl.so.2 => /lib/aarch64-linux-gnu/libdl.so.2 (0x0000ffff6c470000)

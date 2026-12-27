@@ -4,8 +4,8 @@
   "description": "Versioned release manifest for the one-command installer/updater (issue #15). Authoritative pins: stable release, ARM64 image digest, checkpoint revisions, per-file sha256, prerequisites, per-slot memory. The installer resolves the release from here (GitHub release + Docker Hub coherence checked at generation time); --version selects an entry; an unknown/incomplete release fails explicitly.",
   "generated_at": "2026-12-24",
   "generator": "issue #15 (manual, from models/MANIFEST.json + GitHub release 1.0.1 + docker manifest inspect)",
-  "updated_at": "2026-12-26 (Epic #21, T04 final: 1.1.0 C04 build published on Docker Hub and promoted to stable; rebuilt same day three times — EfestoAI console patch, then the stacked-regime overlap fix, then the phone-panel imperfection fixes — new digest in the 1.1.0 entry; 1.1.0-rc1 kept as the local candidate record)",
-  "stable": "1.1.0",
+  "updated_at": "2026-12-27 (Epic #30: 1.2.0 entry added and promoted to stable — native 20-SM campaign image published on Docker Hub, engine pins moved to the campaign branch epic30/lab @ 638188b, promoted knobs are release defaults; 1.1.0 kept as the rollback target)",
+  "stable": "1.2.0",
   "compose_file": "deploy/docker-compose.yml",
   "compose_sha256": "d6c6bd5a286a0ca6f61620fe5d036ee6a45c3307759f9d8ccba34d9fc68a9ed0",
   "prerequisites": {
@@ -31,6 +31,47 @@
     "notes": "No clone/build, no global Python/PyTorch/HF CLI: weights are fetched with curl from huggingface.co at the pinned revisions."
   },
   "releases": {
+    "1.2.0": {
+      "image_repo": "xcesco/efestoai-thor-qwen4",
+      "image_tag": "1.2.0",
+      "image_digest": "sha256:74a978a6c9a1433c644dcc98544d9d6026354b0bed16ebd9a13717c9d5709d0b",
+      "image_arch": "linux/arm64",
+      "pico_version": "v0.14.0 + 4 campaign patches (epic30/lab @ 638188b)",
+      "released": "2026-12-27",
+      "candidate": false,
+      "github_release": "https://github.com/xcesco/efestoai-thor-qwen4/releases/tag/1.2.0",
+      "image_note": "PUBLISHED on Docker Hub 2026-12-27 (Epic #30): remote index digest equals the local image ID (single-arch arm64 build). Dynamic-link UNPRUNED build (compose defaults LINK_MODE=dynamic, PRUNE_*=none) — the exact layout the T06 window measured; the C04 pruning rebuild of 1.1.0/1.0.1 stays available as a compose build-arg override. Engine = upstream v0.14.0 (5a127b9) + the four 20-SM patches on the campaign branch epic30/lab @ 638188b (MoE ddf3b59, LM head ae5ad76, DFlash2 fcb4430, QSA 638188b); promoted knobs are release defaults (PICO_DF_SPLITS=10, PICO_QSA_BSPLITS=10, PICO_GDN_OPT_MASK=240150335, PICO_MOE_PCTAS_DN=400, PICO_MOE_WARPS_DN=2, PICO_MOE_M9_TC_CTAS=20; PICO_QSA_VER_SPLITS kept at 7). BUILD_SHA f9c3e43. Engine gate 82/0 in-image (scripts/test-engine.sh), installer suite 228/0/1. Binary comparison against the 1.1.0-rc1 build: 24,076,488 B, 5 differing bytes, all inside nvcc tmpxft cudafe1 temp-file identifiers (build-order artifact) => same engine code.",
+      "models_from": "1.0.1",
+      "models_note": "Checkpoint revisions identical to 1.0.1 (pins unchanged since 2026-12-23): the release REUSES the same pinned weights (no re-download). The v0.14 engine removed --lora: the LoRA checkpoint is no longer required (kept on disk by previous installs for rollback, never pruned, not re-downloaded).",
+      "release_assets": {
+        "subspace": {
+          "source": "github-release",
+          "url": "https://github.com/tu95/pico-thor/releases/download/v0.14.0/qwen4-abliteration_edit.safetensors",
+          "dest": "Qwen4-35B-A3B-NVFP4/abliteration_edit.safetensors",
+          "size": 430552,
+          "sha256": "0c8bee07c3b941e46b3753a43eaf9fa176d2911f044cdff8e45c41022a0dffc3",
+          "note": "Rank-2 orthogonal abliteration subspace (26 layers L8-L33, ~416 KiB VRAM), LoRA-free; identical asset in upstream v0.13.0 and v0.14.0. Unchanged since T02: 1.2.0 reuses the same asset (no engine-side abliteration change in the campaign patches). Installed INSIDE the base checkpoint directory so the v0.14 entrypoint auto-detects it (models/ is mounted :ro)."
+        }
+      },
+      "disk": {
+        "weights_gib": 44.56,
+        "image_compressed_gib": 0.52,
+        "image_extracted_gib": 0.77,
+        "temp_headroom_gib": 6.77,
+        "min_free_gib": 52.6
+      },
+      "disk_note": "exp-measure-image.sh (issue #14 method, benchmarks/results/measure-120/): contentstore 555,707,900 B (530 MiB compressed), extracted rootfs 824,578,048 B (0.77 GiB) = +31.6% vs the C04-pruned 1.1.0 (0.58 GiB) because this ships the dynamic-link UNPRUNED layout — /usr/local/cuda/lib64 alone is 679,817,552 B (libcublas.so.13 59,361,560 + libcublasLt.so.13 619,653,896), ldd resolves both dynamically. Footprint is identical to 1.0.0 (0.77 GiB extracted).",
+      "notes": "Native 20-SM release (Epic #30, T5000): A/B window beside the live 8-slot service (issue #36) => verdict PROMOTE — clean C1 units: longctx 255K TPOT -10.96/-12.33%, throughput c1 TPOT -6.45% / tok-s +10.86% (clean reps 117.7/117.8 tok/s), TTFT flat (-0.05..-1.79%, inside the +-2% noise), other C1 inside +-2.04%. Documented exceptions: 131K TPOT +5.88% (QSA S=10 caveat at B=1; follow-up QSA S=28) and C4/C8 (slot-count confound: 2 candidate slots vs 8 live). No hardware guard in the engine (plain getenv, MoE floor max(14, atoi(...))) => the promoted values assume the Thor 20-SM target. Rollback: 1.1.0 (sha256:e2592c0813f6) or 1.0.1 (sha256:438b0a05), or the knob-level values in reports/pico-v0.14.0/release-notes-1.2.0.md.",
+      "required_models": {
+        "base": "Qwen4-35B-A3B-NVFP4",
+        "drafter_by_variant": {
+          "agentic-fp8": "Qwen4-35B-A3B-DFlash2-Agent",
+          "standard-fp8": "Qwen4-35B-A3B-Dflash2",
+          "agentic-nvfp4": "Qwen4-35B-A3B-DFlash2-Agent",
+          "standard-nvfp4": "Qwen4-35B-A3B-Dflash2"
+        }
+      }
+    },
     "1.1.0": {
       "image_repo": "xcesco/efestoai-thor-qwen4",
       "image_tag": "1.1.0",
