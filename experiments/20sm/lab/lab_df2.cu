@@ -282,13 +282,17 @@ int main(int argc, char** argv) {
     LAB_CHECK(cudaMemcpy(k_buf, hk.data(), kv_n * 2, cudaMemcpyHostToDevice));
     LAB_CHECK(cudaMemcpy(v_buf, hv.data(), kv_n * 2, cudaMemcpyHostToDevice));
 
-    // BatchStepMeta device: pos_start[b]=pa, ring condivisi
-    std::vector<BatchStepMeta> hmeta(B);
+    // BatchStepMeta device: UN solo struct (il kernel indicizza gli array
+    // per-slot pos_start[b]/df_ring[b] dentro di essa) — BUG T04: prima si
+    // scriveva hmeta[b].campo[b] su B struct e solo hmeta[0] arrivava su
+    // device → slot b>0 con pa=0 e ring null (ref-cmp FAIL a B>=2, timing
+    // sottostimato). Ora hmeta[0] viene ripieno per tutti gli slot.
+    std::vector<BatchStepMeta> hmeta(1);
+    std::memset(hmeta.data(), 0, sizeof(BatchStepMeta));
     for (int b = 0; b < B; ++b) {
-        std::memset(&hmeta[b], 0, sizeof(BatchStepMeta));
-        hmeta[b].pos_start[b] = a.pa;
-        hmeta[b].df_ring[b].k_ring = k_ring;
-        hmeta[b].df_ring[b].v_ring = v_ring;
+        hmeta[0].pos_start[b] = a.pa;
+        hmeta[0].df_ring[b].k_ring = k_ring;
+        hmeta[0].df_ring[b].v_ring = v_ring;
     }
     BatchStepMeta* dmeta = nullptr;
     LAB_CHECK(cudaMalloc(&dmeta, sizeof(BatchStepMeta)));

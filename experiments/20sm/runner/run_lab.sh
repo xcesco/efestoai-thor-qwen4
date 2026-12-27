@@ -90,7 +90,11 @@ git -C "$REPO" rev-parse --abbrev-ref HEAD > "$RES/git-branch" 2>/dev/null || ec
 # ---- 5. sampler attività (metrics + tegrastats) ------------------------------
 SAMPLER_PID=""
 start_sampler() {
+    # 9>&-: il sampler (e i figli timeout/sleep) NON deve ereditare il fd del
+    # lock GPU — altrimenti un orfano lo tiene aperto fino a SAMPLE_INTERVAL
+    # dopo la fine del run e il run successivo fallisce flock -n (exit 4).
     (
+        exec 9>&-
         while :; do
             printf '%s %s\n' "$(date -u +%H:%M:%S)" "$(inflight_snapshot)" >> "$RES/activity.log" 2>/dev/null || true
             timeout 2 tegrastats 2>/dev/null | tail -1 >> "$RES/tegrastats.log" 2>/dev/null || true
