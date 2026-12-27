@@ -10,6 +10,19 @@ Tutte le modifiche significative a questo progetto sono documentate in questo fi
 ## [1.1.0] — 2026-12-26
 
 ### Released
+- **Documentazione benchmark bilingue e README streamlined (post-release:
+  stesso tag 1.1.0, immagine invariata)** (2026-12-27, commits `6f1e98a` +
+  `4168428`): `README.md` in inglese e `README.it.md` in italiano con
+  selettore di lingua; i risultati della campagna Jetson AI Lab guidano
+  il README («Performance on Jetson AGX Thor» / «Prestazioni su Jetson
+  AGX Thor», figura C1 in `docs/assets/benchmark-c1.{en,it}.png`); report
+  e guide dei benchmark in entrambe le lingue (es. `REPORT.en.md`,
+  `docs/benchmarks-jetson-ai-lab.it.md`, `benchmarks/protocol/README.en.md`)
+  con generatore figure README condiviso
+  (`scripts/jetson-bench-readme-figures.py`); regola AGENTS.md #8
+  aggiornata: guide e report pubblici dei benchmark in entrambe le lingue,
+  allineate su dati/grafici/configurazioni/limitazioni; report tecnici
+  storici nella lingua originale.
 - **Campagna benchmark Jetson AI Lab — EfestoAI 1.1.0 vs recipe NVIDIA vLLM
   (Epic #26, issue #26–#29; post-release: stesso tag 1.1.0, immagine Docker
   Hub invariata)** (2026-12-27, branch `epic26/t01-runner` → `epic26/t03-report`,
