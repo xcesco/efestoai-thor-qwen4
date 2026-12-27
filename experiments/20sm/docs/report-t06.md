@@ -106,9 +106,21 @@ PICO_PORT=8001 ./scripts/run-jetson-bench.sh benchmarks/results/20261227-t06-ab-
 
 ## 4. Verdetto promote / keep
 
-<!-- TODO: per candidato (GDN mask, MoE DN, MoE prefill, LM head, QSA, DFlash2):
-     promote se ≥2% senza regressione di qualità; keep se <2%; rollback image 1.0.1.
-     Criterio full-model della finestra: combo candidate vs live. -->
+Criteri (fissati prima dei dati, issue #36):
+
+- **Per candidato** (GDN mask, MoE DN/prefill, LM head, QSA, DFlash2): *promote*
+  se ≥2% sulla metrica primaria (TTFT/TPOT/tok-s) senza regressione di qualità
+  sui workload congelati; *keep* se <2% (nel rumore Amdahl atteso); *rework* se
+  regressione evidente (es. DF_SPLITS=10 a B alto).
+- **Finestra (combo candidate vs live)**: il verdetto overall della finestra è
+  promote/keep/no-promote della *configurazione combinata* candidate; rollback =
+  image `1.0.1` (ferma, intatta) — ma il rollback riguarda il promote in
+  produzione, non questa finestra (nessun deploy autorizzato).
+- **Denominatori #26**: la baseline rimesata nella finestra è il termine di
+  paragone primario; i numeri #26 (C1 TPOT 6.2–7.3 ms, ecc.) sono contesto,
+  non soglia (cross-campaign: warm-median caveat, §7.8).
+
+<!-- TODO verdict: una riga + tabella per candidato con delta e motivate. -->
 
 ## 5. Regressioni e caveat attesi
 
@@ -152,7 +164,29 @@ PICO_PORT=8001 ./scripts/run-jetson-bench.sh benchmarks/results/20261227-t06-ab-
 
 ## 7. Limitazioni
 
-<!-- TODO: 5-8 voci, stessa disciplina di report-t05.md §8. -->
+1. **Contesa asimmetrica**: la sessione Claude Code transita su `:8000` per
+   tutta la finestra (baseline) mentre il candidate non ha altro traffico;
+   evidenza: load pesi 722.24 s vs 431.97 s in T01 (1.67×). Le metriche del
+   baseline sono leggermente sovrastimate in latenza (più lavoro per request).
+2. **Slot confound a C4/C8**: il candidate ha 2 slot vs 8 del live — gli
+   aggregate a concurrency 4/8 misurano anche la coda da slot, non solo i
+   kernel. Il paragone pulito è C1 (e longctx C1).
+3. **`PICO_DF_SPLITS=10` appiattito**: la whitelist S=10 del patch `fcb4430`
+   vale per tutti i B; la regressione B=8/511 (+9.96%, T05) può emergere a
+   C4/C8 senza che il picker B-aware la eviti.
+4. **Power single-rail coarse**: nessuna metrica di potenza affidabile (come in
+   T01–T05): i delta energetici restano inferred.
+5. **Workload congelati**: la "qualità" è proxy (writing/summarization/
+   throughput/longctx); nessuna regressione di qualità oltre quei workload è
+   misurata; acceptance DFlash2 indiretta via metriche del bench.
+6. **Finestra singola** (~4–5 h): nessun dato di lungo periodo, nessuna
+   deriva termica/clock oltre la finestra; mediana+warm come in #26.
+7. **Candidate ephemeral**: image `1.2.0-rc1` solo locale (non pushata), env
+   file in `/tmp` (rigenerabile, §6); il candidate viene fermato a fine
+   finestra — nessun dato persiste nel container.
+8. **Cross-campaign vs #26**: i denominatori #26 sono warm-median con caveat
+   TPOT/cap-256 noti; il paragone dentro la finestra (baseline rimesata) è il
+   primario, i numeri #26 sono contesto.
 
 ## 8. Artefatti e riferimenti
 
