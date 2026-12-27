@@ -1,10 +1,23 @@
 # AGENTS.md — Operating rules for efestoai-thor-qwen4
 
-Progetto: porting containerizzato e validato di **pico-thor-qwen4 v0.12.0**
-(submodule fissato al commit `6b747da`) su NVIDIA Jetson AGX Thor T5000 (macchina
-"Odino"). La **release di progetto è 1.0.0** (tag immagine/Docker Hub
-`xcesco/efestoai-thor-qwen4:1.0.0`); la versione del motore upstream
-(`v0.12.0`) è un numero diverso e va citata separatamente nei documenti.
+Progetto: porting containerizzato di Pico Qwen4 su NVIDIA Jetson AGX Thor T5000
+(Odino). Per la stabile consulta la release pubblicata su GitHub. La versione
+upstream del motore è distinta dalla versione di EfestoAI.
+
+## Build e versioni
+
+Prima di assegnare una milestone, creare una build o preparare una release,
+leggi e applica [build-release](.claude/skills/build-release/SKILL.md).
+
+- Sviluppo per issue: solo tag Docker locale `dev-<numero issue>`. Usa gli
+  override della skill anche per i test. Mantieni la versione ufficiale e
+  registra le modifiche in `Unreleased`.
+- Build cumulativa: perimetro e versione derivano dalla milestone GitHub.
+  Verifica i commit inclusi e lo stato `ai:verified` di tutte le issue prima
+  della RC locale `X.Y.Z-rc.N`. Applica sempre C04 alla RC.
+- Completare una issue o richiedere una build non autorizza mai una release.
+  Tag Git, pubblicazione e aggiornamento di `latest` solo su richiesta
+  esplicita di rilascio. Il deploy su Odino è separato.
 
 ## Regole operative (vincolanti)
 
@@ -72,7 +85,7 @@ promuoverle a release, ricostruirle e validarle con C04 se non già conformi.
 
 ## Comandi principali
 
-Vedi `make help`. Flusso tipico: `make doctor` → `make build` → `make test-engine` → `make models` → `make up` (profilo `production`, default da T02) → `make test-api` → `make benchmark`. Sicurezza API: `make test-security` (T07). Aggiornamento upstream transazionale: `make update-dry` / `make update REF=…` (T05). Protocollo issue: `make test-github-workflow`.
+Vedi `make help`. Flusso tipico: `make doctor` → build e test con gli override di `build-release` → `make models` → `make up` (profilo `production`, default da T02) → `make test-api` → `make benchmark`. Sicurezza API: `make test-security` (T07). Aggiornamento upstream transazionale: `make update-dry` / `make update REF=…` (T05). Protocollo issue: `make test-github-workflow`.
 
 ## GitHub Agentic Workflow
 
