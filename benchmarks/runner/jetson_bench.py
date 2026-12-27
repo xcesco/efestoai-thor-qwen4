@@ -693,7 +693,9 @@ def run_longctx_unit(state, wl, size, replicate):
     # classification below uses the *observed* cached_tokens, never assumed.
     out = []
     for probe in ("probe-1", "probe-2"):
-        res = run_unit([(f"{size}-{probe}", prompt)], base_url=base,
+        # plain prompt string (T02 fix: the (label, prompt) tuple was
+        # serialized as a JSON array and rejected by strict servers).
+        res = run_unit([prompt], base_url=base,
                        path="/v1/chat/completions", model=model,
                        api_key=api_key, timeout=state.args.timeout,
                        concurrency=c,

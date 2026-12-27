@@ -61,6 +61,25 @@ class MockHandler(BaseHTTPRequestHandler):
             self.wfile.write(b'{"error":{"message":"invalid_api_key"}}')
             return
 
+        # strict content validation (T02 regression guard): the client must
+        # send plain strings. A (id, prompt) tuple serializes as a JSON
+        # array — vLLM rejects it on chat (HTTP 400 ValidatorIterator) and
+        # silently batches it as 2 prompts on completions (~2x inflation).
+        bad = False
+        if self.path == "/v1/chat/completions":
+            for m in body.get("messages") or []:
+                if not isinstance(m.get("content"), str):
+                    bad = True
+        elif not isinstance(body.get("prompt"), str):
+            bad = True
+        if bad:
+            self.send_response(400)
+            self.send_header("Content-Type", "application/json")
+            self.end_headers()
+            self.wfile.write(b'{"error":{"message":"4 validation errors for '
+                             b'ValidatorIterator"}}')
+            return
+
         if mode == "http500":
             self.send_response(500)
             self.end_headers()
