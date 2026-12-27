@@ -1,0 +1,126 @@
+# T06 — A/B full-model: candidate 20 SM vs live (issue #36)
+
+> Finestra di manutenzione autorizzata (direttiva utente 2026-12-27): validazione
+> end-to-end dei candidati 20-SM di T05 con un container candidato **a fianco** del
+> servizio live, poi spegnimento. Nessun merge, nessun deploy, nessun riavvio del
+> live. Source of truth dei candidati: `report-t05.md`.
+
+## 0. Verdetto
+
+<!-- TODO: una riga — promote / keep / no-promote + delta dominante -->
+
+## 1. Setup della finestra
+
+### 1.1 Endpoint
+
+| | live (baseline) | candidate |
+|---|---|---|
+| Container | `efestoai-qwen4` (invariato, up dal 2026-12-27T03:39:01Z) | `efestoai-candidate` (ephemeral) |
+| Immagine | `efestoai-thor-qwen4:1.1.0` (`e2592c0813f6`) | `efestoai-thor-qwen4:1.2.0-rc1` (`sha256:091c1246eb60…` config) |
+| Sorgente | submodule v0.14.0 `5a127b9` | submodule epic30/lab `638188b` (4 patch: `ddf3b59`, `ae5ad76`, `fcb4430`, `638188b`) |
+| CUDA | 13.5.1 (layout dynamic) | 13.5.1 (default Dockerfile → MoE prefill mode 9 abilitato) |
+| Porta | `0.0.0.0:8000` | `127.0.0.1:8001` |
+| Slot × ctx | 8 × 262144 | 2 × 262144 (opzioni validate 1/2/4/8; fallback 1 slot su OOM) |
+| Models | `/home/odino/git/pico-qwen4/models` → `/models:ro` | identico (stessi file, page cache condivisa) |
+| Env | inspect live (26 var `PICO_*`) | ispezione live + 4 override + 4 knob (`/tmp/candidate.env`, mai committato) |
+
+### 1.2 Knob candidati attivi (vs live)
+
+| Knob | live | candidate | Origine T05 |
+|---|---|---|---|
+| `PICO_GDN_OPT_MASK` | unset (default 240674623) | `240150335` (−bit 524288) | GDN mask −4.67/−6.83% kernel |
+| `PICO_MOE_PCTAS_DN` | unset (336) | `400` | MoE DN P=400 −8.90/−10.23% |
+| `PICO_MOE_WARPS_DN` | unset (1) | `2` | pair w2 −6.09…−6.29% |
+| `PICO_MOE_M9_TC_CTAS` | unset (auto 12ov/14seq) | `20` | MoE prefill P=20 −6.41…−16.58% |
+| `PICO_DF_SPLITS` | `7` | `10` | DFlash2 S=10 −22.63/−24.93% (B=1 A/B) |
+| `PICO_QSA_BSPLITS` | `7` | `10` | QSA S=10 −9.43% (t1 B=8/4097) |
+| LM head CTA | default | default del patch `ae5ad76` (4×SM → 80 su Thor) | −18.66…−18.94% (M=56) |
+| `PICO_QSA_VER_SPLITS` | `7` | `7` (invariato) | <5% (−1.86/−2.61%) → kept-default |
+| `PICO_MOE_PCTAS_GU` | unset (336) | unset (336) | kept-default |
+
+Nota semantica: `PICO_GDN_OPT_MASK` e `PICO_MOE_PCTAS_DN` con stringa vuota
+verrebbero interpretati `atoi("")=0` → mask 0 / 14 CTA (flip involontario): per
+questo il candidate usa `docker run --env-file` con override espliciti, senza
+toccare il compose del live.
+
+### 1.3 Memoria unificata
+
+- Pre-finestra: `cudaMemGetInfo` free 5.25 GiB / total 122.74 GiB (live ≈ 117.5 GiB
+  tra pesi e arena KV 8×256K fp8); page cache ~60 GiB ripiegabile.
+- Candidate atteso ≈ 48 GiB (pesi ~25 + arena 2×256K ~23): headroom effettiva
+  ~60–65 GiB → fit con cache evictable. Probe post-load: `/tmp/memprobe` (TODO).
+
+## 2. Metodo
+
+Protocollo #26 invariato (stesso client, stesso manifest, stessi workload
+congelati con checksum):
+
+```bash
+# baseline (live :8000)
+PICO_PORT=8000 ./scripts/run-jetson-bench.sh benchmarks/results/20261227-t06-ab \
+  --suites throughput,speedbench,longctx --concurrency 1,8 --replicates 3
+# candidate (:8001)
+PICO_PORT=8001 ./scripts/run-jetson-bench.sh benchmarks/results/20261227-t06-ab-cand \
+  --suites throughput,speedbench,longctx --concurrency 1,8 --replicates 3
+# estensione C4 (entrambi gli endpoint)
+PICO_PORT=8000 ./scripts/run-jetson-bench.sh benchmarks/results/20261227-t06-ab-c4 \
+  --suites throughput --concurrency 4 --replicates 3
+PICO_PORT=8001 ./scripts/run-jetson-bench.sh benchmarks/results/20261227-t06-ab-cand-c4 \
+  --suites throughput --concurrency 4 --replicates 3
+```
+
+- **Ordine**: baseline prima, candidate dopo, nella stessa finestra; entrambi gli
+  endpoint restano up per tutta la finestra (side-by-side) e il candidate è idle
+  durante la baseline. Sequenziale perché i 20 SM sono condivisi: bench
+  concorrenti distorcerebbero entrambi.
+- **Contesa**: la sessione Claude Code transita su `:8000` durante tutta la
+  finestra (come in #26, `activity.log` requests_in_flight); sul candidate non
+  c'è altro traffico. Asimmetria documentata, non corredata.
+- **Denominatori #26** (riferimento esterno): C1 TPOT p50 6.2–7.3 ms, TTFT
+  109.8–296.6 ms; longctx warm TPOT 4.90–7.30 ms, warm TTFT 0.372–1.101 s
+  (32K–255K); preset produzione 322.0 tok/s aggregate a 8 slot.
+- **Attesa onesta (Amdahl, report-t05.md §4)**: decode ~1–3%; i levers
+  misurabili full-model sono TTFT/prefill (MoE P=20, LM head, GDN mask) e
+  acceptance DFlash2. Un delta <2% su TPOT è nel rumore atteso, non un fallimento.
+
+## 3. Risultati
+
+<!-- TODO: tabelle per endpoint/run-id: TTFT p50/p95, TPOT p50, decode tok/s,
+     acceptance, per C1/C4/C8 e longctx 32K/128K/255K; mediana + cv + rep valide;
+     delta candidate vs baseline e vs denominatori #26. -->
+
+## 4. Verdetto promote / keep
+
+<!-- TODO: per candidato (GDN mask, MoE DN, MoE prefill, LM head, QSA, DFlash2):
+     promote se ≥2% senza regressione di qualità; keep se <2%; rollback image 1.0.1.
+     Criterio full-model della finestra: combo candidate vs live. -->
+
+## 5. Regressioni e caveat attesi
+
+- `PICO_DF_SPLITS=10` appiattisce il picker B-aware del patch `fcb4430`
+  (whitelist S=10): la regressione B=8/511 (+9.96%) misurata in T05 potrebbe
+  emergere a C4/C8 — da evidenziare, non mediare via.
+- C4/C8 sul candidate: 2 slot → code; l'aggregate C8 non è comparabile one-to-one
+  con gli 8 slot del live (confound numero slot, non kernel).
+- Contesa Claude Code su `:8000` (asimmetria baseline/candidate).
+- Power: single-rail coarse (metrica mancante, come in T01–T05).
+- Candidate ephemeral: nessun dato di lungo periodo, nessuna regressione di
+  qualità oltre i workload congelati.
+
+## 6. Riproduzione
+
+<!-- TODO: comandi esatti + sha256 dei results dir + come rigenerare le figure. -->
+
+## 7. Limitazioni
+
+<!-- TODO: 5-8 voci, stessa disciplina di report-t05.md §8. -->
+
+## 8. Artefatti e riferimenti
+
+- Issue #36 (epic #30, dipendenza #35); report candidati: `report-t05.md` /
+  `report-t05.en.md`.
+- Dati grezzi: `benchmarks/results/20261227-t06-ab{,-cand,-c4,-cand-c4}/`
+  (summary.json/csv + runner.log per run).
+- Immagine candidate: `efestoai-thor-qwen4:1.2.0-rc1` (build locale, non pushata);
+  env file `/tmp/candidate.env` (rigenerabile dall'inspect del live).
+- Rollback: image `1.0.1` (ferma, intatta).
