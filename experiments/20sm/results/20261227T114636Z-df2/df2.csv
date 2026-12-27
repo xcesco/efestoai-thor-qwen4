@@ -1,0 +1,17 @@
+family,config,variant,kind,rep,ms,median_ms,mean_ms,sd_ms,cv,min_ms,max_ms,reps_valid,reps_total,contaminated
+df2,B=4,blk=8,pa=2047,layer=2,S=7,A,rep,0,0.044640,,,,,,,,,
+df2,B=4,blk=8,pa=2047,layer=2,S=7,A,rep,1,0.046176,,,,,,,,,
+df2,B=4,blk=8,pa=2047,layer=2,S=7,A,rep,2,0.046176,,,,,,,,,
+df2,B=4,blk=8,pa=2047,layer=2,S=7,A,rep,3,0.047136,,,,,,,,,
+df2,B=4,blk=8,pa=2047,layer=2,S=7,A,rep,4,0.047776,,,,,,,,,
+df2,B=4,blk=8,pa=2047,layer=2,S=7,A,rep,5,0.048608,,,,,,,,,
+df2,B=4,blk=8,pa=2047,layer=2,S=7,A,rep,6,0.050400,,,,,,,,,
+df2,B=4,blk=8,pa=2047,layer=2,S=7,A,stats,,,0.047136,0.047273,0.001878,0.039736,0.044640,0.050400,7,7,0
+df2,B=4,blk=8,pa=2047,layer=2,S=14,B,rep,0,0.041088,,,,,,,,,
+df2,B=4,blk=8,pa=2047,layer=2,S=14,B,rep,1,0.041952,,,,,,,,,
+df2,B=4,blk=8,pa=2047,layer=2,S=14,B,rep,2,0.042176,,,,,,,,,
+df2,B=4,blk=8,pa=2047,layer=2,S=14,B,rep,3,0.042240,,,,,,,,,
+df2,B=4,blk=8,pa=2047,layer=2,S=14,B,rep,4,0.042848,,,,,,,,,
+df2,B=4,blk=8,pa=2047,layer=2,S=14,B,rep,5,0.046272,,,,,,,,,
+df2,B=4,blk=8,pa=2047,layer=2,S=14,B,rep,6,0.046880,,,,,,,,,
+df2,B=4,blk=8,pa=2047,layer=2,S=14,B,stats,,,0.042240,0.043351,0.002271,0.052376,0.041088,0.046880,7,7,0

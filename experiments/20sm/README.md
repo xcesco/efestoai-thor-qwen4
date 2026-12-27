@@ -23,7 +23,8 @@ flag identiche a upstream e scrive `results/<RUN_ID>-df2/` (CSV, manifest,
 log di attività). Uscita 3 = budget memoria insufficiente, 4 = lock tenuto.
 
 Risultati attesi (2026-12-27, seed 42): S=14 batte S=7 del ~10–13% a livello
-di kernel (B=1/B=4), parità a B=8; correttezza vs riferimento host PASS.
+di kernel (B=1/B=4, `results/smoke-t01/`), parità a B=8 (−0.8%,
+`results/20261227T114813Z-df2/`); correttezza vs riferimento host PASS.
 
 ## Struttura
 

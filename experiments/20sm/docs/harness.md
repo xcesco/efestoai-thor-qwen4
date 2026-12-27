@@ -81,7 +81,9 @@ experiments/20sm/
 
 - lab-df2 buildato e PASS: B=1, pa=2047, blk=8, seed 42.
 - S=7 (default batch) vs S=14: mediana 0.0431 vs 0.0373 ms (**−13.5%**);
-  B=4 A/B: 0.0495 vs 0.0445 ms (−10.1%); B=8 ~parità.
+  B=4 A/B: 0.0495 vs 0.0445 ms (−10.1%); B=8 A/B (5 rep): 0.0523 vs
+  0.0519 ms (−0.8%, parità) — dati grezzi in `results/smoke-t01/` e
+  `results/20261227T114813Z-df2/`.
 - Correttezza vs riferimento host: PASS (max|Δ| = 1.95e-3 ≤ toll).
 - Equivalenza varianti: PASS (max|Δ| = 9.8e-4).
 - Occupancy: split1_batch 3 block/SM; split2 12 block/SM.

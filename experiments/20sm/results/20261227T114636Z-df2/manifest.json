@@ -1,0 +1,19 @@
+{
+  "family": "df2-ab",
+  "git_sha": "3af9798b6a89c94ec387f8eaaf45ee01d867fb82",
+  "git_branch": "epic30/lab",
+  "pico_pin": "5a127b9ffb2101dd37402215681098c31b3d40ab",
+  "nvcc": "CUDA 13.2",
+  "cuda_runtime": 13020,
+  "device": {
+    "name": "NVIDIA Thor",
+    "sms": 20,
+    "cc": "11.0",
+    "clock_mhz": 1048.58,
+    "l2_mib": 32,
+    "smem_per_sm_kib": 228,
+    "cuda_free_gib": 5.55763,
+    "cuda_total_gib": 122.74
+  },
+  "extra": {"sa": "7", "sb": "14", "B": "4", "blk": "8", "pa": "2047", "layer": "2", "seed": "42", "reps": "7", "warmup": "2"}
+}
