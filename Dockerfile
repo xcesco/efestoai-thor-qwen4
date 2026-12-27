@@ -10,7 +10,9 @@
 # Notes:
 #   - We deliberately do NOT bundle the DRIVE-OS compat libcuda (upstream cuda13/compat):
 #     on Jetson the libcuda comes from L4T via the NVIDIA Container Toolkit.
-#   - Upstream sources are expected at ./upstream/pico-thor-qwen4 (git submodule @ v0.14.0; canonical repo tu95/pico-thor).
+#   - Upstream sources are expected at ./upstream/pico-thor-qwen4 (git submodule
+#     @ the pinned ref: tag v0.14.0 up to 1.1.0, campaign branch epic30/lab
+#     = v0.14.0 + 4 patches since 1.2.0; canonical repo tu95/pico-thor).
 
 # CUDA 13.5.1 is the default: it matches the upstream reference environment
 # (CUDA 13.5.1 + cuBLAS 13.11.0.59), which enables MoE prefill mode 9
@@ -48,7 +50,10 @@ ARG LINK_MODE
 ARG PRUNE_CUBLAS
 ARG PRUNE_LT
 
-ARG PICO_REF=v0.14.0
+# Since 1.2.0 the pin is the Epic #30 campaign branch (upstream v0.14.0 =
+# 5a127b9 plus the four campaign patches through 638188b); the OCI metadata
+# labels below carry it. Kept in sync with scripts/verify-pins.sh.
+ARG PICO_REF=epic30/lab
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
         git ca-certificates patch \
@@ -197,14 +202,15 @@ ENV LD_LIBRARY_PATH=/usr/local/cuda/lib64 \
 # ---------------------------------------------------------------------------
 # OCI metadata (T11 — traceable build). The PICO_REF/PICO_SHA defaults below
 # are checked by scripts/verify-pins.sh against the superproject gitlink and
-# the upstream tag BEFORE the build; `make build` injects the actual SHA of
-# this checkout (BUILD_SHA) via docker-compose build args. Inspect with:
+# the pinned ref BEFORE the build (a tag up to 1.1.0, the campaign branch
+# epic30/lab since 1.2.0); `make build` injects the actual SHA of this
+# checkout (BUILD_SHA) via docker-compose build args. Inspect with:
 #   docker image inspect efestoai-thor-qwen4:runtime \
 #     --format '{{json .Config.Labels}}'
-ARG PICO_REF=v0.14.0
-ARG PICO_SHA=5a127b9ffb2101dd37402215681098c31b3d40ab
+ARG PICO_REF=epic30/lab
+ARG PICO_SHA=638188b41d0108b286f6a3a7b4ed4fc2a51db966
 ARG BUILD_SHA=unknown
-ARG IMAGE_VERSION=1.1.0
+ARG IMAGE_VERSION=1.2.0
 LABEL org.opencontainers.image.title="efestoai-thor-qwen4" \
       org.opencontainers.image.description="Pico Qwen4 35B-A3B inference engine — containerized port for NVIDIA Jetson AGX Thor (upstream pico-thor-qwen4)" \
       org.opencontainers.image.licenses="MIT" \

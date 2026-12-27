@@ -4,13 +4,15 @@
 # The superproject is the authoritative source of the upstream revision:
 # the gitlink of upstream/pico-thor-qwen4. This script checks:
 #
-#   1. gitlink upstream/pico-thor-qwen4 == the pinned SHA (v0.14.0),
-#      read from the superproject (`git ls-tree HEAD` — works even with
-#      the submodule not initialized);
+#   1. gitlink upstream/pico-thor-qwen4 == the pinned SHA, read from the
+#      superproject (`git ls-tree HEAD` — works even with the submodule not
+#      initialized);
 #   2. when the submodule IS initialized: its HEAD == the gitlink and
-#      the tag v0.14.0 resolves to the same SHA;
-#   3. Dockerfile: `ARG PICO_REF` default == v0.14.0 (the build ARG must
-#      not drift away from the gitlink);
+#      the pinned ref resolves to the same SHA (a tag up to 1.1.0, the
+#      campaign branch epic30/lab since 1.2.0 — a local or remote-tracking
+#      ref both count);
+#   3. Dockerfile: `ARG PICO_REF` default == the pinned ref (the build ARG
+#      must not drift away from the gitlink);
 #   4. Dockerfile: the base-image digest pins (CUDA devel builder,
 #      ubuntu runtime, python benchmark) == the expected manifest
 #      digests recorded below;
@@ -29,8 +31,13 @@ ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 DOCKERFILE="$ROOT/Dockerfile"
 
 # --- Pins (single source of truth: this script; the Dockerfile must match) --
-PICO_REF=v0.14.0
-PICO_SHA=5a127b9ffb2101dd37402215681098c31b3d40ab
+# 1.2.0 (Epic #30): the pin moves from the upstream tag v0.14.0
+# (5a127b9ffb2101dd37402215681098c31b3d40ab) to the campaign branch
+# epic30/lab @ 638188b41d0108b286f6a3a7b4ed4fc2a51db966 = v0.14.0 plus the
+# four campaign patches (MoE ddf3b59, LM head ae5ad76, DFlash2 fcb4430,
+# QSA 638188b). Rollback to a pre-1.2.0 checkout = restore both lines.
+PICO_REF=epic30/lab
+PICO_SHA=638188b41d0108b286f6a3a7b4ed4fc2a51db966
 CUDA_IMAGE=nvcr.io/nvidia/cuda:13.5.1-devel-ubuntu24.04
 CUDA_DIGEST=sha256:eb219cfc50a7073426a21de46fdd8756394ca71ed115b6a33963536ceb199971
 UBUNTU_IMAGE=ubuntu:24.04
@@ -64,7 +71,7 @@ else
     bad "gitlink upstream/pico-thor-qwen4 = ${GITLINK:-<missing>} (expected $PICO_SHA)"
 fi
 
-# --- 2. submodule checkout + tag (when initialized) -------------------------
+# --- 2. submodule checkout + pinned ref (when initialized) ------------------
 if git -C "$ROOT/upstream/pico-thor-qwen4" rev-parse --git-dir >/dev/null 2>&1; then
     SUB_HEAD="$(git -C "$ROOT/upstream/pico-thor-qwen4" rev-parse HEAD)"
     if [ "$SUB_HEAD" = "$PICO_SHA" ]; then
@@ -72,11 +79,14 @@ if git -C "$ROOT/upstream/pico-thor-qwen4" rev-parse --git-dir >/dev/null 2>&1; 
     else
         bad "submodule HEAD = $SUB_HEAD (expected $PICO_SHA)"
     fi
-    TAG_SHA="$(git -C "$ROOT/upstream/pico-thor-qwen4" rev-parse "${PICO_REF}^{commit}" 2>/dev/null || true)"
-    if [ "$TAG_SHA" = "$PICO_SHA" ]; then
-        ok "upstream tag $PICO_REF resolves to $PICO_SHA"
+    SUB_GIT="$ROOT/upstream/pico-thor-qwen4"
+    REF_SHA="$(git -C "$SUB_GIT" rev-parse "${PICO_REF}^{commit}" 2>/dev/null \
+        || git -C "$SUB_GIT" rev-parse "origin/${PICO_REF}^{commit}" 2>/dev/null \
+        || true)"
+    if [ "$REF_SHA" = "$PICO_SHA" ]; then
+        ok "pinned ref $PICO_REF resolves to $PICO_SHA"
     else
-        bad "upstream tag $PICO_REF resolves to ${TAG_SHA:-<missing>} (expected $PICO_SHA)"
+        bad "pinned ref $PICO_REF resolves to ${REF_SHA:-<missing>} (expected $PICO_SHA)"
     fi
 else
     skip "submodule not initialized (gitlink check above is authoritative)"

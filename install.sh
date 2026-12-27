@@ -842,7 +842,7 @@ write_key_file() {
 }
 
 write_env() {
-    local f tmp preserved lora_line
+    local f tmp preserved lora_line calib_block
     local old_sub="" old_alpha="" old_cors="" old_remote="" old_body="" old_sse=""
     f="$(env_file "$CFG_DIR")"
     preserved="$(env_preserved_lines)"
@@ -856,6 +856,32 @@ write_env() {
     else
         lora_line="# PICO_LORA_DIR retired by the v0.14 engine (--lora removed): abliteration runs"
         lora_line="$lora_line through the rank-2 subspace (PICO_QWEN4_SUBSPACE / auto-detect)"
+    fi
+    # T06 (issue #36, Epic #30): release >= 1.2.0 ships the campaign image
+    # whose promoted 20-SM calibration is baked into the repo docker-compose.yml
+    # as defaults. The deploy-only compose has NO defaults (env_file: .env is
+    # the single runtime source), so the installer emits the same values here.
+    # Older releases keep the v0.14.0 defaults (calibrated for the 14-SM
+    # DRIVE Thor). Numbers/attribution: experiments/20sm/docs/report-t06.md;
+    # rollback = edit the values below (7/7/7, the four extra knobs removed)
+    # or run the 1.1.0/1.0.1 images.
+    if version_lt "$CFG_RELEASE" "1.2.0"; then
+        calib_block="# v0.14.0 SM calibration (upstream defaults; 14-SM DRIVE Thor target)
+PICO_DF_SPLITS=7
+PICO_QSA_VER_SPLITS=7
+PICO_QSA_BSPLITS=7"
+    else
+        calib_block="# T06 (issue #36, Epic #30) promoted 20-SM calibration (Thor T5000,
+# measured 2026-12-27): DFlash2 S=10 and QSA BSPLITS S=10 (VER_SPLITS kept at
+# the upstream default), plus the promoted MoE/GDN knobs. Empty values would
+# flip two of them (atoi(\"\")=0) -> always emitted non-empty.
+PICO_DF_SPLITS=10
+PICO_QSA_VER_SPLITS=7
+PICO_QSA_BSPLITS=10
+PICO_GDN_OPT_MASK=240150335
+PICO_MOE_PCTAS_DN=400
+PICO_MOE_WARPS_DN=2
+PICO_MOE_M9_TC_CTAS=20"
     fi
     # T02: user-owned engine knobs are NOT managed by the installer — a value
     # the operator set in the current .env (subspace path/alpha, CORS origin,
@@ -930,9 +956,7 @@ PICO_DF2_LM_HEAD_NVFP4=$CFG_DF2_LMHEAD_NVFP4
 PICO_KV_RAM_CACHE_GB=0
 PICO_PLE_CACHE_MB=512
 PICO_DDTREE=auto
-PICO_DF_SPLITS=7
-PICO_QSA_VER_SPLITS=7
-PICO_QSA_BSPLITS=7
+$calib_block
 PICO_MOE_FUSE_HC4=0
 PICO_GDN_L2_OUTFP8=1
 PICO_GDN_DEFER_M=4

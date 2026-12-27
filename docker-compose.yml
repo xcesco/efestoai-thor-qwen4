@@ -63,23 +63,26 @@ services:
       target: runtime
       # Traceable build (T11): pins verified by scripts/verify-pins.sh;
       # `make build` exports the actual PICO_SHA/BUILD_SHA of the checkout.
-      # The defaults below match the Dockerfile ARG defaults.
+      # The defaults below match the Dockerfile ARG defaults. Since 1.2.0 the
+      # pin is the Epic #30 campaign branch (upstream v0.14.0 = 5a127b9 plus
+      # the four campaign patches ddf3b59/ae5ad76/fcb4430/638188b).
       args:
-        PICO_REF: ${PICO_REF:-v0.14.0}
-        PICO_SHA: ${PICO_SHA:-5a127b9ffb2101dd37402215681098c31b3d40ab}
+        PICO_REF: ${PICO_REF:-epic30/lab}
+        PICO_SHA: ${PICO_SHA:-638188b41d0108b286f6a3a7b4ed4fc2a51db966}
         BUILD_SHA: ${BUILD_SHA:-unknown}
-        IMAGE_VERSION: ${IMAGE_VERSION:-1.1.0}
+        IMAGE_VERSION: ${IMAGE_VERSION:-1.2.0}
         # C04 pruning knobs (experiment #14; default = dynamic unpruned):
         # LINK_MODE=static PRUNE_CUBLAS=sm110 PRUNE_LT=sm110 -> 1.0.1 layout.
         LINK_MODE: ${LINK_MODE:-dynamic}
         PRUNE_CUBLAS: ${PRUNE_CUBLAS:-none}
         PRUNE_LT: ${PRUNE_LT:-none}
-    # Default image = the current stable release 1.1.0 (Pico v0.14.0, C04
-    # pruning; "mettilo sempre come 1.1.0" — a bare checkout runs the stable
-    # release without a .env). EFESTOAI_IMAGE / PICO_IMAGE select an
-    # alternative image (e.g. a rollback tag) without editing this file.
+    # Default image = the current stable release 1.2.0 (Pico v0.14.0 + the
+    # Epic #30 campaign patches; "mettilo sempre come 1.2.0" — a bare
+    # checkout runs the stable release without a .env). EFESTOAI_IMAGE /
+    # PICO_IMAGE select an alternative image (e.g. the 1.1.0/1.0.1 rollback
+    # tags, both kept locally and on Docker Hub) without editing this file.
     # Install.sh-generated installs pin repo@digest instead.
-    image: ${EFESTOAI_IMAGE:-${PICO_IMAGE:-efestoai-thor-qwen4:1.1.0}}
+    image: ${EFESTOAI_IMAGE:-${PICO_IMAGE:-efestoai-thor-qwen4:1.2.0}}
     container_name: ${EFESTOAI_CONTAINER_NAME:-${PICO_CONTAINER_NAME:-efestoai-qwen4}}
     restart: unless-stopped
     ports:
@@ -150,12 +153,19 @@ services:
       # consume GPU VRAM; use PICO_EXTRA_ARGS (e.g. --no-vision) for VRAM.
       PICO_PLE_CACHE_MB: ${PICO_PLE_CACHE_MB:-2048}
       PICO_EXTRA_ARGS: ${PICO_EXTRA_ARGS:-}
-      # Phase 6 SM-calibration knobs (defaults = upstream values tuned for
-      # 14-SM DRIVE Thor; allowed values: 1,2,3,4,7,14 — see pick_df_batch_splits
-      # in kernels/dflash2.cu and PICO_QSA_VER_SPLITS/BSPLITS in kernels/qsa.cu).
-      PICO_DF_SPLITS: ${PICO_DF_SPLITS:-7}
+      # Phase 6 SM-calibration knobs. Defaults = the T06 (issue #36, Epic
+      # #30) promoted values, measured on the Thor T5000 (20 SM) on
+      # 2026-12-27: DFlash2 S=10 (-22.6/-24.9% at B=1) and QSA BSPLITS S=10
+      # (-9.4%); QSA VER_SPLITS stays at the upstream default (<5% delta,
+      # kept-default). Upstream v0.14.0 shipped 7/7/7 (calibrated for the
+      # 14-SM DRIVE Thor; the upstream pick_df_batch_splits whitelist is
+      # 1,2,3,4,7,14) — S=10 is admitted by the campaign patch fcb4430,
+      # which flattens the B-aware picker (see experiments/20sm/docs/
+      # report-t06.md §1.2 and §5). Rollback: .env overrides
+      # (PICO_DF_SPLITS=7, PICO_QSA_BSPLITS=7) or the 1.1.0/1.0.1 images.
+      PICO_DF_SPLITS: ${PICO_DF_SPLITS:-10}
       PICO_QSA_VER_SPLITS: ${PICO_QSA_VER_SPLITS:-7}
-      PICO_QSA_BSPLITS: ${PICO_QSA_BSPLITS:-7}
+      PICO_QSA_BSPLITS: ${PICO_QSA_BSPLITS:-10}
       # Phase 6c runtime knobs (empty/unset = upstream defaults):
       #   PICO_DDTREE: auto (default) | 0 (linear DFlash2) | 4..16 fixed tree budget
       #   PICO_DF2_NVFP4: empty (default, FP8 drafter) | 1 (NVFP4 drafter + lm_head)
@@ -172,6 +182,29 @@ services:
       PICO_L2_PIN_GDN: ${PICO_L2_PIN_GDN:-}
       PICO_GDN_L2_OUTFP8: ${PICO_GDN_L2_OUTFP8:-1}
       PICO_GDN_DEFER_M: ${PICO_GDN_DEFER_M:-4}
+      # T06 (issue #36, Epic #30) promoted 20-SM knobs. Measured on the Thor
+      # T5000 (20 SM) window of 2026-12-27; full attribution and numbers in
+      # experiments/20sm/docs/report-t06.md §1.2/§4. The engine reads these
+      # with plain getenv and NO hardware guard (the MoE knobs carry a
+      # max(14, atoi(...)) floor) -> a Thor with a different SM count must
+      # re-measure instead of inheriting. Empty-vs-unset matters for the two
+      # integer-knob cases below:
+      #   PICO_GDN_OPT_MASK: upstream default 240674623; promoted 240150335
+      #     (drops bit 524288; GDN mask -4.7/-6.8% kernel time). An empty
+      #     value would mean atoi("")=0 = mask 0 (unintended flip) -> always
+      #     passed non-empty, so the `:-` default also wins over an empty
+      #     .env entry.
+      #   PICO_MOE_PCTAS_DN: upstream default 336; promoted 400 (-8.9/-10.2%
+      #     MoE decode). Same empty-string caveat (empty = 14 CTA).
+      #   PICO_MOE_WARPS_DN: upstream default 1; promoted 2 (-6.1/-6.3%).
+      #     Read by the campaign patch ddf3b59 (the unpatched 1.1.0 image
+      #     ignores it).
+      #   PICO_MOE_M9_TC_CTAS: upstream auto (12 overlap / 14 sequential);
+      #     promoted 20 (-6.4/-16.6% MoE prefill). Campaign patch ddf3b59.
+      PICO_GDN_OPT_MASK: ${PICO_GDN_OPT_MASK:-240150335}
+      PICO_MOE_PCTAS_DN: ${PICO_MOE_PCTAS_DN:-400}
+      PICO_MOE_WARPS_DN: ${PICO_MOE_WARPS_DN:-2}
+      PICO_MOE_M9_TC_CTAS: ${PICO_MOE_M9_TC_CTAS:-20}
       PICO_HOST: 0.0.0.0   # server bind inside container; host exposure is EFESTOAI_BIND/PICO_BIND (ports:)
       PICO_PORT: ${EFESTOAI_PORT:-${PICO_PORT:-8000}}
     deploy:
