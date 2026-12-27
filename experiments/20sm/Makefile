@@ -12,10 +12,12 @@
 #   make lab-qsa   # QSA split-KV (T04)
 #   make lab-lm    # LM Head dense (T04)
 #   make all       # tutti
+#   make ptxas-logs# log -Xptxas -v di tutte le famiglie in build/ptxas/
 #   make clean
 #
 # I log ptxas (registri/smem/spill per kernel) finiscono in build/*.ptxas.log
-# e alimentano l'inventario (docs/kernel-inventory.md).
+# (e build/ptxas/*.ptxas.log con ptxas-logs) e alimentano l'inventario
+# (docs/kernel-inventory.md §4).
 # ============================================================================
 
 ROOT    := ../..
@@ -32,7 +34,7 @@ LIBS    := -lcublas -lcublasLt -lcuda -lcudart -lpthread -lgomp
 
 HDRS := $(wildcard $(SRC)/*.cuh $(SRC)/*.hpp $(SRC)/kernels/*.cuh)
 
-.PHONY: all clean lab-df2 lab-gdn lab-moe lab-qsa lab-lm help
+.PHONY: all clean lab-df2 lab-gdn lab-moe lab-qsa lab-lm help ptxas-logs
 all: lab-df2 lab-gdn lab-moe lab-qsa lab-lm
 
 help:
@@ -72,6 +74,14 @@ lab-gdn: $(BUILD)/lab-gdn ; @echo "OK $(BUILD)/lab-gdn"
 lab-moe: $(BUILD)/lab-moe ; @echo "OK $(BUILD)/lab-moe"
 lab-qsa: $(BUILD)/lab-qsa ; @echo "OK $(BUILD)/lab-qsa"
 lab-lm: $(BUILD)/lab-lm ; @echo "OK $(BUILD)/lab-lm"
+
+# Log -Xptxas -v per tutte le famiglie (inventario §4), rigenerabili.
+ptxas-logs: | $(BUILD)
+	@mkdir -p $(BUILD)/ptxas
+	for f in dflash2 gdn moe_nvfp4 qsa dense hc4; do \
+	  $(NVCC) $(NVFLAGS) -Xptxas -v -c $(SRC)/kernels/$$f.cu \
+	    -o $(BUILD)/ptxas/$$f.o 2> $(BUILD)/ptxas/$$f.ptxas.log; \
+	done
 
 clean:
 	rm -rf $(BUILD)
