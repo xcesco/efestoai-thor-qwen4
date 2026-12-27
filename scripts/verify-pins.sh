@@ -88,6 +88,21 @@ if git -C "$ROOT/upstream/pico-thor-qwen4" rev-parse --git-dir >/dev/null 2>&1; 
     else
         bad "pinned ref $PICO_REF resolves to ${REF_SHA:-<missing>} (expected $PICO_SHA)"
     fi
+    # 2b. Reachability of the pinned commit from the SUBMODULE REMOTE. A
+    # campaign branch that lives only in this clone makes the gitlink
+    # unreachable from a fresh `git clone --recursive` / `submodule update`:
+    # the published image stays reproducible, the source tree does not.
+    # (tu95/pico-thor is read-only for the current GitHub account, so the
+    # campaign branch needs an account with write access or a fork.)
+    if REMOTE_REFS="$(git -C "$SUB_GIT" ls-remote --heads origin "$PICO_REF" 2>/dev/null)"; then
+        if [ -n "$REMOTE_REFS" ]; then
+            ok "pinned ref $PICO_REF is reachable from the submodule remote"
+        else
+            warn "pinned ref $PICO_REF is LOCAL-ONLY (no $PICO_REF branch on the submodule remote): push it from an account with write access, or document the fork — a fresh clone cannot fetch $PICO_SHA"
+        fi
+    else
+        skip "pinned ref remote reachability (submodule remote unreachable)"
+    fi
 else
     skip "submodule not initialized (gitlink check above is authoritative)"
 fi

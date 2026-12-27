@@ -38,8 +38,10 @@ T5000 · **Date:** 2026-12-27
   source).
 - **Pins moved with the release**: `scripts/verify-pins.sh`, the Dockerfile
   ARGs / OCI labels and the compose build args now pin the campaign branch
-  `epic30/lab @ 638188b` (`make verify-pins`: PASS=9 FAIL=0, WARN=1 on the
-  moved `python:3.12-slim` tag — re-pin optional), and the release image is
+  `epic30/lab @ 638188b` (`make verify-pins`: PASS=9 FAIL=0, WARN=2 on the
+  moved `python:3.12-slim` tag — re-pin optional — and on the campaign branch
+  being **local-only**, the `tu95/pico-thor` remote being read-only for the
+  current account), and the release image is
   built with `IMAGE_VERSION=1.2.0` (the web console header shows the EfestoAI
   release next to the engine version).
 - **Published on Docker Hub**: `xcesco/efestoai-thor-qwen4:1.2.0`, digest
@@ -88,7 +90,7 @@ T5000 · **Date:** 2026-12-27
 | 20-SM kernel bench (T01–T05, `experiments/20sm/`) | per-family deltas; source of truth `docs/report-t05.md` |
 | T06 full-model A/B window (12 protocol rows + C4 probe) | PROMOTE on clean C1 units; regressions documented, not mediated away |
 | Independent verification (issue #36, verifier ≠ implementer) | 7/7 PASS → `ai:verified` |
-| `make verify-pins` (campaign pins) | PASS=9 / FAIL=0 / WARN=1 |
+| `make verify-pins` (campaign pins) | PASS=9 / FAIL=0 / WARN=2 (moved `python:3.12-slim` tag; `epic30/lab` local-only) |
 | Engine self-tests in the release image | 82 PASS / 0 FAIL (`PICO_TEST_IMAGE=efestoai-thor-qwen4:1.2.0 ./scripts/test-engine.sh`) |
 | Installer suite (`tests/installer/run-tests.sh`) | 228 PASS / 0 FAIL / 1 SKIP (shellcheck absent; includes the new S13 section for the ≥ 1.2.0 calibration gate) |
 | Live cut-over smoke (health, OpenAI + Anthropic 200, wrong-key 401) | 5/5 as expected (health 200, OpenAI 200, Anthropic 200, wrong-key 401, console 200); downtime ~12 s (compose start 20:07:55Z → container started 20:08:06.99Z), engine ready 20:08:41Z — weights loaded in **7.95 s** from the warm page cache, `Engine ready: 4 slots x 262144 ctx … slots=12.50 GiB, GPU free=49.00 / 122.74 GiB`; evidence `benchmarks/results/cutover-120-20261227-2008/` |

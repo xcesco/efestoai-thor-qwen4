@@ -13,8 +13,12 @@ fra i banco, dati grezzi preservati per ogni run.
   (2026-12-27, directiva utente; merge FF `9def80b`, commit release `f9c3e43`,
   immagine pubblicata su Docker Hub `xcesco/efestoai-thor-qwen4:1.2.0`,
   digest `sha256:74a978a6c9a1433c644dcc98544d9d6026354b0bed16ebd9a13717c9d5709d0b`).
-  Il branch resta pubblicato per tracciabilità; i pin del repo puntano a
-  `epic30/lab @ 638188b` (`make verify-pins`).
+  I pin del repo puntano a `epic30/lab @ 638188b`. Il branch del sottomodulo
+  è **solo locale**: il remote `tu95/pico-thor` è in sola lettura per
+  l'account GitHub corrente (push 403), quindi `make verify-pins` lo segnala
+  con un WARN (check 2b) e un `git clone --recursive` fresh non può fetchare
+  `638188b` — l'artefatto riproducibile è l'immagine su Docker Hub. Il branch
+  va pushato da un account con accesso in scrittura (o da un fork).
 
 ## Riprodurre lo smoke T01
 

@@ -467,10 +467,15 @@ seguito, in ordine:
    il branch del sottomodulo resta `epic30/lab` @ `638188b` (v0.14.0 + i
    quattro patch) e i pin del repo (`scripts/verify-pins.sh`, ARG/label OCI
    del Dockerfile, build-arg del compose) puntano a quel commit —
-   `make verify-pins` PASS=9 FAIL=0 WARN=1 (il tag `python:3.12-slim` è
-   spostato a valle: re-pin opzionale). Il branch `epic30/lab` **non è
-   ancora pushato** sul remote `tu95/pico-thor`: finché non lo è il gitlink
-   è raggiungibile solo dallo SHA locale.
+   `make verify-pins` PASS=9 FAIL=0 WARN=2 (il tag `python:3.12-slim` è
+   spostato a valle: re-pin opzionale; e il check 2b segnala che il branch
+   `epic30/lab` è **solo locale**). Il branch non è pushato sul remote
+   `tu95/pico-thor` perché per l'account GitHub corrente quel remote è in
+   **sola lettura** (403 su push, `viewerPermission=READ`): il gitlink è
+   raggiungibile solo dallo SHA locale, quindi un `git clone --recursive`
+   fresh non potrebbe fetchare `638188b` — l'artefatto riproducibile è
+   l'immagine su Docker Hub; il branch va pushato da un account con accesso
+   in scrittura (o da un fork) e il WARN sparisce da sé.
 2. **Release metadata** (commit `f9c3e43`): default del compose e
    `install.sh` allineati ai knob promossi (`PICO_DF_SPLITS=10`,
    `PICO_QSA_BSPLITS=10`, `PICO_QSA_VER_SPLITS=7`, `PICO_GDN_OPT_MASK=

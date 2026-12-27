@@ -137,8 +137,9 @@ tag, and update the documentation and Docker Hub. Outcome, in order:
 
 - **Merged** `epic30/lab` → `main` (fast-forward `cc2d42c` → `9def80b`). The
   submodule pin is the campaign branch `epic30/lab` @ `638188b` (upstream
-  v0.14.0 + the four patches); `make verify-pins` PASS=9 FAIL=0 WARN=1 (the
-  `python:3.12-slim` tag moved downstream — re-pin optional). The branch is
+  v0.14.0 + the four patches); `make verify-pins` PASS=9 FAIL=0 WARN=2 (the
+  `python:3.12-slim` tag moved downstream — re-pin optional — and the campaign
+  branch being local-only). The branch is
   still **unpushed** on the `tu95/pico-thor` remote, so the gitlink is
   reachable only from the local SHA until it is pushed.
 - **Release metadata** (commit `f9c3e43`): the promoted knobs are the compose
