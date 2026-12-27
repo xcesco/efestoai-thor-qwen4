@@ -1,0 +1,19 @@
+{
+  "family": "gdn",
+  "git_sha": "235b33870611973fcabeef396e1a063724e9d8f2",
+  "git_branch": "epic30/lab",
+  "pico_pin": "5a127b9ffb2101dd37402215681098c31b3d40ab",
+  "nvcc": "CUDA 13.2",
+  "cuda_runtime": 13020,
+  "device": {
+    "name": "NVIDIA Thor",
+    "sms": 20,
+    "cc": "11.0",
+    "clock_mhz": 1048.58,
+    "l2_mib": 32,
+    "smem_per_sm_kib": 228,
+    "cuda_free_gib": 5.43587,
+    "cuda_total_gib": 122.74
+  },
+  "extra": {"mode": "micro", "chunks": "10", "ts": "8192,32768", "reps": "5", "warmup": "2", "seed": "42", "PICO_GDN_OPT_MASK": "default", "tol_ab_abs": "0.030000", "tol_ab_rel": "0.030000", "mem_gate": "ok"}
+}

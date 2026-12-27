@@ -1,0 +1,13 @@
+family,mode,cfg,variant,rep,ms_or_val,aux1,aux2,aux3,note
+gdn,micro,10,cmp,-,-,0.000000,0.000000,0.000000,PASS
+gdn,micro,10,A_wave1_2p5,0,0.120224,,,,
+gdn,micro,10,A_wave1_2p5,1,0.129472,,,,
+gdn,micro,10,A_wave1_2p5,2,0.134400,,,,
+gdn,micro,10,A_wave1_2p5,3,0.143776,,,,
+gdn,micro,10,A_wave1_2p5,4,0.150080,,,,
+gdn,micro,10,B_v2_32cta,0,0.091872,,,,
+gdn,micro,10,B_v2_32cta,1,0.100704,,,,
+gdn,micro,10,B_v2_32cta,2,0.142176,,,,
+gdn,micro,10,B_v2_32cta,3,0.154080,,,,
+gdn,micro,10,B_v2_32cta,4,0.161632,,,,
+gdn,micro,10,delta,-,5.785720,,,,cmp_ok
