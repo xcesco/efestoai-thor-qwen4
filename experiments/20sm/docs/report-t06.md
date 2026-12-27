@@ -231,8 +231,9 @@ PICO_PORT=8001 ./scripts/run-jetson-bench.sh benchmarks/results/20261227-t06-ab-
    file in `/tmp` (rigenerabile, §6); il candidate viene fermato a fine
    finestra — nessun dato persiste nel container.
 8. **Cross-campaign vs #26**: i denominatori #26 sono warm-median con caveat
-   TPOT/cap-256 noti; il paragone dentro la finestra (baseline rimesata) è il
-   primario, i numeri #26 sono contesto.
+   TPOT/cap-256 noti; l'anchor C4 #26 è a 4 slot (§3.0), diverso dal live
+   (8) e dal candidate (2); il paragone dentro la finestra (baseline rimesata)
+   è il primario, i numeri #26 sono contesto.
 
 ## 8. Artefatti e riferimenti
 
