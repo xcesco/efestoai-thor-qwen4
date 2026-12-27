@@ -56,6 +56,32 @@ non cambiare il servizio attivo per eseguire le prove.
 3. Per la RC usa il titolo della milestone come versione incorporata e un tag
    Docker locale `X.Y.Z-rc.N` nuovo per ogni tentativo. Prepara changelog,
    metadati e documentazione nel checkout candidato prima della build.
+   Prima di eseguire `make build`, prepara anche le note di rilascio:
+
+   - Crea o aggiorna `reports/releases/release-notes-X.Y.Z.md` nel checkout
+     candidato, sostituendo X.Y.Z con la versione della milestone. Indica
+     versione e link alla milestone. Per ogni nuova RC rigenera la sezione
+     delle issue senza duplicare le voci o perdere le altre note editoriali.
+   - Elenca una sola volta ogni issue della milestone verificata e integrata
+     rispetto alla stabile precedente, anche se ancora aperta su GitHub.
+     Escludi PR, attività rinviate e interventi non integrati. Segnala le
+     discrepanze come al punto 2 senza dichiarare risolte attività incomplete.
+   - Ordina per numero. Per ogni voce inserisci il link diretto, un titolo
+     breve e una frase sul risultato concreto per chi usa il prodotto.
+     Ricava la descrizione dalla modifica e dalla verifica, evitando di
+     presentare come realizzato quanto era soltanto proposto nella issue.
+     Formato Markdown da compilare con dati reali:
+
+     ```markdown
+     ## Issue risolte
+
+     - [#N](https://github.com/xcesco/efestoai-thor-qwen4/issues/N) **Titolo breve** — Risultato verificato.
+     ```
+
+   - Controlla che numeri e URL coincidano con l'elenco verificato al punto 1,
+     senza omissioni, duplicati o segnaposto. Includi il file nel commit
+     candidato e registra lo SHA definitivo prima della build.
+
    Esempio Bash con titolo e progressivo già verificati:
 
 ```bash
@@ -77,10 +103,11 @@ non cambiare il servizio attivo per eseguire le prove.
    estratta, esegui regressione completa e benchmark contro la stabile su Odino
    in ambiente isolato. Registra evidenze, SHA e ID immagine. Ferma il rilascio
    se i test falliscono o il perimetro cambia. Rivalida ogni nuova build.
-5. La richiesta di build termina con il report locale. Solo dopo richiesta
+5. La richiesta di build termina con il report locale e il percorso delle note. Solo dopo richiesta
    esplicita di pubblicazione, ricontrolla milestone, SHA e ID verificati,
    crea il tag Git di versione e pubblica la stessa immagine collaudata su
    Docker Hub come `X.Y.Z` e `latest` senza ricostruirla. Verifica i digest,
-   crea la GitHub Release e chiudi la milestone a pubblicazione riuscita.
+   usa le note della RC validata come corpo della GitHub Release e chiudi
+   la milestone a pubblicazione riuscita.
    Predisponi la successiva con il numero concordato. La sostituzione del
    servizio su Odino e la chiusura delle issue richiedono autorizzazioni separate.
