@@ -105,7 +105,8 @@ PICO_PORT=8001 ./scripts/run-jetson-bench.sh benchmarks/results/20261227-t06-ab-
 Stesso image/config del live ma **boot precedente** (il servizio corrente è
 riavviato alle 03:39:01Z, post-campaign): anchor di coerenza, non stessa
 istanza. Il client esegue longctx **solo a C1** (nessuna unit longctx/c8 né
-8192 nel full protocol); C4 è estensione separata.
+8192 nel full protocol) e nel run canonico non ci sono righe c4: l'anchor C4
+#26 sta nel run `pico-4slot` (sotto).
 
 | unit | TTFT p50 s | TPOT p50 ms | tok/s |
 |---|---|---|---|
@@ -126,6 +127,24 @@ istanza. Il client esegue longctx **solo a C1** (nessuna unit longctx/c8 né
 corrente, cache calda da traffico sessione) va confrontata con questi numeri —
 delta atteso <5% per unit; oltre → investigate (contesa/clock/cache) prima del
 join candidate.
+
+**Anchor C4 #26** (run `pico-4slot`, stesso servizio ricreato con
+`PICO_MAX_SLOTS=4` via `phase-4slot-and-restore.sh`, poi restore a 8 slot;
+finished 2026-12-27T03:38:09Z, nrep=3, 0 errori):
+
+| unit | TTFT p50 s | TPOT p50 ms | tok/s |
+|---|---|---|---|
+| `throughput/-/c4` | 0.4433 | 15.00 | 194.0 |
+| `speedbench/writing/c4` | 0.1666 | 16.10 | 234.7 |
+| `speedbench/summarization/c4` | 0.1590 | 13.90 | 268.6 |
+
+Più un artefatto stress longctx C4 (4 sessioni, 32K/131K,
+`benchmarks/results/20261227-t02-campaign/pico-4slot/stress/pico-longctx-c4-4slot.json`;
+non unit di protocollo). Le righe c4 di `vllm-recipe-r2/r3` sono runtime
+diverso (vLLM): non anchor per l'A/B pico. Confound: l'anchor #26 è a 4 slot
+vs 8 del live e 2 del candidate — il paragone C4 di T06 resta **interno alla
+finestra** (baseline-c4 vs candidate-c4); i valori #26 fungono da sanity
+check esterno, non da termine di paragone primario.
 
 <!-- TODO 3.1: tabelle join baseline×candidate (parser gen_t06_tables.py):
      TTFT p50, TPOT p50 ms, tok/s con cv e rep valide; C4 estensioni;
