@@ -20,6 +20,7 @@ FILES = [
     "benchmarks/workloads/longctx_32768.json",
     "benchmarks/workloads/longctx_131072.json",
     "benchmarks/workloads/longctx_255000_seed7_p25.json",
+    "benchmarks/workloads/longctx_262144_seed7_p25.json",
     "benchmarks/workloads/longctx_8192.json",
     "benchmarks/runner/jetson_bench.py",
     "benchmarks/runner/freeze_speedbench.py",
