@@ -1,0 +1,25 @@
+{
+ "protocol_hash": "cf8a6ed39414214c",
+ "updated_utc": "2026-12-27T03:38:09+00:00",
+ "completed": [
+  "__init__",
+  "longctx:131072:1:rep0",
+  "longctx:131072:1:rep1",
+  "longctx:131072:1:rep2",
+  "longctx:255000:1:rep0",
+  "longctx:255000:1:rep1",
+  "longctx:255000:1:rep2",
+  "longctx:32768:1:rep0",
+  "longctx:32768:1:rep1",
+  "longctx:32768:1:rep2",
+  "speedbench:summarization:4:rep0",
+  "speedbench:summarization:4:rep1",
+  "speedbench:summarization:4:rep2",
+  "speedbench:writing:4:rep0",
+  "speedbench:writing:4:rep1",
+  "speedbench:writing:4:rep2",
+  "throughput:-:4:rep0",
+  "throughput:-:4:rep1",
+  "throughput:-:4:rep2"
+ ]
+}
