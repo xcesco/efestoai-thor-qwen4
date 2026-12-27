@@ -1,0 +1,16 @@
+{
+ "protocol_hash": "73c54de4048b79cd",
+ "updated_utc": "2026-12-27T20:47:21+00:00",
+ "completed": [
+  "__init__",
+  "longctx:131072:1:rep0",
+  "longctx:131072:1:rep1",
+  "longctx:131072:1:rep2",
+  "longctx:255000:1:rep0",
+  "longctx:255000:1:rep1",
+  "longctx:255000:1:rep2",
+  "longctx:32768:1:rep0",
+  "longctx:32768:1:rep1",
+  "longctx:32768:1:rep2"
+ ]
+}

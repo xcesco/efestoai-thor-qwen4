@@ -1,0 +1,1 @@
+{"id":"msg_4a7b0896507c40ee","type":"message","role":"assistant","model":"qwen4","content":[{"type":"thinking","thinking":"The user wants exactly one word: PONG."},{"type":"text","text":"PONG"}],"stop_reason":"end_turn","stop_sequence":null,"usage":{"input_tokens":30,"cache_read_input_tokens":0,"cache_creation_input_tokens":0,"output_tokens":14}}

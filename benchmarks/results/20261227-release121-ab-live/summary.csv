@@ -1,0 +1,4 @@
+suite,subset,phase,observed_cache,concurrency,replicate,n_requests,n_ok,n_error,window_s,output_tok_s,total_completion_tokens,cached_tokens_total,reasoning_tokens_total,ttft_s_p50,ttft_s_p99,tpot_s_p50,itl_s_p50,e2e_s_p50,finish_reasons,usage_missing
+throughput,-,measure,,1,0,50,50,0,112.7883,56.743,6400,0,0,0.43,4.5386,0.0101,0.0,1.7265,"{""length"": 50}",0
+throughput,-,measure,,1,1,50,50,0,91.6706,69.815,6400,0,0,0.3705,0.5415,0.009,0.0,1.5591,"{""length"": 50}",0
+throughput,-,measure,,1,2,50,50,0,87.9864,72.739,6400,0,0,0.3701,0.4326,0.0103,0.0,1.6784,"{""length"": 50}",0

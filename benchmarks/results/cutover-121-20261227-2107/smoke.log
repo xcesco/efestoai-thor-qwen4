@@ -1,0 +1,38 @@
+=== cutover live -> 1.2.1 (layout C04 di default) 2026-12-27T21:07:25Z ===
+compose start 2026-12-27T21:07:25Z
+ Container efestoai-qwen4  Recreate
+ Container efestoai-qwen4  Recreated
+ Container efestoai-qwen4  Starting
+ Container efestoai-qwen4  Started
+compose up rc=0
+--- inspect ---
+image=efestoai-thor-qwen4:1.2.1 id=sha256:7d049851af99416f76800acb4da5b51db27187373f932434622ca8c9dd8a4ffb health=starting restarts=0 started=2026-12-27T21:07:27.099768169Z
+local  efestoai-thor-qwen4:1.2.1 sha256:7d049851af99416f76800acb4da5b51db27187373f932434622ca8c9dd8a4ffb
+remote xcesco/efestoai-thor-qwen4:1.2.1 efestoai-thor-qwen4@sha256:7d049851af99416f76800acb4da5b51db27187373f932434622ca8c9dd8a4ffb
+--- engine ready line ---
+[pico-entrypoint] starting pico-qwen4: model=/models/Qwen4-35B-A3B-NVFP4 dflash2=/models/Qwen4-35B-A3B-DFlash2-Agent subspace=/models/Qwen4-35B-A3B-NVFP4/abliteration_edit.safetensors alpha=1.0 keyfile=no slots=4 ctx=262144 port=8000
+[pico-qwen4] Weights loaded directly from safetensors in 2.21s: 21.34 GiB GPU VRAM (dense=fp8, dflash2=on, vision=on, subspace=26L)
+[pico-qwen4] Engine ready: 4 slots x 262144 ctx (kv=fp8, vision=bf16-vit, ckpts=2+4, slots=12.50 GiB, l2_ram=0.00 GiB), GPU free=14.29 / 122.74 GiB
+--- resolved knobs (docker compose config) ---
+PICO_DF_SPLITS: "10"
+PICO_GDN_OPT_MASK: "240150335"
+PICO_MAX_CONTEXT: "262144"
+PICO_MAX_SLOTS: "4"
+PICO_MOE_M9_TC_CTAS: "20"
+PICO_MOE_PCTAS_DN: "400"
+PICO_MOE_WARPS_DN: "2"
+PICO_QSA_BSPLITS: "10"
+PICO_QSA_VER_SPLITS: "7"
+--- smoke ---
+=== esiti ===
+  health    200
+  openai    200
+  anthropic 200
+  wrongkey  401
+  console   200
+  openai64  200
+--- esito ---
+  compose->healthy: 2026-12-27T21:07:25Z -> 2026-12-27T21:07:32Z
+  console title/meta:
+<title>efestoai-thor-qwen4 1.2.1</title>
+efestoai-release" content="1.2.1"
