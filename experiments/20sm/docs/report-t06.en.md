@@ -124,7 +124,8 @@ runner.log + raw-results.jsonl per run): `benchmarks/results/20261227-t06-ab{,
 -cand,-c4,-cand-c4,-warm,-cand-quiet,-cand-lc}/`. Tooling:
 `runner/gen_t06_tables.py` (join → markdown tables, `--longctx-from` for the
 sourced longctx rows, `--c4-base`/`--c4-cand` for the C4 extension) and
-`fig/gen_t06_figs.py` (delta figure). Contention evidence: `docker logs
-efestoai-qwen4` / `docker logs efestoai-candidate`. Branch `epic30/lab`;
+`fig/gen_t06_figs.py` (delta figure). Contention evidence captured before
+stopping the candidate: `benchmarks/results/20261227-t06-window/` (candidate
+full log; live log filtered to the window). Branch `epic30/lab`;
 submodule pin `638188b`. Issues #31–#35 `ai:verified`; #36 this report;
 epic #30 (open, closing separate/authorized).

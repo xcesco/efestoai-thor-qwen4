@@ -450,8 +450,10 @@ PICO_PORT=8001 ./scripts/run-jetson-bench.sh benchmarks/results/20261227-t06-ab-
   `experiments/20sm/fig/gen_t06_figs.py`,
   `experiments/20sm/runner/gen_t06_tables.py`.
 - Chain distaccate (ephemeral `/tmp`): `t06-chain.sh|.log`, `t06-warm.sh|.log`,
-  `t06-candquiet.sh|.log`; evidenze contesa: `docker logs efestoai-qwen4` e
-  `docker logs efestoai-candidate` (finestra 15:15–17:47Z).
+  `t06-candquiet.sh|.log`. Evidenze contesa (catturate prima dello spegnimento
+  del candidate): `benchmarks/results/20261227-t06-window/efestoai-candidate.log`
+  (log completo del container) e `efestoai-qwen4-window.log` (live, finestra
+  15:15:00→17:47:30Z).
 - Immagine candidate: `efestoai-thor-qwen4:1.2.0-rc1` (build locale, non pushata);
   env file `/tmp/candidate.env` (rigenerabile dall'inspect del live).
 - Rollback: image `1.0.1` (ferma, intatta).
