@@ -29,7 +29,7 @@ Progetto: porting containerizzato e validato di **pico-thor-qwen4 v0.12.0**
 5. **Nessun push/pubblicazione su remoti** senza autorizzazione.
 6. **Nessun risultato sintetico o inventato**: ogni affermazione di test/benchmark deve derivare da output reali salvati in `benchmarks/results/<run-id>/`.
 7. Modifiche al motore upstream solo tramite **patch minime** in `patches/jetson-thor/`, applicate al submodule; identificatori e commenti del codice in **inglese**. Directory `patches/jetson-thor/` **vuota** dallo sviluppo v0.12.0 (zero patch da rebase; cfr. CHANGELOG).
-8. Documentazione e report in **italiano**; **README in inglese** (direttiva utente 2026-12-23, vedi `CLAUDE.md`); commenti e identificatori in inglese; nessun termine cinese.
+8. **README.md in inglese**, **README.it.md in italiano**, con selettore di lingua in apertura. Guide e report pubblici dei benchmark in entrambe le lingue, collegati dal README corrispondente; aggiornare insieme le due versioni mantenendo identici dati, grafici, configurazioni e limitazioni. Conservare report tecnici storici e raw nella lingua originale. Altra documentazione e report interni in italiano; commenti e identificatori in inglese; nessun termine cinese.
 9. Commit git piccoli e descrittivi; baseline prima di ogni modifica significativa.
 10. Se una fase è bloccata, procedere con le fasi indipendenti e documentare il blocco (vedi `docs/risk-register.md`).
 

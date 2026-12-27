@@ -8,6 +8,10 @@
   </picture>
 </p>
 
+<p align="center">
+  <b>English</b> · <a href="README.it.md">Italiano</a>
+</p>
+
 EfestoAI is a family of hardware-specific local AI inference deployments. Thor
 Qwen4 is a containerized port of [Pico Thor](https://github.com/tu95/pico-thor)
 for **NVIDIA Jetson AGX Thor T5000** (Blackwell SM110/SM110a, 128 GB unified
@@ -26,13 +30,13 @@ memory), optimized and validated for running Qwen4-35B-A3B locally.
 abliteration subspace (416 KiB VRAM, knob `PICO_QWEN4_SUBSPACE=off`),
 API key file with hot reload, web console v0.14 and gateway hardening.
 Validated on Odino by an A/B campaign against the frozen 1.0.1
-baseline: **+26.3% aggregate decode** (8-slot parity), 14/18 workloads
+baseline: **+26.3% historical aggregate throughput** (8-slot parity), 14/18 workloads
 faster, 16/18 within the 5% threshold, 0 critical functional
 regressions. Final image built with the C04 pruning layout (static
 link + nvprune sm_110/sm_110a + strip): 366 MiB compressed / 0.58 GiB
 extracted — the same footprint as 1.0.1 — see
 [release notes](reports/pico-v0.14.0/release-notes-1.1.0.md) and
-[T04 report](reports/pico-v0.14.0/T04.md).
+[historical validation summary](docs/benchmark-history.en.md#release-110-ab-validation).
 
 The current image occupies approximately 0.58 GiB when extracted, as recorded
 in the release manifest. It contains the inference runtime and web console,
@@ -289,7 +293,7 @@ medians of replicates reported).
 | SPEED-Bench summarization | 8 | 354.7 tok/s | 218.2 tok/s | **+62.5%** |
 
 Aggregate output tokens per second over the whole request window (TTFT
-included). Delta = (EfestoAI / NVIDIA − 1) × 100. C1 is like-for-like; C4 and
+included). Delta = (EfestoAI / NVIDIA − 1) × 100. C1 has matched concurrency; C4 and
 C8 are *configuration-different* (NVIDIA `max-num-seqs 4` admits at most four
 sequences, so C8 queues, while EfestoAI allocates 4 or 8 per-session slots)
 and the C4 pairing is the closest recipe-exact one (4 slots vs
@@ -301,7 +305,7 @@ and loses it at C8.
 
 Full tables, charts, resource peaks, anomalies, limitations and the
 repeatable procedure:
-[reports/jetson-ai-lab-benchmark/REPORT.md](reports/jetson-ai-lab-benchmark/REPORT.md);
+[reports/jetson-ai-lab-benchmark/REPORT.en.md](reports/jetson-ai-lab-benchmark/REPORT.en.md);
 reproduction guide:
 [docs/benchmarks-jetson-ai-lab.md](docs/benchmarks-jetson-ai-lab.md);
 exported data (CSV/JSON):
@@ -328,22 +332,22 @@ so it is neither comparable to the
 [Benchmark on Jetson AGX Thor](#benchmarks-on-jetson-agx-thor) table nor a
 single-session speed or a guarantee for every workload or release; it is
 kept for provenance, not replaced without new evidence.
-See the [reference configuration and benchmark evidence](docs/config-riferimento-7ub-20261221.md)
-and [release 1.0.1 validation report](reports/cuda-library-pruning/REPORT.md).
+See the [historical benchmark summary and evidence](docs/benchmark-history.en.md).
 
 ## Documentation
 
 - [Platform inventory](docs/platform-inventory.md) and [porting plan](docs/porting-plan.md)
 - [Historical reference configuration (2026-12-21)](docs/config-production-20261221.md), [Pico v0.14 runtime contract](docs/contratto-runtime-v014-20261226.md) and [risk register](docs/risk-register.md)
 - [Installer design and validation](reports/one-command-installer/REPORT.md)
-- [Benchmark workloads](benchmarks/workloads/README.md) and [benchmark results](benchmarks/results/)
-- [Jetson AI Lab benchmark guide](docs/benchmarks-jetson-ai-lab.md) and [detail report (Italian)](reports/jetson-ai-lab-benchmark/REPORT.md)
+- [Benchmark workloads](benchmarks/workloads/README.en.md) and [benchmark results](benchmarks/results/)
+- [Jetson AI Lab benchmark guide](docs/benchmarks-jetson-ai-lab.md), [protocol](benchmarks/protocol/README.en.md) and [detailed report (English)](reports/jetson-ai-lab-benchmark/REPORT.en.md)
 - [Project roadmap](ROADMAP.md), [changelog](CHANGELOG.md) and [GitHub releases](https://github.com/xcesco/efestoai-thor-qwen4/releases)
 - [GitHub Agentic Workflow](docs/github-workflow.md)
 
-Most technical reports and operating guides are in Italian. The historical
-reports and benchmark evidence retain their original version and
-configuration details.
+The current benchmark guide, results and protocol are available in English
+and [Italian](README.it.md). Historical technical reports and operating guides
+are retained in their original language (mostly Italian), with an English
+[benchmark history](docs/benchmark-history.en.md) linking to the original evidence.
 
 ## License and acknowledgments
 

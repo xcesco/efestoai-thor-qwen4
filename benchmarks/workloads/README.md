@@ -1,5 +1,7 @@
 # Workload di benchmark — schema e inventario
 
+[English](README.en.md) · **Italiano**
+
 Ogni workload è un manifest JSON versionato con:
 
 ```json

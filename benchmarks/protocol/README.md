@@ -1,5 +1,7 @@
 # Protocollo benchmark Jetson AI Lab (T01, Epic #26)
 
+[English](README.en.md) · **Italiano**
+
 Client unico `benchmarks/runner/jetson_bench.py` per entrambi i runtime:
 **EfestoAI Pico** (API OpenAI-compat port 8000, Bearer key) e **vLLM
 ufficiale** (OpenAI server). Stesso calendario di richieste, stesse

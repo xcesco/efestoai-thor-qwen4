@@ -1,8 +1,12 @@
 # CLAUDE.md — note operative per l'agente principale
 
 Questo file completa `AGENTS.md` (regole vincolanti del progetto: leggilo
-per primo). Documentazione e report in **italiano**, README in **inglese**,
-nessun token nel repository, nessun push senza autorizzazione, commit piccoli.
+per primo). `README.md` in **inglese**, `README.it.md` in **italiano**, con
+selettore di lingua e collegamenti alle rispettive guide e risultati dei
+benchmark. Mantenere allineate entrambe le versioni e condividere i dati
+grezzi e le figure; preservare report tecnici storici nella lingua originale.
+Altra documentazione interna in italiano, nessun token nel repository,
+nessun push senza autorizzazione, commit piccoli.
 
 ## GitHub Agentic Workflow
 

@@ -1,11 +1,10 @@
 # Reproducing the Jetson AI Lab benchmark on Jetson AGX Thor
 
-English reproduction guide for the T03 benchmark report. The detailed report
-is in Italian
-([reports/jetson-ai-lab-benchmark/REPORT.md](../reports/jetson-ai-lab-benchmark/REPORT.md));
-the execution log is [reports/jetson-ai-lab/T02.md](../reports/jetson-ai-lab/T02.md)
-and the frozen protocol is
-[benchmarks/protocol/README.md](../benchmarks/protocol/README.md).
+**English** · [Italiano](benchmarks-jetson-ai-lab.it.md)
+
+Reproduction guide for the [English benchmark report](../reports/jetson-ai-lab-benchmark/REPORT.en.md).
+The original execution log is [T02 (Italian)](../reports/jetson-ai-lab/T02.md)
+and the frozen protocol is described in the [English protocol](../benchmarks/protocol/README.en.md).
 
 Everything below was run on an NVIDIA Jetson AGX Thor T5000 (tegra264),
 JetPack R39.2.1, 128 GB unified memory, `nvpmodel` mode 120 W. The campaign
@@ -225,7 +224,7 @@ Revisions that matter:
 5. C4 and C8 are **configuration-different**: NVIDIA `max-num-seqs 4`
    admits at most four sequences (C8 queues), while EfestoAI allocates 4 or
    8 per-session slots. The delta is reported with a note, not claimed as
-   like-for-like. C1 is like-for-like.
+   like-for-like. C1 has matched concurrency, not identical runtime configurations.
 6. Aggregate throughput is **not single-user speed**, and E2E tok/s is not
    pure decode; TPOT is.
 7. The two profiles differ in checkpoint, quantization, spec-decode design

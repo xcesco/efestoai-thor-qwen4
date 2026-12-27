@@ -1,12 +1,13 @@
 # Benchmark Jetson AI Lab — EfestoAI Pico v0.14.0 (release 1.1.0) vs recipe NVIDIA vLLM per Qwen4-35B-A3B
 
+[English](REPORT.en.md) · **Italiano**
+
 Report di dettaglio della campagna `20261227-t02-campaign` (issue #29, epic
 #26). Esecuzione: [T02](../jetson-ai-lab/T02.md); protocollo congelato e
 client: [T01](../jetson-ai-lab/T01.md) e
 [benchmarks/protocol/README.md](../../benchmarks/protocol/README.md).
-Guida riproducibile in inglese:
-[docs/benchmarks-jetson-ai-lab.md](../../docs/benchmarks-jetson-ai-lab.md).
-Sezione sintetica in inglese nel [README](../../README.md).
+[Guida per riprodurre i benchmark](../../docs/benchmarks-jetson-ai-lab.it.md).
+Sezione sintetica nel [README in italiano](../../README.it.md).
 
 **Ogni numero di questo report è ricalcolabile**: i generatori
 [scripts/jetson-bench-report-data.py](../../scripts/jetson-bench-report-data.py)
@@ -396,8 +397,9 @@ Proprie di questo report:
 
 **Dove EfestoAI vince** (mediane su 3 repliche, medesimo protocollo):
 
-- Decode puro a C1 e C4: TPOT 6.2–7.3 ms vs 11.3–12.5 ms (throughput /
-  speedbench) e 4.9–7.4 ms vs 10.2–12.9 ms (long context): ~1.4–2.1x.
+- TPOT inferiore a C1 e C4; a C1: 6.2–7.3 ms vs 11.3–12.5 ms (throughput /
+  speedbench). Nei long context: 4.9–7.4 ms vs 10.2–12.9 ms, ossia ~1.4–2.1x.
+  Per i valori assoluti a C4, più elevati, vedi §5.
 - Prefill cold su long context: 1.64–1.74x (2.806 vs 4.894 s a 32K).
 - Throughput end-to-end a C1 (+34.1%) e C8 (+11.1%) e SPEED-Bench a C1/C4/C8
   (+20.4% … +70.0%).
