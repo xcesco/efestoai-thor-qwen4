@@ -1,0 +1,19 @@
+{
+  "family": "qsa",
+  "git_sha": "14f297f42704019b8a97d36e91271b801b294ed0",
+  "git_branch": "epic30/lab",
+  "pico_pin": "5a127b9ffb2101dd37402215681098c31b3d40ab",
+  "nvcc": "CUDA 13.2",
+  "cuda_runtime": 13020,
+  "device": {
+    "name": "NVIDIA Thor",
+    "sms": 20,
+    "cc": "11.0",
+    "clock_mhz": 1048.58,
+    "l2_mib": 32,
+    "smem_per_sm_kib": 228,
+    "cuda_free_gib": 5.32292,
+    "cuda_total_gib": 122.74
+  },
+  "extra": {"surface": "tree", "cfgs": "surf=tree|B=8|blk=8|pos0=2047|U=512", "blk": "8", "maxctx": "4608", "splits": "7,10,", "seed": "42", "reps": "5", "warmup": "2", "tol_ref": "0.050000/0.050000", "tol_ab": "0.016000/0.010000"}
+}

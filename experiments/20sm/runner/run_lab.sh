@@ -31,6 +31,14 @@ BIN="$LABDIR/build/lab-$FAMILY"
 
 RUN_ID="${RUN_ID:-$(date -u +%Y%m%dT%H%M%SZ)}"
 RES="$LABDIR/results/$RUN_ID-$FAMILY"
+# Collisione RUN_ID: due run consecutivi nello stesso secondo (risoluzione
+# al secondo) condividono il direttorio e il secondo troncava CSV/manifest
+# del primo (osservato nella campagna A/B qsa del 2026-12-27: 5 run, 4
+# direttori — il run t1 B=1/511 perse i propri dati). Suffisso se esiste.
+_rn=1
+while [ -e "$RES" ]; do
+    RES="$LABDIR/results/${RUN_ID}r$((++_rn))-$FAMILY"
+done
 mkdir -p "$RES"
 
 SERVICE="${SERVICE:-efestoai-qwen4}"

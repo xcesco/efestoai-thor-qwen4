@@ -1,0 +1,15 @@
+family,config,variant,kind,rep,ms,median_ms,mean_ms,sd_ms,cv,min_ms,max_ms,reps_valid,reps_total,contaminated
+qsa,surf=tree|B=8|blk=8|pos0=2047|U=512|S=7,7,rep,0,0.341184,,,,,,,,,
+qsa,surf=tree|B=8|blk=8|pos0=2047|U=512|S=7,7,rep,1,0.344256,,,,,,,,,
+qsa,surf=tree|B=8|blk=8|pos0=2047|U=512|S=7,7,rep,2,0.346080,,,,,,,,,
+qsa,surf=tree|B=8|blk=8|pos0=2047|U=512|S=7,7,rep,3,0.347936,,,,,,,,,
+qsa,surf=tree|B=8|blk=8|pos0=2047|U=512|S=7,7,rep,4,0.352864,,,,,,,,,
+qsa,surf=tree|B=8|blk=8|pos0=2047|U=512|S=7,7,stats,,,0.346080,0.346464,0.004360,0.012583,0.341184,0.352864,5,5,0
+qsa,surf=tree|B=8|blk=8|pos0=2047|U=512|S=10,base-cmp,stats,,,,,,,0.250000,0.834862,0,,0
+qsa,surf=tree|B=8|blk=8|pos0=2047|U=512|S=10,base-cmp,top1,,,,,,,1024,1024,,,
+qsa,surf=tree|B=8|blk=8|pos0=2047|U=512|S=10,10,rep,0,0.331360,,,,,,,,,
+qsa,surf=tree|B=8|blk=8|pos0=2047|U=512|S=10,10,rep,1,0.341440,,,,,,,,,
+qsa,surf=tree|B=8|blk=8|pos0=2047|U=512|S=10,10,rep,2,0.346592,,,,,,,,,
+qsa,surf=tree|B=8|blk=8|pos0=2047|U=512|S=10,10,rep,3,0.347936,,,,,,,,,
+qsa,surf=tree|B=8|blk=8|pos0=2047|U=512|S=10,10,rep,4,0.351456,,,,,,,,,
+qsa,surf=tree|B=8|blk=8|pos0=2047|U=512|S=10,10,stats,,,0.346592,0.343757,0.007808,0.022712,0.331360,0.351456,5,5,0

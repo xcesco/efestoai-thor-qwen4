@@ -1,0 +1,11 @@
+family,config,variant,kind,rep,ms,median_ms,mean_ms,sd_ms,cv,min_ms,max_ms,reps_valid,reps_total,contaminated
+qsa,surf=tree,B=8,blk=8,pos0=2047,U=512,S=1,1,rep,0,0.400160,,,,,,,,,
+qsa,surf=tree,B=8,blk=8,pos0=2047,U=512,S=1,1,rep,1,0.400416,,,,,,,,,
+qsa,surf=tree,B=8,blk=8,pos0=2047,U=512,S=1,1,rep,2,0.403616,,,,,,,,,
+qsa,surf=tree,B=8,blk=8,pos0=2047,U=512,S=1,1,stats,,,0.400416,0.401397,0.001926,0.004797,0.400160,0.403616,3,3,0
+qsa,surf=tree,B=8,blk=8,pos0=2047,U=512,S=7,base-cmp,stats,,,,,,,0.250000,0.345455,0,,0
+qsa,surf=tree,B=8,blk=8,pos0=2047,U=512,S=7,base-cmp,top1,,,,,,,1024,1024,,,
+qsa,surf=tree,B=8,blk=8,pos0=2047,U=512,S=7,7,rep,0,0.334144,,,,,,,,,
+qsa,surf=tree,B=8,blk=8,pos0=2047,U=512,S=7,7,rep,1,0.334944,,,,,,,,,
+qsa,surf=tree,B=8,blk=8,pos0=2047,U=512,S=7,7,rep,2,0.360224,,,,,,,,,
+qsa,surf=tree,B=8,blk=8,pos0=2047,U=512,S=7,7,stats,,,0.334944,0.343104,0.014832,0.043228,0.334144,0.360224,3,3,0
