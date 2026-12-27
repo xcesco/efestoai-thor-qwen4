@@ -1,0 +1,67 @@
+{
+  "issue": 39,
+  "generated_utc": "2026-12-27T23:53:09+00:00",
+  "superproject_commit": "436aabcf042b8cd09f11b33505ba9c97285257bb",
+  "upstream_ref": "epic30/lab",
+  "upstream_sha": "638188b41d0108b286f6a3a7b4ed4fc2a51db966",
+  "image_version": "1.2.1",
+  "images": [
+    {
+      "tag": "dev-39-a",
+      "link_mode": "static",
+      "prune_cublas": "sm110",
+      "prune_lt": "sm110",
+      "image_id": "sha256:8ccea8eb45266f0469e97fdeb9cfae8f8abd4114282587d637ca4341258df9f4",
+      "size_bytes": 383946498,
+      "created": "2026-12-28T00:47:40.464260294+01:00",
+      "labels": {
+        "io.efestoai.pico.upstream-ref": "epic30/lab",
+        "io.efestoai.pico.upstream-revision": "638188b41d0108b286f6a3a7b4ed4fc2a51db966",
+        "org.opencontainers.image.description": "Pico Qwen4 35B-A3B inference engine \u2014 containerized port for NVIDIA Jetson AGX Thor (upstream pico-thor-qwen4)",
+        "org.opencontainers.image.licenses": "MIT",
+        "org.opencontainers.image.revision": "62664f334ec61fd5b1fb1f401c5f78ae27d9f3f3",
+        "org.opencontainers.image.source": "https://github.com/xcesco/efestoai-thor-qwen4",
+        "org.opencontainers.image.title": "efestoai-thor-qwen4",
+        "org.opencontainers.image.version": "1.2.1"
+      }
+    },
+    {
+      "tag": "dev-39-b",
+      "link_mode": "static",
+      "prune_cublas": "none",
+      "prune_lt": "none",
+      "image_id": "sha256:55a151446ac29e1a3694f4823a4d5cba0083f614651b068689efc117f6be2030",
+      "size_bytes": 511654639,
+      "created": "2026-12-28T00:50:15.509325194+01:00",
+      "labels": {
+        "io.efestoai.pico.upstream-ref": "epic30/lab",
+        "io.efestoai.pico.upstream-revision": "638188b41d0108b286f6a3a7b4ed4fc2a51db966",
+        "org.opencontainers.image.description": "Pico Qwen4 35B-A3B inference engine \u2014 containerized port for NVIDIA Jetson AGX Thor (upstream pico-thor-qwen4)",
+        "org.opencontainers.image.licenses": "MIT",
+        "org.opencontainers.image.revision": "62664f334ec61fd5b1fb1f401c5f78ae27d9f3f3",
+        "org.opencontainers.image.source": "https://github.com/xcesco/efestoai-thor-qwen4",
+        "org.opencontainers.image.title": "efestoai-thor-qwen4",
+        "org.opencontainers.image.version": "1.2.1"
+      }
+    },
+    {
+      "tag": "dev-39-c",
+      "link_mode": "dynamic",
+      "prune_cublas": "none",
+      "prune_lt": "none",
+      "image_id": "sha256:2e99036edd9e3c883f6d4feccf7091aa5de821b1bfd359e19d8d5e4b14c65e7c",
+      "size_bytes": 555707854,
+      "created": "2026-12-28T00:53:07.311519226+01:00",
+      "labels": {
+        "io.efestoai.pico.upstream-ref": "epic30/lab",
+        "io.efestoai.pico.upstream-revision": "638188b41d0108b286f6a3a7b4ed4fc2a51db966",
+        "org.opencontainers.image.description": "Pico Qwen4 35B-A3B inference engine \u2014 containerized port for NVIDIA Jetson AGX Thor (upstream pico-thor-qwen4)",
+        "org.opencontainers.image.licenses": "MIT",
+        "org.opencontainers.image.revision": "62664f334ec61fd5b1fb1f401c5f78ae27d9f3f3",
+        "org.opencontainers.image.source": "https://github.com/xcesco/efestoai-thor-qwen4",
+        "org.opencontainers.image.title": "efestoai-thor-qwen4",
+        "org.opencontainers.image.version": "1.2.1"
+      }
+    }
+  ]
+}
