@@ -1,0 +1,15 @@
+=== restore 2026-12-28T07:01:38Z ===
+--- health ---
+{"status":"ok","engine":"pico-thor","version":"0.14.0-cpp","model":"qwen4","pp_stage":0,"orthogonal_subspace":true,"subspace_rank":2,"subspace_layers":26,"subspace_alpha":1.0,"api_key":true}
+--- identity ---
+image=efestoai-thor-qwen4:1.2.1 id=sha256:7d049851af99416f76800acb4da5b51db27187373f932434622ca8c9dd8a4ffb status=running started=2026-12-28T07:01:23.313717337Z restarts=0
+PICO_MAX_CONTEXT=262144
+PICO_MAX_SLOTS=4
+PICO_DFLASH2_DIR=/models/Qwen4-35B-A3B-DFlash2-Agent
+8000/tcp -> 0.0.0.0:8000
+/home/odino/git/pico-qwen4/models:/models rw=false
+
+--- smoke OpenAI ---
+{"id":"chatcmpl-e858435d72ddbbb4","object":"chat.completion","created":1798441299,"model":"qwen4","choices":[{"index":0,"message":{"role":"assistant","content":"PONG39","reasoning_content":"The user wants me to reply with exactly \"PONG39\". So I should just say that."},"finish_reason":"stop"}],"usage":{"prompt_tokens":30,"completion_tokens":27,"total_tokens":57,"prompt_tokens_details":{"cached_tokens":0},"completion_tokens_details":{"reasoning_tokens":21}},"timings":{"prompt_n":30,"prompt_ms":139.95,"prompt_per_second":214.4,"predicted_n":27,"predicted_ms":151.39,"predicted_per_second":171.7,"cache_n":0,"verify_steps":5,"think_loop_trigger":"","think_tokens_forced_at":0}}
+--- smoke Anthropic ---
+{"id":"msg_fa24f33aedf0ae78","type":"message","role":"assistant","model":"qwen4","content":[{"type":"thinking","thinking":"The user asked me to reply with exactly \"PONG39\". So I should just reply \"PONG39\"."},{"type":"text","text":"PONG39"}],"stop_reason":"end_turn","stop_sequence":null,"usage":{"input_tokens":30,"cache_read_input_tokens":0,"cache_creation_input_tokens":0,"output_tokens":31}}

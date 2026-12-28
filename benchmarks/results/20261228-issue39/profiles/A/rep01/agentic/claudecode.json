@@ -1,0 +1,41 @@
+{
+  "probe": "claudecode",
+  "model": "qwen4",
+  "replicates": [
+    {
+      "check": "pong",
+      "replicate": 0,
+      "status": 200,
+      "text": "PONG",
+      "ok": true,
+      "wall_s": 0.139
+    },
+    {
+      "check": "stream",
+      "replicate": 0,
+      "ttft_s": 0.0652,
+      "wall_s": 5.1126,
+      "events": {
+        "message_start": 1,
+        "content_block_start": 2,
+        "content_block_delta": 511,
+        "message_delta": 1,
+        "message_stop": 1
+      },
+      "usage": {
+        "input_tokens": 53,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 0,
+        "output_tokens": 512
+      },
+      "stop_reason": "max_tokens",
+      "decode_tps": 100.14,
+      "ok": true
+    }
+  ],
+  "finished_utc": "2026-12-28T00:19:09.029322+00:00",
+  "ok": true,
+  "pong_wall_s_median": 0.139,
+  "stream_ttft_s_median": 0.0652,
+  "stream_decode_tps_median": 100.14
+}

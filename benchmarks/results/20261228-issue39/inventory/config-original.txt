@@ -1,0 +1,204 @@
+=== config originale 2026-12-28T00:04:54Z ===
+--- docker ps ---
+efestoai-qwen4	efestoai-thor-qwen4:1.2.1	Up 33 seconds (healthy)
+hopeful_kowalevski	e546ad4882b4	Created
+xmoney-xmoney-frontend-1	xmoney-xmoney-frontend	Up 31 hours (healthy)
+xmoney-xmoney-backend-1	xmoney-xmoney-backend	Up 31 hours (healthy)
+docling-serve	quay.io/docling-project/docling-serve:latest	Exited (0) 7 days ago
+neon-web	neon-voice-lab-web	Exited (0) 8 days ago
+neon-tts-qwen3	neon-tts-engine:qwen3	Exited (0) 8 days ago
+neon-tts-qwen3-customvoice	neon-tts-engine:qwen3-customvoice	Exited (0) 8 days ago
+neon-tts-qwen3-voicedesign	neon-tts-engine:qwen3-voicedesign	Exited (0) 8 days ago
+neon-tts-reverb	neon-tts-engine:reverb	Exited (0) 8 days ago
+neon-orchestrator	neon-voice-lab-orchestrator	Exited (0) 8 days ago
+neon-backend	neon-voice-lab-backend	Exited (0) 8 days ago
+neon-asr-engine	vllm/vllm-openai:cohere-asr-v2	Exited (0) 8 days ago
+swarmui	swarmui	Exited (137) 7 days ago
+qwen4	xcesco/vllm-qwen4-thor:2026.12	Exited (137) 21 hours ago
+llm-open-webui	ghcr.io/open-webui/open-webui:v0.13.5-slim	Exited (0) 6 days ago
+searxng	searxng/searxng:2026.11.29-254cb8159	Exited (0) 6 days ago
+buildx_buildkit_arm64-odino	moby/buildkit:v0.35.1	Up 3 days
+buildx_buildkit_odino-node	moby/buildkit:buildx-stable-1	Up 3 days
+portainer	portainer/portainer-ce:latest	Up 3 days
+--- production inspect ---
+image=efestoai-thor-qwen4:1.2.1 id=sha256:7d049851af99416f76800acb4da5b51db27187373f932434622ca8c9dd8a4ffb status=running restarts=0
+PICO_GDN_OPT_MASK=240150335
+PICO_KV_RAM_CACHE_GB=0
+PICO_DF_SPLITS=10
+PICO_ALIAS=qwen4
+PICO_QWEN4_SUBSPACE=
+PICO_MOE_WARPS_DN=2
+PICO_DDTREE=auto
+PICO_MAX_SSE_CLIENTS=
+PICO_API_KEY=PICO_API_KEY=<redacted>
+PICO_PLE_CACHE_MB=512
+PICO_MAX_CONTEXT=262144
+PICO_GDN_DEFER_M=4
+PICO_MAX_BODY_MB=
+PICO_ALLOW_REMOTE_IMAGE_URLS=
+PICO_CORS_ORIGIN=
+PICO_MAX_SLOTS=4
+PICO_EXTRA_ARGS=
+PICO_DENSE_DTYPE=fp8
+PICO_PORT=8000
+PICO_MOE_M9_TC_CTAS=20
+PICO_DFLASH2_DIR=/models/Qwen4-35B-A3B-DFlash2-Agent
+PICO_KV_DTYPE=fp8
+PICO_DF2_NVFP4=
+PICO_GDN_L2_OUTFP8=1
+PICO_HOST=0.0.0.0
+PICO_QSA_BSPLITS=10
+PICO_QSA_VER_SPLITS=7
+PICO_QWEN4_SUBSPACE_ALPHA=
+PICO_API_KEY_FILE=
+PICO_MODEL_DIR=/models/Qwen4-35B-A3B-NVFP4
+PICO_MOE_FUSE_HC4=0
+PICO_LORA_DIR=
+PICO_L2_PIN_GDN=
+PICO_MOE_PCTAS_DN=400
+PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+LD_LIBRARY_PATH=/usr/local/cuda/lib64
+PICO_WEB_DIR=/opt/pico/web
+
+/home/odino/git/pico-qwen4/models:/models rw=false
+
+--- compose config (main repo) ---
+name: efestoai-qwen4
+services:
+  efestoai-qwen4:
+    build:
+      context: /home/odino/git/pico-qwen4
+      dockerfile: Dockerfile
+      args:
+        BUILD_SHA: unknown
+        IMAGE_VERSION: 1.2.1
+        LINK_MODE: static
+        PICO_REF: epic30/lab
+        PICO_SHA: 638188b41d0108b286f6a3a7b4ed4fc2a51db966
+        PRUNE_CUBLAS: sm110
+        PRUNE_LT: sm110
+      target: runtime
+    container_name: efestoai-qwen4
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - capabilities:
+                - gpu
+              driver: nvidia
+              count: -1
+    environment:
+      PICO_ALIAS: qwen4
+      PICO_ALLOW_REMOTE_IMAGE_URLS: ""
+      PICO_API_KEY: PICO_API_KEY=<redacted>
+      PICO_API_KEY_FILE: ""
+      PICO_CORS_ORIGIN: ""
+      PICO_DDTREE: auto
+      PICO_DENSE_DTYPE: fp8
+      PICO_DF_SPLITS: "10"
+      PICO_DF2_NVFP4: ""
+      PICO_DFLASH2_DIR: /models/Qwen4-35B-A3B-DFlash2-Agent
+      PICO_EXTRA_ARGS: ""
+      PICO_GDN_DEFER_M: "4"
+      PICO_GDN_L2_OUTFP8: "1"
+      PICO_GDN_OPT_MASK: "240150335"
+      PICO_HOST: 0.0.0.0
+      PICO_KV_DTYPE: fp8
+      PICO_KV_RAM_CACHE_GB: "0"
+      PICO_L2_PIN_GDN: ""
+      PICO_LORA_DIR: ""
+      PICO_MAX_BODY_MB: ""
+      PICO_MAX_CONTEXT: "262144"
+      PICO_MAX_SLOTS: "4"
+      PICO_MAX_SSE_CLIENTS: ""
+      PICO_MODEL_DIR: /models/Qwen4-35B-A3B-NVFP4
+      PICO_MOE_FUSE_HC4: "0"
+      PICO_MOE_M9_TC_CTAS: "20"
+      PICO_MOE_PCTAS_DN: "400"
+      PICO_MOE_WARPS_DN: "2"
+      PICO_PLE_CACHE_MB: "512"
+      PICO_PORT: "8000"
+      PICO_QSA_BSPLITS: "10"
+      PICO_QSA_VER_SPLITS: "7"
+      PICO_QWEN4_SUBSPACE: ""
+      PICO_QWEN4_SUBSPACE_ALPHA: ""
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - curl -fsS http://127.0.0.1:8000/health || exit 1
+      timeout: 5s
+      interval: 1m0s
+      retries: 5
+      start_period: 15m0s
+    image: efestoai-thor-qwen4:1.2.1
+    networks:
+      default: null
+    ports:
+      - mode: ingress
+        host_ip: 0.0.0.0
+        target: 8000
+        published: "8000"
+        protocol: tcp
+    restart: unless-stopped
+    volumes:
+      - type: bind
+        source: /home/odino/git/pico-qwen4/models
+        target: /models
+        read_only: true
+        bind:
+          create_host_path: true
+networks:
+  default:
+    name: efestoai-qwen4_default
+--- .env (main repo, key redatta) ---
+# pico-qwen4-jetson-thor — local configuration (NOT committed)
+# 2026-12-21 (user directive): Pico REPLACES the vLLM 'qwen4' service on port
+# 8000 — same port, same served-model name, same API token as qwen4, so Claude
+# Code (~/.claude/settings.json -> ANTHROPIC_BASE_URL=http://127.0.0.1:8000/)
+# keeps working unchanged. Pico serves the Anthropic Messages API natively
+# (/v1/messages, tools + streaming) plus OpenAI-compatible endpoints.
+# Cutover/rollback: scripts/switchover-pico.sh. Slots/context: 4 x 256K fp8
+# (release 1.2.0 default; docs/config-riferimento-7ub-20261221.md = storico 8 slot).
+
+PICO_PORT=8000
+PICO_ALIAS=qwen4
+
+# Release 1.2.0 (Epic #30, 2026-12-27): 4 slot × 262144 ctx, dense/kv fp8.
+# Gli slot sono contesti KV in parallelo: ~3.1 GiB l'uno a 262144 fp8 su 122.74
+# GiB unificati (8 slot = 23.01 GiB di arena KV, 4 slot ~11.5-12.5 GiB). Il
+# default del compose è 4 (directive utente 2026-12-27: meno memoria).
+# Rollback slot: PICO_MAX_SLOTS=8 + compose up -d --force-recreate.
+PICO_MAX_SLOTS=4
+PICO_MAX_CONTEXT=262144
+PICO_DENSE_DTYPE=fp8
+PICO_KV_DTYPE=fp8
+PICO_KV_RAM_CACHE_GB=0
+PICO_PLE_CACHE_MB=512
+PICO_EXTRA_ARGS=
+# Same token as the retired vLLM qwen4 (--api-key), so existing clients
+# (Claude Code) authenticate unchanged. Local-only file: never commit.
+PICO_API_KEY=<redacted>
+# Host exposure (AGENTS.md rule 2 override): user explicitly requested
+# 0.0.0.0 on 2026-12-20 — API + web console reachable on all interfaces.
+# Rollback: set PICO_BIND=127.0.0.1 and `docker compose up -d --force-recreate pico`.
+# Authentication: ON (PICO_API_KEY set above; Bearer / x-api-key accepted).
+PICO_BIND=0.0.0.0
+
+# Release 1.2.1 (follow-up Epic #30, 2026-12-27): stesso motore della 1.2.0
+# (upstream v0.14.0 5a127b9 + i 4 patch della campagna su epic30/lab @ 638188b;
+# knob promossi T06 invariati: PICO_DF_SPLITS=10, PICO_QSA_BSPLITS=10,
+# PICO_GDN_OPT_MASK=240150335, PICO_MOE_PCTAS_DN=400, PICO_MOE_WARPS_DN=2,
+# PICO_MOE_M9_TC_CTAS=20) con layout C04 potato come build di default (link
+# statico + nvprune sm_110/sm_110a su cuBLAS e cuBLASLt + strip, esperimento
+# #14): 366 MiB compressi / 0,58 GiB estratti (-30,91% / -24,01% sul layout
+# dynamic-link della 1.2.0; evidenze benchmarks/results/measure-121/).
+# Finestra A/B quiet (protocollo #26, C1, 3 repliche): longctx neutrali entro
+# +-2,4% — il prune non costa sul motore della campagna.
+# Pubblicata su Hub: xcesco/efestoai-thor-qwen4:1.2.1 =
+# sha256:7d049851af99416f76800acb4da5b51db27187373f932434622ca8c9dd8a4ffb.
+# Rollback immagine: PICO_IMAGE=efestoai-thor-qwen4:1.2.0 (74a978a6c9a1,
+# dynamic-link non potato) oppure :1.1.0 (e2592c0813f6) / :1.0.1 (438b0a054e87);
+# rollback build senza cambio immagine = override LINK_MODE=dynamic
+# PRUNE_CUBLAS=none PRUNE_LT=none nel compose; rollback knob = i valori
+# upstream nel compose (7/7 e mask 240674623, 336, 1) + force-recreate.
+PICO_IMAGE=efestoai-thor-qwen4:1.2.1

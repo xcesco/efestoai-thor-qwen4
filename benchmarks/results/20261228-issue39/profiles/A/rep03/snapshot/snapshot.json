@@ -1,0 +1,40 @@
+{
+  "probe": "snapshot",
+  "label": "issue39-A-rep03",
+  "finished_utc": "2026-12-28T01:56:14.060113+00:00",
+  "meminfo": {
+    "MemTotal": "128702720 kB",
+    "MemFree": "7093616 kB",
+    "MemAvailable": "71861064 kB",
+    "SwapTotal": "33554428 kB",
+    "SwapFree": "32895228 kB",
+    "SwapCached": "205900 kB",
+    "Buffers": "118496 kB",
+    "Cached": "31603128 kB"
+  },
+  "docker_stats": "rc=1 Error response from daemon: No such container: efestoai-thor-qwen4",
+  "boot_lines_tail": [],
+  "metrics": {
+    "pico_qwen4_max_slots": null,
+    "pico_qwen4_max_context_tokens": null,
+    "kv_cache_size_tokens": null,
+    "pico_qwen4_prefix_cache_hit_ratio": null,
+    "pico_qwen4_prompt_tokens_cached_total": null,
+    "pico_qwen4_prompt_tokens_computed_total": null,
+    "pico_qwen4_uptime_seconds": null
+  },
+  "metrics_raw_kv_line": [],
+  "tegrastats_tail": [
+    "12-28-2026 02:56:15 RAM 87792/125686MB (lfb 483x4MB) SWAP 644/32768MB (cached 201MB) CPU [3%@972,1%@972,0%@972,0%@972,0%@1566,0%@1566,0%@972,0%@972,0%@972,0%@972,0%@972,0%@972,0%@972,0%@972] cpu@56.656C/56.656C tj@57.562C/57.562C soc012@55.875C/55.875C gpu@57.562C/57.562C soc345@55.781C/55.781C VDD_GPU 5896mW/5896mW/5896mW VDD_CPU_SOC_MSS 7073mW/7073mW/7073mW VIN_SYS_5V0 6642mW/6642mW/6642mW VIN 25862mW/12931mW/25862mW oc1_event_cnt 0 oc2_event_cnt 1224 oc3_event_cnt 103939",
+    "12-28-2026 02:56:16 RAM 87792/125686MB (lfb 483x4MB) SWAP 644/32768MB (cached 201MB) CPU [4%@972,1%@972,0%@972,0%@972,0%@972,0%@972,0%@972,0%@972,2%@972,1%@972,0%@972,0%@972,0%@972,0%@972] cpu@55.906C/56.656C tj@56.812C/57.562C soc012@55.312C/55.875C gpu@56.812C/57.562C soc345@55.125C/55.781C VDD_GPU 4324mW/5372mW/5896mW VDD_CPU_SOC_MSS 6680mW/6942mW/7073mW VIN_SYS_5V0 6239mW/6508mW/6642mW VIN 23952mW/15686mW/25862mW oc1_event_cnt 0 oc2_event_cnt 1224 oc3_event_cnt 103939",
+    "12-28-2026 02:56:17 RAM 87792/125686MB (lfb 483x4MB) SWAP 644/32768MB (cached 201MB) CPU [4%@972,0%@972,0%@972,0%@972,0%@972,0%@972,0%@972,3%@972,0%@972,0%@972,0%@972,0%@972,0%@972,0%@972] cpu@55.343C/56.656C tj@56.343C/57.562C soc012@54.812C/55.875C gpu@56.343C/57.562C soc345@54.718C/55.781C VDD_GPU 3538mW/5005mW/5896mW VDD_CPU_SOC_MSS 6680mW/6890mW/7073mW VIN_SYS_5V0 6139mW/6434mW/6642mW VIN 24170mW/17100mW/25862mW oc1_event_cnt 0 oc2_event_cnt 1224 oc3_event_cnt 103939",
+    "12-28-2026 02:56:18 RAM 87792/125686MB (lfb 483x4MB) SWAP 644/32768MB (cached 201MB) CPU [0%@972,0%@972,0%@972,0%@972,1%@972,0%@972,0%@972,3%@972,0%@972,0%@972,0%@972,0%@972,0%@972,0%@972] cpu@54.937C/56.656C tj@55.875C/57.562C soc012@54.562C/55.875C gpu@55.875C/57.562C soc345@54.25C/55.781C VDD_GPU 3538mW/4796mW/5896mW VDD_CPU_SOC_MSS 6683mW/6860mW/7073mW VIN_SYS_5V0 6239mW/6406mW/6642mW VIN 24246mW/17993mW/25862mW oc1_event_cnt 0 oc2_event_cnt 1224 oc3_event_cnt 103939",
+    "12-28-2026 02:56:19 RAM 87792/125686MB (lfb 483x4MB) SWAP 644/32768MB (cached 201MB) CPU [2%@972,0%@972,0%@972,0%@972,0%@972,0%@972,0%@972,1%@972,0%@972,0%@972,0%@972,0%@972,0%@972,0%@972] cpu@54.5C/56.656C tj@55.5C/57.562C soc012@54.125C/55.875C gpu@55.5C/57.562C soc345@53.875C/55.781C VDD_GPU 3538mW/4656mW/5896mW VDD_CPU_SOC_MSS 6683mW/6840mW/7073mW VIN_SYS_5V0 6139mW/6376mW/6642mW VIN 23330mW/18527mW/25862mW oc1_event_cnt 0 oc2_event_cnt 1224 oc3_event_cnt 103939"
+  ],
+  "nvidia_smi": "memory.total [MiB], memory.used [MiB], memory.free [MiB]\n[N/A], [N/A], [N/A]",
+  "ok": true,
+  "_summary_keys": [
+    "probe",
+    "label"
+  ]
+}

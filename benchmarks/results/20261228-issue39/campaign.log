@@ -1,0 +1,914 @@
+[issue39 2026-12-28T00:01:52Z] === issue #39 campaign start (REPS=10 SMOKE=1) ===
+[issue39 2026-12-28T00:01:52Z] images: A=sha256:8ccea8eb45266f0469e97fdeb9cfae8f8abd4114282587d637ca4341258df9f4 B=sha256:55a151446ac29e1a3694f4823a4d5cba0083f614651b068689efc117f6be2030 C=sha256:2e99036edd9e3c883f6d4feccf7091aa5de821b1bfd359e19d8d5e4b14c65e7c
+[issue39 2026-12-28T00:01:52Z] STOP produzione (efestoai-qwen4) — un solo motore alla volta
+efestoai-qwen4
+[issue39 2026-12-28T00:01:53Z] SMOKE: candidate up on A
+ Container issue39-candidate  Creating
+ Container issue39-candidate  Created
+ Container issue39-candidate  Starting
+ Container issue39-candidate  Started
+[issue39 2026-12-28T00:02:09Z] BLOCK A rep99 -> /home/odino/git/wt-issue39/benchmarks/results/20261228-issue39/smoke
+[issue39 2026-12-28T00:02:09Z] preflight A rep99: slots= ctx=
+[issue39 2026-12-28T00:02:09Z] PREFLIGHT MISMATCH A rep99 (slots= ctx=) — recorded, block continues
+[run ] throughput:-:1:rep0
+[run ] throughput:-:4:rep0
+[run ] throughput:-:8:rep0
+[run ] speedbench:writing:1:rep0
+[run ] speedbench:writing:4:rep0
+[run ] speedbench:writing:8:rep0
+[run ] speedbench:summarization:1:rep0
+[run ] speedbench:summarization:4:rep0
+[run ] speedbench:summarization:8:rep0
+[run ] longctx:32768:1:rep0
+OK: run bench finished (0 errors)
+>>> Bench finished. Results in /home/odino/git/wt-issue39/benchmarks/results/20261228-issue39/smoke/bench (summary.json / summary.csv)
+[issue39 2026-12-28T00:04:04Z] bench A rep99 rc=0
+[issue39 2026-12-28T00:04:19Z] signal received
+[issue39 2026-12-28T00:04:19Z] RESTORE: candidate down + production start
+ Container issue39-candidate  Stopping
+ Container issue39-candidate  Stopped
+ Container issue39-candidate  Removing
+ Container issue39-candidate  Removed
+ Network efestoai-issue39_default  Removing
+ Network efestoai-issue39_default  Removed
+[issue39 2026-12-28T00:04:47Z] RESTORE: done (see inventory/post-restore.txt)
+[issue39 2026-12-28T00:04:54Z] === issue #39 campaign start (REPS=10 SMOKE=1) ===
+[issue39 2026-12-28T00:04:54Z] images: A=sha256:8ccea8eb45266f0469e97fdeb9cfae8f8abd4114282587d637ca4341258df9f4 B=sha256:55a151446ac29e1a3694f4823a4d5cba0083f614651b068689efc117f6be2030 C=sha256:2e99036edd9e3c883f6d4feccf7091aa5de821b1bfd359e19d8d5e4b14c65e7c
+[issue39 2026-12-28T00:04:55Z] STOP produzione (efestoai-qwen4) — un solo motore alla volta
+efestoai-qwen4
+[issue39 2026-12-28T00:04:58Z] SMOKE: candidate up on A
+ Network efestoai-issue39_default  Creating
+ Network efestoai-issue39_default  Created
+ Container issue39-candidate  Creating
+ Container issue39-candidate  Created
+ Container issue39-candidate  Starting
+ Container issue39-candidate  Started
+[issue39 2026-12-28T00:05:14Z] BLOCK A rep99 -> /home/odino/git/wt-issue39/benchmarks/results/20261228-issue39/smoke
+[issue39 2026-12-28T00:05:14Z] preflight A rep99: slots=8 ctx=262144
+[skip] throughput:-:1:rep0 (checkpoint)
+[skip] throughput:-:4:rep0 (checkpoint)
+[skip] throughput:-:8:rep0 (checkpoint)
+[skip] speedbench:writing:1:rep0 (checkpoint)
+[skip] speedbench:writing:4:rep0 (checkpoint)
+[skip] speedbench:writing:8:rep0 (checkpoint)
+[skip] speedbench:summarization:1:rep0 (checkpoint)
+[skip] speedbench:summarization:4:rep0 (checkpoint)
+[skip] speedbench:summarization:8:rep0 (checkpoint)
+[skip] longctx:32768:1:rep0 (checkpoint)
+OK: run bench finished (0 errors)
+>>> Bench finished. Results in /home/odino/git/wt-issue39/benchmarks/results/20261228-issue39/smoke/bench (summary.json / summary.csv)
+[issue39 2026-12-28T00:05:14Z] bench A rep99 rc=0
+[issue39 2026-12-28T00:05:33Z] probe rc=0: quality.json -I /home/odino/git/wt-issue39/benchmarks/runner/t09_probe.py quality --base-url http://127.0.0.1:8000 --api-key PICO_API_KEY=<redacted> --replicates 1 --out /home/odino/git/wt-issue39/benchmarks/results/20261228-issue39/smoke/agentic/quality.json
+[issue39 2026-12-28T00:05:38Z] probe rc=0: claudecode.json -I /home/odino/git/wt-issue39/benchmarks/runner/t09_probe.py claudecode --base-url http://127.0.0.1:8000 --api-key PICO_API_KEY=<redacted> --replicates 1 --out /home/odino/git/wt-issue39/benchmarks/results/20261228-issue39/smoke/agentic/claudecode.json
+[issue39 2026-12-28T00:05:39Z] probe rc=0: toolquality.json -I /home/odino/git/wt-issue39/benchmarks/runner/t09_probe.py toolquality --base-url http://127.0.0.1:8000 --api-key PICO_API_KEY=<redacted> --replicates 1 --out /home/odino/git/wt-issue39/benchmarks/results/20261228-issue39/smoke/agentic/toolquality.json
+[issue39 2026-12-28T00:05:42Z] probe rc=0: c4.json -I /home/odino/git/wt-issue39/benchmarks/runner/t08_probe.py concurrency --base-url http://127.0.0.1:8000 --api-key PICO_API_KEY=<redacted> --workload /home/odino/git/wt-issue39/benchmarks/workloads/longctx_32768.json --level 4 --slots 8 --out /home/odino/git/wt-issue39/benchmarks/results/20261228-issue39/smoke/stress/c4.json
+[issue39 2026-12-28T00:05:46Z] probe rc=0: c8.json -I /home/odino/git/wt-issue39/benchmarks/runner/t08_probe.py concurrency --base-url http://127.0.0.1:8000 --api-key PICO_API_KEY=<redacted> --workload /home/odino/git/wt-issue39/benchmarks/workloads/longctx_32768.json --level 8 --slots 8 --out /home/odino/git/wt-issue39/benchmarks/results/20261228-issue39/smoke/stress/c8.json
+[issue39 2026-12-28T00:05:52Z] probe rc=0: issue39-A-rep99 -I /home/odino/git/wt-issue39/benchmarks/runner/t08_probe.py snapshot --base-url http://127.0.0.1:8000 --out-dir /home/odino/git/wt-issue39/benchmarks/results/20261228-issue39/smoke/snapshot --label issue39-A-rep99
+[issue39 2026-12-28T00:05:53Z] BLOCK A rep99 done
+[issue39 2026-12-28T00:05:53Z] SMOKE: block rc recorded; campaign continues
+ Container issue39-candidate  Running
+[issue39 2026-12-28T00:05:54Z] BLOCK A rep01 -> /home/odino/git/wt-issue39/benchmarks/results/20261228-issue39/profiles/A/rep01
+[issue39 2026-12-28T00:05:54Z] preflight A rep01: slots=8 ctx=262144
+[run ] throughput:-:1:rep0
+[run ] throughput:-:4:rep0
+[run ] throughput:-:8:rep0
+[run ] speedbench:writing:1:rep0
+[run ] speedbench:writing:4:rep0
+[run ] speedbench:writing:8:rep0
+[run ] speedbench:summarization:1:rep0
+[run ] speedbench:summarization:4:rep0
+[run ] speedbench:summarization:8:rep0
+[run ] longctx:32768:1:rep0
+[run ] longctx:131072:1:rep0
+[run ] longctx:255000:1:rep0
+OK: run bench finished (0 errors)
+>>> Bench finished. Results in /home/odino/git/wt-issue39/benchmarks/results/20261228-issue39/profiles/A/rep01/bench (summary.json / summary.csv)
+[issue39 2026-12-28T00:18:52Z] bench A rep01 rc=0
+[issue39 2026-12-28T00:19:03Z] probe rc=0: quality.json -I /home/odino/git/wt-issue39/benchmarks/runner/t09_probe.py quality --base-url http://127.0.0.1:8000 --api-key PICO_API_KEY=<redacted> --replicates 1 --out /home/odino/git/wt-issue39/benchmarks/results/20261228-issue39/profiles/A/rep01/agentic/quality.json
+[issue39 2026-12-28T00:19:09Z] probe rc=0: claudecode.json -I /home/odino/git/wt-issue39/benchmarks/runner/t09_probe.py claudecode --base-url http://127.0.0.1:8000 --api-key PICO_API_KEY=<redacted> --replicates 1 --out /home/odino/git/wt-issue39/benchmarks/results/20261228-issue39/profiles/A/rep01/agentic/claudecode.json
+[issue39 2026-12-28T00:19:10Z] probe rc=0: toolquality.json -I /home/odino/git/wt-issue39/benchmarks/runner/t09_probe.py toolquality --base-url http://127.0.0.1:8000 --api-key PICO_API_KEY=<redacted> --replicates 1 --out /home/odino/git/wt-issue39/benchmarks/results/20261228-issue39/profiles/A/rep01/agentic/toolquality.json
+[issue39 2026-12-28T00:19:13Z] probe rc=0: c4.json -I /home/odino/git/wt-issue39/benchmarks/runner/t08_probe.py concurrency --base-url http://127.0.0.1:8000 --api-key PICO_API_KEY=<redacted> --workload /home/odino/git/wt-issue39/benchmarks/workloads/longctx_32768.json --level 4 --slots 8 --out /home/odino/git/wt-issue39/benchmarks/results/20261228-issue39/profiles/A/rep01/stress/c4.json
+[issue39 2026-12-28T00:19:16Z] probe rc=0: c8.json -I /home/odino/git/wt-issue39/benchmarks/runner/t08_probe.py concurrency --base-url http://127.0.0.1:8000 --api-key PICO_API_KEY=<redacted> --workload /home/odino/git/wt-issue39/benchmarks/workloads/longctx_32768.json --level 8 --slots 8 --out /home/odino/git/wt-issue39/benchmarks/results/20261228-issue39/profiles/A/rep01/stress/c8.json
+[issue39 2026-12-28T00:19:22Z] probe rc=0: issue39-A-rep01 -I /home/odino/git/wt-issue39/benchmarks/runner/t08_probe.py snapshot --base-url http://127.0.0.1:8000 --out-dir /home/odino/git/wt-issue39/benchmarks/results/20261228-issue39/profiles/A/rep01/snapshot --label issue39-A-rep01
+[issue39 2026-12-28T00:19:23Z] BLOCK A rep01 done
+ Container issue39-candidate  Recreate
+ Container issue39-candidate  Recreated
+ Container issue39-candidate  Starting
+ Container issue39-candidate  Started
+[issue39 2026-12-28T00:19:41Z] BLOCK B rep01 -> /home/odino/git/wt-issue39/benchmarks/results/20261228-issue39/profiles/B/rep01
+[issue39 2026-12-28T00:19:41Z] preflight B rep01: slots=8 ctx=262144
+[run ] throughput:-:1:rep0
+[run ] throughput:-:4:rep0
+[run ] throughput:-:8:rep0
+[run ] speedbench:writing:1:rep0
+[run ] speedbench:writing:4:rep0
+[run ] speedbench:writing:8:rep0
+[run ] speedbench:summarization:1:rep0
+[run ] speedbench:summarization:4:rep0
+[run ] speedbench:summarization:8:rep0
+[run ] longctx:32768:1:rep0
+[run ] longctx:131072:1:rep0
+[run ] longctx:255000:1:rep0
+OK: run bench finished (0 errors)
+>>> Bench finished. Results in /home/odino/git/wt-issue39/benchmarks/results/20261228-issue39/profiles/B/rep01/bench (summary.json / summary.csv)
+[issue39 2026-12-28T00:32:42Z] bench B rep01 rc=0
+[issue39 2026-12-28T00:32:53Z] probe rc=0: quality.json -I /home/odino/git/wt-issue39/benchmarks/runner/t09_probe.py quality --base-url http://127.0.0.1:8000 --api-key PICO_API_KEY=<redacted> --replicates 1 --out /home/odino/git/wt-issue39/benchmarks/results/20261228-issue39/profiles/B/rep01/agentic/quality.json
+[issue39 2026-12-28T00:32:58Z] probe rc=0: claudecode.json -I /home/odino/git/wt-issue39/benchmarks/runner/t09_probe.py claudecode --base-url http://127.0.0.1:8000 --api-key PICO_API_KEY=<redacted> --replicates 1 --out /home/odino/git/wt-issue39/benchmarks/results/20261228-issue39/profiles/B/rep01/agentic/claudecode.json
+[issue39 2026-12-28T00:33:00Z] probe rc=0: toolquality.json -I /home/odino/git/wt-issue39/benchmarks/runner/t09_probe.py toolquality --base-url http://127.0.0.1:8000 --api-key PICO_API_KEY=<redacted> --replicates 1 --out /home/odino/git/wt-issue39/benchmarks/results/20261228-issue39/profiles/B/rep01/agentic/toolquality.json
+[issue39 2026-12-28T00:33:02Z] probe rc=0: c4.json -I /home/odino/git/wt-issue39/benchmarks/runner/t08_probe.py concurrency --base-url http://127.0.0.1:8000 --api-key PICO_API_KEY=<redacted> --workload /home/odino/git/wt-issue39/benchmarks/workloads/longctx_32768.json --level 4 --slots 8 --out /home/odino/git/wt-issue39/benchmarks/results/20261228-issue39/profiles/B/rep01/stress/c4.json
+[issue39 2026-12-28T00:33:06Z] probe rc=0: c8.json -I /home/odino/git/wt-issue39/benchmarks/runner/t08_probe.py concurrency --base-url http://127.0.0.1:8000 --api-key PICO_API_KEY=<redacted> --workload /home/odino/git/wt-issue39/benchmarks/workloads/longctx_32768.json --level 8 --slots 8 --out /home/odino/git/wt-issue39/benchmarks/results/20261228-issue39/profiles/B/rep01/stress/c8.json
+[issue39 2026-12-28T00:33:12Z] probe rc=0: issue39-B-rep01 -I /home/odino/git/wt-issue39/benchmarks/runner/t08_probe.py snapshot --base-url http://127.0.0.1:8000 --out-dir /home/odino/git/wt-issue39/benchmarks/results/20261228-issue39/profiles/B/rep01/snapshot --label issue39-B-rep01
+[issue39 2026-12-28T00:33:13Z] BLOCK B rep01 done
+ Container issue39-candidate  Recreate
+ Container issue39-candidate  Recreated
+ Container issue39-candidate  Starting
+ Container issue39-candidate  Started
+[issue39 2026-12-28T00:33:31Z] BLOCK C rep01 -> /home/odino/git/wt-issue39/benchmarks/results/20261228-issue39/profiles/C/rep01
+[issue39 2026-12-28T00:33:31Z] preflight C rep01: slots=8 ctx=262144
+[run ] throughput:-:1:rep0
+[run ] throughput:-:4:rep0
+[run ] throughput:-:8:rep0
+[run ] speedbench:writing:1:rep0
+[run ] speedbench:writing:4:rep0
+[run ] speedbench:writing:8:rep0
+[run ] speedbench:summarization:1:rep0
+[run ] speedbench:summarization:4:rep0
+[run ] speedbench:summarization:8:rep0
+[run ] longctx:32768:1:rep0
+[run ] longctx:131072:1:rep0
+[run ] longctx:255000:1:rep0
+OK: run bench finished (0 errors)
+>>> Bench finished. Results in /home/odino/git/wt-issue39/benchmarks/results/20261228-issue39/profiles/C/rep01/bench (summary.json / summary.csv)
+[issue39 2026-12-28T00:46:54Z] bench C rep01 rc=0
+[issue39 2026-12-28T00:47:05Z] probe rc=0: quality.json -I /home/odino/git/wt-issue39/benchmarks/runner/t09_probe.py quality --base-url http://127.0.0.1:8000 --api-key PICO_API_KEY=<redacted> --replicates 1 --out /home/odino/git/wt-issue39/benchmarks/results/20261228-issue39/profiles/C/rep01/agentic/quality.json
+[issue39 2026-12-28T00:47:10Z] probe rc=0: claudecode.json -I /home/odino/git/wt-issue39/benchmarks/runner/t09_probe.py claudecode --base-url http://127.0.0.1:8000 --api-key PICO_API_KEY=<redacted> --replicates 1 --out /home/odino/git/wt-issue39/benchmarks/results/20261228-issue39/profiles/C/rep01/agentic/claudecode.json
+[issue39 2026-12-28T00:47:11Z] probe rc=0: toolquality.json -I /home/odino/git/wt-issue39/benchmarks/runner/t09_probe.py toolquality --base-url http://127.0.0.1:8000 --api-key PICO_API_KEY=<redacted> --replicates 1 --out /home/odino/git/wt-issue39/benchmarks/results/20261228-issue39/profiles/C/rep01/agentic/toolquality.json
+[issue39 2026-12-28T00:47:14Z] probe rc=0: c4.json -I /home/odino/git/wt-issue39/benchmarks/runner/t08_probe.py concurrency --base-url http://127.0.0.1:8000 --api-key PICO_API_KEY=<redacted> --workload /home/odino/git/wt-issue39/benchmarks/workloads/longctx_32768.json --level 4 --slots 8 --out /home/odino/git/wt-issue39/benchmarks/results/20261228-issue39/profiles/C/rep01/stress/c4.json
+[issue39 2026-12-28T00:47:18Z] probe rc=0: c8.json -I /home/odino/git/wt-issue39/benchmarks/runner/t08_probe.py concurrency --base-url http://127.0.0.1:8000 --api-key PICO_API_KEY=<redacted> --workload /home/odino/git/wt-issue39/benchmarks/workloads/longctx_32768.json --level 8 --slots 8 --out /home/odino/git/wt-issue39/benchmarks/results/20261228-issue39/profiles/C/rep01/stress/c8.json
+[issue39 2026-12-28T00:47:24Z] probe rc=0: issue39-C-rep01 -I /home/odino/git/wt-issue39/benchmarks/runner/t08_probe.py snapshot --base-url http://127.0.0.1:8000 --out-dir /home/odino/git/wt-issue39/benchmarks/results/20261228-issue39/profiles/C/rep01/snapshot --label issue39-C-rep01
+[issue39 2026-12-28T00:47:25Z] BLOCK C rep01 done
+ Container issue39-candidate  Recreate
+ Container issue39-candidate  Recreated
+ Container issue39-candidate  Starting
+ Container issue39-candidate  Started
+[issue39 2026-12-28T00:47:43Z] BLOCK B rep02 -> /home/odino/git/wt-issue39/benchmarks/results/20261228-issue39/profiles/B/rep02
+[issue39 2026-12-28T00:47:43Z] preflight B rep02: slots=8 ctx=262144
+[run ] throughput:-:1:rep0
+[run ] throughput:-:4:rep0
+[run ] throughput:-:8:rep0
+[run ] speedbench:writing:1:rep0
+[run ] speedbench:writing:4:rep0
+[run ] speedbench:writing:8:rep0
+[run ] speedbench:summarization:1:rep0
+[run ] speedbench:summarization:4:rep0
+[run ] speedbench:summarization:8:rep0
+[run ] longctx:32768:1:rep0
+[run ] longctx:131072:1:rep0
+[run ] longctx:255000:1:rep0
+OK: run bench finished (0 errors)
+>>> Bench finished. Results in /home/odino/git/wt-issue39/benchmarks/results/20261228-issue39/profiles/B/rep02/bench (summary.json / summary.csv)
+[issue39 2026-12-28T01:01:00Z] bench B rep02 rc=0
+[issue39 2026-12-28T01:01:11Z] probe rc=0: quality.json -I /home/odino/git/wt-issue39/benchmarks/runner/t09_probe.py quality --base-url http://127.0.0.1:8000 --api-key PICO_API_KEY=<redacted> --replicates 1 --out /home/odino/git/wt-issue39/benchmarks/results/20261228-issue39/profiles/B/rep02/agentic/quality.json
+[issue39 2026-12-28T01:01:17Z] probe rc=0: claudecode.json -I /home/odino/git/wt-issue39/benchmarks/runner/t09_probe.py claudecode --base-url http://127.0.0.1:8000 --api-key PICO_API_KEY=<redacted> --replicates 1 --out /home/odino/git/wt-issue39/benchmarks/results/20261228-issue39/profiles/B/rep02/agentic/claudecode.json
+[issue39 2026-12-28T01:01:18Z] probe rc=0: toolquality.json -I /home/odino/git/wt-issue39/benchmarks/runner/t09_probe.py toolquality --base-url http://127.0.0.1:8000 --api-key PICO_API_KEY=<redacted> --replicates 1 --out /home/odino/git/wt-issue39/benchmarks/results/20261228-issue39/profiles/B/rep02/agentic/toolquality.json
+[issue39 2026-12-28T01:01:21Z] probe rc=0: c4.json -I /home/odino/git/wt-issue39/benchmarks/runner/t08_probe.py concurrency --base-url http://127.0.0.1:8000 --api-key PICO_API_KEY=<redacted> --workload /home/odino/git/wt-issue39/benchmarks/workloads/longctx_32768.json --level 4 --slots 8 --out /home/odino/git/wt-issue39/benchmarks/results/20261228-issue39/profiles/B/rep02/stress/c4.json
+[issue39 2026-12-28T01:01:24Z] probe rc=0: c8.json -I /home/odino/git/wt-issue39/benchmarks/runner/t08_probe.py concurrency --base-url http://127.0.0.1:8000 --api-key PICO_API_KEY=<redacted> --workload /home/odino/git/wt-issue39/benchmarks/workloads/longctx_32768.json --level 8 --slots 8 --out /home/odino/git/wt-issue39/benchmarks/results/20261228-issue39/profiles/B/rep02/stress/c8.json
+[issue39 2026-12-28T01:01:30Z] probe rc=0: issue39-B-rep02 -I /home/odino/git/wt-issue39/benchmarks/runner/t08_probe.py snapshot --base-url http://127.0.0.1:8000 --out-dir /home/odino/git/wt-issue39/benchmarks/results/20261228-issue39/profiles/B/rep02/snapshot --label issue39-B-rep02
+[issue39 2026-12-28T01:01:31Z] BLOCK B rep02 done
+ Container issue39-candidate  Recreate
+ Container issue39-candidate  Recreated
+ Container issue39-candidate  Starting
+ Container issue39-candidate  Started
+[issue39 2026-12-28T01:01:49Z] BLOCK C rep02 -> /home/odino/git/wt-issue39/benchmarks/results/20261228-issue39/profiles/C/rep02
+[issue39 2026-12-28T01:01:49Z] preflight C rep02: slots=8 ctx=262144
+[run ] throughput:-:1:rep0
+[run ] throughput:-:4:rep0
+[run ] throughput:-:8:rep0
+[run ] speedbench:writing:1:rep0
+[run ] speedbench:writing:4:rep0
+[run ] speedbench:writing:8:rep0
+[run ] speedbench:summarization:1:rep0
+[run ] speedbench:summarization:4:rep0
+[run ] speedbench:summarization:8:rep0
+[run ] longctx:32768:1:rep0
+[run ] longctx:131072:1:rep0
+[run ] longctx:255000:1:rep0
+OK: run bench finished (0 errors)
+>>> Bench finished. Results in /home/odino/git/wt-issue39/benchmarks/results/20261228-issue39/profiles/C/rep02/bench (summary.json / summary.csv)
+[issue39 2026-12-28T01:14:53Z] bench C rep02 rc=0
+[issue39 2026-12-28T01:15:04Z] probe rc=0: quality.json -I /home/odino/git/wt-issue39/benchmarks/runner/t09_probe.py quality --base-url http://127.0.0.1:8000 --api-key PICO_API_KEY=<redacted> --replicates 1 --out /home/odino/git/wt-issue39/benchmarks/results/20261228-issue39/profiles/C/rep02/agentic/quality.json
+[issue39 2026-12-28T01:15:09Z] probe rc=0: claudecode.json -I /home/odino/git/wt-issue39/benchmarks/runner/t09_probe.py claudecode --base-url http://127.0.0.1:8000 --api-key PICO_API_KEY=<redacted> --replicates 1 --out /home/odino/git/wt-issue39/benchmarks/results/20261228-issue39/profiles/C/rep02/agentic/claudecode.json
+[issue39 2026-12-28T01:15:10Z] probe rc=0: toolquality.json -I /home/odino/git/wt-issue39/benchmarks/runner/t09_probe.py toolquality --base-url http://127.0.0.1:8000 --api-key PICO_API_KEY=<redacted> --replicates 1 --out /home/odino/git/wt-issue39/benchmarks/results/20261228-issue39/profiles/C/rep02/agentic/toolquality.json
+[issue39 2026-12-28T01:15:13Z] probe rc=0: c4.json -I /home/odino/git/wt-issue39/benchmarks/runner/t08_probe.py concurrency --base-url http://127.0.0.1:8000 --api-key PICO_API_KEY=<redacted> --workload /home/odino/git/wt-issue39/benchmarks/workloads/longctx_32768.json --level 4 --slots 8 --out /home/odino/git/wt-issue39/benchmarks/results/20261228-issue39/profiles/C/rep02/stress/c4.json
+[issue39 2026-12-28T01:15:17Z] probe rc=0: c8.json -I /home/odino/git/wt-issue39/benchmarks/runner/t08_probe.py concurrency --base-url http://127.0.0.1:8000 --api-key PICO_API_KEY=<redacted> --workload /home/odino/git/wt-issue39/benchmarks/workloads/longctx_32768.json --level 8 --slots 8 --out /home/odino/git/wt-issue39/benchmarks/results/20261228-issue39/profiles/C/rep02/stress/c8.json
+[issue39 2026-12-28T01:15:23Z] probe rc=0: issue39-C-rep02 -I /home/odino/git/wt-issue39/benchmarks/runner/t08_probe.py snapshot --base-url http://127.0.0.1:8000 --out-dir /home/odino/git/wt-issue39/benchmarks/results/20261228-issue39/profiles/C/rep02/snapshot --label issue39-C-rep02
+[issue39 2026-12-28T01:15:24Z] BLOCK C rep02 done
+ Container issue39-candidate  Recreate
+ Container issue39-candidate  Recreated
+ Container issue39-candidate  Starting
+ Container issue39-candidate  Started
+[issue39 2026-12-28T01:15:42Z] BLOCK A rep02 -> /home/odino/git/wt-issue39/benchmarks/results/20261228-issue39/profiles/A/rep02
+[issue39 2026-12-28T01:15:42Z] preflight A rep02: slots=8 ctx=262144
+[run ] throughput:-:1:rep0
+[run ] throughput:-:4:rep0
+[run ] throughput:-:8:rep0
+[run ] speedbench:writing:1:rep0
+[run ] speedbench:writing:4:rep0
+[run ] speedbench:writing:8:rep0
+[run ] speedbench:summarization:1:rep0
+[run ] speedbench:summarization:4:rep0
+[run ] speedbench:summarization:8:rep0
+[run ] longctx:32768:1:rep0
+[run ] longctx:131072:1:rep0
+[run ] longctx:255000:1:rep0
+OK: run bench finished (0 errors)
+>>> Bench finished. Results in /home/odino/git/wt-issue39/benchmarks/results/20261228-issue39/profiles/A/rep02/bench (summary.json / summary.csv)
+[issue39 2026-12-28T01:28:33Z] bench A rep02 rc=0
+[issue39 2026-12-28T01:28:43Z] probe rc=0: quality.json -I /home/odino/git/wt-issue39/benchmarks/runner/t09_probe.py quality --base-url http://127.0.0.1:8000 --api-key PICO_API_KEY=<redacted> --replicates 1 --out /home/odino/git/wt-issue39/benchmarks/results/20261228-issue39/profiles/A/rep02/agentic/quality.json
+[issue39 2026-12-28T01:28:49Z] probe rc=0: claudecode.json -I /home/odino/git/wt-issue39/benchmarks/runner/t09_probe.py claudecode --base-url http://127.0.0.1:8000 --api-key PICO_API_KEY=<redacted> --replicates 1 --out /home/odino/git/wt-issue39/benchmarks/results/20261228-issue39/profiles/A/rep02/agentic/claudecode.json
+[issue39 2026-12-28T01:28:50Z] probe rc=0: toolquality.json -I /home/odino/git/wt-issue39/benchmarks/runner/t09_probe.py toolquality --base-url http://127.0.0.1:8000 --api-key PICO_API_KEY=<redacted> --replicates 1 --out /home/odino/git/wt-issue39/benchmarks/results/20261228-issue39/profiles/A/rep02/agentic/toolquality.json
+[issue39 2026-12-28T01:28:53Z] probe rc=0: c4.json -I /home/odino/git/wt-issue39/benchmarks/runner/t08_probe.py concurrency --base-url http://127.0.0.1:8000 --api-key PICO_API_KEY=<redacted> --workload /home/odino/git/wt-issue39/benchmarks/workloads/longctx_32768.json --level 4 --slots 8 --out /home/odino/git/wt-issue39/benchmarks/results/20261228-issue39/profiles/A/rep02/stress/c4.json
+[issue39 2026-12-28T01:28:56Z] probe rc=0: c8.json -I /home/odino/git/wt-issue39/benchmarks/runner/t08_probe.py concurrency --base-url http://127.0.0.1:8000 --api-key PICO_API_KEY=<redacted> --workload /home/odino/git/wt-issue39/benchmarks/workloads/longctx_32768.json --level 8 --slots 8 --out /home/odino/git/wt-issue39/benchmarks/results/20261228-issue39/profiles/A/rep02/stress/c8.json
+[issue39 2026-12-28T01:29:02Z] probe rc=0: issue39-A-rep02 -I /home/odino/git/wt-issue39/benchmarks/runner/t08_probe.py snapshot --base-url http://127.0.0.1:8000 --out-dir /home/odino/git/wt-issue39/benchmarks/results/20261228-issue39/profiles/A/rep02/snapshot --label issue39-A-rep02
+[issue39 2026-12-28T01:29:03Z] BLOCK A rep02 done
+ Container issue39-candidate  Recreate
+ Container issue39-candidate  Recreated
+ Container issue39-candidate  Starting
+ Container issue39-candidate  Started
+[issue39 2026-12-28T01:29:21Z] BLOCK C rep03 -> /home/odino/git/wt-issue39/benchmarks/results/20261228-issue39/profiles/C/rep03
+[issue39 2026-12-28T01:29:21Z] preflight C rep03: slots=8 ctx=262144
+[run ] throughput:-:1:rep0
+[run ] throughput:-:4:rep0
+[run ] throughput:-:8:rep0
+[run ] speedbench:writing:1:rep0
+[run ] speedbench:writing:4:rep0
+[run ] speedbench:writing:8:rep0
+[run ] speedbench:summarization:1:rep0
+[run ] speedbench:summarization:4:rep0
+[run ] speedbench:summarization:8:rep0
+[run ] longctx:32768:1:rep0
+[run ] longctx:131072:1:rep0
+[run ] longctx:255000:1:rep0
+OK: run bench finished (0 errors)
+>>> Bench finished. Results in /home/odino/git/wt-issue39/benchmarks/results/20261228-issue39/profiles/C/rep03/bench (summary.json / summary.csv)
+[issue39 2026-12-28T01:42:02Z] bench C rep03 rc=0
+[issue39 2026-12-28T01:42:13Z] probe rc=0: quality.json -I /home/odino/git/wt-issue39/benchmarks/runner/t09_probe.py quality --base-url http://127.0.0.1:8000 --api-key PICO_API_KEY=<redacted> --replicates 1 --out /home/odino/git/wt-issue39/benchmarks/results/20261228-issue39/profiles/C/rep03/agentic/quality.json
+[issue39 2026-12-28T01:42:18Z] probe rc=0: claudecode.json -I /home/odino/git/wt-issue39/benchmarks/runner/t09_probe.py claudecode --base-url http://127.0.0.1:8000 --api-key PICO_API_KEY=<redacted> --replicates 1 --out /home/odino/git/wt-issue39/benchmarks/results/20261228-issue39/profiles/C/rep03/agentic/claudecode.json
+[issue39 2026-12-28T01:42:19Z] probe rc=0: toolquality.json -I /home/odino/git/wt-issue39/benchmarks/runner/t09_probe.py toolquality --base-url http://127.0.0.1:8000 --api-key PICO_API_KEY=<redacted> --replicates 1 --out /home/odino/git/wt-issue39/benchmarks/results/20261228-issue39/profiles/C/rep03/agentic/toolquality.json
+[issue39 2026-12-28T01:42:22Z] probe rc=0: c4.json -I /home/odino/git/wt-issue39/benchmarks/runner/t08_probe.py concurrency --base-url http://127.0.0.1:8000 --api-key PICO_API_KEY=<redacted> --workload /home/odino/git/wt-issue39/benchmarks/workloads/longctx_32768.json --level 4 --slots 8 --out /home/odino/git/wt-issue39/benchmarks/results/20261228-issue39/profiles/C/rep03/stress/c4.json
+[issue39 2026-12-28T01:42:25Z] probe rc=0: c8.json -I /home/odino/git/wt-issue39/benchmarks/runner/t08_probe.py concurrency --base-url http://127.0.0.1:8000 --api-key PICO_API_KEY=<redacted> --workload /home/odino/git/wt-issue39/benchmarks/workloads/longctx_32768.json --level 8 --slots 8 --out /home/odino/git/wt-issue39/benchmarks/results/20261228-issue39/profiles/C/rep03/stress/c8.json
+[issue39 2026-12-28T01:42:31Z] probe rc=0: issue39-C-rep03 -I /home/odino/git/wt-issue39/benchmarks/runner/t08_probe.py snapshot --base-url http://127.0.0.1:8000 --out-dir /home/odino/git/wt-issue39/benchmarks/results/20261228-issue39/profiles/C/rep03/snapshot --label issue39-C-rep03
+[issue39 2026-12-28T01:42:32Z] BLOCK C rep03 done
+ Container issue39-candidate  Recreate
+ Container issue39-candidate  Recreated
+ Container issue39-candidate  Starting
+ Container issue39-candidate  Started
+[issue39 2026-12-28T01:42:50Z] BLOCK A rep03 -> /home/odino/git/wt-issue39/benchmarks/results/20261228-issue39/profiles/A/rep03
+[issue39 2026-12-28T01:42:50Z] preflight A rep03: slots=8 ctx=262144
+[run ] throughput:-:1:rep0
+[run ] throughput:-:4:rep0
+[run ] throughput:-:8:rep0
+[run ] speedbench:writing:1:rep0
+[run ] speedbench:writing:4:rep0
+[run ] speedbench:writing:8:rep0
+[run ] speedbench:summarization:1:rep0
+[run ] speedbench:summarization:4:rep0
+[run ] speedbench:summarization:8:rep0
+[run ] longctx:32768:1:rep0
+[run ] longctx:131072:1:rep0
+[run ] longctx:255000:1:rep0
+OK: run bench finished (0 errors)
+>>> Bench finished. Results in /home/odino/git/wt-issue39/benchmarks/results/20261228-issue39/profiles/A/rep03/bench (summary.json / summary.csv)
+[issue39 2026-12-28T01:55:50Z] bench A rep03 rc=0
+[issue39 2026-12-28T01:56:00Z] probe rc=0: quality.json -I /home/odino/git/wt-issue39/benchmarks/runner/t09_probe.py quality --base-url http://127.0.0.1:8000 --api-key PICO_API_KEY=<redacted> --replicates 1 --out /home/odino/git/wt-issue39/benchmarks/results/20261228-issue39/profiles/A/rep03/agentic/quality.json
+[issue39 2026-12-28T01:56:06Z] probe rc=0: claudecode.json -I /home/odino/git/wt-issue39/benchmarks/runner/t09_probe.py claudecode --base-url http://127.0.0.1:8000 --api-key PICO_API_KEY=<redacted> --replicates 1 --out /home/odino/git/wt-issue39/benchmarks/results/20261228-issue39/profiles/A/rep03/agentic/claudecode.json
+[issue39 2026-12-28T01:56:07Z] probe rc=0: toolquality.json -I /home/odino/git/wt-issue39/benchmarks/runner/t09_probe.py toolquality --base-url http://127.0.0.1:8000 --api-key PICO_API_KEY=<redacted> --replicates 1 --out /home/odino/git/wt-issue39/benchmarks/results/20261228-issue39/profiles/A/rep03/agentic/toolquality.json
+[issue39 2026-12-28T01:56:10Z] probe rc=0: c4.json -I /home/odino/git/wt-issue39/benchmarks/runner/t08_probe.py concurrency --base-url http://127.0.0.1:8000 --api-key PICO_API_KEY=<redacted> --workload /home/odino/git/wt-issue39/benchmarks/workloads/longctx_32768.json --level 4 --slots 8 --out /home/odino/git/wt-issue39/benchmarks/results/20261228-issue39/profiles/A/rep03/stress/c4.json
+[issue39 2026-12-28T01:56:13Z] probe rc=0: c8.json -I /home/odino/git/wt-issue39/benchmarks/runner/t08_probe.py concurrency --base-url http://127.0.0.1:8000 --api-key PICO_API_KEY=<redacted> --workload /home/odino/git/wt-issue39/benchmarks/workloads/longctx_32768.json --level 8 --slots 8 --out /home/odino/git/wt-issue39/benchmarks/results/20261228-issue39/profiles/A/rep03/stress/c8.json
+[issue39 2026-12-28T01:56:20Z] probe rc=0: issue39-A-rep03 -I /home/odino/git/wt-issue39/benchmarks/runner/t08_probe.py snapshot --base-url http://127.0.0.1:8000 --out-dir /home/odino/git/wt-issue39/benchmarks/results/20261228-issue39/profiles/A/rep03/snapshot --label issue39-A-rep03
+[issue39 2026-12-28T01:56:21Z] BLOCK A rep03 done
+ Container issue39-candidate  Recreate
+ Container issue39-candidate  Recreated
+ Container issue39-candidate  Starting
+ Container issue39-candidate  Started
+[issue39 2026-12-28T01:56:38Z] BLOCK B rep03 -> /home/odino/git/wt-issue39/benchmarks/results/20261228-issue39/profiles/B/rep03
+[issue39 2026-12-28T01:56:38Z] preflight B rep03: slots=8 ctx=262144
+[run ] throughput:-:1:rep0
+[run ] throughput:-:4:rep0
+[run ] throughput:-:8:rep0
+[run ] speedbench:writing:1:rep0
+[run ] speedbench:writing:4:rep0
+[run ] speedbench:writing:8:rep0
+[run ] speedbench:summarization:1:rep0
+[run ] speedbench:summarization:4:rep0
+[run ] speedbench:summarization:8:rep0
+[run ] longctx:32768:1:rep0
+[run ] longctx:131072:1:rep0
+[run ] longctx:255000:1:rep0
+OK: run bench finished (0 errors)
+>>> Bench finished. Results in /home/odino/git/wt-issue39/benchmarks/results/20261228-issue39/profiles/B/rep03/bench (summary.json / summary.csv)
+[issue39 2026-12-28T02:09:50Z] bench B rep03 rc=0
+[issue39 2026-12-28T02:10:01Z] probe rc=0: quality.json -I /home/odino/git/wt-issue39/benchmarks/runner/t09_probe.py quality --base-url http://127.0.0.1:8000 --api-key PICO_API_KEY=<redacted> --replicates 1 --out /home/odino/git/wt-issue39/benchmarks/results/20261228-issue39/profiles/B/rep03/agentic/quality.json
+[issue39 2026-12-28T02:10:06Z] probe rc=0: claudecode.json -I /home/odino/git/wt-issue39/benchmarks/runner/t09_probe.py claudecode --base-url http://127.0.0.1:8000 --api-key PICO_API_KEY=<redacted> --replicates 1 --out /home/odino/git/wt-issue39/benchmarks/results/20261228-issue39/profiles/B/rep03/agentic/claudecode.json
+[issue39 2026-12-28T02:10:07Z] probe rc=0: toolquality.json -I /home/odino/git/wt-issue39/benchmarks/runner/t09_probe.py toolquality --base-url http://127.0.0.1:8000 --api-key PICO_API_KEY=<redacted> --replicates 1 --out /home/odino/git/wt-issue39/benchmarks/results/20261228-issue39/profiles/B/rep03/agentic/toolquality.json
+[issue39 2026-12-28T02:10:10Z] probe rc=0: c4.json -I /home/odino/git/wt-issue39/benchmarks/runner/t08_probe.py concurrency --base-url http://127.0.0.1:8000 --api-key PICO_API_KEY=<redacted> --workload /home/odino/git/wt-issue39/benchmarks/workloads/longctx_32768.json --level 4 --slots 8 --out /home/odino/git/wt-issue39/benchmarks/results/20261228-issue39/profiles/B/rep03/stress/c4.json
+[issue39 2026-12-28T02:10:14Z] probe rc=0: c8.json -I /home/odino/git/wt-issue39/benchmarks/runner/t08_probe.py concurrency --base-url http://127.0.0.1:8000 --api-key PICO_API_KEY=<redacted> --workload /home/odino/git/wt-issue39/benchmarks/workloads/longctx_32768.json --level 8 --slots 8 --out /home/odino/git/wt-issue39/benchmarks/results/20261228-issue39/profiles/B/rep03/stress/c8.json
+[issue39 2026-12-28T02:10:20Z] probe rc=0: issue39-B-rep03 -I /home/odino/git/wt-issue39/benchmarks/runner/t08_probe.py snapshot --base-url http://127.0.0.1:8000 --out-dir /home/odino/git/wt-issue39/benchmarks/results/20261228-issue39/profiles/B/rep03/snapshot --label issue39-B-rep03
+[issue39 2026-12-28T02:10:21Z] BLOCK B rep03 done
+ Container issue39-candidate  Recreate
+ Container issue39-candidate  Recreated
+ Container issue39-candidate  Starting
+ Container issue39-candidate  Started
+[issue39 2026-12-28T02:10:38Z] BLOCK A rep04 -> /home/odino/git/wt-issue39/benchmarks/results/20261228-issue39/profiles/A/rep04
+[issue39 2026-12-28T02:10:39Z] preflight A rep04: slots=8 ctx=262144
+[run ] throughput:-:1:rep0
+[run ] throughput:-:4:rep0
+[run ] throughput:-:8:rep0
+[run ] speedbench:writing:1:rep0
+[run ] speedbench:writing:4:rep0
+[run ] speedbench:writing:8:rep0
+[run ] speedbench:summarization:1:rep0
+[run ] speedbench:summarization:4:rep0
+[run ] speedbench:summarization:8:rep0
+[run ] longctx:32768:1:rep0
+[run ] longctx:131072:1:rep0
+[run ] longctx:255000:1:rep0
+OK: run bench finished (0 errors)
+>>> Bench finished. Results in /home/odino/git/wt-issue39/benchmarks/results/20261228-issue39/profiles/A/rep04/bench (summary.json / summary.csv)
+[issue39 2026-12-28T02:23:31Z] bench A rep04 rc=0
+[issue39 2026-12-28T02:23:42Z] probe rc=0: quality.json -I /home/odino/git/wt-issue39/benchmarks/runner/t09_probe.py quality --base-url http://127.0.0.1:8000 --api-key PICO_API_KEY=<redacted> --replicates 1 --out /home/odino/git/wt-issue39/benchmarks/results/20261228-issue39/profiles/A/rep04/agentic/quality.json
+[issue39 2026-12-28T02:23:47Z] probe rc=0: claudecode.json -I /home/odino/git/wt-issue39/benchmarks/runner/t09_probe.py claudecode --base-url http://127.0.0.1:8000 --api-key PICO_API_KEY=<redacted> --replicates 1 --out /home/odino/git/wt-issue39/benchmarks/results/20261228-issue39/profiles/A/rep04/agentic/claudecode.json
+[issue39 2026-12-28T02:23:48Z] probe rc=0: toolquality.json -I /home/odino/git/wt-issue39/benchmarks/runner/t09_probe.py toolquality --base-url http://127.0.0.1:8000 --api-key PICO_API_KEY=<redacted> --replicates 1 --out /home/odino/git/wt-issue39/benchmarks/results/20261228-issue39/profiles/A/rep04/agentic/toolquality.json
+[issue39 2026-12-28T02:23:51Z] probe rc=0: c4.json -I /home/odino/git/wt-issue39/benchmarks/runner/t08_probe.py concurrency --base-url http://127.0.0.1:8000 --api-key PICO_API_KEY=<redacted> --workload /home/odino/git/wt-issue39/benchmarks/workloads/longctx_32768.json --level 4 --slots 8 --out /home/odino/git/wt-issue39/benchmarks/results/20261228-issue39/profiles/A/rep04/stress/c4.json
+[issue39 2026-12-28T02:23:54Z] probe rc=0: c8.json -I /home/odino/git/wt-issue39/benchmarks/runner/t08_probe.py concurrency --base-url http://127.0.0.1:8000 --api-key PICO_API_KEY=<redacted> --workload /home/odino/git/wt-issue39/benchmarks/workloads/longctx_32768.json --level 8 --slots 8 --out /home/odino/git/wt-issue39/benchmarks/results/20261228-issue39/profiles/A/rep04/stress/c8.json
+[issue39 2026-12-28T02:24:00Z] probe rc=0: issue39-A-rep04 -I /home/odino/git/wt-issue39/benchmarks/runner/t08_probe.py snapshot --base-url http://127.0.0.1:8000 --out-dir /home/odino/git/wt-issue39/benchmarks/results/20261228-issue39/profiles/A/rep04/snapshot --label issue39-A-rep04
+[issue39 2026-12-28T02:24:01Z] BLOCK A rep04 done
+ Container issue39-candidate  Recreate
+ Container issue39-candidate  Recreated
+ Container issue39-candidate  Starting
+ Container issue39-candidate  Started
+[issue39 2026-12-28T02:24:19Z] BLOCK B rep04 -> /home/odino/git/wt-issue39/benchmarks/results/20261228-issue39/profiles/B/rep04
+[issue39 2026-12-28T02:24:19Z] preflight B rep04: slots=8 ctx=262144
+[run ] throughput:-:1:rep0
+[run ] throughput:-:4:rep0
+[run ] throughput:-:8:rep0
+[run ] speedbench:writing:1:rep0
+[run ] speedbench:writing:4:rep0
+[run ] speedbench:writing:8:rep0
+[run ] speedbench:summarization:1:rep0
+[run ] speedbench:summarization:4:rep0
+[run ] speedbench:summarization:8:rep0
+[run ] longctx:32768:1:rep0
+[run ] longctx:131072:1:rep0
+[run ] longctx:255000:1:rep0
+OK: run bench finished (0 errors)
+>>> Bench finished. Results in /home/odino/git/wt-issue39/benchmarks/results/20261228-issue39/profiles/B/rep04/bench (summary.json / summary.csv)
+[issue39 2026-12-28T02:37:09Z] bench B rep04 rc=0
+[issue39 2026-12-28T02:37:19Z] probe rc=0: quality.json -I /home/odino/git/wt-issue39/benchmarks/runner/t09_probe.py quality --base-url http://127.0.0.1:8000 --api-key PICO_API_KEY=<redacted> --replicates 1 --out /home/odino/git/wt-issue39/benchmarks/results/20261228-issue39/profiles/B/rep04/agentic/quality.json
+[issue39 2026-12-28T02:37:25Z] probe rc=0: claudecode.json -I /home/odino/git/wt-issue39/benchmarks/runner/t09_probe.py claudecode --base-url http://127.0.0.1:8000 --api-key PICO_API_KEY=<redacted> --replicates 1 --out /home/odino/git/wt-issue39/benchmarks/results/20261228-issue39/profiles/B/rep04/agentic/claudecode.json
+[issue39 2026-12-28T02:37:26Z] probe rc=0: toolquality.json -I /home/odino/git/wt-issue39/benchmarks/runner/t09_probe.py toolquality --base-url http://127.0.0.1:8000 --api-key PICO_API_KEY=<redacted> --replicates 1 --out /home/odino/git/wt-issue39/benchmarks/results/20261228-issue39/profiles/B/rep04/agentic/toolquality.json
+[issue39 2026-12-28T02:37:29Z] probe rc=0: c4.json -I /home/odino/git/wt-issue39/benchmarks/runner/t08_probe.py concurrency --base-url http://127.0.0.1:8000 --api-key PICO_API_KEY=<redacted> --workload /home/odino/git/wt-issue39/benchmarks/workloads/longctx_32768.json --level 4 --slots 8 --out /home/odino/git/wt-issue39/benchmarks/results/20261228-issue39/profiles/B/rep04/stress/c4.json
+[issue39 2026-12-28T02:37:32Z] probe rc=0: c8.json -I /home/odino/git/wt-issue39/benchmarks/runner/t08_probe.py concurrency --base-url http://127.0.0.1:8000 --api-key PICO_API_KEY=<redacted> --workload /home/odino/git/wt-issue39/benchmarks/workloads/longctx_32768.json --level 8 --slots 8 --out /home/odino/git/wt-issue39/benchmarks/results/20261228-issue39/profiles/B/rep04/stress/c8.json
+[issue39 2026-12-28T02:37:39Z] probe rc=0: issue39-B-rep04 -I /home/odino/git/wt-issue39/benchmarks/runner/t08_probe.py snapshot --base-url http://127.0.0.1:8000 --out-dir /home/odino/git/wt-issue39/benchmarks/results/20261228-issue39/profiles/B/rep04/snapshot --label issue39-B-rep04
+[issue39 2026-12-28T02:37:40Z] BLOCK B rep04 done
+ Container issue39-candidate  Recreate
+ Container issue39-candidate  Recreated
+ Container issue39-candidate  Starting
+ Container issue39-candidate  Started
+[issue39 2026-12-28T02:37:57Z] BLOCK C rep04 -> /home/odino/git/wt-issue39/benchmarks/results/20261228-issue39/profiles/C/rep04
+[issue39 2026-12-28T02:37:57Z] preflight C rep04: slots=8 ctx=262144
+[run ] throughput:-:1:rep0
+[run ] throughput:-:4:rep0
+[run ] throughput:-:8:rep0
+[run ] speedbench:writing:1:rep0
+[run ] speedbench:writing:4:rep0
+[run ] speedbench:writing:8:rep0
+[run ] speedbench:summarization:1:rep0
+[run ] speedbench:summarization:4:rep0
+[run ] speedbench:summarization:8:rep0
+[run ] longctx:32768:1:rep0
+[run ] longctx:131072:1:rep0
+[run ] longctx:255000:1:rep0
+OK: run bench finished (0 errors)
+>>> Bench finished. Results in /home/odino/git/wt-issue39/benchmarks/results/20261228-issue39/profiles/C/rep04/bench (summary.json / summary.csv)
+[issue39 2026-12-28T02:50:55Z] bench C rep04 rc=0
+[issue39 2026-12-28T02:51:06Z] probe rc=0: quality.json -I /home/odino/git/wt-issue39/benchmarks/runner/t09_probe.py quality --base-url http://127.0.0.1:8000 --api-key PICO_API_KEY=<redacted> --replicates 1 --out /home/odino/git/wt-issue39/benchmarks/results/20261228-issue39/profiles/C/rep04/agentic/quality.json
+[issue39 2026-12-28T02:51:12Z] probe rc=0: claudecode.json -I /home/odino/git/wt-issue39/benchmarks/runner/t09_probe.py claudecode --base-url http://127.0.0.1:8000 --api-key PICO_API_KEY=<redacted> --replicates 1 --out /home/odino/git/wt-issue39/benchmarks/results/20261228-issue39/profiles/C/rep04/agentic/claudecode.json
+[issue39 2026-12-28T02:51:13Z] probe rc=0: toolquality.json -I /home/odino/git/wt-issue39/benchmarks/runner/t09_probe.py toolquality --base-url http://127.0.0.1:8000 --api-key PICO_API_KEY=<redacted> --replicates 1 --out /home/odino/git/wt-issue39/benchmarks/results/20261228-issue39/profiles/C/rep04/agentic/toolquality.json
+[issue39 2026-12-28T02:51:16Z] probe rc=0: c4.json -I /home/odino/git/wt-issue39/benchmarks/runner/t08_probe.py concurrency --base-url http://127.0.0.1:8000 --api-key PICO_API_KEY=<redacted> --workload /home/odino/git/wt-issue39/benchmarks/workloads/longctx_32768.json --level 4 --slots 8 --out /home/odino/git/wt-issue39/benchmarks/results/20261228-issue39/profiles/C/rep04/stress/c4.json
+[issue39 2026-12-28T02:51:19Z] probe rc=0: c8.json -I /home/odino/git/wt-issue39/benchmarks/runner/t08_probe.py concurrency --base-url http://127.0.0.1:8000 --api-key PICO_API_KEY=<redacted> --workload /home/odino/git/wt-issue39/benchmarks/workloads/longctx_32768.json --level 8 --slots 8 --out /home/odino/git/wt-issue39/benchmarks/results/20261228-issue39/profiles/C/rep04/stress/c8.json
+[issue39 2026-12-28T02:51:25Z] probe rc=0: issue39-C-rep04 -I /home/odino/git/wt-issue39/benchmarks/runner/t08_probe.py snapshot --base-url http://127.0.0.1:8000 --out-dir /home/odino/git/wt-issue39/benchmarks/results/20261228-issue39/profiles/C/rep04/snapshot --label issue39-C-rep04
+[issue39 2026-12-28T02:51:26Z] BLOCK C rep04 done
+ Container issue39-candidate  Recreate
+ Container issue39-candidate  Recreated
+ Container issue39-candidate  Starting
+ Container issue39-candidate  Started
+[issue39 2026-12-28T02:51:44Z] BLOCK B rep05 -> /home/odino/git/wt-issue39/benchmarks/results/20261228-issue39/profiles/B/rep05
+[issue39 2026-12-28T02:51:44Z] preflight B rep05: slots=8 ctx=262144
+[run ] throughput:-:1:rep0
+[run ] throughput:-:4:rep0
+[run ] throughput:-:8:rep0
+[run ] speedbench:writing:1:rep0
+[run ] speedbench:writing:4:rep0
+[run ] speedbench:writing:8:rep0
+[run ] speedbench:summarization:1:rep0
+[run ] speedbench:summarization:4:rep0
+[run ] speedbench:summarization:8:rep0
+[run ] longctx:32768:1:rep0
+[run ] longctx:131072:1:rep0
+[run ] longctx:255000:1:rep0
+OK: run bench finished (0 errors)
+>>> Bench finished. Results in /home/odino/git/wt-issue39/benchmarks/results/20261228-issue39/profiles/B/rep05/bench (summary.json / summary.csv)
+[issue39 2026-12-28T03:04:49Z] bench B rep05 rc=0
+[issue39 2026-12-28T03:05:00Z] probe rc=0: quality.json -I /home/odino/git/wt-issue39/benchmarks/runner/t09_probe.py quality --base-url http://127.0.0.1:8000 --api-key PICO_API_KEY=<redacted> --replicates 1 --out /home/odino/git/wt-issue39/benchmarks/results/20261228-issue39/profiles/B/rep05/agentic/quality.json
+[issue39 2026-12-28T03:05:06Z] probe rc=0: claudecode.json -I /home/odino/git/wt-issue39/benchmarks/runner/t09_probe.py claudecode --base-url http://127.0.0.1:8000 --api-key PICO_API_KEY=<redacted> --replicates 1 --out /home/odino/git/wt-issue39/benchmarks/results/20261228-issue39/profiles/B/rep05/agentic/claudecode.json
+[issue39 2026-12-28T03:05:07Z] probe rc=0: toolquality.json -I /home/odino/git/wt-issue39/benchmarks/runner/t09_probe.py toolquality --base-url http://127.0.0.1:8000 --api-key PICO_API_KEY=<redacted> --replicates 1 --out /home/odino/git/wt-issue39/benchmarks/results/20261228-issue39/profiles/B/rep05/agentic/toolquality.json
+[issue39 2026-12-28T03:05:10Z] probe rc=0: c4.json -I /home/odino/git/wt-issue39/benchmarks/runner/t08_probe.py concurrency --base-url http://127.0.0.1:8000 --api-key PICO_API_KEY=<redacted> --workload /home/odino/git/wt-issue39/benchmarks/workloads/longctx_32768.json --level 4 --slots 8 --out /home/odino/git/wt-issue39/benchmarks/results/20261228-issue39/profiles/B/rep05/stress/c4.json
+[issue39 2026-12-28T03:05:13Z] probe rc=0: c8.json -I /home/odino/git/wt-issue39/benchmarks/runner/t08_probe.py concurrency --base-url http://127.0.0.1:8000 --api-key PICO_API_KEY=<redacted> --workload /home/odino/git/wt-issue39/benchmarks/workloads/longctx_32768.json --level 8 --slots 8 --out /home/odino/git/wt-issue39/benchmarks/results/20261228-issue39/profiles/B/rep05/stress/c8.json
+[issue39 2026-12-28T03:05:19Z] probe rc=0: issue39-B-rep05 -I /home/odino/git/wt-issue39/benchmarks/runner/t08_probe.py snapshot --base-url http://127.0.0.1:8000 --out-dir /home/odino/git/wt-issue39/benchmarks/results/20261228-issue39/profiles/B/rep05/snapshot --label issue39-B-rep05
+[issue39 2026-12-28T03:05:20Z] BLOCK B rep05 done
+ Container issue39-candidate  Recreate
+ Container issue39-candidate  Recreated
+ Container issue39-candidate  Starting
+ Container issue39-candidate  Started
+[issue39 2026-12-28T03:05:38Z] BLOCK C rep05 -> /home/odino/git/wt-issue39/benchmarks/results/20261228-issue39/profiles/C/rep05
+[issue39 2026-12-28T03:05:38Z] preflight C rep05: slots=8 ctx=262144
+[run ] throughput:-:1:rep0
+[run ] throughput:-:4:rep0
+[run ] throughput:-:8:rep0
+[run ] speedbench:writing:1:rep0
+[run ] speedbench:writing:4:rep0
+[run ] speedbench:writing:8:rep0
+[run ] speedbench:summarization:1:rep0
+[run ] speedbench:summarization:4:rep0
+[run ] speedbench:summarization:8:rep0
+[run ] longctx:32768:1:rep0
+[run ] longctx:131072:1:rep0
+[run ] longctx:255000:1:rep0
+OK: run bench finished (0 errors)
+>>> Bench finished. Results in /home/odino/git/wt-issue39/benchmarks/results/20261228-issue39/profiles/C/rep05/bench (summary.json / summary.csv)
+[issue39 2026-12-28T03:18:27Z] bench C rep05 rc=0
+[issue39 2026-12-28T03:18:38Z] probe rc=0: quality.json -I /home/odino/git/wt-issue39/benchmarks/runner/t09_probe.py quality --base-url http://127.0.0.1:8000 --api-key PICO_API_KEY=<redacted> --replicates 1 --out /home/odino/git/wt-issue39/benchmarks/results/20261228-issue39/profiles/C/rep05/agentic/quality.json
+[issue39 2026-12-28T03:18:43Z] probe rc=0: claudecode.json -I /home/odino/git/wt-issue39/benchmarks/runner/t09_probe.py claudecode --base-url http://127.0.0.1:8000 --api-key PICO_API_KEY=<redacted> --replicates 1 --out /home/odino/git/wt-issue39/benchmarks/results/20261228-issue39/profiles/C/rep05/agentic/claudecode.json
+[issue39 2026-12-28T03:18:44Z] probe rc=0: toolquality.json -I /home/odino/git/wt-issue39/benchmarks/runner/t09_probe.py toolquality --base-url http://127.0.0.1:8000 --api-key PICO_API_KEY=<redacted> --replicates 1 --out /home/odino/git/wt-issue39/benchmarks/results/20261228-issue39/profiles/C/rep05/agentic/toolquality.json
+[issue39 2026-12-28T03:18:47Z] probe rc=0: c4.json -I /home/odino/git/wt-issue39/benchmarks/runner/t08_probe.py concurrency --base-url http://127.0.0.1:8000 --api-key PICO_API_KEY=<redacted> --workload /home/odino/git/wt-issue39/benchmarks/workloads/longctx_32768.json --level 4 --slots 8 --out /home/odino/git/wt-issue39/benchmarks/results/20261228-issue39/profiles/C/rep05/stress/c4.json
+[issue39 2026-12-28T03:18:50Z] probe rc=0: c8.json -I /home/odino/git/wt-issue39/benchmarks/runner/t08_probe.py concurrency --base-url http://127.0.0.1:8000 --api-key PICO_API_KEY=<redacted> --workload /home/odino/git/wt-issue39/benchmarks/workloads/longctx_32768.json --level 8 --slots 8 --out /home/odino/git/wt-issue39/benchmarks/results/20261228-issue39/profiles/C/rep05/stress/c8.json
+[issue39 2026-12-28T03:18:57Z] probe rc=0: issue39-C-rep05 -I /home/odino/git/wt-issue39/benchmarks/runner/t08_probe.py snapshot --base-url http://127.0.0.1:8000 --out-dir /home/odino/git/wt-issue39/benchmarks/results/20261228-issue39/profiles/C/rep05/snapshot --label issue39-C-rep05
+[issue39 2026-12-28T03:18:58Z] BLOCK C rep05 done
+ Container issue39-candidate  Recreate
+ Container issue39-candidate  Recreated
+ Container issue39-candidate  Starting
+ Container issue39-candidate  Started
+[issue39 2026-12-28T03:19:15Z] BLOCK A rep05 -> /home/odino/git/wt-issue39/benchmarks/results/20261228-issue39/profiles/A/rep05
+[issue39 2026-12-28T03:19:15Z] preflight A rep05: slots=8 ctx=262144
+[run ] throughput:-:1:rep0
+[run ] throughput:-:4:rep0
+[run ] throughput:-:8:rep0
+[run ] speedbench:writing:1:rep0
+[run ] speedbench:writing:4:rep0
+[run ] speedbench:writing:8:rep0
+[run ] speedbench:summarization:1:rep0
+[run ] speedbench:summarization:4:rep0
+[run ] speedbench:summarization:8:rep0
+[run ] longctx:32768:1:rep0
+[run ] longctx:131072:1:rep0
+[run ] longctx:255000:1:rep0
+OK: run bench finished (0 errors)
+>>> Bench finished. Results in /home/odino/git/wt-issue39/benchmarks/results/20261228-issue39/profiles/A/rep05/bench (summary.json / summary.csv)
+[issue39 2026-12-28T03:32:17Z] bench A rep05 rc=0
+[issue39 2026-12-28T03:32:28Z] probe rc=0: quality.json -I /home/odino/git/wt-issue39/benchmarks/runner/t09_probe.py quality --base-url http://127.0.0.1:8000 --api-key PICO_API_KEY=<redacted> --replicates 1 --out /home/odino/git/wt-issue39/benchmarks/results/20261228-issue39/profiles/A/rep05/agentic/quality.json
+[issue39 2026-12-28T03:32:34Z] probe rc=0: claudecode.json -I /home/odino/git/wt-issue39/benchmarks/runner/t09_probe.py claudecode --base-url http://127.0.0.1:8000 --api-key PICO_API_KEY=<redacted> --replicates 1 --out /home/odino/git/wt-issue39/benchmarks/results/20261228-issue39/profiles/A/rep05/agentic/claudecode.json
+[issue39 2026-12-28T03:32:35Z] probe rc=0: toolquality.json -I /home/odino/git/wt-issue39/benchmarks/runner/t09_probe.py toolquality --base-url http://127.0.0.1:8000 --api-key PICO_API_KEY=<redacted> --replicates 1 --out /home/odino/git/wt-issue39/benchmarks/results/20261228-issue39/profiles/A/rep05/agentic/toolquality.json
+[issue39 2026-12-28T03:32:38Z] probe rc=0: c4.json -I /home/odino/git/wt-issue39/benchmarks/runner/t08_probe.py concurrency --base-url http://127.0.0.1:8000 --api-key PICO_API_KEY=<redacted> --workload /home/odino/git/wt-issue39/benchmarks/workloads/longctx_32768.json --level 4 --slots 8 --out /home/odino/git/wt-issue39/benchmarks/results/20261228-issue39/profiles/A/rep05/stress/c4.json
+[issue39 2026-12-28T03:32:41Z] probe rc=0: c8.json -I /home/odino/git/wt-issue39/benchmarks/runner/t08_probe.py concurrency --base-url http://127.0.0.1:8000 --api-key PICO_API_KEY=<redacted> --workload /home/odino/git/wt-issue39/benchmarks/workloads/longctx_32768.json --level 8 --slots 8 --out /home/odino/git/wt-issue39/benchmarks/results/20261228-issue39/profiles/A/rep05/stress/c8.json
+[issue39 2026-12-28T03:32:48Z] probe rc=0: issue39-A-rep05 -I /home/odino/git/wt-issue39/benchmarks/runner/t08_probe.py snapshot --base-url http://127.0.0.1:8000 --out-dir /home/odino/git/wt-issue39/benchmarks/results/20261228-issue39/profiles/A/rep05/snapshot --label issue39-A-rep05
+[issue39 2026-12-28T03:32:49Z] BLOCK A rep05 done
+ Container issue39-candidate  Recreate
+ Container issue39-candidate  Recreated
+ Container issue39-candidate  Starting
+ Container issue39-candidate  Started
+[issue39 2026-12-28T03:33:06Z] BLOCK C rep06 -> /home/odino/git/wt-issue39/benchmarks/results/20261228-issue39/profiles/C/rep06
+[issue39 2026-12-28T03:33:06Z] preflight C rep06: slots=8 ctx=262144
+[run ] throughput:-:1:rep0
+[run ] throughput:-:4:rep0
+[run ] throughput:-:8:rep0
+[run ] speedbench:writing:1:rep0
+[run ] speedbench:writing:4:rep0
+[run ] speedbench:writing:8:rep0
+[run ] speedbench:summarization:1:rep0
+[run ] speedbench:summarization:4:rep0
+[run ] speedbench:summarization:8:rep0
+[run ] longctx:32768:1:rep0
+[run ] longctx:131072:1:rep0
+[run ] longctx:255000:1:rep0
+OK: run bench finished (0 errors)
+>>> Bench finished. Results in /home/odino/git/wt-issue39/benchmarks/results/20261228-issue39/profiles/C/rep06/bench (summary.json / summary.csv)
+[issue39 2026-12-28T03:46:09Z] bench C rep06 rc=0
+[issue39 2026-12-28T03:46:20Z] probe rc=0: quality.json -I /home/odino/git/wt-issue39/benchmarks/runner/t09_probe.py quality --base-url http://127.0.0.1:8000 --api-key PICO_API_KEY=<redacted> --replicates 1 --out /home/odino/git/wt-issue39/benchmarks/results/20261228-issue39/profiles/C/rep06/agentic/quality.json
+[issue39 2026-12-28T03:46:26Z] probe rc=0: claudecode.json -I /home/odino/git/wt-issue39/benchmarks/runner/t09_probe.py claudecode --base-url http://127.0.0.1:8000 --api-key PICO_API_KEY=<redacted> --replicates 1 --out /home/odino/git/wt-issue39/benchmarks/results/20261228-issue39/profiles/C/rep06/agentic/claudecode.json
+[issue39 2026-12-28T03:46:27Z] probe rc=0: toolquality.json -I /home/odino/git/wt-issue39/benchmarks/runner/t09_probe.py toolquality --base-url http://127.0.0.1:8000 --api-key PICO_API_KEY=<redacted> --replicates 1 --out /home/odino/git/wt-issue39/benchmarks/results/20261228-issue39/profiles/C/rep06/agentic/toolquality.json
+[issue39 2026-12-28T03:46:30Z] probe rc=0: c4.json -I /home/odino/git/wt-issue39/benchmarks/runner/t08_probe.py concurrency --base-url http://127.0.0.1:8000 --api-key PICO_API_KEY=<redacted> --workload /home/odino/git/wt-issue39/benchmarks/workloads/longctx_32768.json --level 4 --slots 8 --out /home/odino/git/wt-issue39/benchmarks/results/20261228-issue39/profiles/C/rep06/stress/c4.json
+[issue39 2026-12-28T03:46:33Z] probe rc=0: c8.json -I /home/odino/git/wt-issue39/benchmarks/runner/t08_probe.py concurrency --base-url http://127.0.0.1:8000 --api-key PICO_API_KEY=<redacted> --workload /home/odino/git/wt-issue39/benchmarks/workloads/longctx_32768.json --level 8 --slots 8 --out /home/odino/git/wt-issue39/benchmarks/results/20261228-issue39/profiles/C/rep06/stress/c8.json
+[issue39 2026-12-28T03:46:39Z] probe rc=0: issue39-C-rep06 -I /home/odino/git/wt-issue39/benchmarks/runner/t08_probe.py snapshot --base-url http://127.0.0.1:8000 --out-dir /home/odino/git/wt-issue39/benchmarks/results/20261228-issue39/profiles/C/rep06/snapshot --label issue39-C-rep06
+[issue39 2026-12-28T03:46:40Z] BLOCK C rep06 done
+ Container issue39-candidate  Recreate
+ Container issue39-candidate  Recreated
+ Container issue39-candidate  Starting
+ Container issue39-candidate  Started
+[issue39 2026-12-28T03:46:58Z] BLOCK A rep06 -> /home/odino/git/wt-issue39/benchmarks/results/20261228-issue39/profiles/A/rep06
+[issue39 2026-12-28T03:46:58Z] preflight A rep06: slots=8 ctx=262144
+[run ] throughput:-:1:rep0
+[run ] throughput:-:4:rep0
+[run ] throughput:-:8:rep0
+[run ] speedbench:writing:1:rep0
+[run ] speedbench:writing:4:rep0
+[run ] speedbench:writing:8:rep0
+[run ] speedbench:summarization:1:rep0
+[run ] speedbench:summarization:4:rep0
+[run ] speedbench:summarization:8:rep0
+[run ] longctx:32768:1:rep0
+[run ] longctx:131072:1:rep0
+[run ] longctx:255000:1:rep0
+OK: run bench finished (0 errors)
+>>> Bench finished. Results in /home/odino/git/wt-issue39/benchmarks/results/20261228-issue39/profiles/A/rep06/bench (summary.json / summary.csv)
+[issue39 2026-12-28T03:59:54Z] bench A rep06 rc=0
+[issue39 2026-12-28T04:00:05Z] probe rc=0: quality.json -I /home/odino/git/wt-issue39/benchmarks/runner/t09_probe.py quality --base-url http://127.0.0.1:8000 --api-key PICO_API_KEY=<redacted> --replicates 1 --out /home/odino/git/wt-issue39/benchmarks/results/20261228-issue39/profiles/A/rep06/agentic/quality.json
+[issue39 2026-12-28T04:00:10Z] probe rc=0: claudecode.json -I /home/odino/git/wt-issue39/benchmarks/runner/t09_probe.py claudecode --base-url http://127.0.0.1:8000 --api-key PICO_API_KEY=<redacted> --replicates 1 --out /home/odino/git/wt-issue39/benchmarks/results/20261228-issue39/profiles/A/rep06/agentic/claudecode.json
+[issue39 2026-12-28T04:00:11Z] probe rc=0: toolquality.json -I /home/odino/git/wt-issue39/benchmarks/runner/t09_probe.py toolquality --base-url http://127.0.0.1:8000 --api-key PICO_API_KEY=<redacted> --replicates 1 --out /home/odino/git/wt-issue39/benchmarks/results/20261228-issue39/profiles/A/rep06/agentic/toolquality.json
+[issue39 2026-12-28T04:00:14Z] probe rc=0: c4.json -I /home/odino/git/wt-issue39/benchmarks/runner/t08_probe.py concurrency --base-url http://127.0.0.1:8000 --api-key PICO_API_KEY=<redacted> --workload /home/odino/git/wt-issue39/benchmarks/workloads/longctx_32768.json --level 4 --slots 8 --out /home/odino/git/wt-issue39/benchmarks/results/20261228-issue39/profiles/A/rep06/stress/c4.json
+[issue39 2026-12-28T04:00:19Z] probe rc=0: c8.json -I /home/odino/git/wt-issue39/benchmarks/runner/t08_probe.py concurrency --base-url http://127.0.0.1:8000 --api-key PICO_API_KEY=<redacted> --workload /home/odino/git/wt-issue39/benchmarks/workloads/longctx_32768.json --level 8 --slots 8 --out /home/odino/git/wt-issue39/benchmarks/results/20261228-issue39/profiles/A/rep06/stress/c8.json
+[issue39 2026-12-28T04:00:25Z] probe rc=0: issue39-A-rep06 -I /home/odino/git/wt-issue39/benchmarks/runner/t08_probe.py snapshot --base-url http://127.0.0.1:8000 --out-dir /home/odino/git/wt-issue39/benchmarks/results/20261228-issue39/profiles/A/rep06/snapshot --label issue39-A-rep06
+[issue39 2026-12-28T04:00:26Z] BLOCK A rep06 done
+ Container issue39-candidate  Recreate
+ Container issue39-candidate  Recreated
+ Container issue39-candidate  Starting
+ Container issue39-candidate  Started
+[issue39 2026-12-28T04:00:45Z] BLOCK B rep06 -> /home/odino/git/wt-issue39/benchmarks/results/20261228-issue39/profiles/B/rep06
+[issue39 2026-12-28T04:00:45Z] preflight B rep06: slots=8 ctx=262144
+[run ] throughput:-:1:rep0
+[run ] throughput:-:4:rep0
+[run ] throughput:-:8:rep0
+[run ] speedbench:writing:1:rep0
+[run ] speedbench:writing:4:rep0
+[run ] speedbench:writing:8:rep0
+[run ] speedbench:summarization:1:rep0
+[run ] speedbench:summarization:4:rep0
+[run ] speedbench:summarization:8:rep0
+[run ] longctx:32768:1:rep0
+[run ] longctx:131072:1:rep0
+[run ] longctx:255000:1:rep0
+OK: run bench finished (0 errors)
+>>> Bench finished. Results in /home/odino/git/wt-issue39/benchmarks/results/20261228-issue39/profiles/B/rep06/bench (summary.json / summary.csv)
+[issue39 2026-12-28T04:14:21Z] bench B rep06 rc=0
+[issue39 2026-12-28T04:14:32Z] probe rc=0: quality.json -I /home/odino/git/wt-issue39/benchmarks/runner/t09_probe.py quality --base-url http://127.0.0.1:8000 --api-key PICO_API_KEY=<redacted> --replicates 1 --out /home/odino/git/wt-issue39/benchmarks/results/20261228-issue39/profiles/B/rep06/agentic/quality.json
+[issue39 2026-12-28T04:14:37Z] probe rc=0: claudecode.json -I /home/odino/git/wt-issue39/benchmarks/runner/t09_probe.py claudecode --base-url http://127.0.0.1:8000 --api-key PICO_API_KEY=<redacted> --replicates 1 --out /home/odino/git/wt-issue39/benchmarks/results/20261228-issue39/profiles/B/rep06/agentic/claudecode.json
+[issue39 2026-12-28T04:14:38Z] probe rc=0: toolquality.json -I /home/odino/git/wt-issue39/benchmarks/runner/t09_probe.py toolquality --base-url http://127.0.0.1:8000 --api-key PICO_API_KEY=<redacted> --replicates 1 --out /home/odino/git/wt-issue39/benchmarks/results/20261228-issue39/profiles/B/rep06/agentic/toolquality.json
+[issue39 2026-12-28T04:14:41Z] probe rc=0: c4.json -I /home/odino/git/wt-issue39/benchmarks/runner/t08_probe.py concurrency --base-url http://127.0.0.1:8000 --api-key PICO_API_KEY=<redacted> --workload /home/odino/git/wt-issue39/benchmarks/workloads/longctx_32768.json --level 4 --slots 8 --out /home/odino/git/wt-issue39/benchmarks/results/20261228-issue39/profiles/B/rep06/stress/c4.json
+[issue39 2026-12-28T04:14:45Z] probe rc=0: c8.json -I /home/odino/git/wt-issue39/benchmarks/runner/t08_probe.py concurrency --base-url http://127.0.0.1:8000 --api-key PICO_API_KEY=<redacted> --workload /home/odino/git/wt-issue39/benchmarks/workloads/longctx_32768.json --level 8 --slots 8 --out /home/odino/git/wt-issue39/benchmarks/results/20261228-issue39/profiles/B/rep06/stress/c8.json
+[issue39 2026-12-28T04:14:51Z] probe rc=0: issue39-B-rep06 -I /home/odino/git/wt-issue39/benchmarks/runner/t08_probe.py snapshot --base-url http://127.0.0.1:8000 --out-dir /home/odino/git/wt-issue39/benchmarks/results/20261228-issue39/profiles/B/rep06/snapshot --label issue39-B-rep06
+[issue39 2026-12-28T04:14:52Z] BLOCK B rep06 done
+ Container issue39-candidate  Recreate
+ Container issue39-candidate  Recreated
+ Container issue39-candidate  Starting
+ Container issue39-candidate  Started
+[issue39 2026-12-28T04:15:10Z] BLOCK A rep07 -> /home/odino/git/wt-issue39/benchmarks/results/20261228-issue39/profiles/A/rep07
+[issue39 2026-12-28T04:15:10Z] preflight A rep07: slots=8 ctx=262144
+[run ] throughput:-:1:rep0
+[run ] throughput:-:4:rep0
+[run ] throughput:-:8:rep0
+[run ] speedbench:writing:1:rep0
+[run ] speedbench:writing:4:rep0
+[run ] speedbench:writing:8:rep0
+[run ] speedbench:summarization:1:rep0
+[run ] speedbench:summarization:4:rep0
+[run ] speedbench:summarization:8:rep0
+[run ] longctx:32768:1:rep0
+[run ] longctx:131072:1:rep0
+[run ] longctx:255000:1:rep0
+OK: run bench finished (0 errors)
+>>> Bench finished. Results in /home/odino/git/wt-issue39/benchmarks/results/20261228-issue39/profiles/A/rep07/bench (summary.json / summary.csv)
+[issue39 2026-12-28T04:27:56Z] bench A rep07 rc=0
+[issue39 2026-12-28T04:28:07Z] probe rc=0: quality.json -I /home/odino/git/wt-issue39/benchmarks/runner/t09_probe.py quality --base-url http://127.0.0.1:8000 --api-key PICO_API_KEY=<redacted> --replicates 1 --out /home/odino/git/wt-issue39/benchmarks/results/20261228-issue39/profiles/A/rep07/agentic/quality.json
+[issue39 2026-12-28T04:28:12Z] probe rc=0: claudecode.json -I /home/odino/git/wt-issue39/benchmarks/runner/t09_probe.py claudecode --base-url http://127.0.0.1:8000 --api-key PICO_API_KEY=<redacted> --replicates 1 --out /home/odino/git/wt-issue39/benchmarks/results/20261228-issue39/profiles/A/rep07/agentic/claudecode.json
+[issue39 2026-12-28T04:28:13Z] probe rc=0: toolquality.json -I /home/odino/git/wt-issue39/benchmarks/runner/t09_probe.py toolquality --base-url http://127.0.0.1:8000 --api-key PICO_API_KEY=<redacted> --replicates 1 --out /home/odino/git/wt-issue39/benchmarks/results/20261228-issue39/profiles/A/rep07/agentic/toolquality.json
+[issue39 2026-12-28T04:28:16Z] probe rc=0: c4.json -I /home/odino/git/wt-issue39/benchmarks/runner/t08_probe.py concurrency --base-url http://127.0.0.1:8000 --api-key PICO_API_KEY=<redacted> --workload /home/odino/git/wt-issue39/benchmarks/workloads/longctx_32768.json --level 4 --slots 8 --out /home/odino/git/wt-issue39/benchmarks/results/20261228-issue39/profiles/A/rep07/stress/c4.json
+[issue39 2026-12-28T04:28:20Z] probe rc=0: c8.json -I /home/odino/git/wt-issue39/benchmarks/runner/t08_probe.py concurrency --base-url http://127.0.0.1:8000 --api-key PICO_API_KEY=<redacted> --workload /home/odino/git/wt-issue39/benchmarks/workloads/longctx_32768.json --level 8 --slots 8 --out /home/odino/git/wt-issue39/benchmarks/results/20261228-issue39/profiles/A/rep07/stress/c8.json
+[issue39 2026-12-28T04:28:26Z] probe rc=0: issue39-A-rep07 -I /home/odino/git/wt-issue39/benchmarks/runner/t08_probe.py snapshot --base-url http://127.0.0.1:8000 --out-dir /home/odino/git/wt-issue39/benchmarks/results/20261228-issue39/profiles/A/rep07/snapshot --label issue39-A-rep07
+[issue39 2026-12-28T04:28:27Z] BLOCK A rep07 done
+ Container issue39-candidate  Recreate
+ Container issue39-candidate  Recreated
+ Container issue39-candidate  Starting
+ Container issue39-candidate  Started
+[issue39 2026-12-28T04:28:45Z] BLOCK B rep07 -> /home/odino/git/wt-issue39/benchmarks/results/20261228-issue39/profiles/B/rep07
+[issue39 2026-12-28T04:28:45Z] preflight B rep07: slots=8 ctx=262144
+[run ] throughput:-:1:rep0
+[run ] throughput:-:4:rep0
+[run ] throughput:-:8:rep0
+[run ] speedbench:writing:1:rep0
+[run ] speedbench:writing:4:rep0
+[run ] speedbench:writing:8:rep0
+[run ] speedbench:summarization:1:rep0
+[run ] speedbench:summarization:4:rep0
+[run ] speedbench:summarization:8:rep0
+[run ] longctx:32768:1:rep0
+[run ] longctx:131072:1:rep0
+[run ] longctx:255000:1:rep0
+OK: run bench finished (0 errors)
+>>> Bench finished. Results in /home/odino/git/wt-issue39/benchmarks/results/20261228-issue39/profiles/B/rep07/bench (summary.json / summary.csv)
+[issue39 2026-12-28T04:42:00Z] bench B rep07 rc=0
+[issue39 2026-12-28T04:42:11Z] probe rc=0: quality.json -I /home/odino/git/wt-issue39/benchmarks/runner/t09_probe.py quality --base-url http://127.0.0.1:8000 --api-key PICO_API_KEY=<redacted> --replicates 1 --out /home/odino/git/wt-issue39/benchmarks/results/20261228-issue39/profiles/B/rep07/agentic/quality.json
+[issue39 2026-12-28T04:42:16Z] probe rc=0: claudecode.json -I /home/odino/git/wt-issue39/benchmarks/runner/t09_probe.py claudecode --base-url http://127.0.0.1:8000 --api-key PICO_API_KEY=<redacted> --replicates 1 --out /home/odino/git/wt-issue39/benchmarks/results/20261228-issue39/profiles/B/rep07/agentic/claudecode.json
+[issue39 2026-12-28T04:42:17Z] probe rc=0: toolquality.json -I /home/odino/git/wt-issue39/benchmarks/runner/t09_probe.py toolquality --base-url http://127.0.0.1:8000 --api-key PICO_API_KEY=<redacted> --replicates 1 --out /home/odino/git/wt-issue39/benchmarks/results/20261228-issue39/profiles/B/rep07/agentic/toolquality.json
+[issue39 2026-12-28T04:42:20Z] probe rc=0: c4.json -I /home/odino/git/wt-issue39/benchmarks/runner/t08_probe.py concurrency --base-url http://127.0.0.1:8000 --api-key PICO_API_KEY=<redacted> --workload /home/odino/git/wt-issue39/benchmarks/workloads/longctx_32768.json --level 4 --slots 8 --out /home/odino/git/wt-issue39/benchmarks/results/20261228-issue39/profiles/B/rep07/stress/c4.json
+[issue39 2026-12-28T04:42:24Z] probe rc=0: c8.json -I /home/odino/git/wt-issue39/benchmarks/runner/t08_probe.py concurrency --base-url http://127.0.0.1:8000 --api-key PICO_API_KEY=<redacted> --workload /home/odino/git/wt-issue39/benchmarks/workloads/longctx_32768.json --level 8 --slots 8 --out /home/odino/git/wt-issue39/benchmarks/results/20261228-issue39/profiles/B/rep07/stress/c8.json
+[issue39 2026-12-28T04:42:30Z] probe rc=0: issue39-B-rep07 -I /home/odino/git/wt-issue39/benchmarks/runner/t08_probe.py snapshot --base-url http://127.0.0.1:8000 --out-dir /home/odino/git/wt-issue39/benchmarks/results/20261228-issue39/profiles/B/rep07/snapshot --label issue39-B-rep07
+[issue39 2026-12-28T04:42:31Z] BLOCK B rep07 done
+ Container issue39-candidate  Recreate
+ Container issue39-candidate  Recreated
+ Container issue39-candidate  Starting
+ Container issue39-candidate  Started
+[issue39 2026-12-28T04:42:48Z] BLOCK C rep07 -> /home/odino/git/wt-issue39/benchmarks/results/20261228-issue39/profiles/C/rep07
+[issue39 2026-12-28T04:42:48Z] preflight C rep07: slots=8 ctx=262144
+[run ] throughput:-:1:rep0
+[run ] throughput:-:4:rep0
+[run ] throughput:-:8:rep0
+[run ] speedbench:writing:1:rep0
+[run ] speedbench:writing:4:rep0
+[run ] speedbench:writing:8:rep0
+[run ] speedbench:summarization:1:rep0
+[run ] speedbench:summarization:4:rep0
+[run ] speedbench:summarization:8:rep0
+[run ] longctx:32768:1:rep0
+[run ] longctx:131072:1:rep0
+[run ] longctx:255000:1:rep0
+OK: run bench finished (0 errors)
+>>> Bench finished. Results in /home/odino/git/wt-issue39/benchmarks/results/20261228-issue39/profiles/C/rep07/bench (summary.json / summary.csv)
+[issue39 2026-12-28T04:55:40Z] bench C rep07 rc=0
+[issue39 2026-12-28T04:55:51Z] probe rc=0: quality.json -I /home/odino/git/wt-issue39/benchmarks/runner/t09_probe.py quality --base-url http://127.0.0.1:8000 --api-key PICO_API_KEY=<redacted> --replicates 1 --out /home/odino/git/wt-issue39/benchmarks/results/20261228-issue39/profiles/C/rep07/agentic/quality.json
+[issue39 2026-12-28T04:55:56Z] probe rc=0: claudecode.json -I /home/odino/git/wt-issue39/benchmarks/runner/t09_probe.py claudecode --base-url http://127.0.0.1:8000 --api-key PICO_API_KEY=<redacted> --replicates 1 --out /home/odino/git/wt-issue39/benchmarks/results/20261228-issue39/profiles/C/rep07/agentic/claudecode.json
+[issue39 2026-12-28T04:55:58Z] probe rc=0: toolquality.json -I /home/odino/git/wt-issue39/benchmarks/runner/t09_probe.py toolquality --base-url http://127.0.0.1:8000 --api-key PICO_API_KEY=<redacted> --replicates 1 --out /home/odino/git/wt-issue39/benchmarks/results/20261228-issue39/profiles/C/rep07/agentic/toolquality.json
+[issue39 2026-12-28T04:56:00Z] probe rc=0: c4.json -I /home/odino/git/wt-issue39/benchmarks/runner/t08_probe.py concurrency --base-url http://127.0.0.1:8000 --api-key PICO_API_KEY=<redacted> --workload /home/odino/git/wt-issue39/benchmarks/workloads/longctx_32768.json --level 4 --slots 8 --out /home/odino/git/wt-issue39/benchmarks/results/20261228-issue39/profiles/C/rep07/stress/c4.json
+[issue39 2026-12-28T04:56:04Z] probe rc=0: c8.json -I /home/odino/git/wt-issue39/benchmarks/runner/t08_probe.py concurrency --base-url http://127.0.0.1:8000 --api-key PICO_API_KEY=<redacted> --workload /home/odino/git/wt-issue39/benchmarks/workloads/longctx_32768.json --level 8 --slots 8 --out /home/odino/git/wt-issue39/benchmarks/results/20261228-issue39/profiles/C/rep07/stress/c8.json
+[issue39 2026-12-28T04:56:10Z] probe rc=0: issue39-C-rep07 -I /home/odino/git/wt-issue39/benchmarks/runner/t08_probe.py snapshot --base-url http://127.0.0.1:8000 --out-dir /home/odino/git/wt-issue39/benchmarks/results/20261228-issue39/profiles/C/rep07/snapshot --label issue39-C-rep07
+[issue39 2026-12-28T04:56:11Z] BLOCK C rep07 done
+ Container issue39-candidate  Recreate
+ Container issue39-candidate  Recreated
+ Container issue39-candidate  Starting
+ Container issue39-candidate  Started
+[issue39 2026-12-28T04:56:29Z] BLOCK B rep08 -> /home/odino/git/wt-issue39/benchmarks/results/20261228-issue39/profiles/B/rep08
+[issue39 2026-12-28T04:56:29Z] preflight B rep08: slots=8 ctx=262144
+[run ] throughput:-:1:rep0
+[run ] throughput:-:4:rep0
+[run ] throughput:-:8:rep0
+[run ] speedbench:writing:1:rep0
+[run ] speedbench:writing:4:rep0
+[run ] speedbench:writing:8:rep0
+[run ] speedbench:summarization:1:rep0
+[run ] speedbench:summarization:4:rep0
+[run ] speedbench:summarization:8:rep0
+[run ] longctx:32768:1:rep0
+[run ] longctx:131072:1:rep0
+[run ] longctx:255000:1:rep0
+OK: run bench finished (0 errors)
+>>> Bench finished. Results in /home/odino/git/wt-issue39/benchmarks/results/20261228-issue39/profiles/B/rep08/bench (summary.json / summary.csv)
+[issue39 2026-12-28T05:09:33Z] bench B rep08 rc=0
+[issue39 2026-12-28T05:09:44Z] probe rc=0: quality.json -I /home/odino/git/wt-issue39/benchmarks/runner/t09_probe.py quality --base-url http://127.0.0.1:8000 --api-key PICO_API_KEY=<redacted> --replicates 1 --out /home/odino/git/wt-issue39/benchmarks/results/20261228-issue39/profiles/B/rep08/agentic/quality.json
+[issue39 2026-12-28T05:09:50Z] probe rc=0: claudecode.json -I /home/odino/git/wt-issue39/benchmarks/runner/t09_probe.py claudecode --base-url http://127.0.0.1:8000 --api-key PICO_API_KEY=<redacted> --replicates 1 --out /home/odino/git/wt-issue39/benchmarks/results/20261228-issue39/profiles/B/rep08/agentic/claudecode.json
+[issue39 2026-12-28T05:09:51Z] probe rc=0: toolquality.json -I /home/odino/git/wt-issue39/benchmarks/runner/t09_probe.py toolquality --base-url http://127.0.0.1:8000 --api-key PICO_API_KEY=<redacted> --replicates 1 --out /home/odino/git/wt-issue39/benchmarks/results/20261228-issue39/profiles/B/rep08/agentic/toolquality.json
+[issue39 2026-12-28T05:09:54Z] probe rc=0: c4.json -I /home/odino/git/wt-issue39/benchmarks/runner/t08_probe.py concurrency --base-url http://127.0.0.1:8000 --api-key PICO_API_KEY=<redacted> --workload /home/odino/git/wt-issue39/benchmarks/workloads/longctx_32768.json --level 4 --slots 8 --out /home/odino/git/wt-issue39/benchmarks/results/20261228-issue39/profiles/B/rep08/stress/c4.json
+[issue39 2026-12-28T05:09:57Z] probe rc=0: c8.json -I /home/odino/git/wt-issue39/benchmarks/runner/t08_probe.py concurrency --base-url http://127.0.0.1:8000 --api-key PICO_API_KEY=<redacted> --workload /home/odino/git/wt-issue39/benchmarks/workloads/longctx_32768.json --level 8 --slots 8 --out /home/odino/git/wt-issue39/benchmarks/results/20261228-issue39/profiles/B/rep08/stress/c8.json
+[issue39 2026-12-28T05:10:04Z] probe rc=0: issue39-B-rep08 -I /home/odino/git/wt-issue39/benchmarks/runner/t08_probe.py snapshot --base-url http://127.0.0.1:8000 --out-dir /home/odino/git/wt-issue39/benchmarks/results/20261228-issue39/profiles/B/rep08/snapshot --label issue39-B-rep08
+[issue39 2026-12-28T05:10:05Z] BLOCK B rep08 done
+ Container issue39-candidate  Recreate
+ Container issue39-candidate  Recreated
+ Container issue39-candidate  Starting
+ Container issue39-candidate  Started
+[issue39 2026-12-28T05:10:22Z] BLOCK C rep08 -> /home/odino/git/wt-issue39/benchmarks/results/20261228-issue39/profiles/C/rep08
+[issue39 2026-12-28T05:10:22Z] preflight C rep08: slots=8 ctx=262144
+[run ] throughput:-:1:rep0
+[run ] throughput:-:4:rep0
+[run ] throughput:-:8:rep0
+[run ] speedbench:writing:1:rep0
+[run ] speedbench:writing:4:rep0
+[run ] speedbench:writing:8:rep0
+[run ] speedbench:summarization:1:rep0
+[run ] speedbench:summarization:4:rep0
+[run ] speedbench:summarization:8:rep0
+[run ] longctx:32768:1:rep0
+[run ] longctx:131072:1:rep0
+[run ] longctx:255000:1:rep0
+OK: run bench finished (0 errors)
+>>> Bench finished. Results in /home/odino/git/wt-issue39/benchmarks/results/20261228-issue39/profiles/C/rep08/bench (summary.json / summary.csv)
+[issue39 2026-12-28T05:23:14Z] bench C rep08 rc=0
+[issue39 2026-12-28T05:23:25Z] probe rc=0: quality.json -I /home/odino/git/wt-issue39/benchmarks/runner/t09_probe.py quality --base-url http://127.0.0.1:8000 --api-key PICO_API_KEY=<redacted> --replicates 1 --out /home/odino/git/wt-issue39/benchmarks/results/20261228-issue39/profiles/C/rep08/agentic/quality.json
+[issue39 2026-12-28T05:23:30Z] probe rc=0: claudecode.json -I /home/odino/git/wt-issue39/benchmarks/runner/t09_probe.py claudecode --base-url http://127.0.0.1:8000 --api-key PICO_API_KEY=<redacted> --replicates 1 --out /home/odino/git/wt-issue39/benchmarks/results/20261228-issue39/profiles/C/rep08/agentic/claudecode.json
+[issue39 2026-12-28T05:23:31Z] probe rc=0: toolquality.json -I /home/odino/git/wt-issue39/benchmarks/runner/t09_probe.py toolquality --base-url http://127.0.0.1:8000 --api-key PICO_API_KEY=<redacted> --replicates 1 --out /home/odino/git/wt-issue39/benchmarks/results/20261228-issue39/profiles/C/rep08/agentic/toolquality.json
+[issue39 2026-12-28T05:23:34Z] probe rc=0: c4.json -I /home/odino/git/wt-issue39/benchmarks/runner/t08_probe.py concurrency --base-url http://127.0.0.1:8000 --api-key PICO_API_KEY=<redacted> --workload /home/odino/git/wt-issue39/benchmarks/workloads/longctx_32768.json --level 4 --slots 8 --out /home/odino/git/wt-issue39/benchmarks/results/20261228-issue39/profiles/C/rep08/stress/c4.json
+[issue39 2026-12-28T05:23:38Z] probe rc=0: c8.json -I /home/odino/git/wt-issue39/benchmarks/runner/t08_probe.py concurrency --base-url http://127.0.0.1:8000 --api-key PICO_API_KEY=<redacted> --workload /home/odino/git/wt-issue39/benchmarks/workloads/longctx_32768.json --level 8 --slots 8 --out /home/odino/git/wt-issue39/benchmarks/results/20261228-issue39/profiles/C/rep08/stress/c8.json
+[issue39 2026-12-28T05:23:44Z] probe rc=0: issue39-C-rep08 -I /home/odino/git/wt-issue39/benchmarks/runner/t08_probe.py snapshot --base-url http://127.0.0.1:8000 --out-dir /home/odino/git/wt-issue39/benchmarks/results/20261228-issue39/profiles/C/rep08/snapshot --label issue39-C-rep08
+[issue39 2026-12-28T05:23:45Z] BLOCK C rep08 done
+ Container issue39-candidate  Recreate
+ Container issue39-candidate  Recreated
+ Container issue39-candidate  Starting
+ Container issue39-candidate  Started
+[issue39 2026-12-28T05:24:03Z] BLOCK A rep08 -> /home/odino/git/wt-issue39/benchmarks/results/20261228-issue39/profiles/A/rep08
+[issue39 2026-12-28T05:24:03Z] preflight A rep08: slots=8 ctx=262144
+[run ] throughput:-:1:rep0
+[run ] throughput:-:4:rep0
+[run ] throughput:-:8:rep0
+[run ] speedbench:writing:1:rep0
+[run ] speedbench:writing:4:rep0
+[run ] speedbench:writing:8:rep0
+[run ] speedbench:summarization:1:rep0
+[run ] speedbench:summarization:4:rep0
+[run ] speedbench:summarization:8:rep0
+[run ] longctx:32768:1:rep0
+[run ] longctx:131072:1:rep0
+[run ] longctx:255000:1:rep0
+OK: run bench finished (0 errors)
+>>> Bench finished. Results in /home/odino/git/wt-issue39/benchmarks/results/20261228-issue39/profiles/A/rep08/bench (summary.json / summary.csv)
+[issue39 2026-12-28T05:37:23Z] bench A rep08 rc=0
+[issue39 2026-12-28T05:37:34Z] probe rc=0: quality.json -I /home/odino/git/wt-issue39/benchmarks/runner/t09_probe.py quality --base-url http://127.0.0.1:8000 --api-key PICO_API_KEY=<redacted> --replicates 1 --out /home/odino/git/wt-issue39/benchmarks/results/20261228-issue39/profiles/A/rep08/agentic/quality.json
+[issue39 2026-12-28T05:37:40Z] probe rc=0: claudecode.json -I /home/odino/git/wt-issue39/benchmarks/runner/t09_probe.py claudecode --base-url http://127.0.0.1:8000 --api-key PICO_API_KEY=<redacted> --replicates 1 --out /home/odino/git/wt-issue39/benchmarks/results/20261228-issue39/profiles/A/rep08/agentic/claudecode.json
+[issue39 2026-12-28T05:37:41Z] probe rc=0: toolquality.json -I /home/odino/git/wt-issue39/benchmarks/runner/t09_probe.py toolquality --base-url http://127.0.0.1:8000 --api-key PICO_API_KEY=<redacted> --replicates 1 --out /home/odino/git/wt-issue39/benchmarks/results/20261228-issue39/profiles/A/rep08/agentic/toolquality.json
+[issue39 2026-12-28T05:37:44Z] probe rc=0: c4.json -I /home/odino/git/wt-issue39/benchmarks/runner/t08_probe.py concurrency --base-url http://127.0.0.1:8000 --api-key PICO_API_KEY=<redacted> --workload /home/odino/git/wt-issue39/benchmarks/workloads/longctx_32768.json --level 4 --slots 8 --out /home/odino/git/wt-issue39/benchmarks/results/20261228-issue39/profiles/A/rep08/stress/c4.json
+[issue39 2026-12-28T05:37:47Z] probe rc=0: c8.json -I /home/odino/git/wt-issue39/benchmarks/runner/t08_probe.py concurrency --base-url http://127.0.0.1:8000 --api-key PICO_API_KEY=<redacted> --workload /home/odino/git/wt-issue39/benchmarks/workloads/longctx_32768.json --level 8 --slots 8 --out /home/odino/git/wt-issue39/benchmarks/results/20261228-issue39/profiles/A/rep08/stress/c8.json
+[issue39 2026-12-28T05:37:54Z] probe rc=0: issue39-A-rep08 -I /home/odino/git/wt-issue39/benchmarks/runner/t08_probe.py snapshot --base-url http://127.0.0.1:8000 --out-dir /home/odino/git/wt-issue39/benchmarks/results/20261228-issue39/profiles/A/rep08/snapshot --label issue39-A-rep08
+[issue39 2026-12-28T05:37:55Z] BLOCK A rep08 done
+ Container issue39-candidate  Recreate
+ Container issue39-candidate  Recreated
+ Container issue39-candidate  Starting
+ Container issue39-candidate  Started
+[issue39 2026-12-28T05:38:12Z] BLOCK C rep09 -> /home/odino/git/wt-issue39/benchmarks/results/20261228-issue39/profiles/C/rep09
+[issue39 2026-12-28T05:38:12Z] preflight C rep09: slots=8 ctx=262144
+[run ] throughput:-:1:rep0
+[run ] throughput:-:4:rep0
+[run ] throughput:-:8:rep0
+[run ] speedbench:writing:1:rep0
+[run ] speedbench:writing:4:rep0
+[run ] speedbench:writing:8:rep0
+[run ] speedbench:summarization:1:rep0
+[run ] speedbench:summarization:4:rep0
+[run ] speedbench:summarization:8:rep0
+[run ] longctx:32768:1:rep0
+[run ] longctx:131072:1:rep0
+[run ] longctx:255000:1:rep0
+OK: run bench finished (0 errors)
+>>> Bench finished. Results in /home/odino/git/wt-issue39/benchmarks/results/20261228-issue39/profiles/C/rep09/bench (summary.json / summary.csv)
+[issue39 2026-12-28T05:51:01Z] bench C rep09 rc=0
+[issue39 2026-12-28T05:51:12Z] probe rc=0: quality.json -I /home/odino/git/wt-issue39/benchmarks/runner/t09_probe.py quality --base-url http://127.0.0.1:8000 --api-key PICO_API_KEY=<redacted> --replicates 1 --out /home/odino/git/wt-issue39/benchmarks/results/20261228-issue39/profiles/C/rep09/agentic/quality.json
+[issue39 2026-12-28T05:51:16Z] probe rc=0: claudecode.json -I /home/odino/git/wt-issue39/benchmarks/runner/t09_probe.py claudecode --base-url http://127.0.0.1:8000 --api-key PICO_API_KEY=<redacted> --replicates 1 --out /home/odino/git/wt-issue39/benchmarks/results/20261228-issue39/profiles/C/rep09/agentic/claudecode.json
+[issue39 2026-12-28T05:51:17Z] probe rc=0: toolquality.json -I /home/odino/git/wt-issue39/benchmarks/runner/t09_probe.py toolquality --base-url http://127.0.0.1:8000 --api-key PICO_API_KEY=<redacted> --replicates 1 --out /home/odino/git/wt-issue39/benchmarks/results/20261228-issue39/profiles/C/rep09/agentic/toolquality.json
+[issue39 2026-12-28T05:51:20Z] probe rc=0: c4.json -I /home/odino/git/wt-issue39/benchmarks/runner/t08_probe.py concurrency --base-url http://127.0.0.1:8000 --api-key PICO_API_KEY=<redacted> --workload /home/odino/git/wt-issue39/benchmarks/workloads/longctx_32768.json --level 4 --slots 8 --out /home/odino/git/wt-issue39/benchmarks/results/20261228-issue39/profiles/C/rep09/stress/c4.json
+[issue39 2026-12-28T05:51:24Z] probe rc=0: c8.json -I /home/odino/git/wt-issue39/benchmarks/runner/t08_probe.py concurrency --base-url http://127.0.0.1:8000 --api-key PICO_API_KEY=<redacted> --workload /home/odino/git/wt-issue39/benchmarks/workloads/longctx_32768.json --level 8 --slots 8 --out /home/odino/git/wt-issue39/benchmarks/results/20261228-issue39/profiles/C/rep09/stress/c8.json
+[issue39 2026-12-28T05:51:30Z] probe rc=0: issue39-C-rep09 -I /home/odino/git/wt-issue39/benchmarks/runner/t08_probe.py snapshot --base-url http://127.0.0.1:8000 --out-dir /home/odino/git/wt-issue39/benchmarks/results/20261228-issue39/profiles/C/rep09/snapshot --label issue39-C-rep09
+[issue39 2026-12-28T05:51:31Z] BLOCK C rep09 done
+ Container issue39-candidate  Recreate
+ Container issue39-candidate  Recreated
+ Container issue39-candidate  Starting
+ Container issue39-candidate  Started
+[issue39 2026-12-28T05:51:48Z] BLOCK A rep09 -> /home/odino/git/wt-issue39/benchmarks/results/20261228-issue39/profiles/A/rep09
+[issue39 2026-12-28T05:51:48Z] preflight A rep09: slots=8 ctx=262144
+[run ] throughput:-:1:rep0
+[run ] throughput:-:4:rep0
+[run ] throughput:-:8:rep0
+[run ] speedbench:writing:1:rep0
+[run ] speedbench:writing:4:rep0
+[run ] speedbench:writing:8:rep0
+[run ] speedbench:summarization:1:rep0
+[run ] speedbench:summarization:4:rep0
+[run ] speedbench:summarization:8:rep0
+[run ] longctx:32768:1:rep0
+[run ] longctx:131072:1:rep0
+[run ] longctx:255000:1:rep0
+OK: run bench finished (0 errors)
+>>> Bench finished. Results in /home/odino/git/wt-issue39/benchmarks/results/20261228-issue39/profiles/A/rep09/bench (summary.json / summary.csv)
+[issue39 2026-12-28T06:05:33Z] bench A rep09 rc=0
+[issue39 2026-12-28T06:05:43Z] probe rc=0: quality.json -I /home/odino/git/wt-issue39/benchmarks/runner/t09_probe.py quality --base-url http://127.0.0.1:8000 --api-key PICO_API_KEY=<redacted> --replicates 1 --out /home/odino/git/wt-issue39/benchmarks/results/20261228-issue39/profiles/A/rep09/agentic/quality.json
+[issue39 2026-12-28T06:05:49Z] probe rc=0: claudecode.json -I /home/odino/git/wt-issue39/benchmarks/runner/t09_probe.py claudecode --base-url http://127.0.0.1:8000 --api-key PICO_API_KEY=<redacted> --replicates 1 --out /home/odino/git/wt-issue39/benchmarks/results/20261228-issue39/profiles/A/rep09/agentic/claudecode.json
+[issue39 2026-12-28T06:05:50Z] probe rc=0: toolquality.json -I /home/odino/git/wt-issue39/benchmarks/runner/t09_probe.py toolquality --base-url http://127.0.0.1:8000 --api-key PICO_API_KEY=<redacted> --replicates 1 --out /home/odino/git/wt-issue39/benchmarks/results/20261228-issue39/profiles/A/rep09/agentic/toolquality.json
+[issue39 2026-12-28T06:05:53Z] probe rc=0: c4.json -I /home/odino/git/wt-issue39/benchmarks/runner/t08_probe.py concurrency --base-url http://127.0.0.1:8000 --api-key PICO_API_KEY=<redacted> --workload /home/odino/git/wt-issue39/benchmarks/workloads/longctx_32768.json --level 4 --slots 8 --out /home/odino/git/wt-issue39/benchmarks/results/20261228-issue39/profiles/A/rep09/stress/c4.json
+[issue39 2026-12-28T06:05:56Z] probe rc=0: c8.json -I /home/odino/git/wt-issue39/benchmarks/runner/t08_probe.py concurrency --base-url http://127.0.0.1:8000 --api-key PICO_API_KEY=<redacted> --workload /home/odino/git/wt-issue39/benchmarks/workloads/longctx_32768.json --level 8 --slots 8 --out /home/odino/git/wt-issue39/benchmarks/results/20261228-issue39/profiles/A/rep09/stress/c8.json
+[issue39 2026-12-28T06:06:02Z] probe rc=0: issue39-A-rep09 -I /home/odino/git/wt-issue39/benchmarks/runner/t08_probe.py snapshot --base-url http://127.0.0.1:8000 --out-dir /home/odino/git/wt-issue39/benchmarks/results/20261228-issue39/profiles/A/rep09/snapshot --label issue39-A-rep09
+[issue39 2026-12-28T06:06:03Z] BLOCK A rep09 done
+ Container issue39-candidate  Recreate
+ Container issue39-candidate  Recreated
+ Container issue39-candidate  Starting
+ Container issue39-candidate  Started
+[issue39 2026-12-28T06:06:21Z] BLOCK B rep09 -> /home/odino/git/wt-issue39/benchmarks/results/20261228-issue39/profiles/B/rep09
+[issue39 2026-12-28T06:06:21Z] preflight B rep09: slots=8 ctx=262144
+[run ] throughput:-:1:rep0
+[run ] throughput:-:4:rep0
+[run ] throughput:-:8:rep0
+[run ] speedbench:writing:1:rep0
+[run ] speedbench:writing:4:rep0
+[run ] speedbench:writing:8:rep0
+[run ] speedbench:summarization:1:rep0
+[run ] speedbench:summarization:4:rep0
+[run ] speedbench:summarization:8:rep0
+[run ] longctx:32768:1:rep0
+[run ] longctx:131072:1:rep0
+[run ] longctx:255000:1:rep0
+OK: run bench finished (0 errors)
+>>> Bench finished. Results in /home/odino/git/wt-issue39/benchmarks/results/20261228-issue39/profiles/B/rep09/bench (summary.json / summary.csv)
+[issue39 2026-12-28T06:19:13Z] bench B rep09 rc=0
+[issue39 2026-12-28T06:19:24Z] probe rc=0: quality.json -I /home/odino/git/wt-issue39/benchmarks/runner/t09_probe.py quality --base-url http://127.0.0.1:8000 --api-key PICO_API_KEY=<redacted> --replicates 1 --out /home/odino/git/wt-issue39/benchmarks/results/20261228-issue39/profiles/B/rep09/agentic/quality.json
+[issue39 2026-12-28T06:19:29Z] probe rc=0: claudecode.json -I /home/odino/git/wt-issue39/benchmarks/runner/t09_probe.py claudecode --base-url http://127.0.0.1:8000 --api-key PICO_API_KEY=<redacted> --replicates 1 --out /home/odino/git/wt-issue39/benchmarks/results/20261228-issue39/profiles/B/rep09/agentic/claudecode.json
+[issue39 2026-12-28T06:19:30Z] probe rc=0: toolquality.json -I /home/odino/git/wt-issue39/benchmarks/runner/t09_probe.py toolquality --base-url http://127.0.0.1:8000 --api-key PICO_API_KEY=<redacted> --replicates 1 --out /home/odino/git/wt-issue39/benchmarks/results/20261228-issue39/profiles/B/rep09/agentic/toolquality.json
+[issue39 2026-12-28T06:19:33Z] probe rc=0: c4.json -I /home/odino/git/wt-issue39/benchmarks/runner/t08_probe.py concurrency --base-url http://127.0.0.1:8000 --api-key PICO_API_KEY=<redacted> --workload /home/odino/git/wt-issue39/benchmarks/workloads/longctx_32768.json --level 4 --slots 8 --out /home/odino/git/wt-issue39/benchmarks/results/20261228-issue39/profiles/B/rep09/stress/c4.json
+[issue39 2026-12-28T06:19:36Z] probe rc=0: c8.json -I /home/odino/git/wt-issue39/benchmarks/runner/t08_probe.py concurrency --base-url http://127.0.0.1:8000 --api-key PICO_API_KEY=<redacted> --workload /home/odino/git/wt-issue39/benchmarks/workloads/longctx_32768.json --level 8 --slots 8 --out /home/odino/git/wt-issue39/benchmarks/results/20261228-issue39/profiles/B/rep09/stress/c8.json
+[issue39 2026-12-28T06:19:42Z] probe rc=0: issue39-B-rep09 -I /home/odino/git/wt-issue39/benchmarks/runner/t08_probe.py snapshot --base-url http://127.0.0.1:8000 --out-dir /home/odino/git/wt-issue39/benchmarks/results/20261228-issue39/profiles/B/rep09/snapshot --label issue39-B-rep09
+[issue39 2026-12-28T06:19:43Z] BLOCK B rep09 done
+ Container issue39-candidate  Recreate
+ Container issue39-candidate  Recreated
+ Container issue39-candidate  Starting
+ Container issue39-candidate  Started
+[issue39 2026-12-28T06:20:01Z] BLOCK A rep10 -> /home/odino/git/wt-issue39/benchmarks/results/20261228-issue39/profiles/A/rep10
+[issue39 2026-12-28T06:20:01Z] preflight A rep10: slots=8 ctx=262144
+[run ] throughput:-:1:rep0
+[run ] throughput:-:4:rep0
+[run ] throughput:-:8:rep0
+[run ] speedbench:writing:1:rep0
+[run ] speedbench:writing:4:rep0
+[run ] speedbench:writing:8:rep0
+[run ] speedbench:summarization:1:rep0
+[run ] speedbench:summarization:4:rep0
+[run ] speedbench:summarization:8:rep0
+[run ] longctx:32768:1:rep0
+[run ] longctx:131072:1:rep0
+[run ] longctx:255000:1:rep0
+OK: run bench finished (0 errors)
+>>> Bench finished. Results in /home/odino/git/wt-issue39/benchmarks/results/20261228-issue39/profiles/A/rep10/bench (summary.json / summary.csv)
+[issue39 2026-12-28T06:33:23Z] bench A rep10 rc=0
+[issue39 2026-12-28T06:33:34Z] probe rc=0: quality.json -I /home/odino/git/wt-issue39/benchmarks/runner/t09_probe.py quality --base-url http://127.0.0.1:8000 --api-key PICO_API_KEY=<redacted> --replicates 1 --out /home/odino/git/wt-issue39/benchmarks/results/20261228-issue39/profiles/A/rep10/agentic/quality.json
+[issue39 2026-12-28T06:33:38Z] probe rc=0: claudecode.json -I /home/odino/git/wt-issue39/benchmarks/runner/t09_probe.py claudecode --base-url http://127.0.0.1:8000 --api-key PICO_API_KEY=<redacted> --replicates 1 --out /home/odino/git/wt-issue39/benchmarks/results/20261228-issue39/profiles/A/rep10/agentic/claudecode.json
+[issue39 2026-12-28T06:33:40Z] probe rc=0: toolquality.json -I /home/odino/git/wt-issue39/benchmarks/runner/t09_probe.py toolquality --base-url http://127.0.0.1:8000 --api-key PICO_API_KEY=<redacted> --replicates 1 --out /home/odino/git/wt-issue39/benchmarks/results/20261228-issue39/profiles/A/rep10/agentic/toolquality.json
+[issue39 2026-12-28T06:33:43Z] probe rc=0: c4.json -I /home/odino/git/wt-issue39/benchmarks/runner/t08_probe.py concurrency --base-url http://127.0.0.1:8000 --api-key PICO_API_KEY=<redacted> --workload /home/odino/git/wt-issue39/benchmarks/workloads/longctx_32768.json --level 4 --slots 8 --out /home/odino/git/wt-issue39/benchmarks/results/20261228-issue39/profiles/A/rep10/stress/c4.json
+[issue39 2026-12-28T06:33:46Z] probe rc=0: c8.json -I /home/odino/git/wt-issue39/benchmarks/runner/t08_probe.py concurrency --base-url http://127.0.0.1:8000 --api-key PICO_API_KEY=<redacted> --workload /home/odino/git/wt-issue39/benchmarks/workloads/longctx_32768.json --level 8 --slots 8 --out /home/odino/git/wt-issue39/benchmarks/results/20261228-issue39/profiles/A/rep10/stress/c8.json
+[issue39 2026-12-28T06:33:53Z] probe rc=0: issue39-A-rep10 -I /home/odino/git/wt-issue39/benchmarks/runner/t08_probe.py snapshot --base-url http://127.0.0.1:8000 --out-dir /home/odino/git/wt-issue39/benchmarks/results/20261228-issue39/profiles/A/rep10/snapshot --label issue39-A-rep10
+[issue39 2026-12-28T06:33:54Z] BLOCK A rep10 done
+ Container issue39-candidate  Recreate
+ Container issue39-candidate  Recreated
+ Container issue39-candidate  Starting
+ Container issue39-candidate  Started
+[issue39 2026-12-28T06:34:11Z] BLOCK B rep10 -> /home/odino/git/wt-issue39/benchmarks/results/20261228-issue39/profiles/B/rep10
+[issue39 2026-12-28T06:34:11Z] preflight B rep10: slots=8 ctx=262144
+[run ] throughput:-:1:rep0
+[run ] throughput:-:4:rep0
+[run ] throughput:-:8:rep0
+[run ] speedbench:writing:1:rep0
+[run ] speedbench:writing:4:rep0
+[run ] speedbench:writing:8:rep0
+[run ] speedbench:summarization:1:rep0
+[run ] speedbench:summarization:4:rep0
+[run ] speedbench:summarization:8:rep0
+[run ] longctx:32768:1:rep0
+[run ] longctx:131072:1:rep0
+[run ] longctx:255000:1:rep0
+OK: run bench finished (0 errors)
+>>> Bench finished. Results in /home/odino/git/wt-issue39/benchmarks/results/20261228-issue39/profiles/B/rep10/bench (summary.json / summary.csv)
+[issue39 2026-12-28T06:47:07Z] bench B rep10 rc=0
+[issue39 2026-12-28T06:47:18Z] probe rc=0: quality.json -I /home/odino/git/wt-issue39/benchmarks/runner/t09_probe.py quality --base-url http://127.0.0.1:8000 --api-key PICO_API_KEY=<redacted> --replicates 1 --out /home/odino/git/wt-issue39/benchmarks/results/20261228-issue39/profiles/B/rep10/agentic/quality.json
+[issue39 2026-12-28T06:47:23Z] probe rc=0: claudecode.json -I /home/odino/git/wt-issue39/benchmarks/runner/t09_probe.py claudecode --base-url http://127.0.0.1:8000 --api-key PICO_API_KEY=<redacted> --replicates 1 --out /home/odino/git/wt-issue39/benchmarks/results/20261228-issue39/profiles/B/rep10/agentic/claudecode.json
+[issue39 2026-12-28T06:47:24Z] probe rc=0: toolquality.json -I /home/odino/git/wt-issue39/benchmarks/runner/t09_probe.py toolquality --base-url http://127.0.0.1:8000 --api-key PICO_API_KEY=<redacted> --replicates 1 --out /home/odino/git/wt-issue39/benchmarks/results/20261228-issue39/profiles/B/rep10/agentic/toolquality.json
+[issue39 2026-12-28T06:47:27Z] probe rc=0: c4.json -I /home/odino/git/wt-issue39/benchmarks/runner/t08_probe.py concurrency --base-url http://127.0.0.1:8000 --api-key PICO_API_KEY=<redacted> --workload /home/odino/git/wt-issue39/benchmarks/workloads/longctx_32768.json --level 4 --slots 8 --out /home/odino/git/wt-issue39/benchmarks/results/20261228-issue39/profiles/B/rep10/stress/c4.json
+[issue39 2026-12-28T06:47:30Z] probe rc=0: c8.json -I /home/odino/git/wt-issue39/benchmarks/runner/t08_probe.py concurrency --base-url http://127.0.0.1:8000 --api-key PICO_API_KEY=<redacted> --workload /home/odino/git/wt-issue39/benchmarks/workloads/longctx_32768.json --level 8 --slots 8 --out /home/odino/git/wt-issue39/benchmarks/results/20261228-issue39/profiles/B/rep10/stress/c8.json
+[issue39 2026-12-28T06:47:37Z] probe rc=0: issue39-B-rep10 -I /home/odino/git/wt-issue39/benchmarks/runner/t08_probe.py snapshot --base-url http://127.0.0.1:8000 --out-dir /home/odino/git/wt-issue39/benchmarks/results/20261228-issue39/profiles/B/rep10/snapshot --label issue39-B-rep10
+[issue39 2026-12-28T06:47:38Z] BLOCK B rep10 done
+ Container issue39-candidate  Recreate
+ Container issue39-candidate  Recreated
+ Container issue39-candidate  Starting
+ Container issue39-candidate  Started
+[issue39 2026-12-28T06:47:55Z] BLOCK C rep10 -> /home/odino/git/wt-issue39/benchmarks/results/20261228-issue39/profiles/C/rep10
+[issue39 2026-12-28T06:47:55Z] preflight C rep10: slots=8 ctx=262144
+[run ] throughput:-:1:rep0
+[run ] throughput:-:4:rep0
+[run ] throughput:-:8:rep0
+[run ] speedbench:writing:1:rep0
+[run ] speedbench:writing:4:rep0
+[run ] speedbench:writing:8:rep0
+[run ] speedbench:summarization:1:rep0
+[run ] speedbench:summarization:4:rep0
+[run ] speedbench:summarization:8:rep0
+[run ] longctx:32768:1:rep0
+[run ] longctx:131072:1:rep0
+[run ] longctx:255000:1:rep0
+OK: run bench finished (0 errors)
+>>> Bench finished. Results in /home/odino/git/wt-issue39/benchmarks/results/20261228-issue39/profiles/C/rep10/bench (summary.json / summary.csv)
+[issue39 2026-12-28T07:00:50Z] bench C rep10 rc=0
+[issue39 2026-12-28T07:01:01Z] probe rc=0: quality.json -I /home/odino/git/wt-issue39/benchmarks/runner/t09_probe.py quality --base-url http://127.0.0.1:8000 --api-key PICO_API_KEY=<redacted> --replicates 1 --out /home/odino/git/wt-issue39/benchmarks/results/20261228-issue39/profiles/C/rep10/agentic/quality.json
+[issue39 2026-12-28T07:01:06Z] probe rc=0: claudecode.json -I /home/odino/git/wt-issue39/benchmarks/runner/t09_probe.py claudecode --base-url http://127.0.0.1:8000 --api-key PICO_API_KEY=<redacted> --replicates 1 --out /home/odino/git/wt-issue39/benchmarks/results/20261228-issue39/profiles/C/rep10/agentic/claudecode.json
+[issue39 2026-12-28T07:01:07Z] probe rc=0: toolquality.json -I /home/odino/git/wt-issue39/benchmarks/runner/t09_probe.py toolquality --base-url http://127.0.0.1:8000 --api-key PICO_API_KEY=<redacted> --replicates 1 --out /home/odino/git/wt-issue39/benchmarks/results/20261228-issue39/profiles/C/rep10/agentic/toolquality.json
+[issue39 2026-12-28T07:01:10Z] probe rc=0: c4.json -I /home/odino/git/wt-issue39/benchmarks/runner/t08_probe.py concurrency --base-url http://127.0.0.1:8000 --api-key PICO_API_KEY=<redacted> --workload /home/odino/git/wt-issue39/benchmarks/workloads/longctx_32768.json --level 4 --slots 8 --out /home/odino/git/wt-issue39/benchmarks/results/20261228-issue39/profiles/C/rep10/stress/c4.json
+[issue39 2026-12-28T07:01:14Z] probe rc=0: c8.json -I /home/odino/git/wt-issue39/benchmarks/runner/t08_probe.py concurrency --base-url http://127.0.0.1:8000 --api-key PICO_API_KEY=<redacted> --workload /home/odino/git/wt-issue39/benchmarks/workloads/longctx_32768.json --level 8 --slots 8 --out /home/odino/git/wt-issue39/benchmarks/results/20261228-issue39/profiles/C/rep10/stress/c8.json
+[issue39 2026-12-28T07:01:20Z] probe rc=0: issue39-C-rep10 -I /home/odino/git/wt-issue39/benchmarks/runner/t08_probe.py snapshot --base-url http://127.0.0.1:8000 --out-dir /home/odino/git/wt-issue39/benchmarks/results/20261228-issue39/profiles/C/rep10/snapshot --label issue39-C-rep10
+[issue39 2026-12-28T07:01:21Z] BLOCK C rep10 done
+[issue39 2026-12-28T07:01:21Z] === campaign loop finished (global_hit=0) ===
+[issue39 2026-12-28T07:01:21Z] RESTORE: candidate down + production start
+ Container issue39-candidate  Stopping
+ Container issue39-candidate  Stopped
+ Container issue39-candidate  Removing
+ Container issue39-candidate  Removed
+ Network efestoai-issue39_default  Removing
+ Network efestoai-issue39_default  Removed
+[issue39 2026-12-28T07:01:39Z] RESTORE: done (see inventory/post-restore.txt)
