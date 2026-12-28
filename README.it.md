@@ -116,9 +116,12 @@ oppure `http://<IP-LAN-Thor>:8000/` da un dispositivo della LAN fidata.
 | Alias modello | `qwen4` |
 | Contesto massimo per sessione | 262.144 token |
 | Sessioni concorrenti | 4 |
-| Drafter | `agentic-fp8` |
-| Precisione dense / KV | FP8 / FP8 |
-| Visione / abliteration rank-2 | Abilitate / abilitata |
+| Pesi degli esperti MoE | NVFP4 |
+| Pesi dei livelli densi | FP8 |
+| Cache KV | FP8 |
+| Drafter DFlash2 | `agentic-fp8` (FP8) |
+| Encoder visivo | BF16 (abilitato) |
+| Abliteration rank-2 | Abilitata |
 
 La chiave API si trova in `secrets/api-key` (permessi 0600). Non pubblicarla
 né condividerla. L'installer ascolta su tutte le interfacce IPv4: limita
