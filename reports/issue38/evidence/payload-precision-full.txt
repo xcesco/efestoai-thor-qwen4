@@ -1,0 +1,206 @@
+{
+    "models": [],
+    "engine": {
+        "name": "pico-thor",
+        "model": "qwen4",
+        "version": "0.14.0-cpp",
+        "commit": "",
+        "expert_slots": 10240,
+        "expert_total": 10240,
+        "max_context": 262144,
+        "max_slots": 4,
+        "kv_dtype": "fp8",
+        "dense_dtype": "fp8",
+        "dflash2": true,
+        "vision": true,
+        "orthogonal_subspace": true,
+        "subspace_rank": 2,
+        "subspace_layers": 26,
+        "subspace_alpha": 1.0,
+        "mem": {
+            "weights_total": 22916597760,
+            "weights_moe": 18287943680,
+            "weights_dense": 3201705472,
+            "weights_dflash2": 533803520,
+            "weights_vision": 893145088,
+            "kv_allocated": 11492515840,
+            "kv_occupied": 0,
+            "slot_state": 13426736640,
+            "workspace": 3081768648,
+            "engine_total": 50917618888,
+            "device_other": 70195841848,
+            "sample_age_s": 0.188233975
+        },
+        "precision": {
+            "model": "Qwen4-35B-A3B-NVFP4",
+            "moe": "nvfp4",
+            "dense": "fp8",
+            "kv": "fp8",
+            "drafter_name": "Qwen4-35B-A3B-DFlash2-Agent",
+            "drafter": "fp8",
+            "vision": "bf16"
+        }
+    },
+    "live": {
+        "state": "idle",
+        "phase": "",
+        "tok_s": 0.0,
+        "prefill_tok_s_mean": 0.0,
+        "queued": 0,
+        "queue": [],
+        "slots": {
+            "active": 0,
+            "total": 4
+        }
+    },
+    "slots": [
+        {
+            "id": 0,
+            "is_processing": false,
+            "state": "idle",
+            "prompt_tokens": 0,
+            "reused": 0,
+            "prefill_done": 0,
+            "generated": 0,
+            "ctx_used": 0,
+            "n_ctx": 262144,
+            "tok_s": 0.0
+        },
+        {
+            "id": 1,
+            "is_processing": false,
+            "state": "idle",
+            "prompt_tokens": 0,
+            "reused": 0,
+            "prefill_done": 0,
+            "generated": 0,
+            "ctx_used": 0,
+            "n_ctx": 262144,
+            "tok_s": 0.0
+        },
+        {
+            "id": 2,
+            "is_processing": false,
+            "state": "idle",
+            "prompt_tokens": 0,
+            "reused": 0,
+            "prefill_done": 0,
+            "generated": 0,
+            "ctx_used": 0,
+            "n_ctx": 262144,
+            "tok_s": 0.0
+        },
+        {
+            "id": 3,
+            "is_processing": false,
+            "state": "idle",
+            "prompt_tokens": 0,
+            "reused": 0,
+            "prefill_done": 0,
+            "generated": 0,
+            "ctx_used": 0,
+            "n_ctx": 262144,
+            "tok_s": 0.0
+        }
+    ],
+    "requests": [],
+    "best": {},
+    "totals": {
+        "since": 1798447019.0676038,
+        "requests": 0,
+        "written": 0,
+        "prompt": 0,
+        "reused": 0,
+        "prompt_ms": 0.0,
+        "decode_ms": 0.0,
+        "cost_usd": 0.0,
+        "cost_input_per_million": 0.0,
+        "cost_output_per_million": 0.0,
+        "cost_cache_write_per_million": null,
+        "cost_cache_hit_per_million": null
+    },
+    "hardware": {
+        "gpus": [
+            {
+                "index": 0,
+                "util": 0.0,
+                "temp": 41.0,
+                "mem_used": 121113460736,
+                "mem_total": 131791585280,
+                "vram_parts": {
+                    "experts": 18287943680,
+                    "kv": 11492515840,
+                    "other": 70195841848,
+                    "weights": 22916597760,
+                    "workspace": 16508505288,
+                    "slot_state": 13426736640
+                },
+                "sm_clock": null,
+                "expert_slots": 10240,
+                "throttle": ""
+            }
+        ],
+        "cpu": 8.16326530612245,
+        "ram_total": 131791585280,
+        "ram_used": 91204096000,
+        "ram_avail": 40587489280,
+        "ram_free": 6230007808,
+        "ram_buf_cache": 31671418880,
+        "swap_total": 34359734272,
+        "swap_used": 640942080,
+        "ram_parts": {
+            "experts": 0,
+            "other": 91204096000,
+            "page_cache": 31604379648
+        },
+        "disk_read_mb": 0.0,
+        "disk_hist": [
+            0.0
+        ]
+    },
+    "hardware_static": {
+        "gpus": [
+            {
+                "index": 0,
+                "name": "NVIDIA Thor"
+            }
+        ],
+        "cpu_name": "ARM Neoverse V3AE (14c)",
+        "driver": "13.2",
+        "cuda": "13.5"
+    },
+    "history": {
+        "tok_s": [
+            null
+        ],
+        "prefill_tok_s_mean": [
+            0.0
+        ],
+        "slot_tok_s": [
+            [
+                null
+            ],
+            [
+                null
+            ],
+            [
+                null
+            ],
+            [
+                null
+            ]
+        ],
+        "gpus": [
+            {
+                "index": 0,
+                "util": [
+                    0.0
+                ],
+                "power": [],
+                "temp": [
+                    41.0
+                ]
+            }
+        ]
+    }
+}
