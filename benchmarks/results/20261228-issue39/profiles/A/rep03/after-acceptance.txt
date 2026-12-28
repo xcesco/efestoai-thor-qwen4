@@ -1,0 +1,5 @@
+pico_qwen4_max_slots 8
+pico_qwen4_max_context_tokens 262144
+pico_qwen4_prefix_cache_hit_ratio 0.386226
+pico_qwen4_decode_verify_steps_total 43964
+pico_qwen4_decode_tokens_per_step_avg 3.253344

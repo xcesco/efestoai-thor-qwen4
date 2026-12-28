@@ -1,0 +1,2 @@
+{"probe": "concurrency", "level": 4, "aggregate_tps": 52.05, "max_requests_running_observed": 0, "max_requests_waiting_observed": 0}
+{"probe": "concurrency", "level": 8, "aggregate_tps": 87.6, "max_requests_running_observed": 0, "max_requests_waiting_observed": 0}

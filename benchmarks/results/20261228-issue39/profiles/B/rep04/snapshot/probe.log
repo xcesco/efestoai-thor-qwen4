@@ -1,0 +1,2 @@
+{"probe": "snapshot", "label": "issue39-B-rep04"}
+  [snapshot issue39-B-rep04] MemAvailable=71858360 kB SwapFree=32923388 kB slots=None kv_tokens=None

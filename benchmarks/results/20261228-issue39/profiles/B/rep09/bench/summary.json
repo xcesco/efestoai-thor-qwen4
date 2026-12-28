@@ -1,0 +1,213 @@
+{
+  "schema": 1,
+  "run_id": "bench",
+  "finished_utc": "2026-12-28T06:19:13+00:00",
+  "runtime_label": "pico",
+  "base_url": "http://127.0.0.1:8000",
+  "model": "qwen4",
+  "n_units_measured": 15,
+  "n_request_errors": 0,
+  "medians_by_unit": {
+    "longctx/131072/c1/probe-1": {
+      "n_replicates": 1,
+      "output_tok_s_median": 3.111,
+      "output_tok_s_per_replicate": [
+        3.111
+      ],
+      "ttft_s_p50_median": 11.3885,
+      "ttft_s_p99_median": 11.3885,
+      "tpot_s_p50_median": 0.0051,
+      "itl_s_p50_median": 0.0,
+      "e2e_s_p50_median": 11.568,
+      "n_error_total": 0
+    },
+    "longctx/131072/c1/probe-2": {
+      "n_replicates": 1,
+      "output_tok_s_median": 65.434,
+      "output_tok_s_per_replicate": [
+        65.434
+      ],
+      "ttft_s_p50_median": 0.3696,
+      "ttft_s_p99_median": 0.3696,
+      "tpot_s_p50_median": 0.0051,
+      "itl_s_p50_median": 0.0,
+      "e2e_s_p50_median": 0.5477,
+      "n_error_total": 0
+    },
+    "longctx/255000/c1/probe-1": {
+      "n_replicates": 1,
+      "output_tok_s_median": 1.246,
+      "output_tok_s_per_replicate": [
+        1.246
+      ],
+      "ttft_s_p50_median": 28.6267,
+      "ttft_s_p99_median": 28.6267,
+      "tpot_s_p50_median": 0.0073,
+      "itl_s_p50_median": 0.0001,
+      "e2e_s_p50_median": 28.8836,
+      "n_error_total": 0
+    },
+    "longctx/255000/c1/probe-2": {
+      "n_replicates": 1,
+      "output_tok_s_median": 26.419,
+      "output_tok_s_per_replicate": [
+        26.419
+      ],
+      "ttft_s_p50_median": 1.105,
+      "ttft_s_p99_median": 1.105,
+      "tpot_s_p50_median": 0.0072,
+      "itl_s_p50_median": 0.0001,
+      "e2e_s_p50_median": 1.358,
+      "n_error_total": 0
+    },
+    "longctx/32768/c1/probe-1": {
+      "n_replicates": 1,
+      "output_tok_s_median": 12.061,
+      "output_tok_s_per_replicate": [
+        12.061
+      ],
+      "ttft_s_p50_median": 2.8083,
+      "ttft_s_p99_median": 2.8083,
+      "tpot_s_p50_median": 0.005,
+      "itl_s_p50_median": 0.0,
+      "e2e_s_p50_median": 2.9839,
+      "n_error_total": 0
+    },
+    "longctx/32768/c1/probe-2": {
+      "n_replicates": 1,
+      "output_tok_s_median": 51.786,
+      "output_tok_s_per_replicate": [
+        51.786
+      ],
+      "ttft_s_p50_median": 0.5206,
+      "ttft_s_p99_median": 0.5206,
+      "tpot_s_p50_median": 0.005,
+      "itl_s_p50_median": 0.0,
+      "e2e_s_p50_median": 0.6943,
+      "n_error_total": 0
+    },
+    "speedbench/summarization/c1": {
+      "n_replicates": 1,
+      "output_tok_s_median": 139.986,
+      "output_tok_s_per_replicate": [
+        139.986
+      ],
+      "ttft_s_p50_median": 0.1326,
+      "ttft_s_p99_median": 0.3665,
+      "tpot_s_p50_median": 0.0064,
+      "itl_s_p50_median": 0.0,
+      "e2e_s_p50_median": 1.5704,
+      "n_error_total": 0
+    },
+    "speedbench/summarization/c4": {
+      "n_replicates": 1,
+      "output_tok_s_median": 276.354,
+      "output_tok_s_per_replicate": [
+        276.354
+      ],
+      "ttft_s_p50_median": 0.1534,
+      "ttft_s_p99_median": 0.4187,
+      "tpot_s_p50_median": 0.0135,
+      "itl_s_p50_median": 0.0,
+      "e2e_s_p50_median": 3.2085,
+      "n_error_total": 0
+    },
+    "speedbench/summarization/c8": {
+      "n_replicates": 1,
+      "output_tok_s_median": 367.154,
+      "output_tok_s_per_replicate": [
+        367.154
+      ],
+      "ttft_s_p50_median": 0.2142,
+      "ttft_s_p99_median": 0.5874,
+      "tpot_s_p50_median": 0.0206,
+      "itl_s_p50_median": 0.0,
+      "e2e_s_p50_median": 4.7901,
+      "n_error_total": 0
+    },
+    "speedbench/writing/c1": {
+      "n_replicates": 1,
+      "output_tok_s_median": 114.673,
+      "output_tok_s_per_replicate": [
+        114.673
+      ],
+      "ttft_s_p50_median": 0.1345,
+      "ttft_s_p99_median": 1.238,
+      "tpot_s_p50_median": 0.0074,
+      "itl_s_p50_median": 0.0,
+      "e2e_s_p50_median": 2.0752,
+      "n_error_total": 0
+    },
+    "speedbench/writing/c4": {
+      "n_replicates": 1,
+      "output_tok_s_median": 237.005,
+      "output_tok_s_per_replicate": [
+        237.005
+      ],
+      "ttft_s_p50_median": 0.1721,
+      "ttft_s_p99_median": 0.4892,
+      "tpot_s_p50_median": 0.0162,
+      "itl_s_p50_median": 0.0,
+      "e2e_s_p50_median": 4.3509,
+      "n_error_total": 0
+    },
+    "speedbench/writing/c8": {
+      "n_replicates": 1,
+      "output_tok_s_median": 312.289,
+      "output_tok_s_per_replicate": [
+        312.289
+      ],
+      "ttft_s_p50_median": 0.2015,
+      "ttft_s_p99_median": 0.7328,
+      "tpot_s_p50_median": 0.0245,
+      "itl_s_p50_median": 0.0,
+      "e2e_s_p50_median": 6.633,
+      "n_error_total": 0
+    },
+    "throughput/-/c1": {
+      "n_replicates": 1,
+      "output_tok_s_median": 109.623,
+      "output_tok_s_per_replicate": [
+        109.623
+      ],
+      "ttft_s_p50_median": 0.3725,
+      "ttft_s_p99_median": 0.4046,
+      "tpot_s_p50_median": 0.0056,
+      "itl_s_p50_median": 0.0,
+      "e2e_s_p50_median": 1.074,
+      "n_error_total": 0
+    },
+    "throughput/-/c4": {
+      "n_replicates": 1,
+      "output_tok_s_median": 187.414,
+      "output_tok_s_per_replicate": [
+        187.414
+      ],
+      "ttft_s_p50_median": 0.4081,
+      "ttft_s_p99_median": 1.029,
+      "tpot_s_p50_median": 0.0164,
+      "itl_s_p50_median": 0.0,
+      "e2e_s_p50_median": 2.4709,
+      "n_error_total": 0
+    },
+    "throughput/-/c8": {
+      "n_replicates": 1,
+      "output_tok_s_median": 245.341,
+      "output_tok_s_per_replicate": [
+        245.341
+      ],
+      "ttft_s_p50_median": 0.6661,
+      "ttft_s_p99_median": 2.1768,
+      "tpot_s_p50_median": 0.0234,
+      "itl_s_p50_median": 0.0,
+      "e2e_s_p50_median": 3.6448,
+      "n_error_total": 0
+    }
+  },
+  "notes": [
+    "output_tok_s = total generated tokens / window duration (NVIDIA tutorial definition, includes TTFT)",
+    "tpot_s = (e2e - ttft)/(completion_tokens - 1): per-request decode estimate; pure decode claimed only via this field",
+    "itl_s is chunk-level (a chunk may carry several tokens)",
+    "token counts from usage fields only, never SSE event counts"
+  ]
+}
