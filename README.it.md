@@ -12,10 +12,15 @@
   <a href="README.md">English</a> · <b>Italiano</b>
 </p>
 
-EfestoAI esegue **Qwen4-35B-A3B NVFP4** in Docker su **NVIDIA Jetson AGX Thor T5000**.
-Il motore [Pico Thor](https://github.com/tu95/pico-thor) usa **DFlash2 Agentic FP8**
-per accelerare la generazione. Puoi inviare immagini e usare il tool calling, lo streaming e contesti
-da 256K token tramite le API OpenAI e Anthropic.
+Ho creato **EfestoAI** per rendere semplice l’installazione di **Qwen4-35B-A3B NVFP4**
+su **NVIDIA Jetson AGX Thor T5000**. Con un solo comando puoi scaricare i modelli
+e avviare il servizio in Docker, senza compilare il motore.
+
+Il progetto si basa sull’ottimo lavoro di [Pico Thor](https://github.com/tu95/pico-thor),
+il motore di inferenza che esegue Qwen4 con **DFlash2 Agentic FP8**.
+EfestoAI prepara la configurazione, genera la chiave API e verifica che il
+servizio risponda. Puoi usare le API OpenAI e Anthropic con immagini, chiamate
+a strumenti, streaming e contesti da 256K token.
 
 Abbiamo misurato sullo stesso Thor i tempi di risposta di EfestoAI e della
 [ricetta vLLM di NVIDIA Jetson AI Lab](https://www.jetson-ai-lab.com/models/qwen4-35b-a3b/). Nel test di scrittura di SPEED-Bench
@@ -72,9 +77,33 @@ la RAM allocata dal motore con una [build di sviluppo](https://github.com/xcesco
 
 ## Installazione rapida
 
-Su Thor servono Docker con accesso alla GPU, Compose v2 e accesso a GitHub,
-Docker Hub e Hugging Face. Lo [script](install.sh) usa `curl`, `openssl`,
-`sha256sum`, `flock`, `awk`, `sed` e `jq` oppure Python 3.
+### Prerequisiti
+
+- Jetson AGX Thor T5000 con Linux ARM64 e **53 GiB liberi** su disco.
+- **Docker Engine** in esecuzione e accessibile dal tuo utente, con **Docker Compose v2**.
+- **NVIDIA Container Toolkit** con il runtime `nvidia` registrato in Docker.
+- Accesso a GitHub, Docker Hub e Hugging Face per scaricare script, immagine e modelli.
+
+<details>
+<summary>Verifica Docker e il runtime NVIDIA prima di installare</summary>
+
+Esegui questi comandi sul Thor con lo stesso utente che lancerà l’installer.
+
+```bash
+docker compose version
+docker info --format '{{range $name, $_ := .Runtimes}}{{println $name}}{{end}}'
+```
+
+Il primo comando deve mostrare la versione di Compose. Nell’elenco del secondo
+deve comparire `nvidia`. Se manca, configura NVIDIA Container Toolkit per Docker
+prima di procedere.
+
+Lo [script](install.sh) usa anche `curl`, `openssl`, `sha256sum`, `flock`, `awk`,
+`sed` e almeno uno tra `jq` e Python 3.
+
+</details>
+
+### Avvio
 
 **Accesso di rete.** L’installer propone `0.0.0.0:8000`. Limita l’accesso alla
 LAN fidata perché lo stato del servizio e le metriche sono pubblici.
@@ -85,8 +114,7 @@ curl -fsSL https://raw.githubusercontent.com/xcesco/efestoai-thor-qwen4/main/ins
 ```
 
 L’installer propone di creare `efestoai-thor-qwen4` nella cartella corrente.
-Se la porta è occupata ne chiede un’altra. Scarica e verifica i modelli,
-avvia il servizio e prova le API.
+Se la porta è occupata, ti chiede di sceglierne un’altra.
 
 **Entra nella cartella di installazione** per i comandi successivi. Se hai
 cambiato porta, usa quella scelta al posto di `8000` in tutti gli esempi.
@@ -246,7 +274,7 @@ fissate, checksum e drafter sperimentali sono nel [manifest](install-manifest.js
 
 ## Licenza e riconoscimenti
 
-Basato su [Pico Thor](https://github.com/tu95/pico-thor). La licenza e le
-notifiche di terze parti sono conservate nel [submodule upstream](upstream/pico-thor-qwen4).
+La licenza di Pico Thor e gli avvisi di terze parti sono disponibili nel
+[sottomodulo di Pico Thor](upstream/pico-thor-qwen4).
 I checkpoint sono soggetti alle rispettive licenze di Hugging Face.
 Le eventuali patch specifiche Jetson sono in [patches/jetson-thor](patches/jetson-thor).
