@@ -36,11 +36,11 @@ DOCKERFILE="$ROOT/Dockerfile"
 # epic30/lab @ 638188b41d0108b286f6a3a7b4ed4fc2a51db966 = v0.14.0 plus the
 # four campaign patches (MoE ddf3b59, LM head ae5ad76, DFlash2 fcb4430,
 # QSA 638188b). Issue #37 (milestone v1.2.2): the pin moves to
-# issue37-38/dashboard @ e848bd7ec76cea9e19e1c981f749129f4a171145, stacked
+# issue37-38/dashboard @ 0ce02c4ff8abcdb34c06be80848e3a2f4275f454, stacked
 # on 638188b with the unified-memory telemetry + dashboard sections.
 # Rollback = restore both lines to the epic30/lab pair.
 PICO_REF=issue37-38/dashboard
-PICO_SHA=e848bd7ec76cea9e19e1c981f749129f4a171145
+PICO_SHA=0ce02c4ff8abcdb34c06be80848e3a2f4275f454
 CUDA_IMAGE=nvcr.io/nvidia/cuda:13.5.1-devel-ubuntu24.04
 CUDA_DIGEST=sha256:eb219cfc50a7073426a21de46fdd8756394ca71ed115b6a33963536ceb199971
 UBUNTU_IMAGE=ubuntu:24.04
