@@ -21,6 +21,18 @@ Tutte le modifiche significative a questo progetto sono documentate in questo fi
   aggiuntiva nel percorso critico (il campione `cudaMemGetInfo` resta
   idle-only, con età esposta in UI). Payload API retrocompatibile (campi
   additivi + fallback).
+- **Dashboard: precisione per componente di Qwen4 (issue #38)** (branch
+  `issue-38-dashboard-precision`, pin `issue38-precision` @ `d4379ca`,
+  immagine dev locale `dev-38`, nessuna pubblicazione): la dicitura ambigua
+  «FP8 · FP8 KV» è sostituita da un blocco *Precision per component* nella
+  tab Hardware — modello (basename del checkpoint caricato), esperti MoE
+  (NVFP4 misurato dagli slab di codici residenti), pesi densi, KV cache,
+  nome e precisione del drafter DFlash2, precisione di Vision — più il
+  riepilogo GPU che ora include gli esperti MoE. Valori ricavati dal runtime
+  (slab residenti e path checkpoint), mai dedotti dalle dimensioni dei pesi;
+  componenti disattivati o non disponibili resi distintamente con
+  «disabled» / «N/A». Payload precedenti senza i campi `precision`: fallback alla stringa
+  legacy. i18n en/zh/es/ru.
 
 ## [1.0.0] — 2026-12-23
 
