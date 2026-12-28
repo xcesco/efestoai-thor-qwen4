@@ -4,6 +4,11 @@ Tutte le modifiche significative a questo progetto sono documentate in questo fi
 
 ## [Unreleased] — milestone v1.2.2
 
+### Fixed
+- Ripristinata l'installazione della stabile 1.2.1 allineando il checksum
+  del manifest. Aggiunti i target Make per la promozione delle immagini
+  ARM64 verificate e il controllo dei checksum dell'installer e di Compose.
+
 ### Changed
 - **Dashboard: memoria unificata, memoria CUDA e allocazioni di Pico
   (issue #37)** (branch `issue-37-dashboard-memory`, pin

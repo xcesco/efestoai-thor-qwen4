@@ -116,9 +116,31 @@ creare una GitHub Release. L'autorizzazione vale solo per la build indicata.
    se i test falliscono o il perimetro cambia. Rivalida ogni nuova build.
 5. La richiesta di build termina con il report locale e il percorso delle note. Solo dopo richiesta
    esplicita di pubblicazione, ricontrolla milestone, SHA e ID verificati,
-   crea il tag Git di versione e pubblica la stessa immagine collaudata su
-   Docker Hub come `X.Y.Z` e `latest` senza ricostruirla. Verifica i digest,
+   pubblica su Docker Hub la stessa immagine collaudata come `X.Y.Z` senza
+   ricostruirla. Prima di creare il tag Git e aggiornare `latest`, esegui il
+   passaggio obbligatorio "Installer stabile" qui sotto. Verifica i digest,
    usa le note della RC validata come corpo della GitHub Release e chiudi
    la milestone a pubblicazione riuscita.
    Predisponi la successiva con il numero concordato. La sostituzione del
    servizio su Odino e la chiusura delle issue richiedono autorizzazioni separate.
+
+## Installer stabile
+
+Solo per la pubblicazione autorizzata, dopo il push del tag Docker numerico.
+Se checkpoint, asset e requisiti dei modelli sono invariati, esegui con
+Docker Buildx e l'ID locale della RC verificata (oppure il suo tag locale):
+
+```bash
+make release-installer VERSION="$version" TESTED_IMAGE="efestoai-thor-qwen4:$version-rc.$rc" REUSE_MODELS=yes
+git diff -- install-manifest.json install.sh
+make check-installer
+```
+
+Se cambia Pico, passa anche `PICO_VERSION="..."` con la revisione collaudata.
+Se cambiano modelli o asset, prepara invece la nuova voce completa nel
+manifest con i pin verificati, aggiorna `stable` ed esegui `make sync-installer`.
+Controlla budget disco e note, verifica il digest remoto, poi includi
+`install-manifest.json`, `install.sh` e l'eventuale modifica di
+`deploy/docker-compose.yml` nello stesso commit di release. Crea il tag Git
+su quel commit. Se un controllo fallisce, ferma la pubblicazione.
+I comandi Make modificano solo i file locali e non pubblicano immagini.

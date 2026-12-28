@@ -146,10 +146,23 @@ update-dry: ## Preview the transactional update plan (no changes; REF=... option
 test-github-workflow: ## Run the GitHub Agentic Workflow protocol tests (mock gh, isolated state)
 	@./tests/github-workflow/run-tests.sh
 
-test-installer: ## Run the install.sh automated test suite (mocks + compose gates, no GPU)
+.PHONY: check-installer sync-installer release-installer
+check-installer: ## Verify stable image metadata, Compose and installer checksums
+	@bash -n install.sh
+	@python3 scripts/installer-release.py
+
+sync-installer: ## Refresh installer and Compose checksums after reviewed edits
+	@python3 scripts/installer-release.py --sync
+	@$(MAKE) --no-print-directory check-installer
+
+release-installer: ## Promote published VERSION using TESTED_IMAGE and REUSE_MODELS=yes
+	@python3 scripts/installer-release.py --release "$(VERSION)" --tested-image "$(TESTED_IMAGE)" $(if $(filter yes,$(REUSE_MODELS)),--reuse-models) $(if $(PICO_VERSION),--pico-version "$(PICO_VERSION)")
+	@$(MAKE) --no-print-directory check-installer
+
+test-installer: check-installer ## Run the install.sh automated test suite (mocks + compose gates, no GPU)
 	@./tests/installer/run-tests.sh
 
-test-ci: ## Static CI without GPU/service: pins + shellcheck + bash -n + compose config + ghw tests (T11)
+test-ci: check-installer ## Static CI without GPU/service: pins + shellcheck + bash -n + compose config + ghw tests (T11)
 	@./scripts/test-ci.sh
 
 verify-pins: ## Verify the build pins (gitlink/upstream ref, PICO_REF, base-image digests) (T11)
