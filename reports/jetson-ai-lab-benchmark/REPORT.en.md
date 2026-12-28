@@ -221,9 +221,8 @@ Interpretation:
 - At warm 128K EfestoAI TTFT (0.372 s) is **lower** than warm 32K (0.521 s)
   because the measured PLE hit rate is 98% at 128K versus 84% at 32K:
   more prompt tokens but less prefill.
-- `pico-4slot` ≈ `pico-8slot` at C1 across sizes (51.880 vs 51.849 at 32K;
-  65.036 vs 65.378 at 128K; 26.342 vs 26.426 at 255K tok/s); slot count has
-  little effect at C1. The chart uses the 8-slot profile.
+- `pico-4slot` ≈ `pico-8slot` in warm C1 throughput (51.880 vs 51.849 at 32K;
+  65.036 vs 65.378 at 128K; 26.342 vs 26.426 at 255K tok/s); the difference stays below 1% at all three sizes. The chart uses the 8-slot profile.
 - vLLM does not expose per-request `cached_tokens`, so NVIDIA's warm rows
   are **inferred** from the drop in TTFT, not observed directly
   (`observed_cache` always `cold`).

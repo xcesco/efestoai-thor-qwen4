@@ -227,9 +227,8 @@ Lettura:
 - Anomalia: a 128K warm il TTFT EfestoAI (0.372 s) è **inferiore** a quello
   32K warm (0.521 s) perché il hit-rate PLE a 128K è 98% contro 84% a 32K —
   più prompt, meno prefill. Non è un errore.
-- `pico-4slot` ≈ `pico-8slot` su tutte le size a C1 (51.880 vs 51.849 a 32K;
-  65.036 vs 65.378 a 128K; 26.342 vs 26.426 a 255K tok/s): lo slot count non
-  incide a C1. Il grafico usa il profilo 8 slot.
+- `pico-4slot` ≈ `pico-8slot` nel throughput a cache calda a C1 (51.880 vs 51.849 a 32K;
+  65.036 vs 65.378 a 128K; 26.342 vs 26.426 a 255K tok/s): lo scarto resta sotto l’1% per le tre dimensioni. Il grafico usa il profilo 8 slot.
 - vLLM non espone `cached_tokens` per-request → le righe warm di NVIDIA sono
   **inferite** dal collasso del TTFT, non osservate (`observed_cache`
   sempre `cold`).

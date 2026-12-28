@@ -1,5 +1,3 @@
-# EfestoAI — Thor Qwen4
-
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/assets/efestoai-logo-dark.png" />
@@ -7,6 +5,8 @@
     <img src="docs/assets/efestoai-logo.png" alt="EfestoAI logo" width="224" height="224" />
   </picture>
 </p>
+
+# EfestoAI — Thor Qwen4
 
 <p align="center">
   <a href="README.md">English</a> · <b>Italiano</b>
@@ -24,82 +24,28 @@ il supporto a contesti lunghi, immagini e API OpenAI e Anthropic.
 **Immagine:** [`xcesco/efestoai-thor-qwen4:1.2.1`](https://hub.docker.com/r/xcesco/efestoai-thor-qwen4/tags) ·
 **Piattaforma:** `linux/arm64`, CUDA 13.5.1
 
-## Prestazioni su Jetson AGX Thor
+## Prestazioni di EfestoAI 1.2.1 su Jetson AGX Thor
 
-Sullo stesso Thor T5000, EfestoAI ha ottenuto **+34,1% nel throughput sintetico,
-+64,3% in SPEED-Bench writing e +70,0% in summarization** a concorrenza 1
-rispetto alla ricetta NVIDIA vLLM eseguita localmente.
+Abbiamo misurato la candidata 1.2.1 sul T5000 con un solo slot e una richiesta
+alla volta (C1). La tabella riporta la mediana di tre repliche dopo il
+riscaldamento. Il throughput di output include il tempo al primo token.
 
-![Throughput end-to-end C1: sintetico 112,4 vs 83,8 tok/s; scrittura 128,5 vs 78,2; sintesi 145,9 vs 85,8.](docs/assets/benchmark-c1.it.png)
+| Test | Output (tok/s) |
+|---|---:|
+| Sintetico · 2.048 token in ingresso, 128 in uscita | 52,760 |
+| 32K · prova 1 | 52,601 |
+| 32K · prova 2 | 52,629 |
+| 131K · prova 1 | 66,164 |
+| 131K · prova 2 | 66,257 |
+| 255K · prova 1 | 25,891 |
+| 255K · prova 2 | 25,903 |
 
-A C8, EfestoAI ha raggiunto **354,7 tok/s aggregati** nella sintesi rispetto
-a 218,2 tok/s (+62,5%), ma la configurazione NVIDIA ammetteva al massimo
-quattro sequenze, accodando le altre: la concorrenza effettiva lato server è
-diversa. A C4 NVIDIA ha prevalso nel throughput sintetico (207,4 vs
-194,0 tok/s, −6,5% per EfestoAI), mentre EfestoAI ha prevalso nella scrittura
-e nella sintesi. Con un prompt target di 255K, il TTFT a cache fredda è stato
-28,4 vs 46,7 s (un solo campione cold), ma NVIDIA ha TTFT inferiore a cache
-calda e prefill sovrapposto più efficace nello stress a quattro sessioni su
-contesti lunghi. Il decode per token di Pico è più lento a C8.
+Nel test sintetico le tre repliche hanno raggiunto 52,76, 52,66 e 100,89 tok/s.
+La variabilità limita la rappresentatività della mediana.
 
-*Metodo:* 2026-12-27, JetPack R39.2.1, 120 W, stesso dispositivo, workload
-congelato, tre repliche (mediane prevalentemente a cache calda). Input sintetico target 2048 token
-(~2262 misurati); 128 token in output. Limite SPEED-Bench 256 token
-(tronca il reasoning nella scrittura). I tok/s di output includono il TTFT
-e non misurano il puro decode. Si confrontano due deployment con checkpoint,
-decodifica speculativa e impostazioni differenti, non i soli motori.
-Al momento della campagna non erano pubblicati risultati Qwen4 nel catalogo NVIDIA.
-
-[Report completo, C1/C4/C8 e contesti lunghi](reports/jetson-ai-lab-benchmark/REPORT.md) ·
-[Riprodurre i benchmark](docs/benchmarks-jetson-ai-lab.it.md) ·
-[Risultati CSV/JSON](reports/jetson-ai-lab-benchmark/data/) ·
-[Benchmark release 1.2.1 (8 slot, C1/C4/C8) vs la ricetta ufficiale](reports/efestoai-1.2.1-vs-official-recipe/REPORT.md)
-
-*Nota (release 1.2.0):* i numeri sopra vengono dalla campagna Jetson AI Lab
-del 2026-12-27, misurata sul motore **1.1.0**. Rifacendo lo stesso protocollo
-sulla configurazione promossa a 20 SM della 1.2.0 si arriva a **117,7 /
-117,8 tok/s** sulle unità C1 pulite (+4,8% rispetto all'ancora da 112,4
-tok/s): metodo della finestra ed eccezioni documentate nella sezione 1.2.0
-qui sotto.
-
-### 1.2.0 — configurazione nativa a 20 SM (Epic #30)
-
-I default del motore upstream sono calibrati per la Thor DRIVE a 14 SM, mentre
-la Thor T5000 espone 20 SM. La campagna 1.2.0 ha rimisurato i kernel su un
-banco dedicato a 20 SM, poi ha eseguito una finestra A/B nello stesso giorno
-con un container candidato accanto al servizio in produzione (intatto durante
-la finestra, spento al termine). Verdetto sulle unità C1 pulite: **parità o
-meglio** — TPOT a contesto 255K **−11,0% / −12,3%**, throughput di output C1
-**+10,9%** (TPOT −6,5%), TTFT invariato (−0,05% / −1,8%, dentro la banda di
-rumore ±2%) e le altre unità C1 entro ±2,0%. Eccezioni documentate: TPOT a
-131K +5,9% (caveat sugli split QSA, follow-up QSA S=28) e C4/C8, che misurano
-la coda degli slot (2 contro 8) e non la configurazione. I valori promossi sono
-i default della release (`PICO_DF_SPLITS=10`, `PICO_QSA_BSPLITS=10`,
-`PICO_GDN_OPT_MASK`, `PICO_MOE_PCTAS_DN`, `PICO_MOE_WARPS_DN`,
-`PICO_MOE_M9_TC_CTAS`); il motore li legge senza guard hardware, quindi una
-Thor con un numero di SM diverso deve rimisurare invece di ereditarli.
-
-[Report T06 (sintesi inglese)](experiments/20sm/docs/report-t06.en.md) ·
-[Report T06 (italiano, completo)](experiments/20sm/docs/report-t06.md) ·
-[Banco kernel 20 SM](experiments/20sm/README.md)
-
-### 1.2.1 — librerie NVIDIA potate C04 come build di default
-
-La 1.2.1 monta lo **stesso motore della campagna** della 1.2.0 (stessi
-patch, stessi knob promossi) con il **layout C04** dell'esperimento #14
-come default di build: cuBLAS e cuBLASLt linkati staticamente e `nvprune`
-su sm_110/sm_110a, poi strippati. L'immagine runtime non contiene più le
-due grandi shared library cuBLAS — in `/usr/local/cuda/lib64` resta solo
-`libcudart.so.13`. Footprint: **366 MiB compressi / 0,58 GiB estratti**
-(−30,9% / −24,0% rispetto al layout dynamic-link della 1.2.0 e entro lo
-0,01% dal layout C04 della 1.1.0). La neutralità prestazionale del prune
-era già dimostrata nell'esperimento #14 (±4%) ed è stata riconfermata sul
-motore della campagna da una finestra A/B accoppiata (candidato 1.2.1
-accanto al live 1.2.0, protocollo a concorrenza 1, tre repliche, entrambi
-i motori riscaldati prima della misura): tutte e sei le unità long-context
-entro ±2,4% — numeri nelle [note della release](reports/pico-v0.14.0/release-notes-1.2.1.md).
-Il layout dynamic-link della 1.2.0 resta disponibile come override degli
-build-arg del compose (`LINK_MODE=dynamic PRUNE_CUBLAS=none PRUNE_LT=none`).
+[Metodo e risultati completi della 1.2.1](reports/pico-v0.14.0/release-notes-1.2.1.md) ·
+[Benchmark release 1.2.1 (8 slot, C1/C4/C8) vs la ricetta ufficiale](reports/efestoai-1.2.1-vs-official-recipe/REPORT.md) ·
+**[Prestazioni delle versioni precedenti](docs/benchmark-history.it.md)**
 
 ## Funzionalità
 
@@ -107,14 +53,10 @@ build-arg del compose (`LINK_MODE=dynamic PRUNE_CUBLAS=none PRUNE_LT=none`).
 - Chat Completions compatibile con OpenAI e Anthropic Messages nativa, streaming e tool calling.
 - Modello NVFP4, pesi dense e cache KV FP8, decodifica speculativa DFlash2 agentica; abliteration rank-2 opzionale (abilitata di default).
 - Console web di monitoraggio e API autenticate.
-- Runtime Docker compatto: **366 MiB compressi / 0,58 GiB estratti** per la
-  1.2.1 (cuBLAS/cuBLASLt statici + pruning C04: la build di default dal 1.2.1),
-  esclusi i pesi. La 1.2.0 usava il layout più grande a link dinamico non
-  potato (530 MiB / 0,77 GiB — esattamente il layout misurato nella campagna
-  20 SM): resta disponibile come override degli build-arg del compose
-  (`LINK_MODE=dynamic`, `PRUNE_CUBLAS=none`, `PRUNE_LT=none`), e il layout
-  potato si può ri-selezionare esplicitamente (`LINK_MODE=static`,
-  `PRUNE_CUBLAS=sm110`, `PRUNE_LT=sm110`).
+- Immagine Docker di **366 MiB compressa e 0,58 GiB estratta**, esclusi i pesi.
+  Il profilo C04 predefinito usa cuBLAS e cuBLASLt con linking statico e pruning
+  per SM110 e SM110a. Per il linking dinamico usa gli argomenti di build
+  `LINK_MODE=dynamic`, `PRUNE_CUBLAS=none` e `PRUNE_LT=none`.
 
 ## Installazione rapida
 
@@ -231,10 +173,7 @@ temperatura e utilizzo del contesto per slot.
   <img src="docs/assets/efestoai-web-console.webp" alt="Console web di Pico Thor con il servizio Qwen4 su Thor, otto slot configurati (uno attivo), velocità di decode e statistiche della cache" width="560" />
 </p>
 
-*Esempio operativo catturato con 8 slot configurati (1 attivo): il cut-over
-della 1.2.0 esegue il servizio a 4 slot (vedi le note della release). Non è la
-configurazione predefinita dell'installer né una misura di benchmark
-controllata.*
+*Esempio della console con 8 slot, di cui uno attivo. L’installer configura 4 slot per impostazione predefinita.*
 
 ## Installazione da sorgente
 
@@ -293,8 +232,8 @@ fissate, checksum e drafter sperimentali sono nel [manifest](install-manifest.js
 
 ## Documentazione
 
-- [Protocollo benchmark](benchmarks/protocol/README.md) · [Workload](benchmarks/workloads/README.md) · [Riferimento storico](docs/config-riferimento-7ub-20261221.md) · [Validazione della release 1.1.0](reports/pico-v0.14.0/T04.md) · [Banco 20 SM e report T06](experiments/20sm/README.md)
-- [Note della release 1.2.1 (inglese)](reports/pico-v0.14.0/release-notes-1.2.1.md) · [Note della release 1.2.0 (inglese)](reports/pico-v0.14.0/release-notes-1.2.0.md) · [Note della release 1.1.0 (inglese)](reports/pico-v0.14.0/release-notes-1.1.0.md) · [Changelog](CHANGELOG.md) · [Roadmap](ROADMAP.md)
+- [Protocollo benchmark](benchmarks/protocol/README.md) · [Workload](benchmarks/workloads/README.md)
+- [Note della release 1.2.1 (inglese)](reports/pico-v0.14.0/release-notes-1.2.1.md) · [Changelog](CHANGELOG.md) · [Roadmap](ROADMAP.md)
 - [Inventario piattaforma](docs/platform-inventory.md) · [Piano di porting](docs/porting-plan.md) · [Configurazione storica](docs/config-production-20261221.md) · [Contratto runtime Pico v0.14](docs/contratto-runtime-v014-20261226.md) · [Registro rischi](docs/risk-register.md)
 - [Workflow agentico GitHub](docs/github-workflow.md)
 
