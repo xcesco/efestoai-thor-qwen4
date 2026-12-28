@@ -152,8 +152,7 @@ Options (non-secret parameters; the token is NOT an option — see below):
   --port P              Host HTTP port (default 8000)
   --bind B              Host bind address (default 0.0.0.0; LAN needs a token).
                          Use 127.0.0.1 for localhost-only access.
-  --slots N             Concurrency slots (default 4; the menu shows measured
-                        GPU-subtotal memory per option)
+  --slots N             Concurrent sessions (default 4, range 1-64)
   --models-dir D        Models directory (default <dir>/models; relative paths
                         resolve against the installation directory)
   --drafter V           DFlash2 drafter variant: agentic-fp8 (default),
@@ -523,7 +522,8 @@ open_tty() {
     # Separate read and append-write descriptors: with a single read-write fd
     # the prompts would overwrite the (file-backed) tty input mid-menu.
     [ "$TTY_OK" = 1 ] && return 0
-    if exec {TTY_RD}<"$TTY_DEV" 2>/dev/null && exec {TTY_WR}>>"$TTY_DEV" 2>/dev/null; then
+    # Scope stderr suppression to opening the descriptors, never the installer.
+    if { exec {TTY_RD}<"$TTY_DEV" && exec {TTY_WR}>>"$TTY_DEV"; } 2>/dev/null; then
         TTY_OK=1
         return 0
     fi
@@ -567,7 +567,7 @@ confirm() { # <prompt> — interactive Y/n; non-interactive assumes yes
 
 # --- drafter / slots menus ----------------------------------------------------------------
 menu_drafter() { # sets CFG_VARIANT; $1 = preselection (current or default)
-    local current="$1" selected="" choice="" i=0 n=0 v mark="" known=""
+    local current="$1" selected="" choice="" i=0 n=0 v known=""
     local -a variants=()
     while IFS= read -r v; do
         [ -n "$v" ] && variants+=("$v")
@@ -588,14 +588,10 @@ menu_drafter() { # sets CFG_VARIANT; $1 = preselection (current or default)
     fi
     require_tty
     log ""
-    log "DFlash2 drafter selection (resolves PICO_DFLASH2_DIR / PICO_DF2_NVFP4 / PICO_DF2_LM_HEAD_NVFP4):"
+    printf 'DFlash2 drafter:\n' >&"$TTY_WR"
     for v in "${variants[@]}"; do
         i=$((i + 1))
-        mark=""
-        [ "$v" = "$current" ] && mark=" (current)"
-        [ "$v" = "$DEF_VARIANT" ] && [ -z "$mark" ] && mark=" (default)"
         printf '  %d) %-16s [%s]\n' "$i" "$v" "$(variant_field "$v" status)" >&"$TTY_WR"
-        printf '       %s\n' "$(variant_field "$v" note)" >&"$TTY_WR"
     done
     while :; do
         printf 'Choice [1-%d, Enter = %s]: ' "${#variants[@]}" "$current" >&"$TTY_WR"
@@ -625,37 +621,19 @@ menu_drafter() { # sets CFG_VARIANT; $1 = preselection (current or default)
 }
 
 menu_slots() { # sets CFG_SLOTS; $1 = preselection
-    local current="$1" choice="" n=0 k mark="" method=""
-    local -a keys=()
-    while IFS= read -r k; do
-        [ -n "$k" ] && keys+=("$k")
-    done < <(m_list '.slots_memory_gib.values | keys_unsorted[]' slots_memory_gib values)
-    [ "${#keys[@]}" -gt 0 ] || die "manifest lists no slot options"
-    if [ "$NONINTERACTIVE" = 1 ] || [ "$ASSUME_YES" = 1 ]; then
-        CFG_SLOTS="$current"
-        return 0
-    fi
+    local current="$1" choice=""
+    CFG_SLOTS="$current"
+    if [ "$NONINTERACTIVE" = 1 ]; then return 0; fi
     require_tty
-    method="$(m_get '.slots_memory_gib.method' slots_memory_gib method)"
-    log ""
-    log "Concurrency slots (preallocated at boot; GPU-subtotal memory, measured):"
-    log "  method: $method"
-    for k in "${keys[@]}"; do
-        n=$((n + 1))
-        mark=""
-        [ "$k" = "$current" ] && mark=" (current)"
-        [ "$k" = "$DEF_SLOTS" ] && [ -z "$mark" ] && mark=" (default)"
-        printf '  %d) %s slots — ~%s GiB%s\n' "$n" "$k" \
-            "$(m_get ".slots_memory_gib.values[\"$k\"]" slots_memory_gib values "$k")" "$mark" >&"$TTY_WR"
-    done
     while :; do
-        printf 'Choice [Enter = %s]: ' "$current" >&"$TTY_WR"
-        # EOF (read fails) = Enter: keep the preselection.
-        IFS= read -r choice <&"$TTY_RD" || { CFG_SLOTS="$current"; return 0; }
-        [ -n "$choice" ] || { CFG_SLOTS="$current"; return 0; }
-        validate_slots "$choice"
-        CFG_SLOTS=$((10#$choice))
-        return 0
+        printf 'Concurrent sessions (1-64) [%s]: ' "$current" >&"$TTY_WR"
+        IFS= read -r choice <&"$TTY_RD" || return 0
+        [ -n "$choice" ] || return 0
+        if [[ "$choice" =~ ^[0-9]{1,2}$ ]] && (( 10#$choice >= 1 && 10#$choice <= 64 )); then
+            CFG_SLOTS=$((10#$choice))
+            return 0
+        fi
+        printf 'Enter a number from 1 to 64.\n' >&"$TTY_WR"
     done
 }
 # --- state / .env (de)serialisation --------------------------------------------------------
@@ -1284,10 +1262,10 @@ slot_memory_gib() {
 port_in_use() {
     local p="$1"
     if command -v ss >/dev/null 2>&1; then
-        ss -H -ltn 2>/dev/null | awk '{print $4}' | grep -Eq "[:.]$p\$" && return 0
+        ss -H -ltn 2>/dev/null | awk '{print $4}' | grep -E "[:.]$p\$" >/dev/null && return 0
     fi
     if command -v docker >/dev/null 2>&1; then
-        docker ps --format '{{.Ports}}' 2>/dev/null | grep -Eq "[:.]$p->" && return 0
+        docker ps --format '{{.Ports}}' 2>/dev/null | grep -E "[:.]$p->" >/dev/null && return 0
     fi
     return 1
 }
@@ -1295,6 +1273,37 @@ port_in_use() {
 container_owned_by() { # <name> -> compose project label of an existing container, rc 1 if none
     docker ps -a --format '{{.Names}}' 2>/dev/null | grep -qx "$1" || return 1
     docker inspect -f '{{index .Config.Labels "com.docker.compose.project"}}' "$1" 2>/dev/null || true
+}
+
+# Only reuse a busy port if our container actually publishes it.
+check_host_port() {
+    local owner reply
+    while :; do
+        if [[ "$CFG_PORT" =~ ^[0-9]{1,5}$ ]] && (( 10#$CFG_PORT >= 1 && 10#$CFG_PORT <= 65535 )); then
+            CFG_PORT=$((10#$CFG_PORT))
+            if ! port_in_use "$CFG_PORT"; then return 0; fi
+            owner="$(container_owned_by "$CFG_CONTAINER" || true)"
+            if [ -n "$owner" ] && [ "$owner" = "$CFG_PROJECT" ] &&
+                docker inspect -f '{{range $p, $bindings := .NetworkSettings.Ports}}{{range $bindings}}{{println .HostPort}}{{end}}{{end}}' "$CFG_CONTAINER" 2>/dev/null |
+                    grep -Fx "$CFG_PORT" >/dev/null; then
+                log "  port $CFG_PORT: published by this project's container (will be recreated)"
+                return 0
+            fi
+            if [ "$NONINTERACTIVE" = 1 ] || [ "$MODE" = check ] || [ "$DRY_RUN" = 1 ]; then
+                die "port $CFG_PORT is in use — choose another port with --port <number>"
+            fi
+            warn "port $CFG_PORT is in use"
+        else
+            if [ "$NONINTERACTIVE" = 1 ] || [ "$MODE" = check ] || [ "$DRY_RUN" = 1 ]; then
+                die "port must be an integer 1-65535"
+            fi
+            warn "enter a port from 1 to 65535"
+        fi
+        require_tty
+        printf 'Choose another HTTP port (1-65535): ' >&"$TTY_WR"
+        IFS= read -r reply <&"$TTY_RD" || die "no replacement port supplied — retry with --port <number>"
+        CFG_PORT="$reply"
+    done
 }
 
 preflight() {
@@ -1328,14 +1337,7 @@ preflight() {
     fi
     log "  disk: ${avail_gib} GiB free at $probe_dir (budget ${need_free_gib} GiB)"
     # Port / container name.
-    if port_in_use "$CFG_PORT"; then
-        owner="$(container_owned_by "$CFG_CONTAINER" || true)"
-        if [ -n "$owner" ] && [ "$owner" = "$CFG_PROJECT" ]; then
-            log "  port $CFG_PORT: published by this project's container (will be recreated)"
-        else
-            die "port $CFG_PORT is in use (remediation: --port <other> or stop the conflicting service)"
-        fi
-    fi
+    check_host_port
     if docker ps -a --format '{{.Names}}' 2>/dev/null | grep -qx "$CFG_CONTAINER"; then
         owner="$(container_owned_by "$CFG_CONTAINER" || true)"
         if [ -n "$owner" ] && [ "$owner" = "$CFG_PROJECT" ]; then
@@ -1491,6 +1493,10 @@ interactive_setup() {
     ask CFG_PROJECT "Compose project name" "$proj_def"
     ask CFG_ALIAS "API model alias" "$CFG_ALIAS"
     ask CFG_PORT "Host HTTP port" "$CFG_PORT"
+    if [ "$NONINTERACTIVE" = 0 ]; then
+        check_host_port
+        PORT_OPT="$CFG_PORT"
+    fi
     ask CFG_BIND "Host bind (0.0.0.0 = all interfaces; 127.0.0.1 = local only)" "$CFG_BIND"
     menu_slots "$CFG_SLOTS"
     menu_drafter "$CFG_VARIANT"
@@ -1781,6 +1787,7 @@ do_configure() {
         log "Reconfigure $CFG_DIR (Enter keeps the current value)"
         ask CFG_ALIAS "API model alias" "$CFG_ALIAS"
         ask CFG_PORT "Host HTTP port" "$CFG_PORT"
+        check_host_port
         ask CFG_BIND "Host bind" "$CFG_BIND"
         menu_slots "$CFG_SLOTS"
         menu_drafter "$cur_variant"

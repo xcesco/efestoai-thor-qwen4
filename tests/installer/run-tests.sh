@@ -304,6 +304,7 @@ case "$cmd" in
   inspect)
     fmt="${2:-}"; name="${3:-}"
     case "$fmt" in
+      *NetworkSettings.Ports*) cat "$M/ports_$name" 2>/dev/null || true ;;
       *Labels*) cat "$M/owner_$name" 2>/dev/null || printf 'unknown\n' ;;
       *) cat "$M/health.txt" 2>/dev/null || printf 'healthy\n' ;;
     esac
@@ -778,7 +779,31 @@ run_inst busyport --non-interactive -y
 expect_rc 1 "S8 busy port (foreign) rc=1"
 expect_grep "port 8000 is in use" "S8 busy port message"
 
+# Interactive install: keep stderr visible, retry until valid and persist the replacement.
+write_tty retryport $'\n\n\n\n\n8000\nbad\n0\n65536\n8001\n\n4\n\n\nY\n'
+INST_ENV="MOCK_PORT_BUSY=1 MOCK_PORT_BUSY_N=8000"
+run_inst retryport --port 8000
+expect_rc 0 "S8 interactive retry succeeds"
+expect_grep "WARNING: port 8000 is in use" "S8 stderr survives opening the tty"
+expect_grep "enter a port from 1 to 65535" "S8 invalid replacement rejected"
+expect_eq "8001" "$(st_get PORT)" "S8 state uses replacement"
+expect_eq "8001" "$(env_get EFESTOAI_PORT)" "S8 compose uses replacement"
+expect_eq "4" "$(st_get SLOTS)" "S8 sessions selected by count"
+if grep -q 'Choose another HTTP port' "$WORK/tty/retryport" &&
+    ! grep -Eq 'PICO_DFLASH2_DIR|method:|weights.cu' "$WORK/tty/retryport"; then
+    ok "S8 concise interactive prompts"
+else
+    bad "S8 concise interactive prompts"
+fi
+seed_ms otherport ps-a.txt "efestoai-qwen4"
+seed_ms otherport owner_efestoai-qwen4 "efestoai-qwen4"
+seed_ms otherport ports_efestoai-qwen4 "8123"
+INST_ENV="MOCK_PORT_BUSY=1 MOCK_PORT_BUSY_N=8000"
+run_inst otherport -y
+expect_rc 1 "S8 same project on another port cannot claim a busy port"
+
 # (b) port busy + owned by THIS project => proceed.
+seed_ms ownport ports_efestoai-qwen4 "8000"
 seed_ms ownport ps-a.txt "efestoai-qwen4"
 seed_ms ownport owner_efestoai-qwen4 "efestoai-qwen4"
 INST_ENV="MOCK_PORT_BUSY=1 MOCK_PORT_BUSY_N=8000"

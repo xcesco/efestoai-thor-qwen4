@@ -5,11 +5,15 @@ Tutte le modifiche significative a questo progetto sono documentate in questo fi
 ## [Unreleased] — milestone v1.2.2
 
 ### Fixed
+- L'installer interattivo mostra gli errori anche dopo l'apertura del
+  terminale e chiede una nuova porta HTTP se quella scelta è occupata.
 - Ripristinata l'installazione della stabile 1.2.1 allineando il checksum
   del manifest. Aggiunti i target Make per la promozione delle immagini
   ARM64 verificate e il controllo dei checksum dell'installer e di Compose.
 
 ### Changed
+- L'installer chiede direttamente il numero di sessioni simultanee e
+  mostra solo nome e stato di ciascuna variante DFlash2.
 - **Dashboard: memoria unificata, memoria CUDA e allocazioni di Pico
   (issue #37)** (branch `issue-37-dashboard-memory`, pin
   `issue37-38/dashboard` @ `0ce02c4`, immagini dev locali `dev-37`/`dev-38`,
