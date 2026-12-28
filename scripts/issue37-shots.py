@@ -104,6 +104,13 @@ def main():
         shoot("hero-desktop", 1440, 900, args.base + "/", drawn)
         shoot("hw-desktop", 1440, 900, args.base + "/#tab=hw",
               "return document.querySelector('#p-hw .cells') != null")
+        # the engine-memory analytics block sits below the fold on desktop
+        eng_scroll = ("(() => { const h = [...document.querySelectorAll('#p-hw *')]"
+                      ".filter(e => e.textContent.length < 60"
+                      " && /Inference Engine/i.test(e.textContent))[0];"
+                      " if (h) h.scrollIntoView({block:'start'}); return 1 })()")
+        shoot("hw-desktop-engine", 1440, 900, args.base + "/#tab=hw",
+              "return document.querySelector('#p-hw .cells') != null", eng_scroll)
         shoot("hero-mobile", 412, 915, args.base + "/", drawn)
         shoot("hw-mobile", 412, 915, args.base + "/#tab=hw",
               "return document.querySelector('#p-hw .cells') != null", to_panel)
