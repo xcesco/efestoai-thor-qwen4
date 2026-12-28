@@ -93,7 +93,7 @@ cand_down() {
 }
 
 scrape() { # scrape <outfile>
-    curl -fsS -m 20 "$BASE/metrics" >"$1" 2>/dev/null || echo "# scrape failed" >"$1"
+    curl -fsS -m 20 -H "Authorization: Bearer $KEY" "$BASE/metrics" >"$1" 2>/dev/null || echo "# scrape failed" >"$1"
 }
 
 acceptance_gauges() { # acceptance_gauges <infile>
