@@ -12,100 +12,94 @@
   <b>English</b> · <a href="README.it.md">Italiano</a>
 </p>
 
-EfestoAI runs **Qwen4-35B-A3B NVFP4** with **DFlash2 Agentic FP8** on
-NVIDIA Jetson AGX Thor T5000. It uses [Pico Thor](https://github.com/tu95/pico-thor)
-in Docker and supports 256K contexts, image input, and OpenAI and Anthropic APIs.
+EfestoAI runs **Qwen4-35B-A3B NVFP4** in Docker on **NVIDIA Jetson AGX Thor T5000**
+with [Pico Thor](https://github.com/tu95/pico-thor) and **DFlash2 Agentic FP8**.
+It serves OpenAI and Anthropic API requests locally, with image input,
+tool calling, streaming and 256K tokens of context per session.
 
-With one request at a time, **EfestoAI 1.2.1 completed a summary in
-1.535 s versus 2.795 s** for the [NVIDIA Jetson AI Lab vLLM recipe](https://www.jetson-ai-lab.com/models/qwen4-35b-a3b/).
-On the writing task it delivered **128.5 versus 78.2 tokens/s**.
-The Docker image is a **366 MiB** download, excluding model weights.
+We compared response times on Thor with the
+[NVIDIA Jetson AI Lab vLLM recipe](https://www.jetson-ai-lab.com/models/qwen4-35b-a3b/). In the single-request SPEED-Bench writing
+test, EfestoAI 1.2.1 finished in **2.025 seconds** versus **3.252** for vLLM.
+vLLM returned the first token sooner.
 
-**Release:** [1.2.1](https://github.com/xcesco/efestoai-thor-qwen4/releases/tag/1.2.1) ·
-**Engine:** Pico Thor v0.14.0 + 20-SM campaign patches ·
-**Image:** [`xcesco/efestoai-thor-qwen4:1.2.1`](https://hub.docker.com/r/xcesco/efestoai-thor-qwen4/tags) ·
-**Platform:** `linux/arm64`, CUDA 13.5.1
+[Quick install](#quick-install) · [API and Claude Code](#api-and-claude-code) · [Build from source](#build-from-source) · [Release 1.2.1](https://github.com/xcesco/efestoai-thor-qwen4/releases/tag/1.2.1)
 
-## Performance vs. the NVIDIA recipe
+## Performance on Thor T5000
 
-EfestoAI delivered higher throughput in **8 of 9 tests**, including every
-SPEED-Bench writing and summarization test. The table shows results with
-one request at a time, including time to first token.
+EfestoAI generated more tokens per second in **8 of 9 tests**. We used 8 slots for EfestoAI (4 by default) and up to 4 active sequences for vLLM.
+The table shows one request at a time, including time to first token.
 
-| Test | EfestoAI (tok/s) | vLLM (tok/s) | Change | End-to-end time EfestoAI / vLLM |
+| Test | EfestoAI (tok/s) | vLLM (tok/s) | Change | Seconds (EfestoAI / vLLM) |
 |---|---:|---:|---:|---:|
-| Writing | **128.5** | 78.2 | **+64.3%** | 2.025 / 3.252 s |
-| Summarization | **145.0** | 85.8 | **+69.1%** | 1.535 / 2.795 s |
-| Synthetic | **116.6** | 83.8 | **+39.2%** | 0.994 / 1.570 s |
+| Writing | **128.5** | 78.2 | **+64.3%** | 2.025 / 3.252 |
+| Summarization | **145.0** | 85.8 | **+69.1%** | 1.535 / 2.795 |
+| Synthetic | **116.6** | 83.8 | **+39.2%** | 0.994 / 1.570 |
 
 ![Aggregate throughput at 1, 4 and 8 concurrent requests. With 8 requests EfestoAI delivers 366.1 vs. 218.2 tok/s on summarization. It trails by 9.5% in the synthetic test with 4 requests.](docs/assets/throughput-1.2.1.en.svg)
 
-C1, C4 and C8 mean 1, 4 and 8 concurrent requests. The chart shows **total**
-output tokens per second. Values are medians of three runs after warmup on
-the same T5000 at 120 W. The project measured both configurations in separate
-sessions, with 8 slots for EfestoAI and up to 4 active sequences for vLLM.
+The chart shows total throughput across 1, 4 and 8 concurrent requests (C1, C4, C8).
+EfestoAI reached **366.1 tok/s** across eight summarization requests.
+It trailed vLLM by 9.5% in the four-request synthetic test. vLLM also finished
+short answers faster when long prompts were already cached.
 
-**When is vLLM faster?** It returned the first token sooner in all three
-single-request tests. It also won the C4 synthetic test (EfestoAI −9.5%)
-and produced short answers faster on long, cached prompts. EfestoAI’s
-C1 synthetic results ranged from 83.6 to 116.8 tok/s.
+<details>
+<summary>How we measured performance</summary>
 
-[Full comparison and methodology](reports/efestoai-1.2.1-vs-official-recipe/REPORT.en.md) ·
-[Single-slot tests](reports/pico-v0.14.0/release-notes-1.2.1.md) ·
-[Previous releases](docs/benchmark-history.en.md)
+We ran each configuration separately on the same T5000 at 120 W. Values are
+medians of three runs after warmup. EfestoAI ranged from 83.6 to 116.8 tok/s
+in the C1 synthetic test.
 
-## Disk and memory requirements
+[Protocol](benchmarks/protocol/README.en.md) · [Workloads](benchmarks/workloads/README.en.md) · [Single-slot tests](reports/pico-v0.14.0/release-notes-1.2.1.md)
+
+</details>
+
+[Full comparison with the NVIDIA recipe](reports/efestoai-1.2.1-vs-official-recipe/REPORT.en.md) · [Previous releases](docs/benchmark-history.en.md)
+
+## Disk and memory
+
+Allow **53 GiB of free disk space** for installation. The installer downloads model weights separately from the Docker image.
 
 | Resource | Footprint |
 |---|---:|
-| [Docker image 1.2.1](benchmarks/results/measure-121/measure.txt) | **366 MiB** compressed · **0.58 GiB** extracted · **1.01 GB** disk usage reported by Docker |
-| [Model weights on disk](install-manifest.json) | 44.56 GiB · allow **53 GiB free** for installation |
-| Engine unified memory · [4 slots](reports/issue37/evidence/memcheck-load.txt) (default) | **47.42 GiB** |
-| Engine unified memory · [8 slots](reports/issue37/evidence/memcheck-8slot-load.txt) | **68.51 GiB** |
+| [Docker image](benchmarks/results/measure-121/measure.txt) | **366 MiB** download · 0.58 GiB extracted |
+| [Model weights on disk](install-manifest.json) | 44.56 GiB |
+| Engine RAM with [4 slots](reports/issue37/evidence/memcheck-load.txt) (default) | **47.42 GiB** |
+| Engine RAM with [8 slots](reports/issue37/evidence/memcheck-8slot-load.txt) | **68.51 GiB** |
 
-Engine allocations were measured on an [instrumented development build](https://github.com/xcesco/efestoai-thor-qwen4/issues/37)
-and include weights, KV cache, slot state and workspace. Moving from 4 to
-8 slots used about **21 GiB more**.
-
-## Features
-
-- Native image input, up to 262,144 tokens per session, configurable 1/2/4/8 sessions.
-- OpenAI-compatible Chat Completions and native Anthropic Messages, streaming and tool calling.
-- DFlash2 speculative decoding and rank-2 abliteration enabled by default.
-- Web monitoring console and authenticated API.
-- The default C04 profile statically links cuBLAS and cuBLASLt pruned for
-  SM110 and SM110a. For dynamic linking, use the build arguments
-  `LINK_MODE=dynamic`, `PRUNE_CUBLAS=none` and `PRUNE_LT=none`.
+Each slot supports one concurrent session with a 256K context. We measured
+engine memory allocations using an [instrumented development build](https://github.com/xcesco/efestoai-thor-qwen4/issues/37).
 
 ## Quick install
 
-**Requirements:** Jetson AGX Thor T5000 with GPU-enabled Docker, Docker Compose
-v2, `curl`, `openssl`, `sha256sum`, `flock`, `awk`, `sed`, and either
-`jq` or Python 3; access to GitHub, Docker Hub and Hugging Face; at least
-**53 GiB free disk space** and sufficient unified memory.
+Thor needs GPU-enabled Docker, Compose v2 and access to GitHub, Docker Hub
+and Hugging Face. The [installer](install.sh) uses `curl`, `openssl`,
+`sha256sum`, `flock`, `awk`, `sed` and either `jq` or Python 3.
 
-From the directory where you want to install:
+**Network access.** The installer defaults to `0.0.0.0:8000`. Restrict access
+to a trusted LAN because health and metrics endpoints are public.
+For local use only, enter `127.0.0.1` at the host bind prompt.
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/xcesco/efestoai-thor-qwen4/main/install.sh | bash
 ```
 
-You can [inspect the installer](install.sh) before running it. It pulls the
-digest-pinned stable image, downloads and verifies the checkpoints, generates
-private configuration and an API key, starts the service and runs smoke tests.
-No local build is required. Allow several minutes for initial startup and
-ensure the GPU/port is not occupied by another inference service.
+The installer offers to create `efestoai-thor-qwen4` in the current directory.
+If the port is busy, it asks for another one. It downloads and verifies the
+models, starts the service and tests the APIs.
 
-Open a terminal in the installation directory and check the service.
-If you chose a different port, replace `8000` with that port.
+**Open the installation directory** before running the remaining commands.
+If you chose a different port, replace `8000` throughout the examples.
 
 ```bash
 docker compose ps
 curl -fsS http://127.0.0.1:8000/health
 ```
 
-**Web console:** [http://127.0.0.1:8000/](http://127.0.0.1:8000/) on Thor,
-or `http://<Thor-LAN-IP>:8000/` from a trusted LAN device.
+Check that the container is `healthy` and `/health` returns `OK`.
+If startup fails, run `docker compose logs --tail 50`.
+
+<details>
+<summary>Default settings and model precision</summary>
 
 | Installer setting | Default |
 |---|---|
@@ -122,53 +116,19 @@ or `http://<Thor-LAN-IP>:8000/` from a trusted LAN device.
 
 [Component precision and configuration checks](docs/precision.en.md)
 
-The API key is in `secrets/api-key` (mode 0600). Never commit or share it.
-The installer binds to all IPv4 interfaces; restrict access to a trusted LAN
-using a firewall. Liveness and metrics are unauthenticated. Do not expose
-the service directly to the Internet. Use `--bind 127.0.0.1` for localhost only.
+</details>
 
-### Retrieve your API key
+## API and Claude Code
 
-Run the following command from the installation directory.
-
-```bash
-cat secrets/api-key
-```
-
-The key is not in `.env`; inside the container it is mounted at `/run/secrets/api-key`. Newly generated keys are shown once on the interactive terminal after success; updates preserve existing keys. Never share the key.
-
-
-### Update and configure
-
-From the original parent directory (or specify `--dir /path/to/installation`):
-
-```bash
-# Update to the current stable release
-curl -fsSL https://raw.githubusercontent.com/xcesco/efestoai-thor-qwen4/main/install.sh | bash -s -- --update
-
-# Change settings interactively
-curl -fsSL https://raw.githubusercontent.com/xcesco/efestoai-thor-qwen4/main/install.sh | bash -s -- --configure
-
-# All options, including --check, --dry-run, --bind, --port and --slots
-curl -fsSL https://raw.githubusercontent.com/xcesco/efestoai-thor-qwen4/main/install.sh | bash -s -- --help
-```
-
-Updates and reconfiguration preserve unchanged model files, existing keys and
-bind settings and roll back on startup or smoke-test failure. Use
-`docker compose logs -f`, `docker compose down` or `docker compose up -d`
-from the installation directory to manage the service.
-See [installer design and validation (Italian)](reports/one-command-installer/REPORT.md).
-
-## API usage
-
-On Thor, from the installer-managed installation directory, load your
-private key without printing it:
+The installer displays a newly generated key once. To view it again, run
+`cat secrets/api-key`. Keep it private. To test the APIs on Thor, load the
+key in your current shell without printing it.
 
 ```bash
 export PICO_API_KEY="$(cat secrets/api-key)"
 ```
 
-For remote clients use Thor's LAN IP and configure the key securely.
+The examples use the default model alias `qwen4`. From another computer on your LAN, replace `127.0.0.1` with Thor’s address.
 
 ### OpenAI-compatible Chat Completions
 
@@ -176,7 +136,7 @@ For remote clients use Thor's LAN IP and configure the key securely.
 curl -fsS http://127.0.0.1:8000/v1/chat/completions \
   -H "Authorization: Bearer $PICO_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{"model":"qwen4","messages":[{"role":"user","content":"Hello"}],"max_tokens":128}'
+  -d '{"model":"qwen4","messages":[{"role":"user","content":"Say hello."}],"max_tokens":128}'
 ```
 
 ### Anthropic Messages
@@ -195,13 +155,11 @@ export ANTHROPIC_BASE_URL=http://127.0.0.1:8000/
 export ANTHROPIC_AUTH_TOKEN="$PICO_API_KEY"
 ```
 
-Up to 32 images per request are supported; video can be submitted as frames.
-Native video decoding and audio input are not supported.
+Send up to 32 images per request. For video, extract frames first. The engine does not accept video or audio files directly.
 
 ## Web console
 
-The built-in console shows live throughput, cache hit rate, memory, temperature
-and per-slot context usage.
+Open [the console on Thor](http://127.0.0.1:8000/) or `http://<Thor-IP>:8000/` on the LAN to monitor throughput, memory, cache hits and context usage per session.
 
 <p align="center">
   <img src="docs/assets/efestoai-web-console.webp" alt="Pico Thor web console showing the Qwen4 service on Thor, eight configured slots with one active, decode throughput and cache statistics" width="560" />
@@ -209,10 +167,25 @@ and per-slot context usage.
 
 *Example console with 8 slots, one active. The installer defaults to 4 slots.*
 
-## Setup from source
+## Updates and configuration
 
-For development or local builds, install Git and Make in addition to the
-Quick Install requirements.
+From the installation directory, run the command you need.
+
+```bash
+# Update to the latest stable release
+curl -fsSL https://raw.githubusercontent.com/xcesco/efestoai-thor-qwen4/main/install.sh | bash -s -- --dir "$PWD" --update
+```
+
+```bash
+# Change the port, session count or drafter
+curl -fsSL https://raw.githubusercontent.com/xcesco/efestoai-thor-qwen4/main/install.sh | bash -s -- --dir "$PWD" --configure
+```
+
+Updates keep the API key and reuse unchanged model files. Stop and restart the service with `docker compose down` and `docker compose up -d`.
+
+## Build from source
+
+To work on the engine, install Git and Make as well. The `main` branch may include changes made since the stable release.
 
 ```bash
 git clone --recurse-submodules https://github.com/xcesco/efestoai-thor-qwen4.git
@@ -225,50 +198,53 @@ make models
 make models-check
 ```
 
-Review `.env` and configure a private random `PICO_API_KEY` (generate one
-with `openssl rand -hex 32`). `PICO_MAX_SLOTS=4` is the default.
-Set `PICO_MAX_SLOTS=8` in `.env` for 8 concurrent sessions. Source Compose defaults to localhost; set
-`EFESTOAI_BIND=0.0.0.0` and a strong key deliberately if LAN access is needed.
+Generate a key with `openssl rand -hex 32` and set `PICO_API_KEY` in `.env`.
+The source build listens on localhost by default. For LAN access, also set
+`EFESTOAI_BIND=0.0.0.0`.
 
-Two build notes: Compose resolves `image:` as `EFESTOAI_IMAGE` →
-`PICO_IMAGE` → `efestoai-thor-qwen4:1.2.1`, so with a `.env` pinning
-`PICO_IMAGE`, `make build` tags the freshly built image with that value —
-tag a new release explicitly (`docker tag <image-id>
-efestoai-thor-qwen4:<release>`). And changing the *value* of a Dockerfile
-ARG (e.g. `LINK_MODE`) invalidates the builder cache downstream: expect a
-full engine recompile.
+> **Warning** — `make up` stops the legacy vLLM container `qwen4` if it is running.
+> Check that the port is free and enough memory is available.
 
 ```bash
 make up
 make logs
 ```
 
-Only run `make up` when you intend to change the running service: its GPU
-mutex stops a legacy vLLM container named `qwen4`. Do not run both
-deployments on the same port or with insufficient GPU memory.
-Use `make down` to stop, and `make test-ci`, `make test-engine`,
-`make test-api`, `make test-security` and `make help` for testing.
-See [.env.example](.env.example), [source Compose](docker-compose.yml)
-and [deployment Compose](deploy/docker-compose.yml) for configuration.
+Use `make down` to stop the service and `make help` to list the tests.
+
+<details>
+<summary>Build options and Compose files</summary>
+
+The default build statically links cuBLAS and cuBLASLt and keeps only SM110 and SM110a code. For dynamic linking, set `LINK_MODE=dynamic`, `PRUNE_CUBLAS=none` and `PRUNE_LT=none`. Changing these arguments can trigger a full engine rebuild.
+
+[Configuration](.env.example) · [Source Compose](docker-compose.yml) · [Installer Compose](deploy/docker-compose.yml)
+
+</details>
 
 ## Models
 
 - [RadixArk/Qwen4-35B-A3B-NVFP4](https://huggingface.co/RadixArk/Qwen4-35B-A3B-NVFP4) — base model.
 - [dari-ai/Qwen4-35B-A3B-DFlash2-Agent](https://huggingface.co/dari-ai/Qwen4-35B-A3B-DFlash2-Agent) — default drafter (FP8).
-- [Rank-2 abliteration asset](https://github.com/tu95/pico-thor/releases/download/v0.14.0/qwen4-abliteration_edit.safetensors) — no LoRA required; ~416 KiB GPU memory; `PICO_QWEN4_SUBSPACE=off` disables it.
+- [Rank-2 abliteration asset](https://github.com/tu95/pico-thor/releases/download/v0.14.0/qwen4-abliteration_edit.safetensors) — disable with `PICO_QWEN4_SUBSPACE=off`.
 
-Model files are downloaded separately from the Docker image; pinned revisions,
+Model files are downloaded separately from the Docker image. Pinned revisions,
 checksums and alternate experimental drafters are in [install-manifest.json](install-manifest.json).
 
 ## Documentation
 
-- [Benchmark protocol](benchmarks/protocol/README.en.md) · [Workloads](benchmarks/workloads/README.en.md)
 - [Release 1.2.1 notes](reports/pico-v0.14.0/release-notes-1.2.1.md) · [Changelog](CHANGELOG.md) · [Roadmap](ROADMAP.md)
+- [Installer](install.sh) · [Docker image](https://hub.docker.com/r/xcesco/efestoai-thor-qwen4/tags)
+
+<details>
+<summary>Technical archive and GitHub workflow</summary>
+
 - [GitHub agentic workflow (Italian)](docs/github-workflow.md) · [Italian documentation and technical archive](README.it.md)
+
+</details>
 
 ## License and acknowledgments
 
-Based on [Pico Thor](https://github.com/tu95/pico-thor); its license and
+Based on [Pico Thor](https://github.com/tu95/pico-thor). Its license and
 third-party notices are preserved in the [upstream submodule](upstream/pico-thor-qwen4).
 Checkpoints are subject to their own Hugging Face licenses.
 Jetson-specific patches, when needed, are kept in [patches/jetson-thor](patches/jetson-thor).
