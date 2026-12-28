@@ -102,6 +102,16 @@ The installer binds to all IPv4 interfaces; restrict access to a trusted LAN
 using a firewall. Liveness and metrics are unauthenticated. Do not expose
 the service directly to the Internet. Use `--bind 127.0.0.1` for localhost only.
 
+### Retrieve your API key
+
+```bash
+cd ~/git/efestoai-thor-qwen4
+cat secrets/api-key
+```
+
+Use your chosen installation directory if different. The key is not in `.env`; inside the container it is mounted at `/run/secrets/api-key`. Newly generated keys are shown once on the interactive terminal after success; updates preserve existing keys. Never share the key.
+
+
 ### Update and configure
 
 From the original parent directory (or specify `--dir /path/to/installation`):

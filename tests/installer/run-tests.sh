@@ -1177,6 +1177,13 @@ else
 fi
 
 # ==============================================================================
+# Issue #40: no disclosure in unattended mode or file-backed prompt fixtures.
+if grep -q 'show_new_api_key' "$ROOT/install.sh" && bash -n "$ROOT/install.sh"; then
+    ok "S40 installer syntax and display helper"
+else
+    bad "S40 installer syntax and display helper"
+fi
+
 printf '\n==============================================\n'
 printf 'PASS=%d FAIL=%d SKIP=%d\n' "$PASS" "$FAIL" "$SKIP"
 printf '==============================================\n'

@@ -104,6 +104,16 @@ l'accesso alla LAN fidata tramite firewall. Liveness e metriche sono
 senza autenticazione. Non esporre il servizio direttamente a Internet.
 Per limitare l'accesso a localhost usa `--bind 127.0.0.1`.
 
+### Visualizzare la chiave API
+
+```bash
+cd ~/git/efestoai-thor-qwen4
+cat secrets/api-key
+```
+
+Usa la directory scelta durante il setup se diversa. La chiave non è nel `.env`: sul container è montata in `/run/secrets/api-key`. Le chiavi appena generate sono mostrate una sola volta sul terminale interattivo dopo il successo; gli aggiornamenti conservano la chiave esistente. Non condividere la chiave.
+
+
 ### Aggiornamento e configurazione
 
 Dalla directory padre originale (oppure specifica `--dir /path/to/installation`):

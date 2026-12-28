@@ -29,10 +29,9 @@
 #   EFESTOAI_HF_BASE       HF base URL (default https://huggingface.co)
 #   EFESTOAI_HEALTH_WAIT   health-wait deadline in seconds (override)
 #
-# The API token never appears in stdout, logs or argv: it is read from a tty
-# (not echoed), a file or stdin, generated with `openssl rand -hex 32`, and
-# only ever written into the 0600 .env (the smoke-test curl passes it via a
-# 0600 curl-config file, never on the command line).
+# The API token is stored in secrets/api-key (0600), never in stdout, logs or argv.
+# Newly generated tokens are shown once on the interactive terminal after success.
+# Smoke tests use a private curl-config file.
 set -euo pipefail
 
 SCRIPT_VERSION="1.1.0"
@@ -178,7 +177,8 @@ Options (non-secret parameters; the token is NOT an option — see below):
 
 Token: generated automatically (openssl rand -hex 32) when absent; read from
 a tty (not echoed), --api-key-file or --api-key-stdin otherwise. Never
-printed, logged or passed in argv; .env is written 0600. A non-loopback bind
+logged or passed in argv; stored in secrets/api-key (0600). Newly generated
+keys are shown once on the interactive terminal after success. A non-loopback bind
 without a token is refused.
 
 Exit codes: 0 ok / no-op; 1 failure (message + remediation on stderr);
@@ -1243,6 +1243,7 @@ summary() {
     log "config:         $CFG_DIR/.env (0600; API token $token_note)"
     # T02 (issue #24): the token lives in the private key file, not the .env.
     log "api key:        $(key_file_path) (0600; hot-rotatable — atomic rename, no restart)"
+    log "retrieve key:   cat $(printf '%q' "$(key_file_path)")"
     if has_subspace_asset; then
         log "abliteration:   rank-2 subspace (auto-detect; PICO_QWEN4_SUBSPACE=off = standard mode)"
     fi
@@ -1886,6 +1887,20 @@ run_dry_plan() {
     summary
 }
 
+# Show only a new credential, directly to a real terminal, after success.
+show_new_api_key() {
+    [ "$NONINTERACTIVE" = 0 ] && [ "$ASSUME_YES" = 0 ] && [ "$DRY_RUN" = 0 ] || return 0
+    case "$CFG_TOKEN_SOURCE" in
+        generated|"generated (rotated)") ;;
+        *) return 0 ;;
+    esac
+    [ -n "$CFG_TOKEN" ] || return 0
+    open_tty || return 0
+    [ -t "$TTY_WR" ] || return 0
+    printf '\nAPI key (shown once; keep private): %s\nRetrieve later: cat %q\n' "$CFG_TOKEN" "$(key_file_path)" >&"$TTY_WR" || true
+    CFG_TOKEN_SOURCE="displayed"
+}
+
 # --- main ---------------------------------------------------------------------------------------------
 main() {
     parse_args "$@"
@@ -1918,6 +1933,7 @@ main() {
         configure) do_configure ;;
         *) do_install ;;
     esac
+    show_new_api_key
 }
 
 main "$@"
