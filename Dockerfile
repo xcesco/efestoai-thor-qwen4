@@ -58,9 +58,10 @@ ARG PRUNE_LT
 # Since 1.2.0 the pin is the Epic #30 campaign branch (upstream v0.14.0 =
 # 5a127b9 plus the four campaign patches through 638188b); since issue #37
 # the pin is issue37-38/dashboard, stacked on 638188b with the unified-memory
-# telemetry; the OCI metadata labels below carry it. Kept in sync with
-# scripts/verify-pins.sh.
-ARG PICO_REF=issue37-38/dashboard
+# telemetry; since issue #38 the pin is issue38-precision, stacked on the #37
+# branch with the per-component precision telemetry. The OCI metadata labels
+# below carry it. Kept in sync with scripts/verify-pins.sh.
+ARG PICO_REF=issue38-precision
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
         git ca-certificates patch \
@@ -214,8 +215,8 @@ ENV LD_LIBRARY_PATH=/usr/local/cuda/lib64 \
 # checkout (BUILD_SHA) via docker-compose build args. Inspect with:
 #   docker image inspect efestoai-thor-qwen4:runtime \
 #     --format '{{json .Config.Labels}}'
-ARG PICO_REF=issue37-38/dashboard
-ARG PICO_SHA=0ce02c4ff8abcdb34c06be80848e3a2f4275f454
+ARG PICO_REF=issue38-precision
+ARG PICO_SHA=0fb6fe566616eba312f57c964c678b47ec4ba85a
 ARG BUILD_SHA=unknown
 ARG IMAGE_VERSION=1.2.1
 LABEL org.opencontainers.image.title="efestoai-thor-qwen4" \

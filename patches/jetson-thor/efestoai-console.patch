@@ -24,7 +24,7 @@
  // chart is redrawn on every poll, so the pointer's position is kept on the container and the overlay is put back after each draw.
 @@ -752,7 +754,7 @@
        [esc(BTI18N.t('gpu.slots')), esc(slotsStr)],
-       [esc(BTI18N.t('gpu.precision')), esc(prec)],
+       [esc(BTI18N.t('gpu.precision')), `<span class="wrap">${prec}</span>`],
        [esc(BTI18N.t('hardware.uptime')), esc(uptime())],
 -      eng.version ? [esc(eng.name || "pico-thor"), `${esc(eng.version)}${eng.commit ? ` <span class="u">${esc(eng.commit)}</span>` : ""}`] : null,
 +      (efestoaiRelease() || eng.version) ? [esc(eng.name || "efestoai-thor-qwen4"), `${esc(efestoaiRelease() || eng.version)}${eng.version ? ` <span class="u">${efestoaiRelease() ? "engine " : ""}${esc(eng.version)}${eng.commit ? ` ${esc(eng.commit)}` : ""}</span>` : ""}`] : null,
@@ -33,7 +33,7 @@
        + charts
 @@ -777,7 +779,7 @@
      [esc(BTI18N.t('gpu.slots')), esc(slotsStr)],
-     eng.interconnect ? ["Ring", esc(eng.interconnect)] : [esc(BTI18N.t('gpu.precision')), esc(prec)],
+     eng.interconnect ? ["Ring", esc(eng.interconnect)] : [esc(BTI18N.t('gpu.precision')), `<span class="wrap">${prec}</span>`],
      [esc(BTI18N.t('hardware.uptime')), esc(uptime())],
 -    eng.version ? [esc(eng.name || "pico-thor"), `${esc(eng.version)}${eng.commit ? ` <span class="u">${esc(eng.commit)}</span>` : ""}`] : null,
 +    (efestoaiRelease() || eng.version) ? [esc(eng.name || "efestoai-thor-qwen4"), `${esc(efestoaiRelease() || eng.version)}${eng.version ? ` <span class="u">${efestoaiRelease() ? "engine " : ""}${esc(eng.version)}${eng.commit ? ` ${esc(eng.commit)}` : ""}</span>` : ""}`] : null,

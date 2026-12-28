@@ -1,0 +1,1 @@
+{'model': 'Qwen4-35B-A3B-NVFP4', 'moe': 'nvfp4', 'dense': 'fp8', 'kv': 'bf16', 'drafter_name': 'Qwen4-35B-A3B-DFlash2-Agent', 'drafter': 'fp8', 'vision': 'bf16'}
