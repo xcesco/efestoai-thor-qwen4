@@ -2,6 +2,26 @@
 
 Tutte le modifiche significative a questo progetto sono documentate in questo file.
 
+## [Unreleased] — milestone v1.2.2
+
+### Changed
+- **Dashboard: memoria unificata, memoria CUDA e allocazioni di Pico
+  (issue #37)** (branch `issue-37-dashboard-memory`, pin
+  `issue37-38/dashboard` @ `845c804`, immagini dev locali `dev-37`/`dev-38`,
+  nessuna pubblicazione): due nuove sezioni nella tab Hardware — *Unified
+  Memory — System* (Total/Used/Available/Free/Buffers-Cache/Swap da
+  `/proc/meminfo`, coerente con `free`) e *Inference Engine — Memory*
+  (pesi per componente con breakdown MoE/Dense+Embedding/DFlash2/Vision,
+  KV arena allocata e occupata — quest'ultima stimata su occupazione del
+  contesto, slot state, workspace, totale motore, CUDA used/free, OS &
+  altri processi, età del campione CUDA). La costante 18200 MiB non è più
+  presentata come misura: pesi, arena KV, slot state e workspace sono somme
+  esatte di `cudaMalloc`; il residuo della GPU unificata è etichettato OS +
+  altri processi, mai attribuito al workspace del motore. Nessuna sync CUDA
+  aggiuntiva nel percorso critico (il campione `cudaMemGetInfo` resta
+  idle-only, con età esposta in UI). Payload API retrocompatibile (campi
+  additivi + fallback).
+
 ## [1.0.0] — 2026-12-23
 
 ### Released
