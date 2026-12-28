@@ -1,0 +1,6 @@
+prod rep1 comp=300 wall_ms=2997 tok_s=100.1
+dev rep1 comp=300 wall_ms=2569 tok_s=116.8
+prod rep2 comp=300 wall_ms=2471 tok_s=121.4
+dev rep2 comp=300 wall_ms=2613 tok_s=114.8
+prod rep3 comp=300 wall_ms=2629 tok_s=114.1
+dev rep3 comp=300 wall_ms=2494 tok_s=120.3
