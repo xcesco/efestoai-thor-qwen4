@@ -66,9 +66,7 @@ su contesti lunghi già in cache. Il sintetico C1 è variabile, da 83,6 a
 
 Le misure del motore provengono dalla [build di sviluppo strumentata](https://github.com/xcesco/efestoai-thor-qwen4/issues/37)
 e includono pesi, cache KV, stato degli slot e memoria di lavoro. Passare da
-4 a 8 slot richiede circa **21 GiB in più**. Nel benchmark della stabile 1.2.1
-a 8 slot, `tegrastats` ha registrato un picco di **82,5 GiB sull’intero Thor**
-(67%), inclusi sistema operativo e altri servizi.
+4 a 8 slot richiede circa **21 GiB in più**.
 
 ## Funzionalità
 

@@ -65,9 +65,7 @@ C1 synthetic results ranged from 83.6 to 116.8 tok/s.
 
 Engine allocations were measured on an [instrumented development build](https://github.com/xcesco/efestoai-thor-qwen4/issues/37)
 and include weights, KV cache, slot state and workspace. Moving from 4 to
-8 slots used about **21 GiB more**. During the 8-slot benchmark of stable
-release 1.2.1, `tegrastats` recorded a **system-wide peak of 82.5 GiB**
-(67%), including the OS and other services.
+8 slots used about **21 GiB more**.
 
 ## Features
 
