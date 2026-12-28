@@ -37,9 +37,10 @@ from pathlib import Path
 
 REPOS = Path(__file__).resolve().parent.parent
 PROFILES = ["A", "B", "C"]
-COMPARISONS = [("B", "A", "B-A (rimozione pruning)"),
-               ("C", "B", "C-B (link dinamico)"),
-               ("C", "A", "C-A (effetto complessivo)")]
+# (baseline, candidate, label): delta% = (candidate - baseline) / baseline
+COMPARISONS = [("A", "B", "B-A (rimozione pruning)"),
+               ("B", "C", "C-B (link dinamico)"),
+               ("A", "C", "C-A (effetto complessivo)")]
 METRICS = ["output_tok_s", "ttft_s_p50", "tpot_s_p50", "e2e_s_p50"]
 
 
@@ -137,20 +138,14 @@ def verdict(med: float | None, lo: float | None, hi: float | None,
 
 def paired_stats(units: dict, thr: float) -> list[dict]:
     rows = []
-    seen = set()
-    for (prof2, suite, subset, conc, phase) in units:
-        if prof2 == "A":
-            continue
-        for p1, p2, label in COMPARISONS:
-            if p2 != prof2:
-                continue
+    shapes = sorted({(suite, subset, conc, phase)
+                     for (prof, suite, subset, conc, phase) in units})
+    for p1, p2, label in COMPARISONS:
+        for (suite, subset, conc, phase) in shapes:
             k1 = (p1, suite, subset, conc, phase)
-            k2 = (prof2, suite, subset, conc, phase)
+            k2 = (p2, suite, subset, conc, phase)
             if k1 not in units or k2 not in units:
                 continue
-            if (suite, subset, conc, phase, label) in seen:
-                continue
-            seen.add((suite, subset, conc, phase, label))
             m1, m2 = units[k1], units[k2]
             for m in METRICS:
                 common = sorted(set(m1[m]) & set(m2[m]))

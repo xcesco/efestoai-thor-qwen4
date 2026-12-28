@@ -1,0 +1,181 @@
+suite,subset,concurrency,phase,comparison,metric,n_pairs,median_paired_pct,mean_paired_pct,ci95_lo,ci95_hi,verdict
+longctx,131072,1,probe-1,B-A (rimozione pruning),output_tok_s,10,-0.07968889585089327,-0.0406514348968071,-0.35304802358802,0.2717451537944058,entro la rilevanza pratica
+longctx,131072,1,probe-1,B-A (rimozione pruning),ttft_s_p50,10,0.09198554851231923,0.04686856805203672,-0.27163479535211493,0.36537193145618835,entro la rilevanza pratica
+longctx,131072,1,probe-1,B-A (rimozione pruning),tpot_s_p50,10,0.0,0.20377073906485718,-0.485416186474558,0.8929576646042724,entro la rilevanza pratica
+longctx,131072,1,probe-1,B-A (rimozione pruning),e2e_s_p50,10,0.0918692447725251,0.046802860922557546,-0.26272549970878295,0.356331221553898,entro la rilevanza pratica
+longctx,131072,1,probe-2,B-A (rimozione pruning),output_tok_s,10,0.33232203407985206,0.32114584960603454,-0.07582068477954723,0.7181123839916164,entro la rilevanza pratica
+longctx,131072,1,probe-2,B-A (rimozione pruning),ttft_s_p50,10,-0.3608625316897055,-0.28491913408359926,-0.6696755811076729,0.09983731294047438,entro la rilevanza pratica
+longctx,131072,1,probe-2,B-A (rimozione pruning),tpot_s_p50,10,0.0,-0.18838612368024016,-0.8794388342374946,0.5026665868770142,entro la rilevanza pratica
+longctx,131072,1,probe-2,B-A (rimozione pruning),e2e_s_p50,10,-0.36086506650052985,-0.2931080251626359,-0.6875554884815892,0.10133943815631741,entro la rilevanza pratica
+longctx,255000,1,probe-1,B-A (rimozione pruning),output_tok_s,10,-0.07964965570793993,-0.11101359318541397,-0.3879218445356848,0.16589465816485682,entro la rilevanza pratica
+longctx,255000,1,probe-1,B-A (rimozione pruning),ttft_s_p50,10,0.13681674410562059,0.12269168484630484,-0.1506622192524697,0.39604558894507935,entro la rilevanza pratica
+longctx,255000,1,probe-1,B-A (rimozione pruning),tpot_s_p50,10,0.0,-0.26846846846847033,-0.9279073207696118,0.3909703838326711,entro la rilevanza pratica
+longctx,255000,1,probe-1,B-A (rimozione pruning),e2e_s_p50,10,0.12266250905162415,0.11787837093241929,-0.15288138573222512,0.38863812759706373,entro la rilevanza pratica
+longctx,255000,1,probe-2,B-A (rimozione pruning),output_tok_s,10,0.4031828680955579,0.371294674774175,0.09218619851478038,0.6504031510335696,entro la rilevanza pratica
+longctx,255000,1,probe-2,B-A (rimozione pruning),ttft_s_p50,10,-0.4564148207256907,-0.38312419446148954,-0.7234639062991968,-0.042784482623782316,entro la rilevanza pratica
+longctx,255000,1,probe-2,B-A (rimozione pruning),tpot_s_p50,10,0.0,-0.13508371385083745,-0.8801611656780848,0.6099937379764098,entro la rilevanza pratica
+longctx,255000,1,probe-2,B-A (rimozione pruning),e2e_s_p50,10,-0.38645310396051624,-0.347928343057685,-0.6324006949137478,-0.06345599120162215,entro la rilevanza pratica
+longctx,32768,1,probe-1,B-A (rimozione pruning),output_tok_s,10,0.04128478242919571,0.06540583183337909,-0.04612211713720868,0.17693378080396685,entro la rilevanza pratica
+longctx,32768,1,probe-1,B-A (rimozione pruning),ttft_s_p50,10,-0.003583322420421439,0.0270119882385338,-0.13543481400686988,0.18945879048393746,entro la rilevanza pratica
+longctx,32768,1,probe-1,B-A (rimozione pruning),tpot_s_p50,10,-1.9607843137254952,-1.7076648841354736,-3.0617326024326754,-0.3535971658382715,inconcludente (CI attraversa la soglia)
+longctx,32768,1,probe-1,B-A (rimozione pruning),e2e_s_p50,10,-0.03197259310536891,-0.06074266843571691,-0.17248038654326175,0.05099504967182793,entro la rilevanza pratica
+longctx,32768,1,probe-2,B-A (rimozione pruning),output_tok_s,10,0.38107165101911183,0.28260162077711887,0.0966993094626524,0.46850393209158536,entro la rilevanza pratica
+longctx,32768,1,probe-2,B-A (rimozione pruning),ttft_s_p50,10,-0.1635378402744731,-0.16500241367037807,-0.34764178669214174,0.017636959351385567,entro la rilevanza pratica
+longctx,32768,1,probe-2,B-A (rimozione pruning),tpot_s_p50,10,0.0,-0.8000000000000022,-1.440133319447341,-0.1598666805526633,entro la rilevanza pratica
+longctx,32768,1,probe-2,B-A (rimozione pruning),e2e_s_p50,10,-0.3951929484815826,-0.2776593981075802,-0.46551044476147196,-0.08980835145368848,entro la rilevanza pratica
+speedbench,summarization,1,measure,B-A (rimozione pruning),output_tok_s,10,-0.037102496783906244,-0.8304766862729723,-4.246554174491291,2.585600801945347,inconcludente (CI attraversa la soglia)
+speedbench,summarization,1,measure,B-A (rimozione pruning),ttft_s_p50,10,0.7141082960755036,0.4641990279593557,-0.3788680450748854,1.3072661009935969,entro la rilevanza pratica
+speedbench,summarization,1,measure,B-A (rimozione pruning),tpot_s_p50,10,0.0,0.15873015873015914,-0.15238095238095276,0.46984126984127106,entro la rilevanza pratica
+speedbench,summarization,1,measure,B-A (rimozione pruning),e2e_s_p50,10,-0.14337115234715125,0.7165773675502397,-0.48158024342754346,1.9147349785280228,entro la rilevanza pratica
+speedbench,summarization,4,measure,B-A (rimozione pruning),output_tok_s,10,9.307749823357542,9.86789581632721,3.35598329957915,16.379808333075268,guadagno
+speedbench,summarization,4,measure,B-A (rimozione pruning),ttft_s_p50,10,-0.6030677057525119,-4.227152886937277,-8.053850863647835,-0.40045491022671786,inconcludente (CI attraversa la soglia)
+speedbench,summarization,4,measure,B-A (rimozione pruning),tpot_s_p50,10,-1.0869565217391302,-1.6041875342094407,-3.2742308856346316,0.0658558172157504,inconcludente (CI attraversa la soglia)
+speedbench,summarization,4,measure,B-A (rimozione pruning),e2e_s_p50,10,-3.640987931719719,-3.2080787880143307,-5.538875684649977,-0.8772818913786842,perdita
+speedbench,summarization,8,measure,B-A (rimozione pruning),output_tok_s,10,0.4086372691062082,1.914094046294057,-11.758571284812106,15.58675937740022,inconcludente (CI attraversa la soglia)
+speedbench,summarization,8,measure,B-A (rimozione pruning),ttft_s_p50,10,0.14541929229277495,5.969928232652175,-13.450244576147238,25.39010104145159,inconcludente (CI attraversa la soglia)
+speedbench,summarization,8,measure,B-A (rimozione pruning),tpot_s_p50,10,-0.4830917874396106,0.35558007926247326,-3.0516072611627405,3.762767419687687,inconcludente (CI attraversa la soglia)
+speedbench,summarization,8,measure,B-A (rimozione pruning),e2e_s_p50,10,-0.32831288967975086,1.0726548409502672,-4.689943321162563,6.835253003063096,inconcludente (CI attraversa la soglia)
+speedbench,writing,1,measure,B-A (rimozione pruning),output_tok_s,10,-0.45441988382087684,0.3654633430302771,-2.7993863369166516,3.530313022977206,inconcludente (CI attraversa la soglia)
+speedbench,writing,1,measure,B-A (rimozione pruning),ttft_s_p50,10,0.4138269572187675,0.27614678337393717,-1.6238221337164114,2.176115700464286,entro la rilevanza pratica
+speedbench,writing,1,measure,B-A (rimozione pruning),tpot_s_p50,10,0.0,-0.26666666666666505,-0.6151111111111074,0.08177777777777723,entro la rilevanza pratica
+speedbench,writing,1,measure,B-A (rimozione pruning),e2e_s_p50,10,0.3985031233697884,0.19275440364499336,-0.2974371566310838,0.6829459639210704,entro la rilevanza pratica
+speedbench,writing,4,measure,B-A (rimozione pruning),output_tok_s,10,-0.23488919574684086,-0.4643455779707922,-5.3866391032176,4.457947947276017,inconcludente (CI attraversa la soglia)
+speedbench,writing,4,measure,B-A (rimozione pruning),ttft_s_p50,10,0.3038807317926089,-0.273124240453589,-3.2195346562493286,2.67328617534215,inconcludente (CI attraversa la soglia)
+speedbench,writing,4,measure,B-A (rimozione pruning),tpot_s_p50,10,0.0,0.08319681391932858,-1.0052507053839204,1.1716443332225777,entro la rilevanza pratica
+speedbench,writing,4,measure,B-A (rimozione pruning),e2e_s_p50,10,0.24065833476849885,0.05979992125569501,-0.9283525954887775,1.0479524380001675,entro la rilevanza pratica
+speedbench,writing,8,measure,B-A (rimozione pruning),output_tok_s,10,-0.3371477229168156,-1.6360707559801742,-4.63186096850418,1.3597194565438318,inconcludente (CI attraversa la soglia)
+speedbench,writing,8,measure,B-A (rimozione pruning),ttft_s_p50,10,-1.2805216103017567,0.26868098815308283,-3.0613752370872045,3.59873721339337,inconcludente (CI attraversa la soglia)
+speedbench,writing,8,measure,B-A (rimozione pruning),tpot_s_p50,10,0.40485829959513925,0.4973106524361441,-0.6537243017210581,1.6483456065933464,entro la rilevanza pratica
+speedbench,writing,8,measure,B-A (rimozione pruning),e2e_s_p50,10,0.1677480484540081,0.2998974399738955,-1.1652531416268452,1.7650480215746365,entro la rilevanza pratica
+throughput,-,1,measure,B-A (rimozione pruning),output_tok_s,10,0.15416443382066258,5.84782272223284,-2.7425803229436685,14.438225767409348,inconcludente (CI attraversa la soglia)
+throughput,-,1,measure,B-A (rimozione pruning),ttft_s_p50,10,-0.290307121781599,-0.3721225324149783,-0.7130497988368433,-0.031195265993113286,entro la rilevanza pratica
+throughput,-,1,measure,B-A (rimozione pruning),tpot_s_p50,10,-0.8928571428571452,-1.675247590171276,-3.6434546493461992,0.292959469003647,inconcludente (CI attraversa la soglia)
+throughput,-,1,measure,B-A (rimozione pruning),e2e_s_p50,10,-0.6135237619925836,-1.018887935089976,-1.8286193942606617,-0.2091564759192902,entro la rilevanza pratica
+throughput,-,4,measure,B-A (rimozione pruning),output_tok_s,10,-0.7279911585563277,-1.4776287886023478,-4.489344202830898,1.534086625626202,inconcludente (CI attraversa la soglia)
+throughput,-,4,measure,B-A (rimozione pruning),ttft_s_p50,10,0.8878506378440965,0.7578546687352438,-0.7414834440391226,2.2571927815096102,entro la rilevanza pratica
+throughput,-,4,measure,B-A (rimozione pruning),tpot_s_p50,10,3.2081038552321037,4.952860625892289,-1.6756137881330115,11.58133503991759,inconcludente (CI attraversa la soglia)
+throughput,-,4,measure,B-A (rimozione pruning),e2e_s_p50,10,0.5580905137189821,1.8865375543347906,-2.354912481254608,6.127987589924189,inconcludente (CI attraversa la soglia)
+throughput,-,8,measure,B-A (rimozione pruning),output_tok_s,10,-3.9811841384972775,-7.970249514210413,-17.47167619206894,1.5311771636481142,inconcludente (CI attraversa la soglia)
+throughput,-,8,measure,B-A (rimozione pruning),ttft_s_p50,10,-0.14968371936631353,11.9015885107875,-15.757026279962519,39.56020330153752,inconcludente (CI attraversa la soglia)
+throughput,-,8,measure,B-A (rimozione pruning),tpot_s_p50,10,1.9014839978544567,13.102954947143454,-2.215737428864678,28.421647323151586,inconcludente (CI attraversa la soglia)
+throughput,-,8,measure,B-A (rimozione pruning),e2e_s_p50,10,3.2712906750552415,12.214925772158328,-3.3907917972879407,27.820643341604594,inconcludente (CI attraversa la soglia)
+longctx,131072,1,probe-1,C-B (link dinamico),output_tok_s,10,0.015969309631492654,-4.729261056462419,-14.256986084571938,4.798463971647101,inconcludente (CI attraversa la soglia)
+longctx,131072,1,probe-1,C-B (link dinamico),ttft_s_p50,10,-0.025209712807608007,9.339755669869863,-9.219437859460925,27.89894919920065,inconcludente (CI attraversa la soglia)
+longctx,131072,1,probe-1,C-B (link dinamico),tpot_s_p50,10,0.0,6.353695324283558,-5.683739315301649,18.391129963868764,inconcludente (CI attraversa la soglia)
+longctx,131072,1,probe-1,C-B (link dinamico),e2e_s_p50,10,-0.013484252943070985,9.28878624757129,-9.170760496821257,27.748332991963835,inconcludente (CI attraversa la soglia)
+longctx,131072,1,probe-2,C-B (link dinamico),output_tok_s,10,0.11319233241069102,-3.4283820529122147,-10.40646450588054,3.549700400056112,inconcludente (CI attraversa la soglia)
+longctx,131072,1,probe-2,C-B (link dinamico),ttft_s_p50,10,-0.20086068269141336,4.3645595899428535,-4.582204709946282,13.31132388983199,inconcludente (CI attraversa la soglia)
+longctx,131072,1,probe-2,C-B (link dinamico),tpot_s_p50,10,0.0,7.454901960784314,-7.159625736988017,22.069429658556643,inconcludente (CI attraversa la soglia)
+longctx,131072,1,probe-2,C-B (link dinamico),e2e_s_p50,10,-0.07249003262050671,5.408783959207306,-5.365886380506699,16.183454298921312,inconcludente (CI attraversa la soglia)
+longctx,255000,1,probe-1,C-B (link dinamico),output_tok_s,10,0.0,-0.20508633687834496,-0.927293727981185,0.5171210542244951,entro la rilevanza pratica
+longctx,255000,1,probe-1,C-B (link dinamico),ttft_s_p50,10,-0.042067637742170455,0.20603169182026254,-0.5352569916355439,0.9473203752760688,entro la rilevanza pratica
+longctx,255000,1,probe-1,C-B (link dinamico),tpot_s_p50,10,0.0,-0.26481550043193713,-0.7938524732499898,0.2642214723861155,entro la rilevanza pratica
+longctx,255000,1,probe-1,C-B (link dinamico),e2e_s_p50,10,-0.04604868162101456,0.20457446167155058,-0.5293434213369225,0.9384923446800236,entro la rilevanza pratica
+longctx,255000,1,probe-2,C-B (link dinamico),output_tok_s,10,-0.3134359972481475,0.7069283991186349,-1.4879628135501646,2.9018196117874346,entro la rilevanza pratica
+longctx,255000,1,probe-2,C-B (link dinamico),ttft_s_p50,10,0.2770040160553233,-0.8193847487114162,-3.2940852219307075,1.655315724507875,inconcludente (CI attraversa la soglia)
+longctx,255000,1,probe-2,C-B (link dinamico),tpot_s_p50,10,0.0,0.42227158665514947,-0.38637897671508253,1.2309221500253815,entro la rilevanza pratica
+longctx,255000,1,probe-2,C-B (link dinamico),e2e_s_p50,10,0.28030328614187144,-0.6328295351352924,-2.6291813143259786,1.3635222440553938,entro la rilevanza pratica
+longctx,32768,1,probe-1,C-B (link dinamico),output_tok_s,10,0.14455860916265753,0.11643655024394166,-0.12400448451134731,0.3568775849992306,entro la rilevanza pratica
+longctx,32768,1,probe-1,C-B (link dinamico),ttft_s_p50,10,-0.23584515788437804,-0.16862907458722745,-0.41181238239760953,0.0745542332231546,entro la rilevanza pratica
+longctx,32768,1,probe-1,C-B (link dinamico),tpot_s_p50,10,1.0000000000000027,0.8039215686274531,-0.057432866119422554,1.6652760033743288,entro la rilevanza pratica
+longctx,32768,1,probe-1,C-B (link dinamico),e2e_s_p50,10,-0.14968279070689264,-0.11593179327235992,-0.35639706621144607,0.12453347966672623,entro la rilevanza pratica
+longctx,32768,1,probe-2,C-B (link dinamico),output_tok_s,10,-0.1934903862957597,-0.10721697825933948,-0.41216085273499325,0.19772689621631426,entro la rilevanza pratica
+longctx,32768,1,probe-2,C-B (link dinamico),ttft_s_p50,10,-0.009641237387539383,0.008300569366437291,-0.22018697333397808,0.23678811206685269,entro la rilevanza pratica
+longctx,32768,1,probe-2,C-B (link dinamico),tpot_s_p50,10,0.0,0.21224489795918422,-0.712731017643189,1.1372208135615574,entro la rilevanza pratica
+longctx,32768,1,probe-2,C-B (link dinamico),e2e_s_p50,10,0.2167337178794445,0.11359681270406727,-0.18238709243983345,0.409580717847968,entro la rilevanza pratica
+speedbench,summarization,1,measure,C-B (link dinamico),output_tok_s,10,0.16058747258996559,2.107302915824829,-0.43831400157500866,4.652919833224667,inconcludente (CI attraversa la soglia)
+speedbench,summarization,1,measure,C-B (link dinamico),ttft_s_p50,10,0.037193198957911164,-0.39180598724556664,-1.144075019977127,0.3604630454859938,entro la rilevanza pratica
+speedbench,summarization,1,measure,C-B (link dinamico),tpot_s_p50,10,0.0,-0.3125000000000008,-0.7208333333333351,0.09583333333333355,entro la rilevanza pratica
+speedbench,summarization,1,measure,C-B (link dinamico),e2e_s_p50,10,-0.1593054766215103,-0.8711085069217731,-1.9629353580962539,0.22071834425270753,entro la rilevanza pratica
+speedbench,summarization,4,measure,C-B (link dinamico),output_tok_s,10,0.12224828939017049,0.11560751916926937,-0.285625550519576,0.5168405888581147,entro la rilevanza pratica
+speedbench,summarization,4,measure,C-B (link dinamico),ttft_s_p50,10,0.7301385611423632,0.7201831274893765,-2.008397683077253,3.448763938056006,inconcludente (CI attraversa la soglia)
+speedbench,summarization,4,measure,C-B (link dinamico),tpot_s_p50,10,0.0,0.001105583195135429,-0.3756275763942616,0.37783874278453244,entro la rilevanza pratica
+speedbench,summarization,4,measure,C-B (link dinamico),e2e_s_p50,10,0.08137680263417466,-0.031055640082688556,-1.8242951773050393,1.7621838971396624,entro la rilevanza pratica
+speedbench,summarization,8,measure,C-B (link dinamico),output_tok_s,10,0.23883236833347715,2.4719859939646054,-12.586382352712695,17.530354340641907,inconcludente (CI attraversa la soglia)
+speedbench,summarization,8,measure,C-B (link dinamico),ttft_s_p50,10,0.023668202605018313,7.5889706964675385,-19.258540238361704,34.43648163129678,inconcludente (CI attraversa la soglia)
+speedbench,summarization,8,measure,C-B (link dinamico),tpot_s_p50,10,0.0,0.7049767365428345,-3.9292594863636503,5.33921295944932,inconcludente (CI attraversa la soglia)
+speedbench,summarization,8,measure,C-B (link dinamico),e2e_s_p50,10,-0.1740386854441508,1.0224342286333856,-6.823167909998209,8.868036367264981,inconcludente (CI attraversa la soglia)
+speedbench,writing,1,measure,C-B (link dinamico),output_tok_s,10,0.18835861178922142,0.6998325278069777,-2.592587400911591,3.992252456525547,inconcludente (CI attraversa la soglia)
+speedbench,writing,1,measure,C-B (link dinamico),ttft_s_p50,10,-0.8964762395306181,-0.10732212091398244,-1.776258587676081,1.561614345848116,entro la rilevanza pratica
+speedbench,writing,1,measure,C-B (link dinamico),tpot_s_p50,10,0.0,0.27207207207207157,-0.3835944810348359,0.927738625178979,entro la rilevanza pratica
+speedbench,writing,1,measure,C-B (link dinamico),e2e_s_p50,10,-0.15633522405425349,-0.08732171145454157,-0.4613596138684778,0.2867161909593946,entro la rilevanza pratica
+speedbench,writing,4,measure,C-B (link dinamico),output_tok_s,10,-0.10462353120216726,1.3006794079940889,-1.6482816882899205,4.249640504278098,inconcludente (CI attraversa la soglia)
+speedbench,writing,4,measure,C-B (link dinamico),ttft_s_p50,10,0.4564100285811521,0.9380073990871691,-2.219701284368301,4.09571608254264,inconcludente (CI attraversa la soglia)
+speedbench,writing,4,measure,C-B (link dinamico),tpot_s_p50,10,-0.3124999999999981,-0.24765651570954642,-0.9993642911997848,0.504051259780692,entro la rilevanza pratica
+speedbench,writing,4,measure,C-B (link dinamico),e2e_s_p50,10,-0.22145048162991016,-0.4606185688865224,-1.4183345810474504,0.4970974432744054,entro la rilevanza pratica
+speedbench,writing,8,measure,C-B (link dinamico),output_tok_s,10,0.3935593768978472,2.1331746680668444,-1.6288603805568367,5.895209716690525,inconcludente (CI attraversa la soglia)
+speedbench,writing,8,measure,C-B (link dinamico),ttft_s_p50,10,-0.2538078638666983,-1.4398562802866783,-4.0389151439265065,1.1592025833531496,inconcludente (CI attraversa la soglia)
+speedbench,writing,8,measure,C-B (link dinamico),tpot_s_p50,10,-0.1991441737985505,-0.6607907257360177,-2.007839691456276,0.6862582399842407,entro la rilevanza pratica
+speedbench,writing,8,measure,C-B (link dinamico),e2e_s_p50,10,-0.1949373663603806,-0.5989254128211895,-2.3585605402497243,1.1607097146073455,entro la rilevanza pratica
+throughput,-,1,measure,C-B (link dinamico),output_tok_s,10,0.0745322086188202,0.22049332100448366,-5.8598483988005885,6.300835040809556,inconcludente (CI attraversa la soglia)
+throughput,-,1,measure,C-B (link dinamico),ttft_s_p50,10,-0.14569536423840926,-0.25807991858949075,-0.6659759465284825,0.14981610934950101,entro la rilevanza pratica
+throughput,-,1,measure,C-B (link dinamico),tpot_s_p50,10,0.0,0.18181818181818074,-0.7896043359303946,1.1532406995667561,entro la rilevanza pratica
+throughput,-,1,measure,C-B (link dinamico),e2e_s_p50,10,0.060569069320668266,0.18891168628465024,-0.35865774432084496,0.7364811168901455,entro la rilevanza pratica
+throughput,-,4,measure,C-B (link dinamico),output_tok_s,10,0.4703502865112519,4.84424609017316,-7.1315828286370415,16.82007500898336,inconcludente (CI attraversa la soglia)
+throughput,-,4,measure,C-B (link dinamico),ttft_s_p50,10,-0.46428374586960997,-1.4091824356421845,-6.821940734093726,4.003575862809358,inconcludente (CI attraversa la soglia)
+throughput,-,4,measure,C-B (link dinamico),tpot_s_p50,10,-3.3518107908351817,-0.326141640650857,-10.89519238550121,10.242909104199496,inconcludente (CI attraversa la soglia)
+throughput,-,4,measure,C-B (link dinamico),e2e_s_p50,10,-0.7215302814303869,-0.7325564503717873,-9.054201219992573,7.589088319248998,inconcludente (CI attraversa la soglia)
+throughput,-,8,measure,C-B (link dinamico),output_tok_s,10,3.513771066382808,8.282973769987025,-5.544135110577718,22.110082650551767,inconcludente (CI attraversa la soglia)
+throughput,-,8,measure,C-B (link dinamico),ttft_s_p50,10,0.19069793002248858,1.3892716167271764,-13.318737570969127,16.09728080442348,inconcludente (CI attraversa la soglia)
+throughput,-,8,measure,C-B (link dinamico),tpot_s_p50,10,-2.2737055977409306,-7.950152616830714,-18.35386087391828,2.4535556402568535,inconcludente (CI attraversa la soglia)
+throughput,-,8,measure,C-B (link dinamico),e2e_s_p50,10,-3.1856426840042134,-7.436393573785675,-17.636966770679283,2.7641796231079327,inconcludente (CI attraversa la soglia)
+longctx,131072,1,probe-1,C-A (effetto complessivo),output_tok_s,10,7.077671781985373e-15,-4.793232567922143,-14.254516115729208,4.668050979884923,inconcludente (CI attraversa la soglia)
+longctx,131072,1,probe-1,C-A (effetto complessivo),ttft_s_p50,10,0.016380121705840432,9.344078314432153,-9.02983388451749,27.717990513381796,inconcludente (CI attraversa la soglia)
+longctx,131072,1,probe-1,C-A (effetto complessivo),tpot_s_p50,10,0.0,6.553695324283558,-5.444999641500873,18.55239029006799,inconcludente (CI attraversa la soglia)
+longctx,131072,1,probe-1,C-A (effetto complessivo),e2e_s_p50,10,0.006973682681819363,9.29363566543859,-8.98238370910175,27.56965503997893,inconcludente (CI attraversa la soglia)
+longctx,131072,1,probe-2,C-A (effetto complessivo),output_tok_s,10,0.30180967008433746,-3.101076308965175,-10.184948917016875,3.9827962990865258,inconcludente (CI attraversa la soglia)
+longctx,131072,1,probe-2,C-A (effetto complessivo),ttft_s_p50,10,-0.24072803034319085,4.098400148957857,-5.037069876390156,13.23387017430587,inconcludente (CI attraversa la soglia)
+longctx,131072,1,probe-2,C-A (effetto complessivo),tpot_s_p50,10,0.0,7.262594268476621,-7.3985915327693315,21.923780069722575,inconcludente (CI attraversa la soglia)
+longctx,131072,1,probe-2,C-A (effetto complessivo),e2e_s_p50,10,-0.17256392999725573,5.132414161237113,-5.808759100235605,16.07358742270983,inconcludente (CI attraversa la soglia)
+longctx,255000,1,probe-1,C-A (effetto complessivo),output_tok_s,10,0.00012698243389385605,-0.3185091332920311,-0.9301796938979849,0.2931614273139227,entro la rilevanza pratica
+longctx,255000,1,probe-1,C-A (effetto complessivo),ttft_s_p50,10,0.0008456581185343898,0.32620603357112665,-0.2953564367957183,0.9477685039379716,entro la rilevanza pratica
+longctx,255000,1,probe-1,C-A (effetto complessivo),tpot_s_p50,10,0.0,-0.538738738738739,-0.9698315646963973,-0.10764591278108071,entro la rilevanza pratica
+longctx,255000,1,probe-1,C-A (effetto complessivo),e2e_s_p50,10,-0.0044143226714146375,0.3200183529089157,-0.29821256271646607,0.9382492685342976,entro la rilevanza pratica
+longctx,255000,1,probe-2,C-A (effetto complessivo),output_tok_s,10,-0.028587258380073782,1.0786252737741404,-1.096565784006768,3.253816331555049,inconcludente (CI attraversa la soglia)
+longctx,255000,1,probe-2,C-A (effetto complessivo),ttft_s_p50,10,0.12203528480193629,-1.1992914042428375,-3.6855022449081907,1.2869194364225156,inconcludente (CI attraversa la soglia)
+longctx,255000,1,probe-2,C-A (effetto complessivo),tpot_s_p50,10,0.0,0.2777777777777785,-0.39795632649304463,0.9535118820486017,entro la rilevanza pratica
+longctx,255000,1,probe-2,C-A (effetto complessivo),e2e_s_p50,10,0.047613963316066314,-0.9815115486532744,-2.93114790540129,0.9681248080947413,entro la rilevanza pratica
+longctx,32768,1,probe-1,C-A (effetto complessivo),output_tok_s,10,0.24819950852845712,0.18162019926191258,-0.030035459889952876,0.39327585841377805,entro la rilevanza pratica
+longctx,32768,1,probe-1,C-A (effetto complessivo),ttft_s_p50,10,-0.2236204546326111,-0.14224388170149468,-0.33161953844799374,0.047131775045004404,entro la rilevanza pratica
+longctx,32768,1,probe-1,C-A (effetto complessivo),tpot_s_p50,10,0.0,-0.9051693404634575,-2.779404790573726,0.9690661096468107,entro la rilevanza pratica
+longctx,32768,1,probe-1,C-A (effetto complessivo),e2e_s_p50,10,-0.24348591257345242,-0.17690645718950254,-0.387807882838724,0.033994968459718916,entro la rilevanza pratica
+longctx,32768,1,probe-2,C-A (effetto complessivo),output_tok_s,10,0.14776837864415054,0.17433843414551733,-0.07945184161323418,0.4281287099042689,entro la rilevanza pratica
+longctx,32768,1,probe-2,C-A (effetto complessivo),ttft_s_p50,10,-0.10588399676526036,-0.15692829045817497,-0.41621676687495524,0.1023601859586053,entro la rilevanza pratica
+longctx,32768,1,probe-2,C-A (effetto complessivo),tpot_s_p50,10,0.0,-0.6000000000000016,-1.1987898908075665,-0.0012101091924369145,entro la rilevanza pratica
+longctx,32768,1,probe-2,C-A (effetto complessivo),e2e_s_p50,10,-0.1152157141713704,-0.1651177495047635,-0.4090152739098365,0.07877977490030952,entro la rilevanza pratica
+speedbench,summarization,1,measure,C-A (effetto complessivo),output_tok_s,10,-0.009317449763400985,1.0998330761157205,-1.0699992093193453,3.2696653615507865,inconcludente (CI attraversa la soglia)
+speedbench,summarization,1,measure,C-A (effetto complessivo),ttft_s_p50,10,0.037421298064504754,0.06351618412721811,-0.7587288835130018,0.8857612517674381,entro la rilevanza pratica
+speedbench,summarization,1,measure,C-A (effetto complessivo),tpot_s_p50,10,0.0,-0.1562500000000004,-0.46250000000000113,0.15000000000000036,entro la rilevanza pratica
+speedbench,summarization,1,measure,C-A (effetto complessivo),e2e_s_p50,10,0.012716448388868984,-0.18847231612584595,-0.6953566045422616,0.3184119722905697,entro la rilevanza pratica
+speedbench,summarization,4,measure,C-A (effetto complessivo),output_tok_s,10,9.120017364242365,9.989931699605947,3.4877935146951318,16.492069884516763,guadagno
+speedbench,summarization,4,measure,C-A (effetto complessivo),ttft_s_p50,10,-2.626942543976775,-3.581777366597592,-7.82191251691291,0.6583577837177259,inconcludente (CI attraversa la soglia)
+speedbench,summarization,4,measure,C-A (effetto complessivo),tpot_s_p50,10,-1.0869565217391302,-1.598304820337894,-3.4232867010759316,0.22667706040014357,inconcludente (CI attraversa la soglia)
+speedbench,summarization,4,measure,C-A (effetto complessivo),e2e_s_p50,10,-4.690991365628958,-3.24261826166057,-6.085465577288339,-0.3997709460328007,perdita
+speedbench,summarization,8,measure,C-A (effetto complessivo),output_tok_s,10,0.60718842579892,1.8921391521601318,-11.33724912686301,15.121527431183274,inconcludente (CI attraversa la soglia)
+speedbench,summarization,8,measure,C-A (effetto complessivo),ttft_s_p50,10,1.309674355567651,9.651360219051826,-16.373770450134643,35.67649088823829,inconcludente (CI attraversa la soglia)
+speedbench,summarization,8,measure,C-A (effetto complessivo),tpot_s_p50,10,-0.4830917874396106,0.8764795987366311,-3.261266069778068,5.01422526725133,inconcludente (CI attraversa la soglia)
+speedbench,summarization,8,measure,C-A (effetto complessivo),e2e_s_p50,10,-0.8800116384271582,1.5467126509248517,-5.284432325635986,8.377857627485689,inconcludente (CI attraversa la soglia)
+speedbench,writing,1,measure,C-A (effetto complessivo),output_tok_s,10,-0.06347278271277831,0.9761180867021662,-2.644791564997967,4.5970277384023,inconcludente (CI attraversa la soglia)
+speedbench,writing,1,measure,C-A (effetto complessivo),ttft_s_p50,10,-0.07621394669587658,0.12919426201290982,-1.6219134625636302,1.88030198658945,entro la rilevanza pratica
+speedbench,writing,1,measure,C-A (effetto complessivo),tpot_s_p50,10,0.0,0.001801801801802938,-0.5510066669403288,0.5546102705439346,entro la rilevanza pratica
+speedbench,writing,1,measure,C-A (effetto complessivo),e2e_s_p50,10,0.026955050136119128,0.10552346385693474,-0.5307183240690291,0.7417652517828986,entro la rilevanza pratica
+speedbench,writing,4,measure,C-A (effetto complessivo),output_tok_s,10,0.6661577584993487,0.6371646677778463,-3.3362095956794913,4.610538931235184,inconcludente (CI attraversa la soglia)
+speedbench,writing,4,measure,C-A (effetto complessivo),ttft_s_p50,10,-0.2449891036302102,0.5852520951601571,-2.9337229675106364,4.104227157830951,inconcludente (CI attraversa la soglia)
+speedbench,writing,4,measure,C-A (effetto complessivo),tpot_s_p50,10,0.0,-0.16146097044206595,-1.585071995036865,1.262150054152733,entro la rilevanza pratica
+speedbench,writing,4,measure,C-A (effetto complessivo),e2e_s_p50,10,-0.5348382568852027,-0.40404788249182505,-1.6902247621361197,0.8821289971524697,entro la rilevanza pratica
+speedbench,writing,8,measure,C-A (effetto complessivo),output_tok_s,10,-0.26821414179354497,0.20623587829043402,-0.6541760258466199,1.066647782427488,entro la rilevanza pratica
+speedbench,writing,8,measure,C-A (effetto complessivo),ttft_s_p50,10,-1.598428072002106,-1.357939583704694,-2.8095507260410204,0.09367155863163257,entro la rilevanza pratica
+speedbench,writing,8,measure,C-A (effetto complessivo),tpot_s_p50,10,-0.20325203252032398,-0.19344890224359215,-1.133357349795463,0.7464595453082787,entro la rilevanza pratica
+speedbench,writing,8,measure,C-A (effetto complessivo),e2e_s_p50,10,-0.4419690476236662,-0.3347277447526503,-1.8838683687656639,1.2144128792603635,entro la rilevanza pratica
+throughput,-,1,measure,C-A (effetto complessivo),output_tok_s,10,0.290999976515362,5.727087199332972,-3.285763242649331,14.739937641315276,inconcludente (CI attraversa la soglia)
+throughput,-,1,measure,C-A (effetto complessivo),ttft_s_p50,10,-0.5282947824039755,-0.6304902122873534,-1.049265250021964,-0.2117151745527428,entro la rilevanza pratica
+throughput,-,1,measure,C-A (effetto complessivo),tpot_s_p50,10,-0.8928571428571452,-1.4999229148466016,-3.624727867138029,0.6248820374448256,inconcludente (CI attraversa la soglia)
+throughput,-,1,measure,C-A (effetto complessivo),e2e_s_p50,10,-0.3093934898017493,-0.8278609885330553,-1.9632686032840394,0.3075466262179286,entro la rilevanza pratica
+throughput,-,4,measure,C-A (effetto complessivo),output_tok_s,10,-0.3164009158729548,3.3535904687697995,-9.04651731212244,15.75369824966204,inconcludente (CI attraversa la soglia)
+throughput,-,4,measure,C-A (effetto complessivo),ttft_s_p50,10,-0.3554320327913091,-0.6649840606536058,-6.293343382270843,4.96337526096363,inconcludente (CI attraversa la soglia)
+throughput,-,4,measure,C-A (effetto complessivo),tpot_s_p50,10,0.3048780487804859,3.8304096056155728,-5.554473426104892,13.215292637336038,inconcludente (CI attraversa la soglia)
+throughput,-,4,measure,C-A (effetto complessivo),e2e_s_p50,10,0.1620916309417163,0.6275657434922305,-5.794890307170888,7.050021794155349,inconcludente (CI attraversa la soglia)
+throughput,-,8,measure,C-A (effetto complessivo),output_tok_s,10,0.4807807955225092,-2.774996807805039,-8.676017440885747,3.1260238252756696,inconcludente (CI attraversa la soglia)
+throughput,-,8,measure,C-A (effetto complessivo),ttft_s_p50,10,4.66663000445492,5.433199298290038,-2.199583877227915,13.065982473807992,inconcludente (CI attraversa la soglia)
+throughput,-,8,measure,C-A (effetto complessivo),tpot_s_p50,10,-0.8447757991847191,0.7685013494515764,-4.757266433792412,6.2942691326955655,inconcludente (CI attraversa la soglia)
+throughput,-,8,measure,C-A (effetto complessivo),e2e_s_p50,10,-0.527393790921628,0.4981394868226374,-5.227967243337033,6.224246216982308,inconcludente (CI attraversa la soglia)

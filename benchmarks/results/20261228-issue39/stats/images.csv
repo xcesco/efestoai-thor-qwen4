@@ -1,0 +1,4 @@
+tag,image_id,link_mode,prune_cublas,prune_lt,size_bytes
+dev-39-a,sha256:8ccea8eb45266f0469e97fdeb9cfae8f8abd4114282587d637ca4341258df9f4,static,sm110,sm110,383946498
+dev-39-b,sha256:55a151446ac29e1a3694f4823a4d5cba0083f614651b068689efc117f6be2030,static,none,none,511654639
+dev-39-c,sha256:2e99036edd9e3c883f6d4feccf7091aa5de821b1bfd359e19d8d5e4b14c65e7c,dynamic,none,none,555707854
