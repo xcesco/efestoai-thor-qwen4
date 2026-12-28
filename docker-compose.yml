@@ -63,12 +63,13 @@ services:
       target: runtime
       # Traceable build (T11): pins verified by scripts/verify-pins.sh;
       # `make build` exports the actual PICO_SHA/BUILD_SHA of the checkout.
-      # The defaults below match the Dockerfile ARG defaults. Since 1.2.0 the
-      # pin is the Epic #30 campaign branch (upstream v0.14.0 = 5a127b9 plus
-      # the four campaign patches ddf3b59/ae5ad76/fcb4430/638188b).
+      # The defaults below match the Dockerfile ARG defaults. Issue #37 moves
+      # the pin to issue37-38/dashboard @ e848bd7 (stacked on the Epic #30
+      # campaign branch: upstream v0.14.0 = 5a127b9 plus the four campaign
+      # patches ddf3b59/ae5ad76/fcb4430/638188b).
       args:
-        PICO_REF: ${PICO_REF:-epic30/lab}
-        PICO_SHA: ${PICO_SHA:-638188b41d0108b286f6a3a7b4ed4fc2a51db966}
+        PICO_REF: ${PICO_REF:-issue37-38/dashboard}
+        PICO_SHA: ${PICO_SHA:-e848bd7ec76cea9e19e1c981f749129f4a171145}
         BUILD_SHA: ${BUILD_SHA:-unknown}
         IMAGE_VERSION: ${IMAGE_VERSION:-1.2.1}
         # C04 pruning knobs (experiment #14): DEFAULT SINCE 1.2.1 = the C04

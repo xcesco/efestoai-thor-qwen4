@@ -7,7 +7,7 @@ Tutte le modifiche significative a questo progetto sono documentate in questo fi
 ### Changed
 - **Dashboard: memoria unificata, memoria CUDA e allocazioni di Pico
   (issue #37)** (branch `issue-37-dashboard-memory`, pin
-  `issue37-38/dashboard` @ `845c804`, immagini dev locali `dev-37`/`dev-38`,
+  `issue37-38/dashboard` @ `e848bd7`, immagini dev locali `dev-37`/`dev-38`,
   nessuna pubblicazione): due nuove sezioni nella tab Hardware — *Unified
   Memory — System* (Total/Used/Available/Free/Buffers-Cache/Swap da
   `/proc/meminfo`, coerente con `free`) e *Inference Engine — Memory*
