@@ -72,7 +72,7 @@ e includono pesi, cache KV, stato degli slot e memoria di lavoro. Passare da
 
 - Input nativo di immagini, fino a 262.144 token per sessione e 1/2/4/8 sessioni configurabili.
 - Chat Completions compatibile con OpenAI e Anthropic Messages nativa, streaming e tool calling.
-- Modello NVFP4, pesi dense e cache KV FP8, decodifica speculativa DFlash2 agentica; abliteration rank-2 opzionale (abilitata di default).
+- Esperti MoE in NVFP4, pesi dei livelli densi e cache KV in FP8, decodifica speculativa DFlash2 agentica; abliteration rank-2 opzionale (abilitata di default).
 - Console web di monitoraggio e API autenticate.
 - Il profilo C04 predefinito usa cuBLAS e cuBLASLt con linking statico e pruning
   per SM110 e SM110a. Per il linking dinamico usa gli argomenti di build
@@ -98,8 +98,10 @@ esegue smoke test. Non è necessaria la compilazione. Il primo avvio può
 impiegare alcuni minuti: verifica che GPU e porta non siano occupate da
 altri servizi di inferenza.
 
+Posizionati nella cartella di installazione e verifica il servizio.
+Se hai scelto una porta diversa, sostituisci `8000` con quella configurata.
+
 ```bash
-cd efestoai-thor-qwen4
 docker compose ps
 curl -fsS http://127.0.0.1:8000/health
 ```
@@ -126,12 +128,13 @@ Per limitare l'accesso a localhost usa `--bind 127.0.0.1`.
 
 ### Visualizzare la chiave API
 
+Posizionati nella cartella di installazione ed esegui il comando seguente.
+
 ```bash
-cd ~/git/efestoai-thor-qwen4
 cat secrets/api-key
 ```
 
-Usa la directory scelta durante il setup se diversa. La chiave non è nel `.env`: sul container è montata in `/run/secrets/api-key`. Le chiavi appena generate sono mostrate una sola volta sul terminale interattivo dopo il successo; gli aggiornamenti conservano la chiave esistente. Non condividere la chiave.
+La chiave non è nel `.env`: sul container è montata in `/run/secrets/api-key`. Le chiavi appena generate sono mostrate una sola volta sul terminale interattivo dopo il successo; gli aggiornamenti conservano la chiave esistente. Non condividere la chiave.
 
 
 ### Aggiornamento e configurazione

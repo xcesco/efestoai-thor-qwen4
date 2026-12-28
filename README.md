@@ -71,7 +71,7 @@ and include weights, KV cache, slot state and workspace. Moving from 4 to
 
 - Native image input, up to 262,144 tokens per session, configurable 1/2/4/8 sessions.
 - OpenAI-compatible Chat Completions and native Anthropic Messages, streaming and tool calling.
-- NVFP4 model, FP8 dense weights and KV cache, DFlash2 agentic speculative decoding; optional rank-2 abliteration (enabled by default).
+- NVFP4 MoE experts, FP8 dense weights and KV cache, DFlash2 agentic speculative decoding; optional rank-2 abliteration (enabled by default).
 - Web monitoring console and authenticated API.
 - The default C04 profile statically links cuBLAS and cuBLASLt pruned for
   SM110 and SM110a. For dynamic linking, use the build arguments
@@ -96,8 +96,10 @@ private configuration and an API key, starts the service and runs smoke tests.
 No local build is required. Allow several minutes for initial startup and
 ensure the GPU/port is not occupied by another inference service.
 
+Open a terminal in the installation directory and check the service.
+If you chose a different port, replace `8000` with that port.
+
 ```bash
-cd efestoai-thor-qwen4
 docker compose ps
 curl -fsS http://127.0.0.1:8000/health
 ```
@@ -112,9 +114,12 @@ or `http://<Thor-LAN-IP>:8000/` from a trusted LAN device.
 | Model alias | `qwen4` |
 | Max context per session | 262,144 tokens |
 | Concurrent sessions | 4 |
-| Drafter | `agentic-fp8` |
-| Dense / KV precision | FP8 / FP8 |
-| Vision / rank-2 abliteration | Enabled / enabled |
+| MoE expert weights | NVFP4 |
+| Dense layer weights | FP8 |
+| KV cache | FP8 |
+| DFlash2 drafter | `agentic-fp8` (FP8) |
+| Vision encoder | BF16 (enabled) |
+| Rank-2 abliteration | Enabled |
 
 The API key is in `secrets/api-key` (mode 0600). Never commit or share it.
 The installer binds to all IPv4 interfaces; restrict access to a trusted LAN
@@ -123,12 +128,13 @@ the service directly to the Internet. Use `--bind 127.0.0.1` for localhost only.
 
 ### Retrieve your API key
 
+Run the following command from the installation directory.
+
 ```bash
-cd ~/git/efestoai-thor-qwen4
 cat secrets/api-key
 ```
 
-Use your chosen installation directory if different. The key is not in `.env`; inside the container it is mounted at `/run/secrets/api-key`. Newly generated keys are shown once on the interactive terminal after success; updates preserve existing keys. Never share the key.
+The key is not in `.env`; inside the container it is mounted at `/run/secrets/api-key`. Newly generated keys are shown once on the interactive terminal after success; updates preserve existing keys. Never share the key.
 
 
 ### Update and configure
