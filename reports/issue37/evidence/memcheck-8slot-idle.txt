@@ -1,0 +1,18 @@
+check                                                           got           want  ok
+ram_total == MemTotal                                       122.74G        122.74G  PASS
+ram_used == MemTotal-MemAvailable                            95.12G         95.12G  PASS
+ram_used == free 'used'                                      95.12G         95.12G  PASS
+ram_avail == MemAvailable                                    27.62G         27.62G  PASS
+ram_free == MemFree                                           4.03G          4.02G  PASS
+ram_buf_cache == Buffers+Cached+SReclaim                     25.24G         25.24G  PASS
+ram_buf_cache == free 'buff/cache'                           25.24G         25.24G  PASS
+swap_total == SwapTotal                                      32.00G         32.00G  PASS
+swap_used == SwapTotal-SwapFree                               0.59G          0.59G  PASS
+weights_moe+dense+dflash2+vision == weights_total            21.34G         21.34G  PASS
+weights+k+slot+ws == engine_total                            68.51G         68.51G  PASS
+kv_occupied <= kv_allocated                                       0              0  PASS
+device_other >= 0                                                 0              0  PASS
+device_other == cudaMemGetInfo used - engine_total           50.19G         50.19G  PASS
+sample_age_s finite                                               1              1  PASS
+
+memcheck: PASS=15/15

@@ -1,0 +1,4 @@
+mem object (GiB): {'weights_total': 21.34, 'weights_moe': 17.03, 'weights_dense': 2.98, 'weights_dflash2': 0.5, 'weights_vision': 0.83, 'kv_allocated': 10.7, 'kv_occupied': 0.0, 'slot_state': 12.5, 'workspace': 2.87, 'engine_total': 47.42, 'device_other': 66.06, 'sample_age_s': 0.0}
+vram_parts (GiB): {'experts': 17.03, 'kv': 10.7, 'other': 66.06, 'weights': 21.34, 'workspace': 15.37, 'slot_state': 12.5}
+hw ram/swap (GiB): {'ram_total': 122.74, 'ram_used': 84.53, 'ram_avail': 38.21, 'ram_free': 9.15, 'ram_buf_cache': 30.61, 'swap_total': 32.0, 'swap_used': 0.59}
+gpu: {'mem_used': 113.5, 'mem_total': 122.74}
