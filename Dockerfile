@@ -216,7 +216,7 @@ ENV LD_LIBRARY_PATH=/usr/local/cuda/lib64 \
 #   docker image inspect efestoai-thor-qwen4:runtime \
 #     --format '{{json .Config.Labels}}'
 ARG PICO_REF=issue38-precision
-ARG PICO_SHA=d4379ca13a46f28e7156def1df2de359141a3547
+ARG PICO_SHA=0fb6fe566616eba312f57c964c678b47ec4ba85a
 ARG BUILD_SHA=unknown
 ARG IMAGE_VERSION=1.2.1
 LABEL org.opencontainers.image.title="efestoai-thor-qwen4" \

@@ -38,11 +38,11 @@ DOCKERFILE="$ROOT/Dockerfile"
 # QSA 638188b). Issue #37 (milestone v1.2.2): the pin moves to
 # issue37-38/dashboard @ 0ce02c4ff8abcdb34c06be80848e3a2f4275f454, stacked
 # on 638188b with the unified-memory telemetry + dashboard sections.
-# Issue #38: the pin moves to issue38-precision @ d4379ca, stacked on the #37
+# Issue #38: the pin moves to issue38-precision @ 0fb6fe5, stacked on the #37
 # branch with the per-component precision telemetry + dashboard block.
 # Rollback = restore both lines to the epic30/lab pair.
 PICO_REF=issue38-precision
-PICO_SHA=d4379ca13a46f28e7156def1df2de359141a3547
+PICO_SHA=0fb6fe566616eba312f57c964c678b47ec4ba85a
 CUDA_IMAGE=nvcr.io/nvidia/cuda:13.5.1-devel-ubuntu24.04
 CUDA_DIGEST=sha256:eb219cfc50a7073426a21de46fdd8756394ca71ed115b6a33963536ceb199971
 UBUNTU_IMAGE=ubuntu:24.04

@@ -22,7 +22,7 @@ Tutte le modifiche significative a questo progetto sono documentate in questo fi
   idle-only, con età esposta in UI). Payload API retrocompatibile (campi
   additivi + fallback).
 - **Dashboard: precisione per componente di Qwen4 (issue #38)** (branch
-  `issue-38-dashboard-precision`, pin `issue38-precision` @ `d4379ca`,
+  `issue-38-dashboard-precision`, pin `issue38-precision` @ `0fb6fe5`,
   immagine dev locale `dev-38`, nessuna pubblicazione): la dicitura ambigua
   «FP8 · FP8 KV» è sostituita da un blocco *Precision per component* nella
   tab Hardware — modello (basename del checkpoint caricato), esperti MoE
