@@ -123,31 +123,169 @@ generati da `scripts/issue39-stats.py`.
 
 ## 5. Risultati
 
-<!-- RESULTS-TABLES -->
+Campagna completata 2026-12-28T07:01:39Z: **31 blocchi** (smoke A + 10
+repliche × 3 profili), **zero fallimenti**, 6 h 59 min. Dataset completo:
+`benchmarks/results/20261228-issue39/` (30 directory `profiles/{A,B,C}/rep*/`
+con bench, agentic, stress, snapshot, tegrastats; `stats/`; `figures/`).
+
+### 5.1 Mediane `output_tok_s` e verdetti appaiati (15 unità × 10 repliche)
+
+Tabella completa in [`stats/tables.md`](../../benchmarks/results/20261228-issue39/stats/tables.md);
+sintesi dei verdetti pre-dichiarati (soglia ±3%):
+
+| Comparazione | entro rilevanza | guadagno | perdita | inconcludente |
+|---|---|---|---|---|
+| B−A (rimozione pruning) | 6/15 | **1/15** | 0 | 8/15 |
+| C−B (link dinamico) | 5/15 | 0 | 0 | 10/15 |
+| C−A (effetto complessivo) | 4/15 | **1/15** | 0 | 10/15 |
+
+L'unico segnale netto è **speedbench/summarization a C4**:
+
+| Unità | A mediana | B mediana | C mediana | B−A | C−B | C−A |
+|---|---|---|---|---|---|---|
+| summarization C4 | 253,691 | 274,433 | 274,927 | **+9,3% [CI95 3,4–16,4] guadagno** | +0,1% entro rilevanza | **+9,1% [CI95 3,5–16,5] guadagno** |
+
+Interpretazione: a C4 di summarization il pruning costa ~9% (B e C — entrambi
+senza pruning — sono equivalenti tra loro e entrambi meglio di A). Il linking
+dinamico non aggiunge nulla (C−B ≈ 0 ovunque).
+
+Tutte le altre 14 unità: mediane A/B/C entro ±1% l'una dall'altra; i verdetti
+"inconcludente (CI attraversa la soglia)" derivano da CI larghi (varianza
+appaiata), non da differenziali grandi: ad es. throughput C8 B−A = −4,0%
+con CI95 [−17,5, +1,5] (attraversa ±3%), C−A = +0,5% [−8,7, +3,1].
+
+Metriche temporali (medie su `paired.csv`, 4 metriche × 15 unità × 3
+comparazioni): `e2e_s_p50` max |Δ| 4,7% (C−A, summarization C4 — specchio
+del guadagno throughput di B/C); `tpot_s_p50` max |Δ| 3,4% (C−B, throughput
+C4, inconcludente); `ttft_s_p50` max |Δ| 4,7% (C−A, throughput C8,
+inconcludente). Nessuna perdita netta oltre la soglia su queste metriche.
+
+### 5.2 Stress, acceptance, sistema
+
+- **Stress sessioni distinte** (mediana aggregate tok/s, n=10 per cella):
+  livello 4 → A 52,11 / B 52,13 / C 52,20; livello 8 → A 87,61 / B 87,81 /
+  C 87,73. Identici: lo stress non distingue i profili.
+- **Lunghezza accettazione block DFlash2** (delta gauge): mediana A 3,226 /
+  B 3,219 / C 3,224 — identica: né pruning né linking cambiano il
+  comportamento dello speculative decoding.
+- **RAM/swap**: `mem_available` mediana 68,5 GiB per tutti i profili; swap
+  stabile. Nessun OOM, nessun timeout, 0 errori bench su 30 repliche.
+- **Probe agentici** (`t09`): `claudecode` e `toolquality` ok su tutti i
+  profili/repliche; `quality` False su tutti e 30 i blocchi — nessun
+  differenziale tra profili (vedi Limitazioni).
 
 ## 6. Bimodalità DFlash2
 
-<!-- BIMODALITY -->
+Distribuzione `output_tok_s` throughput C1 (fig3
+[`fig3-bimodality.png`](../../benchmarks/results/20261228-issue39/figures/fig3-bimodality.png),
+`stats/bimodal.csv`): modo basso ~87–90 tok/s, modo alto ~109–110 tok/s,
+gap relativo massimo 19–24%:
+
+| Profilo | n modo basso | n modo alto | mediana modo basso | mediana modo alto |
+|---|---|---|---|---|
+| A | 3/10 | 7/10 | 87,15 | 109,33 |
+| B | 1/10 | 9/10 | 90,17 | 109,44 |
+| C | 1/10 | 9/10 | 87,77 | 109,51 |
+
+La bimodalità (documentata dal #14 §6.1, T06) è **presente in tutti e tre i
+profili** con modi sovrapposti: non è causata né dal pruning né dal linking.
+La frequenza del modo basso è leggermente più alta per A (3/10 vs 1/10) ma
+con n=10 per profilo non è concludente. La mediana C1 di A (109,3) ricade
+nel modo alto.
 
 ## 7. Regressioni rispetto alle campagne precedenti
 
-<!-- REGRESSIONS -->
+Confronto del profilo A (stessa config 1.2.1 C04, 8 slot) con le finestre
+storiche davvero comparabili (stesso host, stesso framework, 8 slot):
+
+| Unità | A questa campagna | quiet 1.2.1 8-slot (n=3) | Δ | t02 pico-8slot (n=3) | Δ |
+|---|---|---|---|---|---|
+| throughput C1 | 109,3 | 116,65 | −6,3% | 112,43 | −2,8% |
+| throughput C8 | 242,7 | 228,16 | +6,4% | 240,46 | +0,9% |
+| summarization C1 | 140,2 | 145,02 | −3,3% | 145,86 | −3,9% |
+| summarization C4 | 253,7 | 278,61 | −8,9% | — | — |
+| summarization C8 | 363,9 | 366,10 | −0,6% | — | — |
+| writing C1 | 120,3 | 128,45 | −6,3% | 128,51 | −6,4% |
+| writing C8 | 310,9 | 314,72 | −1,2% | 304,25 | +2,2% |
+
+Lettura:
+
+- Il **−38% storico** (release 1.2.1: sintetico C1 52,760 vs 85,056 della
+  1.2.0) **non si riproduce** in condizioni comparabili: a 8 slot con 10
+  repliche appaiate, A è consistente within-run e il delta B−A è ≈0 in 14
+  unità su 15. Il decadimento storico era un artefatto di scenario (1 slot
+  vs 4, 3 repliche, bimodalità non controllata), non del pruning.
+- Le differenze cross-finestra qui sopra (−3…−9%) sono entro la variabilità
+  fra finestre (il run quiet ha n=3 ed è bimodale su C1: rep 83,6/116,8):
+  la pairatura intra-finestra di questa campagna resta l'evidenza pulita.
+- L'unico punto su cui A è sotto *anche* lo storico della stessa config è
+  **summarization C4** (253,7 vs 278,61 quiet): ma nello stesso finestra
+  B/C raggiungono 274,4/274,9 → il differenziale intra-finestra (−9,3%) è
+  reale (CI95 esclude 0) e attribuito al pruning; la valenza cross-finestra
+  è meno netta (la stessa config ha raggiunto 278,6 in un'altra finestra).
 
 ## 8. Spazio risparmiato vs prestazioni
 
-<!-- SIZE-PERF -->
+| Profilo | Image (compressed) | Δ vs A | Prestazioni vs A |
+|---|---|---|---|
+| A (C04: static + prune) | 366 MiB | — | baseline |
+| B (static, unpruned) | 488 MiB | +122 MiB (+33%) | +9,3% su 1 unità/15; ≈0 altrove |
+| C (dynamic, unpruned) | 530 MiB | +164 MiB (+45%) | identico a B (C−B ≈ 0) |
+
+Il pruning (B→A) risparmi 122 MiB a costo di ~9% su **una** unità su 15
+(summarization C4) e ~4% inconcludente su throughput C8: rapporto
+spazio/prestazioni favorevole ad A se summarization-C4 non è workload
+critico. Il linking dinamico (B→C) costa altri 42 MiB **senza nessun
+cambiamento prestazionale misurabile**: dominated da B su entrambi gli assi.
 
 ## 9. Raccomandazione
 
-<!-- RECOMMENDATION -->
+Priorità del progetto = prestazioni; spazio secondario.
+
+1. **Il decadimento 1.2.0→1.2.1 non è del pruning né del linking**: B−A ≈ 0
+   in 14/15 unità, C−B ≈ 0 in 15/15. È un effetto di scenario/finestra
+   (slot, repliche, bimodalità) come già ipotizzato nelle note 1.2.1.
+2. **Il pruning costa solo su summarization C4** (−9,3% di A vs B/C, CI95
+   esclude 0): se quel workload diventa critico, il layout **B (static
+   unpruned, 488 MiB)** è l'opzione dominate-free; altrimenti **A (C04,
+   366 MiB)** resta la scelta migliore per spazio a prestazioni neutrali.
+3. **C (dynamic) non è raccomandato**: stesso performance di B con 42 MiB
+   in più.
+4. La regola C04 per le immagini pubblicate **non viene modificata** da
+   questa issue (decisione rinviata); lo speculative decoding non cambia
+   comportamento (acceptance length ~3,22 identica; bimodalità presente in
+   tutti i profili).
 
 ## 10. Ripristino e conclusioni
 
-<!-- RESTORE -->
+- Finestra campagna: 2026-12-28T00:01:52Z → 07:01:39Z (416 min).
+- Produce restoration via orchestratore (trap EXIT): candidato rimosso,
+  `efestoai-qwen4` riavviato 07:01:23Z — image `efestoai-thor-qwen4:1.2.1`
+  (`sha256:7d049851af99…`, invariata), `PICO_MAX_SLOTS=4` **preservato**,
+  health `ok`, smoke OpenAI ("PONG39") e Anthropic (`/v1/messages`) ok:
+  evidenze in `inventory/post-restore.txt`, config originale in
+  `inventory/config-original.txt`.
+- Tutti i non-do rispettati: nessun push Hub, nessuna release, nessun
+  version bump, nessun tag, README benchmark invariati, regola pruning
+  invariata, produzione ripristinata (4 slot), issue non chiusa.
 
 ## Limitazioni
 
-<!-- LIMITATIONS -->
+- Cap SPEED-Bench 256 out; longctx probe con 64 out; 1 replica per unità
+  dentro ogni blocco (il pairing è fra blocchi: 10 repliche per profilo).
+- Probe agentic `quality` False su tutti i 30 blocchi (tutti i profili):
+  nessun differenziale fra profili, ma il probe non discrimina — da
+  rivedere come acceptance oggettiva.
+- `docker stats` per blocco vuoto: lo script citava il container di
+  produzione (fermo durante la campagna) invece di `issue39-candidate`;
+  RAM/swap coperti da meminfo/tegrastats.
+- Confronti storici cross-finestra su n=3 (run quiet/t02): solo orientativi.
+- Frequenza modo basso bimodale 3/10 (A) vs 1/10 (B/C): non concludente con
+  n=10 per profilo.
+- Meccanismo del differenziale summarization-C4 non isolato (nessun
+  profiling a livello kernel in questa issue).
+- Tegrastats a 1 Hz: temperature/frequenze/potenza mediate per blocco, non
+  per-request.
 
 ## Riproducibilità
 
