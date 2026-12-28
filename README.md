@@ -12,40 +12,62 @@
   <b>English</b> · <a href="README.it.md">Italiano</a>
 </p>
 
-EfestoAI Thor Qwen4 is a containerized port of [Pico Thor](https://github.com/tu95/pico-thor)
-for **NVIDIA Jetson AGX Thor T5000** (Blackwell SM110/SM110a, 128 GB unified memory).
-Its goal is to deliver faster local inference for Qwen4-35B-A3B than the
-[NVIDIA Jetson AI Lab vLLM recipe](https://www.jetson-ai-lab.com/models/qwen4-35b-a3b/),
-particularly for interactive and agentic workloads, while supporting long contexts,
-images and both OpenAI and Anthropic APIs.
+EfestoAI runs **Qwen4-35B-A3B on NVIDIA Jetson AGX Thor T5000** using
+[Pico Thor](https://github.com/tu95/pico-thor) in Docker. It supports 256K
+contexts, image input, and OpenAI and Anthropic APIs.
+
+With one request at a time, **EfestoAI 1.2.1 completed a summary in
+1.535 s versus 2.795 s** for the [NVIDIA Jetson AI Lab vLLM recipe](https://www.jetson-ai-lab.com/models/qwen4-35b-a3b/).
+On the writing task it delivered **128.5 versus 78.2 tokens/s**.
+The Docker image is a **366 MiB** download, excluding model weights.
 
 **Release:** [1.2.1](https://github.com/xcesco/efestoai-thor-qwen4/releases/tag/1.2.1) ·
 **Engine:** Pico Thor v0.14.0 + 20-SM campaign patches ·
 **Image:** [`xcesco/efestoai-thor-qwen4:1.2.1`](https://hub.docker.com/r/xcesco/efestoai-thor-qwen4/tags) ·
 **Platform:** `linux/arm64`, CUDA 13.5.1
 
-## EfestoAI 1.2.1 performance on Jetson AGX Thor
+## Performance vs. the NVIDIA recipe
 
-We tested the 1.2.1 release candidate on the T5000 with one slot and one
-request at a time (C1). Each value is the median of three runs after warmup.
-Output throughput includes time to first token.
+EfestoAI delivered higher throughput in **8 of 9 tests**, including every
+SPEED-Bench writing and summarization test. The table shows results with
+one request at a time, including time to first token.
 
-| Test | Output (tok/s) |
+| Test | EfestoAI (tok/s) | vLLM (tok/s) | Change | End-to-end time EfestoAI / vLLM |
+|---|---:|---:|---:|---:|
+| Writing | **128.5** | 78.2 | **+64.3%** | 2.025 / 3.252 s |
+| Summarization | **145.0** | 85.8 | **+69.1%** | 1.535 / 2.795 s |
+| Synthetic | **116.6** | 83.8 | **+39.2%** | 0.994 / 1.570 s |
+
+![Aggregate throughput at 1, 4 and 8 concurrent requests. With 8 requests EfestoAI delivers 366.1 vs. 218.2 tok/s on summarization. It trails by 9.5% in the synthetic test with 4 requests.](docs/assets/throughput-1.2.1.en.svg)
+
+C1, C4 and C8 mean 1, 4 and 8 concurrent requests. The chart shows **total**
+output tokens per second. Values are medians of three runs after warmup on
+the same T5000 at 120 W. The project measured both configurations in separate
+sessions, with 8 slots for EfestoAI and up to 4 active sequences for vLLM.
+
+**When is vLLM faster?** It returned the first token sooner in all three
+single-request tests. It also won the C4 synthetic test (EfestoAI −9.5%)
+and produced short answers faster on long, cached prompts. EfestoAI’s
+C1 synthetic results ranged from 83.6 to 116.8 tok/s.
+
+[Full comparison and methodology](reports/efestoai-1.2.1-vs-official-recipe/REPORT.en.md) ·
+[Single-slot tests](reports/pico-v0.14.0/release-notes-1.2.1.md) ·
+[Previous releases](docs/benchmark-history.en.md)
+
+## Disk and memory requirements
+
+| Resource | Footprint |
 |---|---:|
-| Synthetic · 2,048 input tokens, 128 output tokens | 52.760 |
-| 32K · probe 1 | 52.601 |
-| 32K · probe 2 | 52.629 |
-| 131K · probe 1 | 66.164 |
-| 131K · probe 2 | 66.257 |
-| 255K · probe 1 | 25.891 |
-| 255K · probe 2 | 25.903 |
+| [Docker image 1.2.1](benchmarks/results/measure-121/measure.txt) | **366 MiB** compressed · **0.58 GiB** extracted · **1.01 GB** disk usage reported by Docker |
+| [Model weights on disk](install-manifest.json) | 44.56 GiB · allow **53 GiB free** for installation |
+| Engine unified memory · [4 slots](reports/issue37/evidence/memcheck-load.txt) (default) | **47.42 GiB** |
+| Engine unified memory · [8 slots](reports/issue37/evidence/memcheck-8slot-load.txt) | **68.51 GiB** |
 
-Synthetic throughput varied across runs (52.76, 52.66 and 100.89 tok/s).
-The median alone therefore gives a limited picture of performance.
-
-[1.2.1 methodology and full results](reports/pico-v0.14.0/release-notes-1.2.1.md) ·
-[Benchmark release 1.2.1 (8 slots, C1/C4/C8) vs the official recipe](reports/efestoai-1.2.1-vs-official-recipe/REPORT.en.md) ·
-**[Performance of previous releases](docs/benchmark-history.en.md)**
+Engine allocations were measured on an [instrumented development build](https://github.com/xcesco/efestoai-thor-qwen4/issues/37)
+and include weights, KV cache, slot state and workspace. Moving from 4 to
+8 slots used about **21 GiB more**. During the 8-slot benchmark of stable
+release 1.2.1, `tegrastats` recorded a **system-wide peak of 82.5 GiB**
+(67%), including the OS and other services.
 
 ## Features
 
@@ -53,8 +75,7 @@ The median alone therefore gives a limited picture of performance.
 - OpenAI-compatible Chat Completions and native Anthropic Messages, streaming and tool calling.
 - NVFP4 model, FP8 dense weights and KV cache, DFlash2 agentic speculative decoding; optional rank-2 abliteration (enabled by default).
 - Web monitoring console and authenticated API.
-- Docker image size of **366 MiB compressed and 0.58 GiB extracted**, excluding weights.
-  The default C04 profile statically links cuBLAS and cuBLASLt pruned for
+- The default C04 profile statically links cuBLAS and cuBLASLt pruned for
   SM110 and SM110a. For dynamic linking, use the build arguments
   `LINK_MODE=dynamic`, `PRUNE_CUBLAS=none` and `PRUNE_LT=none`.
 
@@ -200,11 +221,8 @@ make models-check
 ```
 
 Review `.env` and configure a private random `PICO_API_KEY` (generate one
-with `openssl rand -hex 32`). `PICO_MAX_SLOTS=4` is the default in Compose,
-in the entrypoint and in the installer: a slot is a parallel KV context
-(~3.1 GiB each at 256K fp8, so 4 slots reserve 12.50 GiB). The validated
-8-slot 1.0.x preset stays available as a `.env` override
-(`PICO_MAX_SLOTS=8`). Source Compose defaults to localhost; set
+with `openssl rand -hex 32`). `PICO_MAX_SLOTS=4` is the default.
+Set `PICO_MAX_SLOTS=8` in `.env` for 8 concurrent sessions. Source Compose defaults to localhost; set
 `EFESTOAI_BIND=0.0.0.0` and a strong key deliberately if LAN access is needed.
 
 Two build notes: Compose resolves `image:` as `EFESTOAI_IMAGE` →
