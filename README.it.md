@@ -12,9 +12,9 @@
   <a href="README.md">English</a> · <b>Italiano</b>
 </p>
 
-EfestoAI esegue **Qwen4-35B-A3B su NVIDIA Jetson AGX Thor T5000** con
-[Pico Thor](https://github.com/tu95/pico-thor) in Docker. Offre contesti da 256K,
-input di immagini e API compatibili con OpenAI e Anthropic.
+EfestoAI esegue **Qwen4-35B-A3B NVFP4** con **DFlash2 Agentic FP8** su
+NVIDIA Jetson AGX Thor T5000. Usa [Pico Thor](https://github.com/tu95/pico-thor)
+in Docker e supporta contesti da 256K, immagini e API OpenAI e Anthropic.
 
 Con una richiesta alla volta, **EfestoAI 1.2.1 ha completato un riassunto in
 1,535 s contro 2,795 s** con la [ricetta vLLM di NVIDIA Jetson AI Lab](https://www.jetson-ai-lab.com/models/qwen4-35b-a3b/).
@@ -72,7 +72,7 @@ e includono pesi, cache KV, stato degli slot e memoria di lavoro. Passare da
 
 - Input nativo di immagini, fino a 262.144 token per sessione e 1/2/4/8 sessioni configurabili.
 - Chat Completions compatibile con OpenAI e Anthropic Messages nativa, streaming e tool calling.
-- Esperti MoE in NVFP4, pesi dei livelli densi e cache KV in FP8, decodifica speculativa DFlash2 agentica; abliteration rank-2 opzionale (abilitata di default).
+- Decodifica speculativa con DFlash2 e abliteration rank-2 attiva per impostazione predefinita.
 - Console web di monitoraggio e API autenticate.
 - Il profilo C04 predefinito usa cuBLAS e cuBLASLt con linking statico e pruning
   per SM110 e SM110a. Per il linking dinamico usa gli argomenti di build
@@ -116,12 +116,13 @@ oppure `http://<IP-LAN-Thor>:8000/` da un dispositivo della LAN fidata.
 | Alias modello | `qwen4` |
 | Contesto massimo per sessione | 262.144 token |
 | Sessioni concorrenti | 4 |
-| Pesi degli esperti MoE | NVFP4 |
-| Pesi dei livelli densi | FP8 |
+| Modello principale | Qwen4-35B-A3B **NVFP4** |
+| Drafter | DFlash2 Agentic **FP8** (`agentic-fp8`) |
 | Cache KV | FP8 |
-| Drafter DFlash2 | `agentic-fp8` (FP8) |
 | Encoder visivo | BF16 (abilitato) |
 | Abliteration rank-2 | Abilitata |
+
+[Precisione dei componenti e verifica della configurazione](docs/precision.it.md)
 
 La chiave API si trova in `secrets/api-key` (permessi 0600). Non pubblicarla
 né condividerla. L'installer ascolta su tutte le interfacce IPv4: limita

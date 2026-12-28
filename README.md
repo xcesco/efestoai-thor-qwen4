@@ -12,9 +12,9 @@
   <b>English</b> · <a href="README.it.md">Italiano</a>
 </p>
 
-EfestoAI runs **Qwen4-35B-A3B on NVIDIA Jetson AGX Thor T5000** using
-[Pico Thor](https://github.com/tu95/pico-thor) in Docker. It supports 256K
-contexts, image input, and OpenAI and Anthropic APIs.
+EfestoAI runs **Qwen4-35B-A3B NVFP4** with **DFlash2 Agentic FP8** on
+NVIDIA Jetson AGX Thor T5000. It uses [Pico Thor](https://github.com/tu95/pico-thor)
+in Docker and supports 256K contexts, image input, and OpenAI and Anthropic APIs.
 
 With one request at a time, **EfestoAI 1.2.1 completed a summary in
 1.535 s versus 2.795 s** for the [NVIDIA Jetson AI Lab vLLM recipe](https://www.jetson-ai-lab.com/models/qwen4-35b-a3b/).
@@ -71,7 +71,7 @@ and include weights, KV cache, slot state and workspace. Moving from 4 to
 
 - Native image input, up to 262,144 tokens per session, configurable 1/2/4/8 sessions.
 - OpenAI-compatible Chat Completions and native Anthropic Messages, streaming and tool calling.
-- NVFP4 MoE experts, FP8 dense weights and KV cache, DFlash2 agentic speculative decoding; optional rank-2 abliteration (enabled by default).
+- DFlash2 speculative decoding and rank-2 abliteration enabled by default.
 - Web monitoring console and authenticated API.
 - The default C04 profile statically links cuBLAS and cuBLASLt pruned for
   SM110 and SM110a. For dynamic linking, use the build arguments
@@ -114,12 +114,13 @@ or `http://<Thor-LAN-IP>:8000/` from a trusted LAN device.
 | Model alias | `qwen4` |
 | Max context per session | 262,144 tokens |
 | Concurrent sessions | 4 |
-| MoE expert weights | NVFP4 |
-| Dense layer weights | FP8 |
+| Main model | Qwen4-35B-A3B **NVFP4** |
+| Drafter | DFlash2 Agentic **FP8** (`agentic-fp8`) |
 | KV cache | FP8 |
-| DFlash2 drafter | `agentic-fp8` (FP8) |
 | Vision encoder | BF16 (enabled) |
 | Rank-2 abliteration | Enabled |
+
+[Component precision and configuration checks](docs/precision.en.md)
 
 The API key is in `secrets/api-key` (mode 0600). Never commit or share it.
 The installer binds to all IPv4 interfaces; restrict access to a trusted LAN
