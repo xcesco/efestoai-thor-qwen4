@@ -1313,6 +1313,7 @@ preflight() {
     [ "$arch" = "aarch64" ] || warn "host arch is '$arch': the release image is linux/arm64 (Jetson AGX Thor) — it will not run here"
     command -v docker >/dev/null 2>&1 || die "docker not found — install Docker (remediation: see README 'Requirements')"
     docker info >/dev/null 2>&1 || die "docker daemon not reachable (remediation: start dockerd / add your user to the docker group)"
+    docker info --format '{{json .Runtimes}}' | grep -q '"nvidia"' || die "NVIDIA container runtime not registered — configure it with sudo nvidia-ctk runtime configure --runtime=docker, then restart Docker when safe"
     docker compose version >/dev/null 2>&1 || die "docker compose v2 plugin not found (remediation: install docker-compose-plugin)"
     command -v curl >/dev/null 2>&1 || die "curl not found"
     command -v sha256sum >/dev/null 2>&1 || die "sha256sum not found"

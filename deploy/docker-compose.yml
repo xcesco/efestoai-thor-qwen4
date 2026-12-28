@@ -35,13 +35,11 @@ services:
       # loss. The ./secrets default keeps pre-T02 .env files resolvable (the
       # installer always creates the directory).
       - "${EFESTOAI_SECRETS_DIR:-./secrets}:/run/secrets:ro"
-    deploy:
-      resources:
-        reservations:
-          devices:
-            - driver: nvidia
-              count: all
-              capabilities: [gpu]
+    # Jetson CSV mode requires the NVIDIA runtime, not a direct GPU hook.
+    runtime: nvidia
+    environment:
+      NVIDIA_VISIBLE_DEVICES: all
+      NVIDIA_DRIVER_CAPABILITIES: all
     healthcheck:
       # Interrogates the CONTAINER-INTERNAL port (${PICO_PORT}), not the
       # published host port. start_period keeps the cold-boot margin

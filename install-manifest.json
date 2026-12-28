@@ -7,7 +7,7 @@
   "updated_at": "2026-12-27 (1.2.1 entry added and promoted to stable — same campaign engine as 1.2.0 with the C04 pruned NVIDIA-library layout as the build DEFAULT: static link + nvprune sm_110/sm_110a on cuBLAS/cuBLASLt, 366 MiB compressed / 0.58 GiB extracted; 1.2.0 dynamic-link layout kept as a compose build-arg override and 1.1.0/1.0.1 as rollback images)",
   "stable": "1.2.1",
   "compose_file": "deploy/docker-compose.yml",
-  "compose_sha256": "d6c6bd5a286a0ca6f61620fe5d036ee6a45c3307759f9d8ccba34d9fc68a9ed0",
+  "compose_sha256": "b82e357c1b7b182d20b2fffdde67c52ddf59482a045e458643deb5d55dc0678f",
   "prerequisites": {
     "arch": [
       "aarch64"
@@ -27,7 +27,7 @@
       "python3"
     ],
     "docker_compose": "compose v2 plugin",
-    "gpu": "NVIDIA Jetson AGX Thor (SM110/SM110a); NVIDIA container runtime or --gpus",
+    "gpu": "NVIDIA Jetson AGX Thor (SM110/SM110a); registered NVIDIA container runtime (nvidia)",
     "notes": "No clone/build, no global Python/PyTorch/HF CLI: weights are fetched with curl from huggingface.co at the pinned revisions."
   },
   "releases": {
