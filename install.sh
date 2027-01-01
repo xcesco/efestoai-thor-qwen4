@@ -663,6 +663,13 @@ load_state() { # <dir> — populates CFG_* from .installer-state; rc 1 if absent
             IMAGE) CFG_IMAGE="$v" ;;
             IMAGE_DIGEST) CFG_IMAGE_DIGEST="$v" ;;
             IMAGE_REPO) CFG_IMAGE_REPO="$v" ;;
+            # Resync must reuse the recorded models directory (e.g. a shared
+            # checkout outside the install dir), not fall back to ./models and
+            # re-download the checkpoints. Older state without the key keeps
+            # the apply_options_to_config default.
+            MODELS_DIR)
+                if [ -n "$v" ]; then CFG_MODELS_DIR="$(norm_dir "$v" "$dir")"; fi
+                ;;
         esac
     done < "$f"
     # Older or incomplete state must not widen an existing listener.
