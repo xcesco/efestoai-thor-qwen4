@@ -3,9 +3,11 @@
 # T02 ALIGNMENT (issue #24, Epic #21, 2026-12-26) — Pico v0.14 runtime:
 #   - single default service/container `efestoai-qwen4` (epic #21: "un solo
 #     servizio e container di default efestoai-qwen4"); the historical name
-#     efestoai-thor-qwen4 keeps identifying the RUNNING 1.0.1 baseline
-#     container until the T04 cut-over (historical scripts, gpu-mutex and
-#     docker-compose.mutex.yml still reference it — kept as evidence).
+#     efestoai-thor-qwen4 identified the RUNNING 1.0.1 baseline container
+#     until the T04 cut-over (historical scripts and evidence still
+#     reference it; gpu-mutex and docker-compose.mutex.yml now resolve the
+#     live name via scripts/project-container.sh — rename alignment
+#     2027-01-01).
 #   - abliteration: the v0.14 engine REMOVED --lora; the rank-2 orthogonal
 #     subspace file (qwen4-abliteration_edit.safetensors, 421 KiB) replaces
 #     the LoRA. PICO_LORA_DIR is retired (a legacy .env value still works:

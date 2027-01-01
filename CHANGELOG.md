@@ -5,7 +5,11 @@ Tutte le modifiche significative a questo progetto sono documentate in questo fi
 ## [Unreleased] — milestone v1.2.2
 
 ### Fixed
-- Aggiornati doctor, benchmark-status, test di sicurezza e mutex GPU affinché risolvano il container corrente `efestoai-qwen4`, preservando nomi personalizzati e installazioni legacy.
+- Aggiornati doctor, benchmark-status, test-uncensored, test di sicurezza e
+  mutex GPU affinché risolvano il container corrente `efestoai-qwen4` tramite
+  il resolver condiviso `scripts/project-container.sh`, preservando nomi
+  personalizzati e installazioni legacy (gli script di campagna storici
+  restano invariati: evidenza).
 - L'installer interattivo mostra gli errori anche dopo l'apertura del
   terminale e chiede una nuova porta HTTP se quella scelta è occupata.
 - Ripristinata l'installazione della stabile 1.2.1 allineando il checksum
@@ -42,14 +46,6 @@ Tutte le modifiche significative a questo progetto sono documentate in questo fi
   `1.2.2-dev` in servizio), profilo C04 preservato (binario senza
   dipendenze libcublas/libcublasLt), `test-engine` 82 PASS / 0 FAIL, size
   384.015.210 B (+0,02% sulla 1.2.1; +29 B sulla 1.2.2-dev).
-- **Tool live allineati al container `efestoai-qwen4`**: `doctor.sh`,
-  `test-security.sh`, `test-uncensored.sh`, `benchmark-status.sh`,
-  `gpu-mutex.sh` e il watcher `docker-compose.mutex.yml` usavano il nome
-  container storico `efestoai-thor-qwen4` (anteriore all'allineamento
-  T02/T04): i default ora puntano al servizio live `efestoai-qwen4`
-  (invariato dalla rinomina del repository), con il nome storico ancora
-  valido come override esplicito per installazioni precedenti. Gli script
-  di campagna storici restano invariati (evidenza).
 - L'installer chiede direttamente il numero di sessioni simultanee e
   mostra solo nome e stato di ciascuna variante DFlash2.
 - **Dashboard: memoria unificata, memoria CUDA e allocazioni di Pico
