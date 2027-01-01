@@ -1,0 +1,1 @@
+PRE: image=efestoai-thor-qwen4:1.2.2-dev id=sha256:37afe01322153c4466e37ef1b79fb406d69222e4fde19eedddce7c2549b34d91 started=2026-12-28T10:13:05.749018767Z health=healthy

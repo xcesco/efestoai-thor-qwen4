@@ -1,0 +1,27 @@
+== models (auth) ==
+{"object":"list","data":[{"id":"qwen4","display_name":"qwen4","description":"Qwen4-35B-A3B-NVFP4 on NVIDIA DRIVE Thor (pico-thor, 262K ctx, tools, vision, reasoning)","object":"model","created":1740000000,"owned_by":"pico-thor","max_model_len":262144,"root":"qwen4","capabilities":{"vision":true,"tools":true,"reasoning":true}}]}
+== openai completion ==
+elapsed: 2.26s
+
+usage: {'prompt_tokens': 29, 'completion_tokens': 24, 'total_tokens': 53, 'prompt_tokens_details': {'cached_tokens': 0}, 'completion_tokens_details': {'reasoning_tokens': 24}}
+== anthropic endpoint ==
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+KeyError: 'text'
+== console ==
+console http 200
+== anthropic endpoint (max_tokens=96) ==
+text: [{'type': 'thinking', 'thinking': 'The user\'s message is extremely terse: "Di: cutover ok." That\'s it. No context. I need to figure out what this is.\n\nThis looks like an extremely abbreviated message — possibly a workplace chat/inbox message. "Di:" could mean "Directive", "DI:" as a prefix like a person\'s initials, or "Di" = "Diagnostics"? Or it\'s a naming convention like "Di:" (Di being someone\'s name, e'}]
+stop: max_tokens | usage: {'input_tokens': 29, 'cache_read_input_tokens': 0, 'cache_creation_input_tokens': 0, 'output_tokens': 96}
+== hardware tab telemetry (console API) ==
+text: Not enough context for me to know what you'd like here — "Di: cutover ok" reads like a log line or a terse chat message,
+stop: max_tokens
+api/hardware -> 404
+api/system -> 404
+api/telemetry -> 404
+api/dashboard -> 404
+== api/monitor ==
+{"capacity":100,"in_flight":1,"records":[{"id":"9c20d20a43c9","path":"/v1/messages","model":"qwen4","started_at":1798800573.5559547,"finished_at":1798800576.0977333,"state":"completed","stream":true,"response_format":null,"input_truncated":true,"output_truncated":false,"reasoning_truncated":false,"response_truncated":false,"tool_calls_truncated":false,"error":null,"http_status":200,"usage":{"input
+== api/state/stream (3s) ==
+data: {"models":[],"engine":{"name":"pico-thor","model":"qwen4","version":"0.14.0-cpp","commit":"","expert_slots":10240,"expert_total":10240,"max_context":262144,"max_slots":4,"kv_dtype":"fp8","dense_dtype":"fp8","dflash2":true,"vision":true,"orthogonal_subspace":true,"subspace_rank":2,"subspace_layers":26,"subspace_alpha":1.0,"mem":{"weights_total":22916597760,"weights_moe":18287943680,"weights_dcurl: (23) Failure writing output to destination
+

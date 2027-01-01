@@ -1,0 +1,12 @@
+	linux-vdso.so.1 (0x0000ffff8ff9e000)
+	libcuda.so.1 => not found
+	libcudart.so.13 => /usr/local/cuda/lib64/libcudart.so.13 (0x0000ffff6bc50000)
+	libgomp.so.1 => /lib/aarch64-linux-gnu/libgomp.so.1 (0x0000ffff6bbd0000)
+	libstdc++.so.6 => /lib/aarch64-linux-gnu/libstdc++.so.6 (0x0000ffff6b940000)
+	libm.so.6 => /lib/aarch64-linux-gnu/libm.so.6 (0x0000ffff6b890000)
+	libgcc_s.so.1 => /lib/aarch64-linux-gnu/libgcc_s.so.1 (0x0000ffff6b850000)
+	libc.so.6 => /lib/aarch64-linux-gnu/libc.so.6 (0x0000ffff6b690000)
+	/lib/ld-linux-aarch64.so.1 (0x0000ffff8ff50000)
+	libdl.so.2 => /lib/aarch64-linux-gnu/libdl.so.2 (0x0000ffff6b660000)
+	libpthread.so.0 => /lib/aarch64-linux-gnu/libpthread.so.0 (0x0000ffff6b630000)
+	librt.so.1 => /lib/aarch64-linux-gnu/librt.so.1 (0x0000ffff6b600000)
