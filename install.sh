@@ -1748,7 +1748,9 @@ do_update_body() {
     maybe_ensure_subspace
     ensure_image
     # 2. Write the new .env (token/config/custom keys preserved), then recreate.
-    old_image="$(sed -n 's/^EFESTOAI_IMAGE=//p' "$backup/.env" 2>/dev/null | tail -1)"
+    # The backup holds only files that existed pre-update (a state-only dir
+    # has no .env): || true keeps pipefail+set -e from exiting silently here.
+    old_image="$(sed -n 's/^EFESTOAI_IMAGE=//p' "$backup/.env" 2>/dev/null | tail -1 || true)"
     write_env
     write_key_file
     if [ "$NO_START" = 1 ]; then
