@@ -2,7 +2,7 @@
 
 Tutte le modifiche significative a questo progetto sono documentate in questo file.
 
-## [Unreleased] — milestone v1.2.2
+## [1.2.2] — 2027-01-01
 
 ### Fixed
 - Aggiornati doctor, benchmark-status, test-uncensored, test di sicurezza e
