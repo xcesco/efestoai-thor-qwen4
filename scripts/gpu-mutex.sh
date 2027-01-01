@@ -1,6 +1,6 @@
 #!/bin/sh
 # gpu-mutex.sh — mutual exclusion between the Pico inference service
-# (container `efestoai-thor-qwen4`) and the user's vLLM service (container
+# (container `efestoai-qwen4`, or a configured/legacy name) and the user's vLLM service (container
 # `qwen4`) sharing the single GPU / unified memory of this Jetson AGX Thor
 # host. T06 (2026-12-23): the runtime migration recreated the container
 # under the unified name; the legacy `pico-qwen4` fallback is retired.
@@ -28,7 +28,7 @@
 #
 # Env:
 #   GPU_MUTEX_VLLM_CONTAINER (default qwen4)
-#   GPU_MUTEX_PICO_CONTAINER (default efestoai-thor-qwen4)
+#   GPU_MUTEX_PICO_CONTAINER (override; otherwise resolve current/legacy service)
 #   GPU_MUTEX_WATCHER_CONTAINER (default pico-mutex)
 #   GPU_MUTEX_STATE_DIR      (default <repo>/.gpu-mutex, gitignored)
 #   MUTEX_WATCH_INTERVAL     (default 5 seconds)
@@ -39,7 +39,8 @@ set -u
 
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
 VLLM=${GPU_MUTEX_VLLM_CONTAINER:-qwen4}
-PICO=${GPU_MUTEX_PICO_CONTAINER:-efestoai-thor-qwen4}
+. "$(dirname "$0")/project-container.sh"
+PICO=$(efestoai_resolve_container "$ROOT" "${GPU_MUTEX_PICO_CONTAINER:-}") || exit 1
 WATCHER=${GPU_MUTEX_WATCHER_CONTAINER:-pico-mutex}
 STATE_DIR=${GPU_MUTEX_STATE_DIR:-$ROOT/.gpu-mutex}
 LOG=$STATE_DIR/mutex.log

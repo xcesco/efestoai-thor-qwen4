@@ -62,8 +62,7 @@ test-model: ## Validate inference with the real model (requires dedicated memory
 
 up: ## Start the inference service (single service; profiles retired, issue #15) on $(HOST):$(PORT)
 	@./scripts/gpu-mutex.sh ensure-pico-exclusive
-	@# Container name: efestoai-thor-qwen4 (T06 migration 2026-12-23: the
-	@# legacy pico-qwen4 container is gone — the legacy fallback is retired).
+	@# Default container: efestoai-qwen4; existing legacy names remain valid.
 	@# Profiles retired (issue #15): the compose defaults ARE the production
 	@# preset; the old profile-switch guard is gone with them.
 	docker compose up -d
@@ -146,7 +145,7 @@ update-dry: ## Preview the transactional update plan (no changes; REF=... option
 test-github-workflow: ## Run the GitHub Agentic Workflow protocol tests (mock gh, isolated state)
 	@./tests/github-workflow/run-tests.sh
 
-.PHONY: check-installer sync-installer release-installer
+.PHONY: check-installer sync-installer release-installer test-project-container
 check-installer: ## Verify stable image metadata, Compose and installer checksums
 	@bash -n install.sh
 	@python3 scripts/installer-release.py
@@ -162,7 +161,10 @@ release-installer: ## Promote published VERSION using TESTED_IMAGE and REUSE_MOD
 test-installer: check-installer ## Run the install.sh automated test suite (mocks + compose gates, no GPU)
 	@./tests/installer/run-tests.sh
 
-test-ci: check-installer ## Static CI without GPU/service: pins + shellcheck + bash -n + compose config + ghw tests (T11)
+test-project-container: ## Test current/legacy container resolution and mutex dry-run without GPU
+	@./tests/project-container/run-tests.sh
+
+test-ci: check-installer test-project-container ## Static CI without GPU/service: pins + shellcheck + bash -n + compose config + ghw tests (T11)
 	@./scripts/test-ci.sh
 
 verify-pins: ## Verify the build pins (gitlink/upstream ref, PICO_REF, base-image digests) (T11)

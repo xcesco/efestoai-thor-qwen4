@@ -8,7 +8,9 @@ set -uo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 PORT="${1:-8000}"
 BASE="http://127.0.0.1:$PORT"
-TAG="${2:-$(docker inspect -f '{{ index .Config.Labels "com.docker.compose.service" }}' efestoai-thor-qwen4 2>/dev/null || echo unknown)}"
+. "$ROOT/scripts/project-container.sh"
+CONTAINER="$(efestoai_resolve_container "$ROOT" "${CONTAINER:-}")" || exit 1
+TAG="${2:-$(docker inspect -f '{{ index .Config.Labels "com.docker.compose.service" }}' "$CONTAINER" 2>/dev/null || echo unknown)}"
 TS=$(date +%Y%m%d-%H%M%S)
 OUT="$ROOT/benchmarks/results/uncensored-test-$TS"
 mkdir -p "$OUT"

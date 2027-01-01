@@ -20,7 +20,7 @@
 # Usage: ./scripts/test-security.sh [port]
 # Env:   PICO_API_KEY  (optional; falls back to <repo>/.env, same pattern as
 #          run-benchmark.sh; empty = service runs without auth)
-#        CONTAINER     (default efestoai-thor-qwen4)
+#        CONTAINER     (override; otherwise resolve current/legacy service)
 #
 # Results: benchmarks/results/t07-security-<ts>/ (matrix.log, summary.log,
 # one .body file per request — real output, nothing synthetic).
@@ -29,7 +29,8 @@ set -uo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 PORT="${1:-8000}"
 BASE="http://127.0.0.1:$PORT"
-CONTAINER="${CONTAINER:-efestoai-thor-qwen4}"
+. "$ROOT/scripts/project-container.sh"
+CONTAINER="$(efestoai_resolve_container "$ROOT" "${CONTAINER:-}")" || exit 1
 TS=$(date +%Y%m%d-%H%M%S)
 OUT="$ROOT/benchmarks/results/t07-security-$TS"
 mkdir -p "$OUT"

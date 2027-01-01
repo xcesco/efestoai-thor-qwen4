@@ -5,6 +5,7 @@ Tutte le modifiche significative a questo progetto sono documentate in questo fi
 ## [Unreleased] — milestone v1.2.2
 
 ### Fixed
+- Aggiornati doctor, benchmark-status, test di sicurezza e mutex GPU affinché risolvano il container corrente `efestoai-qwen4`, preservando nomi personalizzati e installazioni legacy.
 - L'installer interattivo mostra gli errori anche dopo l'apertura del
   terminale e chiede una nuova porta HTTP se quella scelta è occupata.
 - Ripristinata l'installazione della stabile 1.2.1 allineando il checksum

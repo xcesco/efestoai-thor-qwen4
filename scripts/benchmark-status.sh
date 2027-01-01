@@ -32,4 +32,7 @@ fi
 
 echo
 echo "=== Service ==="
-docker ps --filter name=efestoai-thor-qwen4 --format '{{.Names}} {{.Status}} {{.Ports}}' 2>/dev/null || echo "(container not running)"
+. "$ROOT/scripts/project-container.sh"
+CONTAINER="$(efestoai_resolve_container "$ROOT")" || exit 1
+LIVE=$(docker ps --filter "name=^/${CONTAINER}$" --format '{{.Names}} {{.Status}} {{.Ports}}' 2>/dev/null)
+printf '%s\n' "${LIVE:-(container not running)}"

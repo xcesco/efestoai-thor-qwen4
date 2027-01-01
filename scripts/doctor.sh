@@ -72,11 +72,13 @@ fi
 if [ "${BIND:-127.0.0.1}" != "127.0.0.1" ] && [ -z "$APIKEY" ]; then
     printf "${YLW}[WARN]${NC} bind %s exposed WITHOUT API key — anonymous LAN access\n" "$BIND"; WARN=$((WARN+1))
 fi
-LIVE="$(docker inspect -f '{{range $p, $conf := .NetworkSettings.Ports}}{{range $conf}}{{.HostIP}}:{{.HostPort}} {{end}}{{end}}' efestoai-thor-qwen4 2>/dev/null)"
+. "$ROOT_DIR/scripts/project-container.sh"
+CONTAINER="$(efestoai_resolve_container "$ROOT_DIR")" || exit 1
+LIVE="$(docker inspect -f '{{range $p, $conf := .NetworkSettings.Ports}}{{range $conf}}{{.HostIP}}:{{.HostPort}} {{end}}{{end}}' "$CONTAINER" 2>/dev/null)"
 if [ -n "$LIVE" ]; then
     printf "  live service published on: %s\n" "$LIVE"; OK=$((OK+1))
 else
-    printf "${YLW}[WARN]${NC} live container efestoai-thor-qwen4 not found\n"; WARN=$((WARN+1))
+    printf "${YLW}[WARN]${NC} live container %s not found\n" "$CONTAINER"; WARN=$((WARN+1))
 fi
 echo
 echo "--- Models ---"

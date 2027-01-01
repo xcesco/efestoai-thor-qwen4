@@ -19,7 +19,7 @@
 # unaffected; the reverse direction is now manual (see R-16/R-17).
 #
 # Note T06 (2026-12-23): the runtime migration is done — the watcher's
-# GPU_MUTEX_PICO_CONTAINER default (`efestoai-thor-qwen4`) is now the LIVE
+# GPU_MUTEX_PICO_CONTAINER default (`efestoai-thor-qwen4`) was the LIVE
 # container name and gpu-mutex.sh no longer falls back to the legacy
 # `pico-qwen4`. Watcher install/uninstall verified during the T06 window
 # (see reports/consolidation-1.0.0/T06.md).
@@ -45,7 +45,7 @@ services:
     environment:
       MUTEX_WATCH_INTERVAL: "${MUTEX_WATCH_INTERVAL:-5}"
       GPU_MUTEX_VLLM_CONTAINER: "${GPU_MUTEX_VLLM_CONTAINER:-qwen4}"
-      GPU_MUTEX_PICO_CONTAINER: "${GPU_MUTEX_PICO_CONTAINER:-efestoai-thor-qwen4}"
+      GPU_MUTEX_PICO_CONTAINER: "${GPU_MUTEX_PICO_CONTAINER:-${EFESTOAI_CONTAINER_NAME:-${PICO_CONTAINER_NAME:-}}}"
     logging:
       driver: json-file
       options:
