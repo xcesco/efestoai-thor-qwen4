@@ -1,0 +1,82 @@
+{
+  "base_url": "http://127.0.0.1:8011",
+  "started_utc": "2027-01-01T09:23:12Z",
+  "params": {
+    "base_url": "http://127.0.0.1:8011",
+    "output": "/home/odino/git/pico-qwen4/benchmarks/results/stability-test-20270101-102311/stability-tests.json",
+    "requests": 8,
+    "max_tokens": 256,
+    "concurrency": 4,
+    "health_every": 10
+  },
+  "checks": [
+    {
+      "test": "preflight_health",
+      "status": "PASS",
+      "detail": "status=200 {'status': 'ok', 'engine': 'pico-thor', 'version': '0.14.0-cpp', 'model': 'qwen4', 'pp_stage': 0, 'orthogonal_subspace': True, 'subspace_rank': 2, 'subspace_layers': 26, 'subspace_alpha': 1.0, 'api_key': True}"
+    },
+    {
+      "test": "soak_no_failures",
+      "status": "PASS",
+      "detail": "0 failures su 8 richieste in 88s"
+    },
+    {
+      "test": "multiturn_growth",
+      "status": "PASS",
+      "detail": "turni=8/8 first=4.6s last=6.52s"
+    },
+    {
+      "test": "concurrency_burst",
+      "status": "PASS",
+      "detail": "0 fallimenti su 20 richieste (c=4)"
+    },
+    {
+      "test": "latency_drift",
+      "status": "PASS",
+      "detail": "ratio=1.10 (first=4.81s last=5.30s, soglia warn 1.5, fail 2.0)"
+    },
+    {
+      "test": "post_health",
+      "status": "PASS",
+      "detail": "status=200"
+    },
+    {
+      "test": "memory_no_leak",
+      "status": "PASS",
+      "detail": "MemAvailable 37.6 -> 37.5 GiB (drop 0.11 GiB, soglia 8.0)"
+    }
+  ],
+  "failures": [],
+  "mem_available_gib_start": 37.6321907043457,
+  "prefix_cache_hit_ratio_start": 0.13905,
+  "prompt_tokens_cached_start": 934.0,
+  "soak": {
+    "requests": 8,
+    "failures": 0,
+    "wall_s": 88.3,
+    "req_per_s": 0.091
+  },
+  "multiturn_growth": {
+    "turns": 8,
+    "ok": true,
+    "first_wall_s": 4.6,
+    "last_wall_s": 6.52,
+    "history_chars_end": 1938
+  },
+  "concurrency_burst": {
+    "requests": 20,
+    "failures": 0
+  },
+  "drift": {
+    "first_quartile_median_s": 4.81,
+    "last_quartile_median_s": 5.3,
+    "ratio": 1.101
+  },
+  "mem_available_gib_end": 37.52600860595703,
+  "mem_available_drop_gib": 0.11,
+  "prefix_cache_hit_ratio_end": 0.273136,
+  "prompt_tokens_cached_end": 2736.0,
+  "finished_utc": "2027-01-01T09:26:11Z",
+  "n_checks": 7,
+  "n_failures": 0
+}

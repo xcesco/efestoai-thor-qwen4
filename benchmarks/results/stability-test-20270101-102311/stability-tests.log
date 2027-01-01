@@ -1,0 +1,9 @@
+[PASS] preflight_health status=200 {'status': 'ok', 'engine': 'pico-thor', 'version': '0.14.0-cpp', 'model': 'qwen4', 'pp_stage': 0, 'orthogonal_subspace': True, 's
+[PASS] soak_no_failures 0 failures su 8 richieste in 88s
+[PASS] multiturn_growth turni=8/8 first=4.6s last=6.52s
+[PASS] concurrency_burst 0 fallimenti su 20 richieste (c=4)
+[PASS] latency_drift ratio=1.10 (first=4.81s last=5.30s, soglia warn 1.5, fail 2.0)
+[PASS] post_health status=200
+[PASS] memory_no_leak MemAvailable 37.6 -> 37.5 GiB (drop 0.11 GiB, soglia 8.0)
+
+>>> 7/7 check PASS — dettagli in /home/odino/git/pico-qwen4/benchmarks/results/stability-test-20270101-102311/stability-tests.json
