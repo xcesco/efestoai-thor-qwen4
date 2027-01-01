@@ -124,6 +124,15 @@ creare una GitHub Release. L'autorizzazione vale solo per la build indicata.
    Predisponi la successiva con il numero concordato. La sostituzione del
    servizio su Odino e la chiusura delle issue richiedono autorizzazioni separate.
 
+   > **Docker Hub (dal 2027-01-01):** esistono due repository —
+   > `xcesco/efestoai-thor-qwen4` (storico; è la referenza `image_repo` del
+   > manifest) e `xcesco/efestoai-agx-thor-qwen4` (mirror dei tag stabili con
+   > digest identici, copiato senza ricompilazione). In pubblicazione chiedere
+   > quale repository riceve la nuova release (consigliato: il canonico,
+   > opzionalmente mirrorizzato anche sullo storico); registrare la scelta nel
+   > manifest (`image_repo`) e non eliminare tag dal repository storico. I tag
+   > locali delle immagini dev mantengono il nome storico.
+
 ## Installer stabile
 
 Solo per la pubblicazione autorizzata, dopo il push del tag Docker numerico.

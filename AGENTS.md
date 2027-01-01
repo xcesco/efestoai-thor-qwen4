@@ -7,7 +7,12 @@ upstream del motore è distinta dalla versione di EfestoAI.
 ## Identità del progetto
 
 - Repository GitHub canonico: `xcesco/efestoai-agx-thor-qwen4`; `xcesco/efestoai-thor-qwen4` resta l'alias tramite redirect GitHub.
-- Le immagini pubblicate su Docker Hub e i tag locali esistenti mantengono il nome storico; non rinominarli senza una migrazione autorizzata.
+- Docker Hub (dal 2027-01-01): `xcesco/efestoai-thor-qwen4` (storico; è il
+  riferimento `image_repo` del manifest dell'installer) e
+  `xcesco/efestoai-agx-thor-qwen4` (mirror dei cinque tag stabili con digest
+  identici) restano entrambi disponibili e non si eliminano tag. I tag locali
+  delle immagini mantengono il nome storico. Il repository di pubblicazione
+  della prossima release stabile si sceglie con autorizzazione esplicita.
 - Il servizio/container predefinito è `efestoai-qwen4`, l'alias del modello esposto è `qwen4`. Le directory di installazione legacy restano valide.
 
 ## Build e versioni

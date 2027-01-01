@@ -29,7 +29,7 @@ vLLM returned the first token sooner.
 
 [Quick install](#quick-install) · [API and Claude Code](#api-and-claude-code) · [Build from source](#build-from-source) · [Release 1.2.1](https://github.com/xcesco/efestoai-agx-thor-qwen4/releases/tag/1.2.1)
 
-> **Repository rename:** [`efestoai-agx-thor-qwen4`](https://github.com/xcesco/efestoai-agx-thor-qwen4) is the canonical name. The [previous GitHub URL](https://github.com/xcesco/efestoai-thor-qwen4) remains a redirect. Published Docker images still use `xcesco/efestoai-thor-qwen4`; the Compose service/container `efestoai-qwen4` and API model alias `qwen4` are unchanged.
+> **Repository rename:** [`efestoai-agx-thor-qwen4`](https://github.com/xcesco/efestoai-agx-thor-qwen4) is the canonical name. The [previous GitHub URL](https://github.com/xcesco/efestoai-thor-qwen4) remains a redirect. Docker images are published under both names — `xcesco/efestoai-thor-qwen4` (historical; still the installer-manifest reference) and `xcesco/efestoai-agx-thor-qwen4` (mirror of the five stable tags with identical digests); the Compose service/container `efestoai-qwen4` and API model alias `qwen4` are unchanged.
 
 ## Performance on Thor T5000
 
@@ -271,7 +271,7 @@ checksums and alternate experimental drafters are in [install-manifest.json](ins
 ## Documentation
 
 - [Release 1.2.1 notes](reports/pico-v0.14.0/release-notes-1.2.1.md) · [Changelog](CHANGELOG.md) · [Roadmap](ROADMAP.md)
-- [Installer](install.sh) · [Docker image](https://hub.docker.com/r/xcesco/efestoai-thor-qwen4/tags)
+- [Installer](install.sh) · [Docker image](https://hub.docker.com/r/xcesco/efestoai-agx-thor-qwen4/tags)
 
 <details>
 <summary>Technical archive and GitHub workflow</summary>

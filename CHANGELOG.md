@@ -11,9 +11,45 @@ Tutte le modifiche significative a questo progetto sono documentate in questo fi
 - Ripristinata l'installazione della stabile 1.2.1 allineando il checksum
   del manifest. Aggiunti i target Make per la promozione delle immagini
   ARM64 verificate e il controllo dei checksum dell'installer e di Compose.
+- **Installer: models directory ripristinata dal record di stato**:
+  `load_state` popolava la configurazione da `.installer-state` ma non
+  `MODELS_DIR` (pur essendo salvata da `save_state`), quindi
+  `--update`/`--configure` senza `--models-dir` ricadevano su
+  `<install-dir>/models` e riscaricavano i checkpoint (~44 GiB) invece di
+  riusare la directory registrata (tipicamente una models dir condivisa
+  fuori dalla directory di installazione). Verifica A/B con
+  `--update --dry-run` su stato sintetico: prima «would download» per ogni
+  file, ora «present — would verify sha256» sulla directory di stato.
+  `make test-installer` 246 PASS / 0 FAIL; shellcheck e
+  `make check-installer` invariati.
+- **Installer: `--update` da una directory con solo `.installer-state`**
+  non esce più in silenzio con rc=2 (sotto `set -euo pipefail` il `sed`
+  sul backup `.env` assente propagava l'errore sull'assegnazione prima di
+  `write_env`); `old_image` degrada ora a vuoto come previsto (idioma
+  `|| true` già usato in `ensure_model`).
 
 ### Changed
 - Repository GitHub rinominato in `efestoai-agx-thor-qwen4` (alias GitHub precedente preservato). Installer, documentazione e metadati puntano al nome canonico; le installazioni e le immagini pubblicate restano compatibili.
+- **Docker Hub: mirror `xcesco/efestoai-agx-thor-qwen4`** (2027-01-01): i
+  cinque tag stabili (1.0.0, 1.0.1, 1.1.0, 1.2.0, 1.2.1) sono replicati nel
+  nuovo repository **senza ricompilazione** e con **digest identici**
+  (`docker buildx imagetools create`, copia del manifest);
+  `xcesco/efestoai-thor-qwen4` resta invariato come riferimento compatibile
+  (il manifest dell'installer continua a puntare ai digest lì pubblicati).
+  Verifica con build dev locale `efestoai-thor-qwen4:dev-rename` (nessuna
+  pubblicazione): title della console web e label OCI al nome canonico,
+  motore invariato (pin `issue38-precision` @ `0fb6fe5`, stesso engine della
+  `1.2.2-dev` in servizio), profilo C04 preservato (binario senza
+  dipendenze libcublas/libcublasLt), `test-engine` 82 PASS / 0 FAIL, size
+  384.015.210 B (+0,02% sulla 1.2.1; +29 B sulla 1.2.2-dev).
+- **Tool live allineati al container `efestoai-qwen4`**: `doctor.sh`,
+  `test-security.sh`, `benchmark-status.sh`, `gpu-mutex.sh` e il watcher
+  `docker-compose.mutex.yml` usavano il nome container storico
+  `efestoai-thor-qwen4` (anteriore all'allineamento T02/T04): i default ora
+  puntano al servizio live `efestoai-qwen4` (invariato dalla rinomina del
+  repository), con il nome storico ancora valido come override esplicito per
+  installazioni precedenti. Gli script di campagna storici restano invariati
+  (evidenza).
 - L'installer chiede direttamente il numero di sessioni simultanee e
   mostra solo nome e stato di ciascuna variante DFlash2.
 - **Dashboard: memoria unificata, memoria CUDA e allocazioni di Pico

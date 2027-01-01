@@ -29,7 +29,7 @@ contro **3,252**. Con vLLM il primo token è arrivato prima.
 
 [Installazione rapida](#installazione-rapida) · [API e Claude Code](#api-e-claude-code) · [Compilazione](#compilazione) · [Release 1.2.1](https://github.com/xcesco/efestoai-agx-thor-qwen4/releases/tag/1.2.1)
 
-> **Rinomina del repository:** [`efestoai-agx-thor-qwen4`](https://github.com/xcesco/efestoai-agx-thor-qwen4) è il nome canonico. Il [vecchio URL GitHub](https://github.com/xcesco/efestoai-thor-qwen4) resta un redirect. Le immagini Docker pubblicate mantengono `xcesco/efestoai-thor-qwen4`; servizio/container Compose `efestoai-qwen4` e alias API `qwen4` restano invariati.
+> **Rinomina del repository:** [`efestoai-agx-thor-qwen4`](https://github.com/xcesco/efestoai-agx-thor-qwen4) è il nome canonico. Il [vecchio URL GitHub](https://github.com/xcesco/efestoai-thor-qwen4) resta un redirect. Le immagini Docker sono pubblicate sotto entrambi i nomi — `xcesco/efestoai-thor-qwen4` (storico; resta il riferimento del manifest dell'installer) e `xcesco/efestoai-agx-thor-qwen4` (mirror dei cinque tag stabili con digest identici); servizio/container Compose `efestoai-qwen4` e alias API `qwen4` restano invariati.
 
 ## Prestazioni su Thor T5000
 
@@ -272,7 +272,7 @@ fissate, checksum e drafter sperimentali sono nel [manifest](install-manifest.js
 ## Documentazione
 
 - [Note della release 1.2.1 (inglese)](reports/pico-v0.14.0/release-notes-1.2.1.md) · [Changelog](CHANGELOG.md) · [Roadmap](ROADMAP.md)
-- [Installer](reports/one-command-installer/REPORT.md) · [Immagine Docker](https://hub.docker.com/r/xcesco/efestoai-thor-qwen4/tags)
+- [Installer](reports/one-command-installer/REPORT.md) · [Immagine Docker](https://hub.docker.com/r/xcesco/efestoai-agx-thor-qwen4/tags)
 
 <details>
 <summary>Archivio tecnico e workflow GitHub</summary>
