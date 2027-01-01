@@ -1,0 +1,14 @@
+{
+ "protocol_hash": "f118a728fa33fbdc",
+ "updated_utc": "2027-01-01T10:00:22+00:00",
+ "completed": [
+  "__init__",
+  "longctx:255000:1:rep0",
+  "speedbench:summarization:1:rep0",
+  "speedbench:summarization:4:rep0",
+  "speedbench:writing:1:rep0",
+  "speedbench:writing:4:rep0",
+  "throughput:-:1:rep0",
+  "throughput:-:4:rep0"
+ ]
+}

@@ -1,0 +1,122 @@
+{
+  "schema": 1,
+  "run_id": "rename-smoke-live",
+  "finished_utc": "2027-01-01T10:00:22+00:00",
+  "runtime_label": "pico-1.2.2-dev",
+  "base_url": "http://127.0.0.1:8000",
+  "model": "qwen4",
+  "n_units_measured": 8,
+  "n_request_errors": 0,
+  "medians_by_unit": {
+    "longctx/255000/c1/probe-1": {
+      "n_replicates": 1,
+      "output_tok_s_median": 1.244,
+      "output_tok_s_per_replicate": [
+        1.244
+      ],
+      "ttft_s_p50_median": 28.6769,
+      "ttft_s_p99_median": 28.6769,
+      "tpot_s_p50_median": 0.0073,
+      "itl_s_p50_median": 0.0,
+      "e2e_s_p50_median": 28.933,
+      "n_error_total": 0
+    },
+    "longctx/255000/c1/probe-2": {
+      "n_replicates": 1,
+      "output_tok_s_median": 26.659,
+      "output_tok_s_per_replicate": [
+        26.659
+      ],
+      "ttft_s_p50_median": 1.0948,
+      "ttft_s_p99_median": 1.0948,
+      "tpot_s_p50_median": 0.0072,
+      "itl_s_p50_median": 0.0,
+      "e2e_s_p50_median": 1.3478,
+      "n_error_total": 0
+    },
+    "speedbench/summarization/c1": {
+      "n_replicates": 1,
+      "output_tok_s_median": 143.889,
+      "output_tok_s_per_replicate": [
+        143.889
+      ],
+      "ttft_s_p50_median": 0.0981,
+      "ttft_s_p99_median": 0.1652,
+      "tpot_s_p50_median": 0.0065,
+      "itl_s_p50_median": 0.0,
+      "e2e_s_p50_median": 1.4321,
+      "n_error_total": 0
+    },
+    "speedbench/summarization/c4": {
+      "n_replicates": 1,
+      "output_tok_s_median": 265.405,
+      "output_tok_s_per_replicate": [
+        265.405
+      ],
+      "ttft_s_p50_median": 0.245,
+      "ttft_s_p99_median": 0.2457,
+      "tpot_s_p50_median": 0.0119,
+      "itl_s_p50_median": 0.0,
+      "e2e_s_p50_median": 2.8449,
+      "n_error_total": 0
+    },
+    "speedbench/writing/c1": {
+      "n_replicates": 1,
+      "output_tok_s_median": 145.196,
+      "output_tok_s_per_replicate": [
+        145.196
+      ],
+      "ttft_s_p50_median": 0.0777,
+      "ttft_s_p99_median": 0.2189,
+      "tpot_s_p50_median": 0.0063,
+      "itl_s_p50_median": 0.0,
+      "e2e_s_p50_median": 1.7585,
+      "n_error_total": 0
+    },
+    "speedbench/writing/c4": {
+      "n_replicates": 1,
+      "output_tok_s_median": 256.411,
+      "output_tok_s_per_replicate": [
+        256.411
+      ],
+      "ttft_s_p50_median": 0.2575,
+      "ttft_s_p99_median": 0.2584,
+      "tpot_s_p50_median": 0.0119,
+      "itl_s_p50_median": 0.0,
+      "e2e_s_p50_median": 3.2867,
+      "n_error_total": 0
+    },
+    "throughput/-/c1": {
+      "n_replicates": 1,
+      "output_tok_s_median": 144.654,
+      "output_tok_s_per_replicate": [
+        144.654
+      ],
+      "ttft_s_p50_median": 0.2843,
+      "ttft_s_p99_median": 0.2851,
+      "tpot_s_p50_median": 0.0046,
+      "itl_s_p50_median": 0.0,
+      "e2e_s_p50_median": 0.871,
+      "n_error_total": 0
+    },
+    "throughput/-/c4": {
+      "n_replicates": 1,
+      "output_tok_s_median": 220.923,
+      "output_tok_s_per_replicate": [
+        220.923
+      ],
+      "ttft_s_p50_median": 0.9713,
+      "ttft_s_p99_median": 0.9727,
+      "tpot_s_p50_median": 0.009,
+      "itl_s_p50_median": 0.0,
+      "e2e_s_p50_median": 2.1176,
+      "n_error_total": 0
+    }
+  },
+  "notes": [
+    "output_tok_s = total generated tokens / window duration (NVIDIA tutorial definition, includes TTFT)",
+    "tpot_s = (e2e - ttft)/(completion_tokens - 1): per-request decode estimate; pure decode claimed only via this field",
+    "itl_s is chunk-level (a chunk may carry several tokens)",
+    "token counts from usage fields only, never SSE event counts"
+  ]
+}

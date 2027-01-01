@@ -1,0 +1,8 @@
+[run ] throughput:-:1:rep0
+[run ] throughput:-:4:rep0
+[run ] speedbench:writing:1:rep0
+[run ] speedbench:writing:4:rep0
+[run ] speedbench:summarization:1:rep0
+[run ] speedbench:summarization:4:rep0
+[run ] longctx:255000:1:rep0
+OK: run rename-smoke-live finished (0 errors)

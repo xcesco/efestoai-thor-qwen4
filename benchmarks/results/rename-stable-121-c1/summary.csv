@@ -1,0 +1,6 @@
+suite,subset,phase,observed_cache,concurrency,replicate,n_requests,n_ok,n_error,window_s,output_tok_s,total_completion_tokens,cached_tokens_total,reasoning_tokens_total,ttft_s_p50,ttft_s_p99,tpot_s_p50,itl_s_p50,e2e_s_p50,finish_reasons,usage_missing
+throughput,-,measure,,1,0,6,6,0,7.862,97.686,768,0,0,0.3473,0.3762,0.0059,0.0,1.0795,"{""length"": 6}",0
+speedbench,writing,measure,,1,0,4,4,0,7.1501,143.214,1024,0,1024,0.1064,0.2137,0.0062,0.0,1.7354,"{""length"": 4}",0
+speedbench,summarization,measure,,1,0,4,4,0,6.1815,136.535,844,0,71,0.0968,0.2308,0.0069,0.0,1.5707,"{""stop"": 3, ""length"": 1}",0
+longctx,255000,probe-1,cold,1,0,1,1,0,32.5833,1.105,36,0,20,32.3127,32.3127,0.0076,0.0001,32.5778,"{""stop"": 1}",0
+longctx,255000,probe-2,warm,1,0,1,1,0,1.7773,20.255,36,247808,20,1.5102,1.5102,0.0075,0.0,1.7735,"{""stop"": 1}",0

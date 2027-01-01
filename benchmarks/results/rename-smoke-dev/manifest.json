@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "run_id": "rename-smoke-dev",
+  "started_utc": "2027-01-01T09:57:40+00:00",
+  "protocol": {
+    "schema": 1,
+    "runtime_label": "pico-dev-rename",
+    "base_url": "http://127.0.0.1:8011",
+    "model": "qwen4",
+    "suites": [
+      "throughput",
+      "speedbench",
+      "longctx"
+    ],
+    "speedbench_subsets": [
+      "writing",
+      "summarization"
+    ],
+    "speedbench_limit": 4,
+    "num_requests": 6,
+    "input_tokens_target": 2048,
+    "output_tokens": 128,
+    "speedbench_output_tokens": 256,
+    "longctx_sizes": [
+      255000
+    ],
+    "longctx_output_tokens": 64,
+    "concurrency": [
+      1,
+      4
+    ],
+    "longctx_concurrency": 1,
+    "replicates": 1,
+    "warmup_throughput": 10,
+    "warmup_speedbench": 2,
+    "temperature": 0.0,
+    "seed": 42,
+    "timeout_s": 600.0,
+    "api_key": "vllm...xl",
+    "workload_checksums": {
+      "throughput_random_seed42.json": "9ddbf764551176bf71c2cf0404a2391e0b878986012b127321a68eb8a62d728d",
+      "writing.jsonl": "48996d9f77fb86ec39382129045e51d00b75f83c911318f3e80338ca6c9380b3",
+      "summarization.jsonl": "e1d3aa743c4554927669d64003f349407041a0d6ed67dfa56c685741f116a90a"
+    }
+  },
+  "protocol_hash": "03bcdfdec5db1f4b",
+  "git_commit": "f6cda521b5a0dec70e52f64abbc2fc331bb7793c",
+  "hostname": "odino",
+  "kernel": "6.8.12-1029-tegra",
+  "python": "3.12.3",
+  "client": "benchmarks/runner/jetson_bench.py"
+}

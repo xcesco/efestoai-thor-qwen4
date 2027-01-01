@@ -1,0 +1,9 @@
+suite,subset,phase,observed_cache,concurrency,replicate,n_requests,n_ok,n_error,window_s,output_tok_s,total_completion_tokens,cached_tokens_total,reasoning_tokens_total,ttft_s_p50,ttft_s_p99,tpot_s_p50,itl_s_p50,e2e_s_p50,finish_reasons,usage_missing
+throughput,-,measure,,1,0,6,6,0,5.2612,145.974,768,0,0,0.287,0.2897,0.0046,0.0,0.8668,"{""length"": 6}",0
+throughput,-,measure,,4,0,6,6,0,3.8633,198.793,768,0,0,1.1808,1.1817,0.0096,0.0,2.403,"{""length"": 6}",0
+speedbench,writing,measure,,1,0,4,4,0,6.8486,149.52,1024,0,1024,0.0735,0.2181,0.0061,0.0,1.7125,"{""length"": 4}",0
+speedbench,writing,measure,,4,0,4,4,0,4.0826,250.822,1024,0,1024,0.2461,0.3163,0.012,0.0,3.3087,"{""length"": 4}",0
+speedbench,summarization,measure,,1,0,4,4,0,5.5883,149.24,834,0,71,0.0966,0.1551,0.0063,0.0,1.3545,"{""stop"": 3, ""length"": 1}",0
+speedbench,summarization,measure,,4,0,4,4,0,3.046,282.67,861,0,81,0.2306,0.2313,0.0112,0.0,2.6575,"{""length"": 2, ""stop"": 2}",0
+longctx,255000,probe-1,cold,1,0,1,1,0,30.1541,1.194,36,0,20,29.8932,29.8932,0.0073,0.0,30.1492,"{""stop"": 1}",0
+longctx,255000,probe-2,warm,1,0,1,1,0,1.582,22.756,36,247808,20,1.2953,1.2953,0.0081,0.0,1.578,"{""stop"": 1}",0
