@@ -1,4 +1,4 @@
-# Changelog — efestoai-thor-qwen4
+# Changelog — efestoai-agx-thor-qwen4
 
 Tutte le modifiche significative a questo progetto sono documentate in questo file.
 
@@ -12,6 +12,7 @@ Tutte le modifiche significative a questo progetto sono documentate in questo fi
   ARM64 verificate e il controllo dei checksum dell'installer e di Compose.
 
 ### Changed
+- Repository GitHub rinominato in `efestoai-agx-thor-qwen4` (alias GitHub precedente preservato). Installer, documentazione e metadati puntano al nome canonico; le installazioni e le immagini pubblicate restano compatibili.
 - L'installer chiede direttamente il numero di sessioni simultanee e
   mostra solo nome e stato di ciascuna variante DFlash2.
 - **Dashboard: memoria unificata, memoria CUDA e allocazioni di Pico

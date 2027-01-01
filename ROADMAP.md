@@ -1,4 +1,6 @@
-# ROADMAP — efestoai-thor-qwen4
+# ROADMAP — efestoai-agx-thor-qwen4
+
+> **Rinomina 2027-01-01:** repository GitHub `efestoai-agx-thor-qwen4`; le immagini Docker pubblicate e le evidenze storiche mantengono i nomi originali.
 
 > **Nota 2026-12-27 — assetto corrente:** EfestoAI **1.2.1**, motore Pico Thor **v0.14.0** più i patch della campagna 20 SM (branch `epic30/lab` @ `638188b`) — lo stesso motore della 1.2.0 — con **layout C04 potato di default** (link statico + `nvprune` sm_110/sm_110a su cuBLAS e cuBLASLt, esperimento #14): immagine `xcesco/efestoai-thor-qwen4:1.2.1`, **366 MiB compressi / 0,58 GiB estratti** (−30,9% / −24,0% sul layout dynamic-link della 1.2.0; pari al layout C04 della 1.1.0; evidenze `benchmarks/results/measure-121/`). Servizio unico `efestoai-qwen4`, porta 8000, 4 slot di default e abliteration Rank-2 senza LoRA invariati; cut-over 1.2.0 → 1.2.1 senza ri-download dei pesi. Finestra A/B accoppiata candidate-vs-live (stesso protocollo #26, C1): neutralità prestazionale del prune misurata — tutte e sei le unità long-context entro ±2,4% (l'unità throughput è bimodale per stato DFlash2/DDTree, mediana non interpretabile da sola): dati in [release-notes-1.2.1](reports/pico-v0.14.0/release-notes-1.2.1.md). Per installazione e configurazione attuali, consultare il [README](README.md), il [manifest](install-manifest.json) e le [note della release](reports/pico-v0.14.0/release-notes-1.2.1.md). Le note datate e le fasi successive documentano l'evoluzione storica.
 

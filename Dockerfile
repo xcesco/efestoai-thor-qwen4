@@ -1,4 +1,4 @@
-# efestoai-thor-qwen4 — multi-stage Dockerfile (arm64 / Jetson AGX Thor)
+# efestoai-agx-thor-qwen4 — multi-stage Dockerfile (arm64 / Jetson AGX Thor)
 #
 # Targets:
 #   builder   — CUDA toolkit (ARG CUDA_VERSION, default 13.5.1) + g++ C++20, compiles pico-qwen4 for sm_110a
@@ -172,7 +172,7 @@ RUN cd upstream/pico-thor-qwen4 \
          echo "Applying patch: $p"; \
          git apply --verbose "$p" || patch -p1 < "$p"; \
        done \
-    && sed -i "s|<title>pico-thor</title>|<title>efestoai-thor-qwen4 ${IMAGE_VERSION}</title>|" web/index.html \
+    && sed -i "s|<title>pico-thor</title>|<title>efestoai-agx-thor-qwen4 ${IMAGE_VERSION}</title>|" web/index.html \
     && sed -i "s|</title>|</title>\n<meta name=\"efestoai-release\" content=\"${IMAGE_VERSION}\">|" web/index.html \
     && grep -n 'efestoai-release\|<title>' web/index.html
 
@@ -219,10 +219,10 @@ ARG PICO_REF=issue38-precision
 ARG PICO_SHA=0fb6fe566616eba312f57c964c678b47ec4ba85a
 ARG BUILD_SHA=unknown
 ARG IMAGE_VERSION=1.2.1
-LABEL org.opencontainers.image.title="efestoai-thor-qwen4" \
+LABEL org.opencontainers.image.title="efestoai-agx-thor-qwen4" \
       org.opencontainers.image.description="Pico Qwen4 35B-A3B inference engine — containerized port for NVIDIA Jetson AGX Thor (upstream pico-thor-qwen4)" \
       org.opencontainers.image.licenses="MIT" \
-      org.opencontainers.image.source="https://github.com/xcesco/efestoai-thor-qwen4" \
+      org.opencontainers.image.source="https://github.com/xcesco/efestoai-agx-thor-qwen4" \
       org.opencontainers.image.version="${IMAGE_VERSION}" \
       org.opencontainers.image.revision="${BUILD_SHA}" \
       io.efestoai.pico.upstream-ref="${PICO_REF}" \

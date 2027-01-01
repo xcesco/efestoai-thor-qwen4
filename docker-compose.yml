@@ -1,4 +1,4 @@
-# efestoai-thor-qwen4 — inference service (repo checkout: dev + production)
+# efestoai-agx-thor-qwen4 — inference service (repo checkout: dev + production)
 #
 # T02 ALIGNMENT (issue #24, Epic #21, 2026-12-26) — Pico v0.14 runtime:
 #   - single default service/container `efestoai-qwen4` (epic #21: "un solo

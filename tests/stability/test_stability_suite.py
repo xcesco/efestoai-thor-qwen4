@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Stability / soak suite (Phase 3-5 residual) for efestoai-thor-qwen4.
+"""Stability / soak suite (Phase 3-5 residual) for efestoai-agx-thor-qwen4.
 
 Long-running validation on the served engine:
   1. soak: N sequential chat requests (round-robin prompt set, exercises

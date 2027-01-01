@@ -86,7 +86,7 @@ creare una GitHub Release. L'autorizzazione vale solo per la build indicata.
      ```markdown
      ## Issue risolte
 
-     - [#N](https://github.com/xcesco/efestoai-thor-qwen4/issues/N) **Titolo breve** — Risultato verificato.
+     - [#N](https://github.com/xcesco/efestoai-agx-thor-qwen4/issues/N) **Titolo breve** — Risultato verificato.
      ```
 
    - Controlla che numeri e URL coincidano con l'elenco verificato al punto 1,

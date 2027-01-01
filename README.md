@@ -6,7 +6,7 @@
   </picture>
 </p>
 
-# EfestoAI — Thor Qwen4
+# EfestoAI — AGX Thor Qwen4
 
 <p align="center">
   <b>English</b> · <a href="README.it.md">Italiano</a>
@@ -27,7 +27,9 @@ We compared response times on Thor with the
 test, EfestoAI 1.2.1 finished in **2.025 seconds** versus **3.252** for vLLM.
 vLLM returned the first token sooner.
 
-[Quick install](#quick-install) · [API and Claude Code](#api-and-claude-code) · [Build from source](#build-from-source) · [Release 1.2.1](https://github.com/xcesco/efestoai-thor-qwen4/releases/tag/1.2.1)
+[Quick install](#quick-install) · [API and Claude Code](#api-and-claude-code) · [Build from source](#build-from-source) · [Release 1.2.1](https://github.com/xcesco/efestoai-agx-thor-qwen4/releases/tag/1.2.1)
+
+> **Repository rename:** [`efestoai-agx-thor-qwen4`](https://github.com/xcesco/efestoai-agx-thor-qwen4) is the canonical name. The [previous GitHub URL](https://github.com/xcesco/efestoai-thor-qwen4) remains a redirect. Published Docker images still use `xcesco/efestoai-thor-qwen4`; the Compose service/container `efestoai-qwen4` and API model alias `qwen4` are unchanged.
 
 ## Performance on Thor T5000
 
@@ -72,7 +74,7 @@ Allow **53 GiB of free disk space** for installation. The installer downloads mo
 | Engine RAM with [8 slots](reports/issue37/evidence/memcheck-8slot-load.txt) | **68.51 GiB** |
 
 Each slot supports one concurrent session with a 256K context. We measured
-engine memory allocations using an [instrumented development build](https://github.com/xcesco/efestoai-thor-qwen4/issues/37).
+engine memory allocations using an [instrumented development build](https://github.com/xcesco/efestoai-agx-thor-qwen4/issues/37).
 
 ## Quick install
 
@@ -109,10 +111,12 @@ to a trusted LAN because health and metrics endpoints are public.
 For local use only, enter `127.0.0.1` at the host bind prompt.
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/xcesco/efestoai-thor-qwen4/main/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/xcesco/efestoai-agx-thor-qwen4/main/install.sh | bash
 ```
 
-The installer offers to create `efestoai-thor-qwen4` in the current directory.
+The installer offers to create `efestoai-agx-thor-qwen4` in the current directory.
+Existing installations in `efestoai-thor-qwen4` are reused when detected;
+use `--dir` to select an installation explicitly (required if both directories contain an installation).
 If the port is busy, it asks you to choose another one.
 
 **Open the installation directory** before running the remaining commands.
@@ -201,23 +205,29 @@ From the installation directory, run the command you need.
 
 ```bash
 # Update to the latest stable release
-curl -fsSL https://raw.githubusercontent.com/xcesco/efestoai-thor-qwen4/main/install.sh | bash -s -- --dir "$PWD" --update
+curl -fsSL https://raw.githubusercontent.com/xcesco/efestoai-agx-thor-qwen4/main/install.sh | bash -s -- --dir "$PWD" --update
 ```
 
 ```bash
 # Change the port, session count or drafter
-curl -fsSL https://raw.githubusercontent.com/xcesco/efestoai-thor-qwen4/main/install.sh | bash -s -- --dir "$PWD" --configure
+curl -fsSL https://raw.githubusercontent.com/xcesco/efestoai-agx-thor-qwen4/main/install.sh | bash -s -- --dir "$PWD" --configure
 ```
 
 Updates keep the API key and reuse unchanged model files. Stop and restart the service with `docker compose down` and `docker compose up -d`.
 
 ## Build from source
 
+For an existing Git checkout, update the remote without recloning:
+
+```bash
+git remote set-url origin https://github.com/xcesco/efestoai-agx-thor-qwen4.git
+```
+
 To work on the engine, install Git and Make as well. The `main` branch may include changes made since the stable release.
 
 ```bash
-git clone --recurse-submodules https://github.com/xcesco/efestoai-thor-qwen4.git
-cd efestoai-thor-qwen4
+git clone --recurse-submodules https://github.com/xcesco/efestoai-agx-thor-qwen4.git
+cd efestoai-agx-thor-qwen4
 cp .env.example .env
 chmod 600 .env
 make doctor

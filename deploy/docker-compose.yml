@@ -1,4 +1,4 @@
-# efestoai-thor-qwen4 — DEPLOY-ONLY compose (release artifact, issue #15).
+# efestoai-agx-thor-qwen4 — DEPLOY-ONLY compose (release artifact, issue #15).
 #
 # Single service `efestoai-qwen4`; NO build context, NO profiles, NO anchors,
 # NO hardcoded defaults (`:-`): every value is interpolated from the .env

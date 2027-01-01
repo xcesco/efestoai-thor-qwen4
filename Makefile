@@ -1,4 +1,4 @@
-# efestoai-thor-qwen4 — operational Makefile
+# efestoai-agx-thor-qwen4 — operational Makefile
 # Run `make help` for the list of targets.
 
 SHELL := /bin/bash

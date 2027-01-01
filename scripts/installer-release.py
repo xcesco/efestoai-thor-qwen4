@@ -70,7 +70,7 @@ def promote(data, tag, tested, pico):
         disk[k] for k in ("weights_gib", "image_compressed_gib",
                           "image_extracted_gib", "temp_headroom_gib"))) / 10)
     today = datetime.date.today().isoformat()
-    url = f"https://github.com/xcesco/efestoai-thor-qwen4/releases/tag/{tag}"
+    url = f"https://github.com/xcesco/efestoai-agx-thor-qwen4/releases/tag/{tag}"
     entry = dict(old, image_tag=tag, image_digest=digest, image_arch="linux/arm64",
                  pico_version=pico or old["pico_version"], released=today,
                  candidate=False, github_release=url, disk=disk,

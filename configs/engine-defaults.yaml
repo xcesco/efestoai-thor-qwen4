@@ -1,4 +1,4 @@
-# efestoai-thor-qwen4 — engine configuration defaults
+# efestoai-agx-thor-qwen4 — engine configuration defaults
 # These values are consumed by docker-compose.yml / scripts via environment
 # variables (see .env.example). Kept as documentation of the validated profile.
 # Aligned to the CURRENT default (release 1.2.0, Epic #30, cut-over 2026-12-27;

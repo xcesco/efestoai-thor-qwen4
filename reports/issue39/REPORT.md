@@ -2,7 +2,7 @@
 
 [English](REPORT.en.md) · **Italiano**
 
-- **Issue**: [#39](https://github.com/xcesco/efestoai-thor-qwen4/issues/39) · milestone v1.2.2
+- **Issue**: [#39](https://github.com/xcesco/efestoai-agx-thor-qwen4/issues/39) · milestone v1.2.2
 - **Branch**: `issue-39-pruning-isolation` · **Worktree**: `/home/odino/git/wt-issue39`
 - **Data esecuzione**: 2026-12-28 (vedasi `campaign.log` per la finestra UTC)
 - **Host**: NVIDIA Jetson AGX Thor T5000 (tegra264), JetPack R39.2.1, 128 GB RAM

@@ -1,13 +1,16 @@
 {
   "schema_version": 1,
-  "product": "efestoai-thor-qwen4",
+  "product": "efestoai-agx-thor-qwen4",
+  "product_aliases": [
+    "efestoai-thor-qwen4"
+  ],
   "description": "Versioned release manifest for the one-command installer/updater (issue #15). Authoritative pins: stable release, ARM64 image digest, checkpoint revisions, per-file sha256, prerequisites, per-slot memory. The installer resolves the release from here (GitHub release + Docker Hub coherence checked at generation time); --version selects an entry; an unknown/incomplete release fails explicitly.",
   "generated_at": "2026-12-24",
   "generator": "issue #15 (manual, from models/MANIFEST.json + GitHub release 1.0.1 + docker manifest inspect)",
   "updated_at": "2026-12-27 (1.2.1 entry added and promoted to stable — same campaign engine as 1.2.0 with the C04 pruned NVIDIA-library layout as the build DEFAULT: static link + nvprune sm_110/sm_110a on cuBLAS/cuBLASLt, 366 MiB compressed / 0.58 GiB extracted; 1.2.0 dynamic-link layout kept as a compose build-arg override and 1.1.0/1.0.1 as rollback images)",
   "stable": "1.2.1",
   "compose_file": "deploy/docker-compose.yml",
-  "compose_sha256": "b82e357c1b7b182d20b2fffdde67c52ddf59482a045e458643deb5d55dc0678f",
+  "compose_sha256": "36cee3f49eddc764e77a18ab77667844aaa86ef0d43b64276a6c90116e9efe16",
   "prerequisites": {
     "arch": [
       "aarch64"
@@ -39,7 +42,7 @@
       "pico_version": "v0.14.0 + 4 campaign patches (epic30/lab @ 638188b)",
       "released": "2026-12-27",
       "candidate": false,
-      "github_release": "https://github.com/xcesco/efestoai-thor-qwen4/releases/tag/1.2.1",
+      "github_release": "https://github.com/xcesco/efestoai-agx-thor-qwen4/releases/tag/1.2.1",
       "image_note": "PUBLISHED on Docker Hub 2026-12-27: remote index digest equals the local image ID (single-arch arm64 build). SAME campaign engine as 1.2.0 (epic30/lab @ 638188b, promoted knobs unchanged); the change is the NVIDIA-library layout — variant C04 of experiment #14 (reports/cuda-library-pruning/REPORT.md) becomes the build DEFAULT: static linkage + nvprune sm_110/sm_110a on cuBLAS and cuBLASLt + strip. The Dockerfile ARGs and compose build args now default to LINK_MODE=static / PRUNE_CUBLAS=sm110 / PRUNE_LT=sm110 (the 1.2.0 dynamic-link UNPRUNED layout stays available as an override: LINK_MODE=dynamic PRUNE_CUBLAS=none PRUNE_LT=none). /usr/local/cuda/lib64 ships only libcudart.so.13 (802,096 B); ldd resolves no libcublas/libcublasLt. Engine gate 79 PASS / 0 FAIL in-image (scripts/test-engine.sh --docker); host-mode gate 82 PASS / 0 FAIL (benchmarks/results/engine-test-20261227-220807/). Build notes: changing an ARG VALUE invalidates the builder cache downstream (full recompile of the 20 objects); with a repo .env pinning PICO_IMAGE, compose/make build tags the fresh image with that value — tag a new release explicitly.",
       "models_from": "1.0.1",
       "models_note": "Checkpoint revisions identical to 1.0.1/1.2.0 (pins unchanged since 2026-12-23): the release REUSES the same pinned weights and the already-installed subspace asset (no re-download).",
@@ -80,7 +83,7 @@
       "pico_version": "v0.14.0 + 4 campaign patches (epic30/lab @ 638188b)",
       "released": "2026-12-27",
       "candidate": false,
-      "github_release": "https://github.com/xcesco/efestoai-thor-qwen4/releases/tag/1.2.0",
+      "github_release": "https://github.com/xcesco/efestoai-agx-thor-qwen4/releases/tag/1.2.0",
       "image_note": "PUBLISHED on Docker Hub 2026-12-27 (Epic #30): remote index digest equals the local image ID (single-arch arm64 build). Dynamic-link UNPRUNED build (compose defaults LINK_MODE=dynamic, PRUNE_*=none) — the exact layout the T06 window measured; the C04 pruning rebuild of 1.1.0/1.0.1 stays available as a compose build-arg override. Engine = upstream v0.14.0 (5a127b9) + the four 20-SM patches on the campaign branch epic30/lab @ 638188b (MoE ddf3b59, LM head ae5ad76, DFlash2 fcb4430, QSA 638188b); promoted knobs are release defaults (PICO_DF_SPLITS=10, PICO_QSA_BSPLITS=10, PICO_GDN_OPT_MASK=240150335, PICO_MOE_PCTAS_DN=400, PICO_MOE_WARPS_DN=2, PICO_MOE_M9_TC_CTAS=20; PICO_QSA_VER_SPLITS kept at 7). BUILD_SHA f9c3e43. Engine gate 82/0 in-image (scripts/test-engine.sh), installer suite 228/0/1. Binary comparison against the 1.1.0-rc1 build: 24,076,488 B, 5 differing bytes, all inside nvcc tmpxft cudafe1 temp-file identifiers (build-order artifact) => same engine code.",
       "models_from": "1.0.1",
       "models_note": "Checkpoint revisions identical to 1.0.1 (pins unchanged since 2026-12-23): the release REUSES the same pinned weights (no re-download). The v0.14 engine removed --lora: the LoRA checkpoint is no longer required (kept on disk by previous installs for rollback, never pruned, not re-downloaded).",
@@ -121,7 +124,7 @@
       "pico_version": "v0.14.0",
       "released": "2026-12-26",
       "candidate": false,
-      "github_release": "https://github.com/xcesco/efestoai-thor-qwen4/releases/tag/1.1.0",
+      "github_release": "https://github.com/xcesco/efestoai-agx-thor-qwen4/releases/tag/1.1.0",
       "image_note": "PUBLISHED on Docker Hub 2026-12-26 (Epic #21): remote index digest equals the local image ID (single-arch arm64 build). C04 pruning build (LINK_MODE=static, PRUNE_CUBLAS=sm110, PRUNE_LT=sm110, strip) + EfestoAI console patch (patches/jetson-thor/efestoai-console.patch: persistent API key in localStorage, release 1.1.0 in the header via meta/title, single-column Requests on phones, stacked-regime overlap fix); BUILD_SHA 764df90a90a4. Rebuilt 2026-12-26 three times: console patch (digest sha256:7f98f9d8bb17), then the Requests-pane overlap fix for the stacked regimes <=1180px / <=739h (digest sha256:1c81587b856f, republished as sha256:adc018d4a850), then the phone-panel imperfection fixes (no floating axis tick on an idle hero chart; phone-friendly layout for wide CSS viewports <=1000px — 2x2 KPI ribbon, 2-column GPU cells, capped Requests table with the Endpoint column hidden; visible Load/Temp gauge tracks — BUILD_SHA 764df90, digest sha256:e2592c0813f6); engine gate 82/0 (79 kernel + 3 loader/antiloop/spec-tree) and console suite 89/0/0 on the final rebuilt image.",
       "models_from": "1.0.1",
       "models_note": "Checkpoint revisions identical to 1.0.1 (pins unchanged since 2026-12-23): the candidate REUSES the same pinned weights (no re-download). The v0.14 engine removed --lora: the LoRA checkpoint is no longer required (kept on disk by previous installs for rollback, never pruned, not re-downloaded).",
@@ -201,7 +204,7 @@
       "image_arch": "linux/arm64",
       "pico_version": "v0.12.0",
       "released": "2026-12-24",
-      "github_release": "https://github.com/xcesco/efestoai-thor-qwen4/releases/tag/1.0.1",
+      "github_release": "https://github.com/xcesco/efestoai-agx-thor-qwen4/releases/tag/1.0.1",
       "models": {
         "Qwen4-35B-A3B-NVFP4": {
           "repo": "RadixArk/Qwen4-35B-A3B-NVFP4",
@@ -466,7 +469,7 @@
       "image_arch": "linux/arm64",
       "pico_version": "v0.12.0",
       "released": "2026-12-23",
-      "github_release": "https://github.com/xcesco/efestoai-thor-qwen4/releases/tag/1.0.0",
+      "github_release": "https://github.com/xcesco/efestoai-agx-thor-qwen4/releases/tag/1.0.0",
       "models": {
         "Qwen4-35B-A3B-NVFP4": {
           "repo": "RadixArk/Qwen4-35B-A3B-NVFP4",

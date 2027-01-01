@@ -105,7 +105,7 @@ def release(digest, tag, revs, note):
         "image_arch": "linux/arm64",
         "pico_version": "v0.12.0",
         "released": "2026-12-24",
-        "github_release": "https://github.com/xcesco/efestoai-thor-qwen4/releases/tag/" + tag,
+        "github_release": "https://github.com/xcesco/efestoai-agx-thor-qwen4/releases/tag/" + tag,
         # NB: the mock curl serves $MOCK_CONTENT_DIR/<basename of URL>, so blob
         # basenames must be unique (relpaths may be nested, e.g. the base
         # model's tokenizer-compat/ entry — its basename is still unique).
@@ -214,7 +214,8 @@ RELEASE120.update({
 
 manifest = {
     "schema_version": 1,
-    "product": "efestoai-thor-qwen4",
+    "product": "efestoai-agx-thor-qwen4",
+    "product_aliases": ["efestoai-thor-qwen4"],
     "description": "Fixture manifest for the installer test suite (small blobs, real schema).",
     "generated_at": "2026-12-24",
     "generator": "tests/installer/run-tests.sh",
@@ -269,7 +270,11 @@ M="${MOCK_STATE_DIR:?}"
 printf 'docker %s\n' "$*" >> "$M/calls.log"
 cmd="$1"; shift || true
 case "$cmd" in
-  info) exit 0 ;;
+  info)
+    if [ "${1:-}" = "--format" ]; then
+        printf '{"nvidia":{},"runc":{}}\n'
+    fi
+    exit 0 ;;
   compose)
     sub="${1:-}"; shift || true
     case "$sub" in
@@ -378,7 +383,7 @@ chmod +x "$WORK/bin/docker" "$WORK/bin/curl" "$WORK/bin/ss"
 #   - INST_SRC: fixture source dir (default $FX/src; $FX/srcfat for disk tests)
 #   - INST_TTY: tty device override (e.g. /nonexistent)
 #   - ALT_PATH=1: run with a jq-less PATH (python3 backend test)
-REUSE_DIR=0; INST_ENV=""; INST_SRC=""; INST_TTY=""; ALT_PATH=0
+REUSE_DIR=0; INST_USE_DEFAULT_DIR=0; INST_ENV=""; INST_SRC=""; INST_TTY=""; ALT_PATH=0
 
 run_inst() {
     local name="$1"; shift
@@ -400,10 +405,16 @@ run_inst() {
         else
             export PATH="$WORK/bin:$PATH"
         fi
+        local -a dir_args=()
+        if [ "$INST_USE_DEFAULT_DIR" = 1 ]; then
+            cd "$d" || exit 1
+        else
+            dir_args=(--dir "$d/install")
+        fi
         # shellcheck disable=SC2086
         env $INST_ENV \
             EFESTOAI_HF_BASE="https://hf.mock" \
-            bash "$INSTALL_SH" --dir "$d/install" "$@"
+            bash "$INSTALL_SH" "${dir_args[@]}" "$@"
     ) > "$d/stdout" 2> "$d/stderr"
     RC=$?
     OUT="$(cat "$d/stdout")"
@@ -1177,6 +1188,29 @@ else
 fi
 
 # ==============================================================================
+# Repository rename: exercise default, legacy detection, collision and explicit override.
+sec "Repository rename / directory compatibility"
+INST_USE_DEFAULT_DIR=1
+run_inst rename-fresh --dry-run --non-interactive -y
+expect_rc 0 "rename fresh dry-run"
+expect_grep "install dir:.*efestoai-agx-thor-qwen4" "rename fresh uses canonical directory"
+REUSE_DIR=1
+mkdir -p "$WORK/t/rename-fresh/efestoai-thor-qwen4"
+touch "$WORK/t/rename-fresh/efestoai-thor-qwen4/.env" "$WORK/t/rename-fresh/efestoai-thor-qwen4/docker-compose.yml"
+run_inst rename-fresh --dry-run --non-interactive -y
+expect_rc 0 "rename legacy dry-run"
+expect_grep "install dir:.*efestoai-thor-qwen4" "rename reuses legacy directory"
+mkdir -p "$WORK/t/rename-fresh/efestoai-agx-thor-qwen4"
+touch "$WORK/t/rename-fresh/efestoai-agx-thor-qwen4/.installer-state"
+run_inst rename-fresh --dry-run --non-interactive -y
+expect_rc 1 "rename ambiguous directories fail closed"
+expect_grep "both .* contain installations; select one with --dir" "rename ambiguity explains explicit override"
+run_inst rename-fresh --dir "$WORK/t/rename-fresh/efestoai-thor-qwen4" --dry-run --non-interactive -y
+expect_rc 0 "rename explicit legacy selection"
+expect_grep "install dir:.*efestoai-thor-qwen4" "rename explicit directory wins"
+INST_USE_DEFAULT_DIR=0
+REUSE_DIR=0
+
 # Issue #40: no disclosure in unattended mode or file-backed prompt fixtures.
 if grep -q 'show_new_api_key' "$ROOT/install.sh" && bash -n "$ROOT/install.sh"; then
     ok "S40 installer syntax and display helper"

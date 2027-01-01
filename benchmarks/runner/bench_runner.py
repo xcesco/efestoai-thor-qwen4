@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Benchmark runner for efestoai-thor-qwen4 (Phase 5).
+"""Benchmark runner for efestoai-agx-thor-qwen4 (Phase 5).
 
 Measurement policy (hard rules):
 - Token counts ALWAYS come from model-reported usage fields, never from SSE

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""API validation suite (Phase 4) for efestoai-thor-qwen4.
+"""API validation suite (Phase 4) for efestoai-agx-thor-qwen4.
 
 Tests: health, model list, chat completions, Anthropic messages, SSE streaming,
 usage/token counts, tool calling, structured output (JSON), OpenAI Responses

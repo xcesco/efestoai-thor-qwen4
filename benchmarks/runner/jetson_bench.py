@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Unified benchmark client for EfestoAI Pico (pico-thor) and upstream vLLM.
 
-Epic #26 / issue #27 (T01), repo xcesco/efestoai-thor-qwen4. One client, one
+Epic #26 / issue #27 (T01), repo xcesco/efestoai-agx-thor-qwen4. One client, one
 semantic endpoint behaviour, one post-processing for both runtimes:
 
 - EfestoAI Pico  : OpenAI-compatible API on port 8000 (Bearer key optional).

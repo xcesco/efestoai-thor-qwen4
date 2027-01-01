@@ -6,7 +6,7 @@
   </picture>
 </p>
 
-# EfestoAI — Thor Qwen4
+# EfestoAI — AGX Thor Qwen4
 
 <p align="center">
   <a href="README.md">English</a> · <b>Italiano</b>
@@ -27,7 +27,9 @@ Abbiamo misurato sullo stesso Thor i tempi di risposta di EfestoAI e della
 con una richiesta alla volta, EfestoAI 1.2.1 ha impiegato **2,025 secondi**
 contro **3,252**. Con vLLM il primo token è arrivato prima.
 
-[Installazione rapida](#installazione-rapida) · [API e Claude Code](#api-e-claude-code) · [Compilazione](#compilazione) · [Release 1.2.1](https://github.com/xcesco/efestoai-thor-qwen4/releases/tag/1.2.1)
+[Installazione rapida](#installazione-rapida) · [API e Claude Code](#api-e-claude-code) · [Compilazione](#compilazione) · [Release 1.2.1](https://github.com/xcesco/efestoai-agx-thor-qwen4/releases/tag/1.2.1)
+
+> **Rinomina del repository:** [`efestoai-agx-thor-qwen4`](https://github.com/xcesco/efestoai-agx-thor-qwen4) è il nome canonico. Il [vecchio URL GitHub](https://github.com/xcesco/efestoai-thor-qwen4) resta un redirect. Le immagini Docker pubblicate mantengono `xcesco/efestoai-thor-qwen4`; servizio/container Compose `efestoai-qwen4` e alias API `qwen4` restano invariati.
 
 ## Prestazioni su Thor T5000
 
@@ -73,7 +75,7 @@ Riserva **53 GiB di spazio libero** per l’installazione. L’installer scarica
 | RAM del motore con [8 slot](reports/issue37/evidence/memcheck-8slot-load.txt) | **68,51 GiB** |
 
 Ogni slot permette una sessione simultanea da 256K token. Abbiamo misurato
-la RAM allocata dal motore con una [build di sviluppo](https://github.com/xcesco/efestoai-thor-qwen4/issues/37).
+la RAM allocata dal motore con una [build di sviluppo](https://github.com/xcesco/efestoai-agx-thor-qwen4/issues/37).
 
 ## Installazione rapida
 
@@ -110,10 +112,12 @@ LAN fidata perché lo stato del servizio e le metriche sono pubblici.
 Per l’uso solo su Thor scegli `127.0.0.1` quando lo script chiede l’indirizzo.
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/xcesco/efestoai-thor-qwen4/main/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/xcesco/efestoai-agx-thor-qwen4/main/install.sh | bash
 ```
 
-L’installer propone di creare `efestoai-thor-qwen4` nella cartella corrente.
+L’installer propone di creare `efestoai-agx-thor-qwen4` nella cartella corrente.
+Le installazioni esistenti in `efestoai-thor-qwen4` vengono riutilizzate se rilevate;
+usa `--dir` per scegliere esplicitamente la directory (obbligatorio se entrambe contengono un’installazione).
 Se la porta è occupata, ti chiede di sceglierne un’altra.
 
 **Entra nella cartella di installazione** per i comandi successivi. Se hai
@@ -202,12 +206,12 @@ Dalla cartella di installazione, esegui il comando che ti serve.
 
 ```bash
 # Aggiorna alla versione stabile
-curl -fsSL https://raw.githubusercontent.com/xcesco/efestoai-thor-qwen4/main/install.sh | bash -s -- --dir "$PWD" --update
+curl -fsSL https://raw.githubusercontent.com/xcesco/efestoai-agx-thor-qwen4/main/install.sh | bash -s -- --dir "$PWD" --update
 ```
 
 ```bash
 # Cambia porta, sessioni o drafter
-curl -fsSL https://raw.githubusercontent.com/xcesco/efestoai-thor-qwen4/main/install.sh | bash -s -- --dir "$PWD" --configure
+curl -fsSL https://raw.githubusercontent.com/xcesco/efestoai-agx-thor-qwen4/main/install.sh | bash -s -- --dir "$PWD" --configure
 ```
 
 Gli aggiornamenti conservano la chiave e riutilizzano i modelli invariati. Per fermare e riavviare il servizio usa `docker compose down` e `docker compose up -d`.
@@ -216,9 +220,15 @@ Gli aggiornamenti conservano la chiave e riutilizzano i modelli invariati. Per f
 
 Se vuoi modificare il motore, installa anche Git e Make. Il codice in `main` può includere modifiche successive alla versione stabile.
 
+Per un checkout Git esistente, aggiorna il remote senza clonare nuovamente:
+
 ```bash
-git clone --recurse-submodules https://github.com/xcesco/efestoai-thor-qwen4.git
-cd efestoai-thor-qwen4
+git remote set-url origin https://github.com/xcesco/efestoai-agx-thor-qwen4.git
+```
+
+```bash
+git clone --recurse-submodules https://github.com/xcesco/efestoai-agx-thor-qwen4.git
+cd efestoai-agx-thor-qwen4
 cp .env.example .env
 chmod 600 .env
 make doctor

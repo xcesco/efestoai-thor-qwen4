@@ -1,8 +1,14 @@
-# AGENTS.md — Operating rules for efestoai-thor-qwen4
+# AGENTS.md — Operating rules for efestoai-agx-thor-qwen4
 
 Progetto: porting containerizzato di Pico Qwen4 su NVIDIA Jetson AGX Thor T5000
 (Odino). Per la stabile consulta la release pubblicata su GitHub. La versione
 upstream del motore è distinta dalla versione di EfestoAI.
+
+## Identità del progetto
+
+- Repository GitHub canonico: `xcesco/efestoai-agx-thor-qwen4`; `xcesco/efestoai-thor-qwen4` resta l'alias tramite redirect GitHub.
+- Le immagini pubblicate su Docker Hub e i tag locali esistenti mantengono il nome storico; non rinominarli senza una migrazione autorizzata.
+- Il servizio/container predefinito è `efestoai-qwen4`, l'alias del modello esposto è `qwen4`. Le directory di installazione legacy restano valide.
 
 ## Build e versioni
 
@@ -29,8 +35,8 @@ leggi e applica [build-release](.claude/skills/build-release/SKILL.md).
 ## Regole operative (vincolanti)
 
 1. **Non toccare i servizi esterni al progetto.** Il servizio di progetto è il
-   container `efestoai-thor-qwen4` (motore Pico, profilo `production`, porta
-   8000): arresti/riavvii solo pianificati e con procedura di ripristino
+   container `efestoai-qwen4` (motore Pico, porta 8000; nelle installazioni
+   storiche può essere `efestoai-thor-qwen4`): arresti/riavvii solo pianificati e con procedura di ripristino
    documentata. Il servizio vLLM `qwen4` (ex servizio sostituito al
    cut-over 2026-12-21) resta **fermo come rollback** (restart `no`, container
    e immagine intatti); gli altri container (`neon-*`, `portainer`, ecc.) non

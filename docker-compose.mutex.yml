@@ -1,4 +1,4 @@
-# efestoai-thor-qwen4 — GPU mutex watcher ("viceversa" side).
+# efestoai-agx-thor-qwen4 — GPU mutex watcher ("viceversa" side).
 #
 # User directive 2026-12-21: "quando lancio Pico, il modello qwen4 sia spento
 # e viceversa". The pico side is enforced by scripts/gpu-mutex.sh
