@@ -52,9 +52,16 @@ def inspect_release(repo, tag, tested):
                and item["platform"].get("os") == "linux"]
         require(len(arm) == 1, "Expected exactly one linux/arm64 manifest")
         manifest = read_descriptor(arm[0])
-    require(manifest["config"]["digest"] == local["Id"],
+    # The containerd image store reports .Id as the OCI index digest (not
+    # the config digest), so index equality is the published==tested proof.
+    require(digest == local["Id"],
             "Published image differs from the tested image")
-    return digest, sum(layer["size"] for layer in manifest["layers"]), local["Size"]
+    # Extracted size: du of the tested image rootfs (exp-measure-image.sh
+    # method) — the containerd .Size field is the compressed content store.
+    du = docker("run", "--rm", "--entrypoint", "sh", tested, "-c",
+                "du -sx --block-size=1 / 2>/dev/null | tail -1")
+    extracted = int(du.strip().split()[0])
+    return digest, sum(layer["size"] for layer in manifest["layers"]), extracted
 
 
 def promote(data, tag, tested, pico):
@@ -76,7 +83,7 @@ def promote(data, tag, tested, pico):
                  candidate=False, github_release=url, disk=disk,
                  image_note="Registry image verified against the tested ARM64 image.",
                  models_note=f"Same checkpoints and release assets as {previous}.",
-                 disk_note="Registry layers and local image size, conservative free space.",
+                 disk_note="Compressed = registry layer sum (content store); extracted = du -sx of the tested image rootfs (exp-measure-image.sh method); conservative free space.",
                  notes=f"See {url}")
     data.update(stable=tag, updated_at=today, releases={tag: entry, **data["releases"]})
 

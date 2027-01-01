@@ -4,6 +4,26 @@ Tutte le modifiche significative a questo progetto sono documentate in questo fi
 
 ## [1.2.2] — 2027-01-01
 
+### Released
+- **Release stabile 1.2.2 — telemetria dashboard (#37/#38), installer
+  hardened, rename al repo canonico**: milestone v1.2.2 (#37, #38, #39, #40;
+  #39 accettata come `ai:completed` senza verifica indipendente per
+  indicazione utente 2027-01-01). Immagine
+  `xcesco/efestoai-agx-thor-qwen4:1.2.2` (index digest
+  `sha256:99b009e92d37ea18419bef0086a0e0db0be2e869e2b6a73ab85111ce99af7353`;
+  RC collaudata `1.2.2-rc.1` pubblicata senza ricompilazione, **solo repo
+  canonico** Hub; linux/arm64). Gate: engine 79/0 in-image e 82/0 host, C04
+  conforme (solo `libcudart.so.13` in `/usr/local/cuda/lib64`), footprint
+  384.015.183 B compressi / 626.769.920 B estratti (+0,018% / +0,032% vs
+  1.2.1, layout C04 invariato). Manifest installer: `stable=1.2.2`,
+  `image_repo` canonico, pin `MANIFEST_SHA256=8f3229d1…`. **Pubblicata** su
+  Docker Hub (repo canonico) e GitHub (tag annotated `1.2.2` + release);
+  servizio live `efestoai-qwen4` (:8000, 4 slot) ricreato sulla 1.2.2
+  (cutover autorizzato 2027-01-01; rollback =
+  `xcesco/efestoai-thor-qwen4:1.2.1` o `efestoai-thor-qwen4:1.2.2-dev`,
+  stessa engine pin). Dettaglio:
+  `reports/releases/release-notes-1.2.2.md`.
+
 ### Fixed
 - Aggiornati doctor, benchmark-status, test-uncensored, test di sicurezza e
   mutex GPU affinché risolvano il container corrente `efestoai-qwen4` tramite

@@ -27,9 +27,9 @@ We compared response times on Thor with the
 test, EfestoAI 1.2.1 finished in **2.025 seconds** versus **3.252** for vLLM.
 vLLM returned the first token sooner.
 
-[Quick install](#quick-install) · [API and Claude Code](#api-and-claude-code) · [Build from source](#build-from-source) · [Release 1.2.1](https://github.com/xcesco/efestoai-agx-thor-qwen4/releases/tag/1.2.1)
+[Quick install](#quick-install) · [API and Claude Code](#api-and-claude-code) · [Build from source](#build-from-source) · [Release 1.2.2](https://github.com/xcesco/efestoai-agx-thor-qwen4/releases/tag/1.2.2)
 
-> **Repository rename:** [`efestoai-agx-thor-qwen4`](https://github.com/xcesco/efestoai-agx-thor-qwen4) is the canonical name. The [previous GitHub URL](https://github.com/xcesco/efestoai-thor-qwen4) remains a redirect. Docker images are published under both names — `xcesco/efestoai-thor-qwen4` (historical; still the installer-manifest reference) and `xcesco/efestoai-agx-thor-qwen4` (mirror of the five stable tags with identical digests); the Compose service/container `efestoai-qwen4` and API model alias `qwen4` are unchanged.
+> **Repository rename:** [`efestoai-agx-thor-qwen4`](https://github.com/xcesco/efestoai-agx-thor-qwen4) is the canonical name. The [previous GitHub URL](https://github.com/xcesco/efestoai-thor-qwen4) remains a redirect. Docker images exist under both names — `xcesco/efestoai-thor-qwen4` (historical; releases 1.0.0–1.2.1 were published there, and the five stable tags are mirrored on both repositories with identical digests) and `xcesco/efestoai-agx-thor-qwen4` (canonical; from release 1.2.2 the installer manifest references it); the Compose service/container `efestoai-qwen4` and API model alias `qwen4` are unchanged.
 
 ## Performance on Thor T5000
 
@@ -270,7 +270,7 @@ checksums and alternate experimental drafters are in [install-manifest.json](ins
 
 ## Documentation
 
-- [Release 1.2.1 notes](reports/pico-v0.14.0/release-notes-1.2.1.md) · [Changelog](CHANGELOG.md) · [Roadmap](ROADMAP.md)
+- [Release 1.2.2 notes](reports/releases/release-notes-1.2.2.md) · [Changelog](CHANGELOG.md) · [Roadmap](ROADMAP.md)
 - [Installer](install.sh) · [Docker image](https://hub.docker.com/r/xcesco/efestoai-agx-thor-qwen4/tags)
 
 <details>

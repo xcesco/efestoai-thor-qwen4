@@ -3,7 +3,9 @@
 **Engine:** Pico Thor v0.14.0 + Epic #30 campaign patches (`epic30/lab` @
 `638188b`) + the #37/#38 telemetry/dashboard work (`issue38-precision` @
 `0fb6fe5`, i.e. `v0.14.0-11-g0fb6fe5`) — same promoted knobs and weights as
-1.2.1 · **Image:** `xcesco/efestoai-agx-thor-qwen4:1.2.2` ·
+1.2.1 · **Image:** `xcesco/efestoai-agx-thor-qwen4:1.2.2`
+(index digest `sha256:99b009e92d37ea18419bef0086a0e0db0be2e869e2b6a73ab85111ce99af7353`,
+same image tested as `1.2.2-rc.1`, published without recompilation) ·
 **Architecture:** `linux/arm64` · **Hardware:** NVIDIA Jetson AGX Thor T5000 ·
 **Date:** 2027-01-01 · **Milestone:**
 <https://github.com/xcesco/efestoai-agx-thor-qwen4/milestone/1>
@@ -78,9 +80,10 @@
 | Check | Result |
 |---|---|
 | `make test-ci` (candidate tree) | PASS=8 / FAIL=0 (pins, bash -n, shellcheck, compose config fail-closed, installer suite 246/0, `test-project-container`, ghw 96/0) |
-| Engine gate on the release-candidate image (`scripts/test-engine.sh --docker`) | to be filled from the RC run |
-| C04 check (`ldd` on `/opt/pico/bin/pico-qwen4`) | to be filled from the RC run |
-| Footprint (compressed / extracted) | to be filled from the RC run |
+| Engine gate in the release-candidate image (`scripts/test-engine.sh --docker`) | **79 PASS / 0 FAIL** (`benchmarks/results/engine-test-20270101-114424/`) |
+| Engine gate host mode (`make test-engine`) | **82 PASS / 0 FAIL** (loader, antiloop, spec-tree, sm_110a kernels — `benchmarks/results/engine-test-20270101-114003/`) |
+| C04 check (`ldd /opt/pico/bin/pico-qwen4` in the RC image) | No `libcublas` / `libcublasLt` dependency (static link, pruned); `/usr/local/cuda/lib64` = `libcudart.so.13` only (802,096 B); `libcuda.so.1` provided by the host nvidia runtime — compliant with the AGENTS.md C04 publication rule (`benchmarks/results/measure-122/`) |
+| Footprint (`scripts/exp-measure-image.sh`, `benchmarks/results/measure-122/`) | **384,015,183 B compressed (0.36 GiB) / 626,769,920 B extracted rootfs (0.59 GiB)** — +68,688 B / +200,704 B vs 1.2.1 (+0.018% / +0.032%): the C04 layout is unchanged, the delta is the release-label/telemetry layers |
 | Smoke window vs the in-service build (same engine pin) | dev ≈ live within a few %, 0 request errors (`benchmarks/results/rename-smoke-{dev,live}/`, `rename-stable-121-c1/`) |
 | Suites on the verification build | api 7/7, multimodal 3/3, agentic 4/4, stability 7/7 (concurrency 4, burst 20 req, 0 errors), engine 89/0 (`benchmarks/results/*-test-20270101-*/`) |
 | Update from the old GitHub URL (e2e) | 1.2.0 → 1.2.1 on a scratch install: smoke 4/4, `MODELS_DIR` reused from state, rc=0 |

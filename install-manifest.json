@@ -7,8 +7,8 @@
   "description": "Versioned release manifest for the one-command installer/updater (issue #15). Authoritative pins: stable release, ARM64 image digest, checkpoint revisions, per-file sha256, prerequisites, per-slot memory. The installer resolves the release from here (GitHub release + Docker Hub coherence checked at generation time); --version selects an entry; an unknown/incomplete release fails explicitly.",
   "generated_at": "2026-12-24",
   "generator": "issue #15 (manual, from models/MANIFEST.json + GitHub release 1.0.1 + docker manifest inspect)",
-  "updated_at": "2026-12-27 (1.2.1 entry added and promoted to stable — same campaign engine as 1.2.0 with the C04 pruned NVIDIA-library layout as the build DEFAULT: static link + nvprune sm_110/sm_110a on cuBLAS/cuBLASLt, 366 MiB compressed / 0.58 GiB extracted; 1.2.0 dynamic-link layout kept as a compose build-arg override and 1.1.0/1.0.1 as rollback images)",
-  "stable": "1.2.1",
+  "updated_at": "2027-01-01",
+  "stable": "1.2.2",
   "compose_file": "deploy/docker-compose.yml",
   "compose_sha256": "36cee3f49eddc764e77a18ab77667844aaa86ef0d43b64276a6c90116e9efe16",
   "prerequisites": {
@@ -34,8 +34,49 @@
     "notes": "No clone/build, no global Python/PyTorch/HF CLI: weights are fetched with curl from huggingface.co at the pinned revisions."
   },
   "releases": {
+    "1.2.2": {
+      "image_repo": "xcesco/efestoai-agx-thor-qwen4",
+      "image_tag": "1.2.2",
+      "image_digest": "sha256:99b009e92d37ea18419bef0086a0e0db0be2e869e2b6a73ab85111ce99af7353",
+      "image_arch": "linux/arm64",
+      "pico_version": "v0.14.0 + Epic #30 campaign patches (epic30/lab @ 638188b) + #37/#38 telemetry (issue38-precision @ 0fb6fe5)",
+      "released": "2027-01-01",
+      "candidate": false,
+      "github_release": "https://github.com/xcesco/efestoai-agx-thor-qwen4/releases/tag/1.2.2",
+      "image_note": "Registry image verified against the tested ARM64 image.",
+      "models_from": "1.0.1",
+      "models_note": "Same checkpoints and release assets as 1.2.1.",
+      "release_assets": {
+        "subspace": {
+          "source": "github-release",
+          "url": "https://github.com/tu95/pico-thor/releases/download/v0.14.0/qwen4-abliteration_edit.safetensors",
+          "dest": "Qwen4-35B-A3B-NVFP4/abliteration_edit.safetensors",
+          "size": 430552,
+          "sha256": "0c8bee07c3b941e46b3753a43eaf9fa176d2911f044cdff8e45c41022a0dffc3",
+          "note": "Rank-2 orthogonal abliteration subspace (26 layers L8-L33, ~416 KiB VRAM), LoRA-free; identical asset in upstream v0.13.0 and v0.14.0. Unchanged since T02: 1.2.1 reuses the same asset (engine unchanged vs 1.2.0). Installed INSIDE the base checkpoint directory so the v0.14 entrypoint auto-detects it (models/ is mounted :ro)."
+        }
+      },
+      "disk": {
+        "weights_gib": 44.56,
+        "image_compressed_gib": 0.36,
+        "image_extracted_gib": 0.59,
+        "temp_headroom_gib": 6.77,
+        "min_free_gib": 52.4
+      },
+      "disk_note": "Compressed = registry layer sum (content store); extracted = du -sx of the tested image rootfs (exp-measure-image.sh method); conservative free space.",
+      "notes": "See https://github.com/xcesco/efestoai-agx-thor-qwen4/releases/tag/1.2.2",
+      "required_models": {
+        "base": "Qwen4-35B-A3B-NVFP4",
+        "drafter_by_variant": {
+          "agentic-fp8": "Qwen4-35B-A3B-DFlash2-Agent",
+          "standard-fp8": "Qwen4-35B-A3B-Dflash2",
+          "agentic-nvfp4": "Qwen4-35B-A3B-DFlash2-Agent",
+          "standard-nvfp4": "Qwen4-35B-A3B-Dflash2"
+        }
+      }
+    },
     "1.2.1": {
-      "image_repo": "xcesco/efestoai-thor-qwen4",
+      "image_repo": "xcesco/efestoai-agx-thor-qwen4",
       "image_tag": "1.2.1",
       "image_digest": "sha256:7d049851af99416f76800acb4da5b51db27187373f932434622ca8c9dd8a4ffb",
       "image_arch": "linux/arm64",
